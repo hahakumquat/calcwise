@@ -17,6 +17,9 @@ export default defineCalculator({
     { id: 'category', label: 'Category', format: 'text', info: 'The World Health Organization weight category for your BMI. It is a screening tool, not a diagnosis.' },
     { id: 'healthyMin', label: 'Healthy weight from', unit: 'mass', units: ['kg', 'lb', 'st'], defaultUnit: 'lb', precision: 1, info: 'The lowest weight that gives a BMI of 18.5 at your height.' },
     { id: 'healthyMax', label: 'Healthy weight to', unit: 'mass', units: ['kg', 'lb', 'st'], defaultUnit: 'lb', precision: 1, info: 'The highest weight that keeps your BMI under 25 at your height.' },
+    { id: 'bmiPrime', label: 'BMI Prime', precision: 2, info: 'Your BMI divided by 25, the upper limit of the healthy range. Below 1.0 means you are under that limit; 0.74 to 1.0 is the healthy band.' },
+    { id: 'toLose', label: 'To lose to reach the healthy range', unit: 'mass', units: ['kg', 'lb', 'st'], defaultUnit: 'lb', precision: 1, info: 'How much lighter you would be at the top of the healthy range (BMI 24.9) at your height. Shown only when your BMI is 25 or higher.' },
+    { id: 'toGain', label: 'To gain to reach the healthy range', unit: 'mass', units: ['kg', 'lb', 'st'], defaultUnit: 'lb', precision: 1, info: 'How much heavier you would be at the bottom of the healthy range (BMI 18.5) at your height. Shown only when your BMI is under 18.5.' },
   ],
   compute: (v) => {
     const w = num(v.weight);
@@ -29,6 +32,9 @@ export default defineCalculator({
       category,
       tone: category === 'Healthy weight' ? 'good' : category === 'Obesity' ? 'bad' : 'warn',
       badge: category,
+      bmiPrime: bmi / 25,
+      toLose: bmi >= 25 ? w - 24.9 * h * h : null,
+      toGain: bmi < 18.5 ? 18.5 * h * h - w : null,
       healthyMin: 18.5 * h * h,
       healthyMax: 24.9 * h * h,
       chart: {
@@ -57,8 +63,17 @@ export default defineCalculator({
     faq: [
       { q: 'Is BMI accurate for muscular people?', a: 'Not very. Muscle is denser than fat, so strength athletes often land in the "overweight" range while having low body fat. Waist measurements or body-fat estimates are more useful for them.' },
       { q: 'Does the same BMI scale apply to everyone?', a: 'Some health bodies use lower cut-offs for people of Asian descent (overweight from 23), because health risks start rising at lower BMIs in those populations.' },
+      { q: 'Why is BMI not a good measure for athletes?', a: 'BMI only looks at weight and height, so it cannot tell muscle from fat. A lean, muscular person can land in the overweight range while carrying little body fat. A body fat estimate or a waist measurement says more.' },
+      { q: 'Can I use these cut-offs for children and teens?', a: 'No. For people under 20, BMI is compared with percentile charts for their age and sex, not the fixed adult cut-offs. Ask a paediatrician or use the CDC growth charts.' },
+      { q: 'What should I use besides BMI?', a: 'Waist-to-height ratio is a simple check on where weight sits (see the waist-to-height ratio calculator), and the body fat calculator estimates fat share directly. None of them replace a conversation with your doctor.' },
     ],
   },
-  related: ['body-fat', 'bmr', 'tdee', 'ideal-weight'],
-  examples: [{ values: { weight: 70, height: 1.75 }, expect: { bmi: 22.857, category: 'Healthy weight' }, tolerance: 0.001 }],
+  related: ['body-fat', 'waist-to-height-ratio', 'bmr', 'tdee', 'ideal-weight'],
+  examples: [
+    { values: { weight: 70, height: 1.75 }, expect: { bmi: 22.857, category: 'Healthy weight', bmiPrime: 0.9143 }, tolerance: 0.001 },
+    // 1.75 m: m² = 3.0625; 100 / 3.0625 = 32.653; top of range 24.9 × 3.0625 = 76.25625 kg; 100 − 76.25625 = 23.74375
+    { values: { weight: 100, height: 1.75 }, expect: { bmi: 32.653, toLose: 23.74375 }, tolerance: 0.001 },
+    // bottom of range 18.5 × 3.0625 = 56.65625 kg; 56.65625 − 50 = 6.65625
+    { values: { weight: 50, height: 1.75 }, expect: { toGain: 6.65625 }, tolerance: 0.001 },
+  ],
 });
