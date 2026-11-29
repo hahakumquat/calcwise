@@ -2595,3 +2595,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: /fire/fire-calculator/ shows FIRE number at 3%, 3.5% and 4% withdrawal plus an FAQ on the 3% vs 4% gap. Hand-checked: 50,000 spend -> 1,666,667 / 1,428,571 / 1,250,000; example test added. https://cappycalc.com/fire/fire-calculator/
 - verify green (880 pages, 0 problems). Not browser-checked.
 - Next: 698 credit-card payoff, 699 salary-to-hourly, 700 emergency fund, 702, 703, 696/697 new.
+
+## Cycle 20:51 UTC (rank 698 credit-card payoff)
+- Shipped: /finance/credit-card-payoff/ shows interest vs principal in the first payment, plus an FAQ and a related link. Hand-checked: 5,000 at 24%, 200/mo -> 100 interest, 100 principal (example test added). https://cappycalc.com/finance/credit-card-payoff/
+- verify green (880 pages, 0 problems). Not browser-checked. Ran solo (no role agents) to stay in budget.
+- Note: local `main` branch in the sandbox had diverged from origin/main; worked on branch `cycle` from origin/main, pushed to main.
+- Next: 699 salary-to-hourly, 700 emergency fund, 702, 703, 696/697 new; 695 needs an IRS source.

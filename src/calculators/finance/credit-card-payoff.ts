@@ -58,6 +58,8 @@ export default defineCalculator({
     { id: 'months', label: 'Time to pay off', format: 'integer', suffix: 'months', primary: true, showWhen: { input: 'mode', is: 'months' }, info: 'How many monthly payments it takes to reach a zero balance at your payment, assuming no new charges.' },
     { id: 'monthlyPayment', label: 'Monthly payment needed', format: 'currency', primary: true, showWhen: { input: 'mode', is: 'payment' }, info: 'The fixed monthly payment that clears the card in your target time.' },
     { id: 'duration', label: 'In years and months', format: 'text', showWhen: { input: 'mode', is: 'months' }, info: 'The payoff time written out in years and months.' },
+    { id: 'firstInterest', label: 'Interest in the first payment', format: 'currency', info: 'The part of your first monthly payment that goes to interest: balance × APR ÷ 12.' },
+    { id: 'firstPrincipal', label: 'Principal in the first payment', format: 'currency', info: 'The part of your first monthly payment that actually reduces the balance.' },
     { id: 'totalInterest', label: 'Total interest', format: 'currency', info: 'All interest charged until the card is paid off, assuming no new purchases.' },
     { id: 'totalPaid', label: 'Total paid', format: 'currency', info: 'The balance plus all interest — the total of every payment.' },
   ],
@@ -94,6 +96,8 @@ export default defineCalculator({
       const totalPaid = payment * n;
       return {
         monthlyPayment: payment,
+        firstInterest: balance * r,
+        firstPrincipal: payment - balance * r,
         months: n,
         totalInterest: totalPaid - balance,
         totalPaid,
@@ -106,6 +110,8 @@ export default defineCalculator({
       months: s.months,
       duration: duration(s.months),
       monthlyPayment: payment,
+      firstInterest: balance * r,
+      firstPrincipal: payment - balance * r,
       totalInterest: s.interest,
       totalPaid: s.paid,
       chart,
@@ -132,13 +138,15 @@ export default defineCalculator({
     faq: [
       { q: 'Why does paying the minimum take so long?', a: 'Minimum payments are usually set around 1–3% of the balance plus interest, so they shrink as the balance shrinks. That keeps payments low but can stretch repayment out over decades with interest exceeding the original balance.' },
       { q: 'Is it better to pay a fixed amount or the minimum?', a: 'A fixed amount. Keeping the payment the same as the balance falls sends more and more to principal each month, which shortens the payoff dramatically.' },
+      { q: 'Why does my first payment barely reduce the balance?', a: 'Interest is charged first, on the whole balance. On $5,000 at 24% APR the first month adds $100 of interest, so a $200 payment only cuts the balance by $100. As the balance falls, less goes to interest and more to principal. Adding even $25 a month shifts more of every payment to principal from month one and takes months off the payoff. See the minimum payment trap and the debt payoff planner for the longer picture.' },
       { q: 'Does paying twice a month help?', a: 'Slightly. Because interest is based on the average daily balance, paying earlier in the cycle lowers the interest charged. The bigger effect still comes from the total amount you pay.' },
     ],
   },
-  related: ['debt-payoff-planner', 'loan', 'apr', 'compound-interest', 'net-worth'],
+  related: ['debt-payoff-planner', 'minimum-payment-trap', 'loan', 'apr', 'compound-interest', 'net-worth'],
   examples: [
     { values: { mode: 'payment', balance: 1200, apr: 0, payment: null, target: 12 }, expect: { monthlyPayment: 100, totalInterest: 0 } },
     { values: { mode: 'months', balance: 1000, apr: 0, payment: 300, target: null }, expect: { months: 4, totalPaid: 1000, duration: '4 mo' } },
     { values: { mode: 'months', balance: 1000, apr: 12, payment: 600, target: null }, expect: { months: 2, totalInterest: 14.1 }, tolerance: 1e-9 },
+    { values: { mode: 'months', balance: 5000, apr: 24, payment: 200, target: null }, expect: { firstInterest: 100, firstPrincipal: 100 }, tolerance: 1e-9 },
   ],
 });
