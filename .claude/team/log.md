@@ -2681,3 +2681,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: /fire/coast-fire/ shows the Coast FIRE number if you coast at 30, 40 or 50 (hidden when before your age or past retirement) plus an FAQ. Hand-checked: 4% real, 1,000,000 goal at 60 -> 308,319 / 456,387 / 675,564 (example test). https://cappycalc.com/fire/coast-fire/
 - verify green (886 pages, 0 problems). Not browser-checked.
 - Next: 712 year-end sprint, 714 rent vs buy, 715 savings challenge, 719 apr, 718 percentage change.
+
+## Cycle 20:51 UTC, item 18 (rank 712 year-end savings sprint)
+- Shipped: new /finance/year-end-savings-sprint/. Hand-checked: goal 5,000, saved 1,800, 2 paychecks -> needs 3,200, 1,600 each, 36% progress, 66.7% of 2,400 take-home (example tests). https://cappycalc.com/finance/year-end-savings-sprint/
+- verify green (887 pages, 0 problems). Not browser-checked.
+- Next: 714 rent vs buy, 715 savings challenge, 719 apr, 718 percentage change.
