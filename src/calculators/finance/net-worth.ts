@@ -40,12 +40,19 @@ export default defineCalculator({
   category: 'finance',
   description: 'Add up what you own and what you owe to find your net worth and debt-to-asset ratio.',
   keywords: ['net worth', 'personal balance sheet', 'assets and liabilities', 'wealth', 'financial health'],
-  inputs: [...ASSETS, ...LIABILITIES],
+  inputs: [
+    ...ASSETS,
+    ...LIABILITIES,
+    { ...field('lastYear', 'Net worth a year ago', 'Optional. Your net worth from a year ago, to see how much it changed. Leave blank to skip the comparison.', undefined, 'Optional. Leave blank to skip the comparison.'), min: undefined },
+  ],
   outputs: [
     { id: 'netWorth', label: 'Net worth', format: 'currency', primary: true, info: 'Everything you own minus everything you owe.' },
     { id: 'totalAssets', label: 'Total assets', format: 'currency', info: 'The sum of all asset values you entered.' },
     { id: 'totalLiabilities', label: 'Total liabilities', format: 'currency', info: 'The sum of all debts you entered.' },
     { id: 'debtRatio', label: 'Debt-to-asset ratio', format: 'percent', precision: 1, info: 'Total debts as a share of total assets. Lower is stronger; under 50% is generally healthy.' },
+    { id: 'change', label: 'Change since last year', format: 'currency', info: 'Net worth now minus net worth a year ago. Shown only when you enter last year\'s figure.' },
+    { id: 'changePct', label: 'Change since last year (%)', format: 'percent', precision: 1, info: 'The change divided by the size of last year\'s net worth. Hidden when last year was zero.' },
+    { id: 'perMonth', label: 'Average change per month', format: 'currency', info: 'The yearly change divided by 12.' },
     { id: 'liquid', label: 'Liquid net worth', format: 'currency', help: 'Cash + investments − non-mortgage debts.', info: 'Cash and investments minus non-mortgage debts — roughly what you could access quickly.' },
   ],
   compute: (v) => {
@@ -56,7 +63,11 @@ export default defineCalculator({
     const debtRatio = totalAssets > 0 ? totalLiabilities / totalAssets : null;
     const liquid = total(['cash', 'investments']) - total(['autoLoans', 'studentLoans', 'creditCards', 'otherDebts']);
     const items = [...ASSETS, ...LIABILITIES].map((f) => ({ label: f.label, value: Math.max(0, num(v[f.id]) ?? 0) })).filter((x) => x.value > 0);
+    const last = num(v.lastYear);
+    const hasLast = last !== null;
+    const change = hasLast ? netWorth - last : null;
     return {
+      ...(change !== null ? { change, perMonth: change / 12, ...(last !== 0 ? { changePct: change / Math.abs(last as number) } : {}) } : {}),
       netWorth,
       totalAssets,
       totalLiabilities,
@@ -81,6 +92,8 @@ export default defineCalculator({
     ],
     faq: [
       { q: 'What is a good net worth for my age?', a: 'A rough benchmark is age × gross income ÷ 10. A 40-year-old earning $80,000 would aim for about $320,000. Treat it as a loose guide — starting income, student debt and housing costs vary hugely.' },
+      { q: 'How often should I track my net worth?', a: 'Once or twice a year is enough for most people, and a monthly check works if you like the habit. Use the same date each time so the comparison is fair. For example, going from $150,000 to $173,000 is a $23,000 gain, up 15.3%, or about $1,917 a month.' },
+      { q: 'Why does my home value swing my net worth so much?', a: 'The home is usually the largest asset, and estimates move with the market even if you do nothing. Use a conservative estimate from recent nearby sales, and judge progress by liquid net worth and debt paid down as well as the total.' },
       { q: 'Should I include my home?', a: 'Yes, as an asset at market value with the mortgage as a liability — the difference is your home equity. Just remember you need somewhere to live, so home equity is not easy to spend.' },
     ],
   },
@@ -89,6 +102,12 @@ export default defineCalculator({
     {
       values: { cash: 15000, investments: 20000, retirement: 60000, home: 350000, vehicles: 18000, otherAssets: null, mortgage: 260000, autoLoans: 12000, studentLoans: 15000, creditCards: 3000, otherDebts: null },
       expect: { totalAssets: 463000, totalLiabilities: 290000, netWorth: 173000, liquid: 5000 },
+    },
+    // 173,000 now vs 150,000 a year ago: change 23,000; 23,000 / 150,000 = 15.33%; 23,000 / 12 = 1,916.67 a month.
+    {
+      values: { cash: 15000, investments: 20000, retirement: 60000, home: 350000, vehicles: 18000, otherAssets: null, mortgage: 260000, autoLoans: 12000, studentLoans: 15000, creditCards: 3000, otherDebts: null, lastYear: 150000 },
+      expect: { netWorth: 173000, change: 23000, changePct: 0.153333, perMonth: 1916.6667 },
+      tolerance: 1e-4,
     },
   ],
 });

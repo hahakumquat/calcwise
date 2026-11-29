@@ -2625,3 +2625,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 ## Cycle 20:51 UTC, item 6 (ranks 696 + 697 new calculators)
 - Shipped: /finance/original-price-from-sale/ (60 at 25% off -> 80, saved 20; 112 after 30% then 20% -> 200, saved 88) and /everyday/perfect-streak-odds/ (95% x 31 days -> 20.4%, 1.55 misses, first miss in 19 days, 50% at 13.5 days; 99% x 365 -> 2.55%). Both hand-checked with example tests; 697 placed in everyday. https://cappycalc.com/finance/original-price-from-sale/ https://cappycalc.com/everyday/perfect-streak-odds/
 - verify green (882 pages, 0 problems). Not browser-checked. Backlog buildable list is now only 695 (needs IRS source) plus held 678/679: product-research must refill next cycle.
+
+## Cycle 20:51 UTC, item 7 (rank 707 net worth)
+- product-research refilled ranks 704-711 (3 new calculators, 5 improvements).
+- Shipped: /finance/net-worth/ optional "net worth a year ago" input with change, change %, per-month outputs (hidden when blank) and 2 FAQs. Hand-checked: 173,000 vs 150,000 -> +23,000, 15.33%, 1,916.67/month (example test). https://cappycalc.com/finance/net-worth/
+- verify green (882 pages, 0 problems). Not browser-checked.
+- Next: 706 card surcharge, 704 lump sum vs DCA, 708 inflation, 710 roi, 705, 709, 711.
