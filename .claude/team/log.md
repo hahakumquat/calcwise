@@ -2676,3 +2676,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: /fire/fire-number/ gets lean (75%) and fat (150%) FIRE numbers, labelled as illustrations, plus an FAQ. Hand-checked: 60,000 at 4% -> 1,125,000 / 2,250,000; with 20,000 income 625,000 / 1,750,000 (example tests). https://cappycalc.com/fire/fire-number/
 - verify green (886 pages, 0 problems). Not browser-checked.
 - Next: 712 year-end sprint, 716 coast fire, 714 rent vs buy, 715 savings challenge, 719 apr, 718 percentage change.
+
+## Cycle 20:51 UTC, item 17 (rank 716 coast FIRE)
+- Shipped: /fire/coast-fire/ shows the Coast FIRE number if you coast at 30, 40 or 50 (hidden when before your age or past retirement) plus an FAQ. Hand-checked: 4% real, 1,000,000 goal at 60 -> 308,319 / 456,387 / 675,564 (example test). https://cappycalc.com/fire/coast-fire/
+- verify green (886 pages, 0 problems). Not browser-checked.
+- Next: 712 year-end sprint, 714 rent vs buy, 715 savings challenge, 719 apr, 718 percentage change.

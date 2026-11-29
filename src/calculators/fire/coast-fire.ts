@@ -25,6 +25,9 @@ export default defineCalculator({
   ],
   outputs: [
     { id: 'coastNumber', label: 'Coast FIRE number today', primary: true, format: 'currency', precision: 0, info: 'The amount you need invested today so that, with no more contributions, growth alone reaches your full FIRE number by your retirement age.' },
+    { id: 'coastAt30', label: 'Coast FIRE number if you coast at 30', format: 'text', info: 'What you would need invested at age 30 to coast to your retirement age. Shown only when 30 is not before your current age and is before retirement.' },
+    { id: 'coastAt40', label: 'Coast FIRE number if you coast at 40', format: 'text', info: 'What you would need invested at age 40 to coast to your retirement age. Shown only when 40 is not before your current age and is before retirement.' },
+    { id: 'coastAt50', label: 'Coast FIRE number if you coast at 50', format: 'text', info: 'What you would need invested at age 50 to coast to your retirement age. Shown only when 50 is not before your current age and is before retirement.' },
     { id: 'status', label: 'Status', format: 'text', info: 'Whether your current investments already meet today\'s Coast FIRE number.' },
     { id: 'gap', label: 'Still needed to coast', format: 'currency', precision: 0, info: 'Coast FIRE number minus what you have invested. Zero means you can stop saving for retirement today.' },
     { id: 'coastAge', label: 'You reach Coast FIRE at age', precision: 1, suffix: 'years old', info: 'The age your portfolio, plus your monthly investing, first meets the Coast FIRE number for that age. After this you only need to cover your current spending.' },
@@ -65,7 +68,11 @@ export default defineCalculator({
     }
     const ages = Array.from({ length: n + 1 }, (_, i) => age + i);
     const reached = have >= coast;
+    const at = (a: number) => (a >= age && a < retireAge ? { [`coastAt${a}`]: money(need(a), 0) } : {});
     return {
+      ...at(30),
+      ...at(40),
+      ...at(50),
       coastNumber: coast,
       tone: reached ? 'good' : have / coast >= 0.75 ? 'ok' : 'warn',
       badge: reached ? 'Coast FIRE reached' : `${Math.round((have / coast) * 100)}% of the way to Coast FIRE`,
@@ -136,6 +143,7 @@ export default defineCalculator({
     ],
     faq: [
       { q: 'What does "coasting" actually mean?', a: 'You stop saving for retirement and spend everything you earn. Your existing investments stay invested and grow on their own. You still need income to cover today\'s living costs.' },
+      { q: 'Why does waiting a decade raise the Coast FIRE number?', a: 'Because the money has ten fewer years to grow. With a 4% real return, a $1,000,000 goal at 60 needs $308,319 invested at 30, $456,387 at 40 and $675,564 at 50. Each decade you wait multiplies the number by about 1.48, so starting earlier is worth a lot. The results are in today\'s dollars and assume steady returns.' },
       { q: 'What retirement age should I use?', a: 'Use the age you would like full financial independence. Traditional plans use 60–67; using an earlier age makes Coast FIRE harder to reach because there is less time to compound.' },
       { q: 'Is the Coast FIRE number in today\'s dollars?', a: 'Yes. The calculator uses your real return (return minus inflation), so every figure is in today\'s purchasing power.' },
       { q: 'Should I count retirement accounts I cannot touch until 59½?', a: 'Yes — Coast FIRE is about reaching your goal by a traditional retirement age, when those accounts are available without penalty.' },
@@ -146,5 +154,7 @@ export default defineCalculator({
   examples: [
     { values: { age: 30, retireAge: 60, portfolio: 0, spending: 40000, monthly: null, returnRate: 3, inflation: 3, swr: 4 }, expect: { coastNumber: 1000000, fiNumber: 1000000 }, tolerance: 0.01 },
     { values: { age: 30, retireAge: 31, portfolio: 1000000, spending: 40000, monthly: null, returnRate: 3, inflation: 3, swr: 4 }, expect: { coastAge: 30, gap: 0, status: 'You have reached Coast FIRE' }, tolerance: 0.01 },
+    // real return (1.0712 / 1.03 - 1) = 4%; FI = 40,000 / 0.04 = 1,000,000; 1.04^30 = 3.243398, 1.04^20 = 2.191123, 1.04^10 = 1.480244
+    { values: { age: 30, retireAge: 60, portfolio: 0, spending: 40000, monthly: null, returnRate: 7.12, inflation: 3, swr: 4 }, expect: { coastAt30: '$308,319', coastAt40: '$456,387', coastAt50: '$675,564' } },
   ],
 });
