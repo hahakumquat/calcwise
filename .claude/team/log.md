@@ -2579,3 +2579,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: /health/bmi/ gets BMI Prime, weight to lose/gain to reach the healthy range (shown only when applicable), 3 FAQs, related links. Hand-checked at 1.75 m (m² 3.0625): 100 kg -> BMI 32.65, top of range 24.9 x 3.0625 = 76.256 kg, lose 23.744 kg; 50 kg -> gain 56.656 - 50 = 6.656 kg; 70 kg prime 0.914. https://cappycalc.com/health/bmi/
 - verify green (880 pages, 0 problems). Not browser-checked.
 - Next: 690 tip, 691 percentage; 695 needs an IRS source; 678/679 held.
+
+## Cycle 19:51 UTC, item 3 (rank 690 tip)
+- Shipped: /everyday/tip/ gets sales-tax rate + "tip on pre-tax amount" switch (off by default, existing examples unchanged), tip at 15/18/20/25%, 2 FAQs. Hand-checked: 85 incl. 8.5% tax -> base 78.341, 18% = 14.10 (vs 15.30 on full bill), 20% = 15.67, 15% = 11.75, 25% = 19.59. https://cappycalc.com/everyday/tip/
+- verify green (880 pages, 0 problems). Not browser-checked.
+- Next: 691 percentage; 695 needs an IRS source; 678/679 held. Backlog has few buildable items left after 691: product-research should refill.
