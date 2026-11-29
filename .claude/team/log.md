@@ -2661,3 +2661,7 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: /health/calories-burned/ shows minutes to burn 100, 250 and 500 kcal plus an FAQ (no food values asserted, rough-estimate wording). Hand-checked: running 8.3 MET, 70 kg -> 10.3 / 25.8 / 51.6 min (example test). https://cappycalc.com/health/calories-burned/
 - verify green (884 pages, 0 problems). Not browser-checked.
 - Next: 705 gold melt value (needs spot price as an input, no price asserted); then refill.
+
+## Cycle 20:51 UTC, item 14 (rank 705 gold melt value)
+- Shipped: new /finance/gold-melt-value/ (user enters the gold price, no live feed, weight in g / dwt / troy oz, payout % optional; "not a quote" wording). Hand-checked: 10 g of 14k at $100/g -> 5.833 g pure, $583.33, $466.67 at 80%; $3,110.35/oz gives the same (example tests). https://cappycalc.com/finance/gold-melt-value/
+- verify green (885 pages, 0 problems). Not browser-checked. Ranks 696-711 are all shipped; only 695 (needs IRS source) and held 678/679 remain, so a refill follows.
