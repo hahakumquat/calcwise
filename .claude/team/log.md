@@ -2498,3 +2498,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Backlog now has only held items 678 (ride-surge-fare, low value) and 679 (BAC estimate: a bac.ts calculator already exists, so likely a duplicate). Not refilled this cycle to avoid padding the catalog with thin pages.
 - Workaround: local main is stale/diverged and hard reset was denied; worked on branch from origin/main and pushed to main.
 - Next: product-research should refill with higher-value items (search-demand driven, existing-page improvements) rather than more niche arithmetic pages.
+
+## Cycle 12:51 UTC (SEO internal links)
+- SEO: raised 9 thin calculators from 1 to 3 `related` links (cold-brew-dilution, diaper-cost, half-age-plus-seven, hanukkah-candles, exposure-value, santa-sleigh-speed, batting-average-needed, plate-calculator, poisson-probability). All slugs exist; one-line edits only. plate-calculator -> macro/tdee is loosely related.
+- verify green (877 pages, 0 problems). Not browser-checked.
+- Health: last 5 deploys green at cycle start. Daily report not due (before 14:00 UTC). No marketing (2026-11-29 pack done).
+- Backlog still has only held items 678/679; no padding added. Next: product-research should refill with search-demand or existing-page-improvement items.

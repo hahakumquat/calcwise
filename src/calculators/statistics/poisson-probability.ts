@@ -101,7 +101,7 @@ export default defineCalculator({
       { label: 'Wikipedia: Poisson distribution', url: 'https://en.wikipedia.org/wiki/Poisson_distribution' },
     ],
   },
-  related: ['binomial-probability'],
+  related: ['binomial-probability', 'normal-distribution', 'probability'],
   examples: [
     // λ=3,k=2: e^-3=0.0497870684; P0=0.0497870684, P1=3e^-3=0.1493612051, P2=4.5e^-3=0.2240418077
     // P(X<=2)=0.4231900812; P(X>=2)=1-0.1991482735=0.8008517265

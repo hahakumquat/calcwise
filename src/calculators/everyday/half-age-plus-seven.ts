@@ -50,7 +50,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['age'],
+  related: ['age', 'date-add', 'dog-age-human'],
   examples: [
     { values: { age: 30 }, expect: { youngest: 22, oldest: 46 }, tolerance: 0.01 },
     { values: { age: 40 }, expect: { youngest: 27, oldest: 66 }, tolerance: 0.01 },

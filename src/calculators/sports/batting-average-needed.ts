@@ -98,7 +98,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['baseball-stats'],
+  related: ['baseball-stats', 'bowling-average', 'darts-average'],
   examples: [
     // .320 x 450 = 144 - 120 = 24; 24/50 = .48; ceiling 170/450 = .37778; streak 8/0.68 = 11.76 -> 12
     { values: { h: 120, ab: 400, target: 0.32, n: 50 }, expect: { need: 24, required: 0.48, ceiling: 0.3778, streak: 12, current: 0.3 }, tolerance: 0.001 },

@@ -89,7 +89,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['childcare-vs-work'],
+  related: ['childcare-vs-work', 'baby-formula-cost', 'babysitter-cost'],
   examples: [
     // diapers/mo = 8*30.4375 = 243.5; monthly = 243.5*0.30 = 73.05; total = 73.05*12 = 876.60; count = 2922
     // cloth total = 400 + 15*12 = 580; saving = 876.60-580 = 296.60; break-even = 400/(73.05-15) = 6.8906

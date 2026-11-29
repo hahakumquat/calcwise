@@ -89,7 +89,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['distance-rate-time'],
+  related: ['distance-rate-time', 'speed-converter', 'average-speed-two-legs'],
   examples: [
     // 2e9 x 0.5 = 1e9 km; 32 h = 115,200 s; 1e9 / 115,200 = 8,680.5556 km/s
     // light = 8,680.5556 / 299,792.458 = 0.028955; mach = 8,680.5556 / 0.343 = 25,307.7

@@ -108,7 +108,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'ISO 2720: general purpose photographic exposure meters (exposure value definition)' }],
   },
-  related: ['aspect-ratio'],
+  related: ['aspect-ratio', 'ratio', 'angle-converter'],
   examples: [
     // f/8, 1/125: EV = log2(64*125) = log2(8000) = 12.96578; f/4: t2 = 1/125 * (4/8)^2 = 1/500; 2 stops gained
     { values: { aperture: 8, mode: 'frac', shutter: 125, iso: 100, newAperture: 4, newIso: null }, expect: { ev: 12.96578, ev100: 12.96578, newShutter: '1/500 s', newDenom: 500, apStops: 2, isoStops: 0 }, tolerance: 1e-4 },

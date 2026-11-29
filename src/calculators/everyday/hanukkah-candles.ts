@@ -83,7 +83,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['candle-burn-time'],
+  related: ['candle-burn-time', 'days-until-holiday', 'holiday-lights'],
   examples: [
     // 8*9/2 = 36; + 8 shamash = 44; 1 menorah = 44; ceil(44/44) = 1 box; 0 spare
     { values: { nights: 8, menorahs: 1, shamash: 'on', box: 44 }, expect: { total: 44, perMenorah: 44, boxes: 1, spare: 0 }, tolerance: 0 },

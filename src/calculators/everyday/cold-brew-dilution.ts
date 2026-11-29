@@ -70,7 +70,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['coffee-ratio'],
+  related: ['coffee-ratio', 'coffee-cooling-time', 'ratio'],
   examples: [
     // 500 / (1 + 1) = 250; 500 - 250 = 250; grounds default 1000 / 5 = 200
     { values: { final: 500, dilution: 1, batch: 1000, ratio: 5 }, expect: { concentrate: 250, water: 250, grounds: 200 }, tolerance: 1e-9 },

@@ -153,7 +153,7 @@ export default defineCalculator({
       { label: 'International Weightlifting Federation (IWF) technical and competition rules: bar and plate specifications' },
     ],
   },
-  related: ['one-rep-max'],
+  related: ['one-rep-max', 'macro', 'tdee'],
   examples: [
     // 225 lb, 45 lb bar: (225 − 45) ÷ 2 = 90 per side = 2 × 45.
     { values: { target: 225, unit: 'lb', bar: 'men' }, expect: { total: 225, perSide: 90, plates: '2 × 45', below: 225, above: 230 } },
