@@ -2550,3 +2550,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: last deploys green; the 17:51 backlog push was still running at last look. Daily report already posted at 14:51. No SEO/marketing work (pack done).
 - Note: cap-rate-calculator also lists "rental property calculator" as a keyword; possible overlap, left alone.
 - Next: rank 683 (solar payback), then refill if dry (678/679 held).
+
+## Cycle 17:51 UTC, item 2 (rank 683 solar payback)
+- Shipped: new /finance/solar-payback/ (simple and escalated payback, year-1 kWh and savings, 25-year net, cumulative savings chart). Hand-checked: 8 kW, 4.5 h, 14% losses -> 11,300.4 kWh, $1,808.06/yr at $0.16; cost 24,000 -> simple 13.27 yr, escalated 12.20 yr (closed form; a year-by-year sum gives 12.20 too), 25-year net 30,287.52. No tax-credit claims (net cost is user input). https://cappycalc.com/finance/solar-payback/
+- verify green (880 pages, 0 problems), run by lead. Not browser-checked.
+- Health: 682 deploy green. Next: backlog only has held items 678/679 plus lower-ranked ones; product-research should refill with demand-first or page-improvement items.
