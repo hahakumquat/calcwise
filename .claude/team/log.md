@@ -2636,3 +2636,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /finance/card-surcharge-vs-cash/. Hand-checked: 200, 3% fee, 2% rewards -> charged 206, reward 4.12, net 201.88, cash saves 1.88, break-even 2.913%; with 2% cash discount break-even 4.85% (example tests). No legal claim on surcharges. https://cappycalc.com/finance/card-surcharge-vs-cash/
 - verify green (883 pages, 0 problems). Not browser-checked.
 - Next: 704 lump sum vs DCA, 708 inflation, 710 roi, 705, 709, 711.
+
+## Cycle 20:51 UTC, item 9 (rank 704 lump sum vs spreading in)
+- Shipped: new /finance/lump-sum-vs-dca/ (assumed steady return, copy says past returns do not predict and no advice). Hand-checked: 12,000 at 1%/month over 12 months -> lump 13,521.90, spread 12,809.33, lump ahead 712.57; 0% return -> equal (example tests). https://cappycalc.com/finance/lump-sum-vs-dca/
+- verify green (884 pages, 0 problems). Not browser-checked.
+- Next: 708 inflation, 710 roi, 705 gold, 709 calories burned, 711 unit price; refill again after.
