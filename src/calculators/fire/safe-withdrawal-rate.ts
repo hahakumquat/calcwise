@@ -28,6 +28,8 @@ export default defineCalculator({
   outputs: [
     { id: 'success', label: 'Chance your money lasts', primary: true, format: 'percent', precision: 1, info: 'The share of 2,000 simulated markets in which you never run out of money over your retirement.' },
     { id: 'rate', label: 'Your withdrawal rate', format: 'percent', precision: 2, info: 'First-year withdrawal divided by your portfolio.' },
+    { id: 'yearsCovered', label: 'Years of spending in the pot', precision: 1, suffix: 'years', info: 'Portfolio divided by annual withdrawal: how many years the pot would last with zero returns and zero inflation. Hidden when the withdrawal is 0.' },
+    { id: 'monthlyDraw', label: 'Monthly withdrawal', format: 'currency', precision: 2, info: 'Annual withdrawal divided by 12.' },
     { id: 'safe95', label: 'Highest rate with 95% success', format: 'percent', precision: 2, info: 'The largest starting withdrawal rate that lasted in at least 95% of the simulations. A common target for a confident plan.' },
     { id: 'safeAmount', label: 'Safe yearly withdrawal (95%)', format: 'currency', precision: 0, info: 'Your portfolio multiplied by the 95%-success rate: the yearly spending these simulations suggest is safe.' },
     { id: 'median', label: 'Typical ending balance', format: 'currency', precision: 0, info: 'The median balance left at the end, in today\'s dollars. Half of simulations end above, half below.' },
@@ -57,6 +59,8 @@ export default defineCalculator({
       tone: success >= 0.95 ? 'good' : success >= 0.85 ? 'ok' : success >= 0.7 ? 'warn' : 'bad',
       badge: success >= 0.95 ? 'Very likely to last' : success >= 0.85 ? 'Likely to last' : success >= 0.7 ? 'Risky' : 'Likely to run out',
       rate: rate / 100,
+      ...(spending > 0 ? { yearsCovered: start / spending } : {}),
+      monthlyDraw: spending / 12,
       safe95: safe / 100,
       safeAmount: (start * safe) / 100,
       median: p.p50[years],
@@ -119,12 +123,13 @@ export default defineCalculator({
       { q: 'What success rate should I aim for?', a: 'Many planners target 85–95%. A 100% target forces you to spend very little in exchange for protection against the very worst cases. Being willing to trim spending in bad years lets you accept a lower simulated success rate.' },
       { q: 'Why do my results differ from FIRECalc or cFIREsim?', a: 'Those tools replay actual historical market sequences, while this one simulates random markets around average returns. Each approach has strengths; if they broadly agree, you can be more confident in your plan.' },
       { q: 'Does this include Social Security or fees?', a: 'No. To include fees, lower the expected returns by your fund expense ratio. To include later income such as Social Security, reduce your withdrawal by a portion of it, or run separate scenarios before and after benefits start.' },
+      { q: 'Is 25 times spending the same as a 4% withdrawal rate?', a: 'Yes, it is the same arithmetic: 1 ÷ 25 = 4%. A $1,250,000 pot with a $50,000 withdrawal is 25 years of spending and a 4% rate. It is a rule of thumb, not a guarantee: the success chance above depends on your horizon, allocation and market returns.' },
     ],
     sources: [SOURCES.bengen, SOURCES.trinity, SOURCES.ern],
   },
   related: ['fire-number', 'how-long-will-money-last', 'fire-calculator', 'fat-fire', 'retirement'],
   examples: [
     { values: { portfolio: 1000000, spending: 0, years: 30, stocks: 80, stockReturn: null, stockVol: null, bondReturn: null }, expect: { success: 1, rate: 0 } },
-    { values: { portfolio: 1000000, spending: 100000, years: 30, stocks: 0, stockReturn: 0, stockVol: 0, bondReturn: 0 }, expect: { success: 0 } },
+    { values: { portfolio: 1000000, spending: 100000, years: 30, stocks: 0, stockReturn: 0, stockVol: 0, bondReturn: 0 }, expect: { success: 0, rate: 0.1, yearsCovered: 10, monthlyDraw: 8333.3333333 } }, // 1,000,000 / 100,000 = 10 years; 100,000 / 12 = 8,333.33; rate 10%
   ],
 });

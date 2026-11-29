@@ -32,6 +32,8 @@ export default defineCalculator({
   outputs: [
     { id: 'protein', label: 'Daily protein (midpoint)', primary: true, precision: 0, suffix: 'g/day', info: 'The middle of the recommended range for your weight and activity level.' },
     { id: 'range', label: 'Recommended range', format: 'text', info: 'The low and high end of the range for your activity level. Anywhere inside it is reasonable.' },
+    { id: 'perKg', label: 'Grams per kg of body weight', precision: 2, suffix: 'g/kg', info: 'The daily midpoint divided by your weight in kilograms: the midpoint of the range for your activity level.' },
+    { id: 'perLb', label: 'Grams per lb of body weight', precision: 2, suffix: 'g/lb', info: 'Grams per kg divided by 2.2046226, for readers who think in pounds.' },
     { id: 'perMeal', label: 'Per meal', precision: 0, suffix: 'g', info: 'The daily midpoint split evenly across your meals.' },
     { id: 'calories', label: 'Calories from protein', precision: 0, suffix: 'kcal', info: 'Protein supplies about 4 kcal per gram, so this is daily grams × 4.' },
   ],
@@ -47,6 +49,8 @@ export default defineCalculator({
     return {
       protein,
       range: `${Math.round(kg * lo)}–${Math.round(kg * hi)} g/day`,
+      perKg: protein / kg,
+      perLb: protein / kg / 2.2046226,
       perMeal: protein / Math.round(meals),
       calories: protein * 4,
       chart: {
@@ -72,11 +76,12 @@ export default defineCalculator({
     faq: [
       { q: 'Is a high-protein diet safe?', a: 'For healthy adults, intakes up to about 2 g/kg appear safe in long-term studies. People with kidney disease need individual advice because their kidneys may not handle extra protein well.' },
       { q: 'How much protein is in common foods?', a: 'Roughly: 100 g cooked chicken breast ≈ 31 g, one large egg ≈ 6 g, 170 g Greek yogurt ≈ 17 g, 100 g cooked lentils ≈ 9 g, 100 g firm tofu ≈ 15 g.' },
+      { q: 'How do I read grams per kg versus grams per lb?', a: 'Both describe the same daily amount per unit of body weight. Grams per lb is grams per kg divided by 2.2046226. For example, a 70 kg sedentary adult at the 63 g midpoint is 0.9 g/kg, or about 0.41 g/lb. The ranges come from the RDA and the research described above on this page; the per-kg and per-lb outputs only restate the midpoint.' },
     ],
   },
   related: ['macro', 'tdee', 'bmr', 'one-rep-max', 'body-fat'],
   examples: [
-    { values: { weight: 70, level: 'sedentary', meals: 3 }, expect: { protein: 63, range: '56–70 g/day', perMeal: 21 }, tolerance: 1e-6 },
-    { values: { weight: 80, level: 'strength', meals: 4 }, expect: { protein: 152, calories: 608 }, tolerance: 1e-6 },
+    { values: { weight: 70, level: 'sedentary', meals: 3 }, expect: { protein: 63, range: '56–70 g/day', perMeal: 21, perKg: 0.9, perLb: 0.4082331 }, tolerance: 1e-6 },
+    { values: { weight: 80, level: 'strength', meals: 4 }, expect: { protein: 152, calories: 608, perKg: 1.9, perLb: 0.8618255 }, tolerance: 1e-6 },
   ],
 });

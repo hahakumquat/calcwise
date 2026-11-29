@@ -44,6 +44,8 @@ export default defineCalculator({
     { id: 'futureValue', label: 'Future value', format: 'currency', primary: true, info: 'Projected portfolio value at the end, in future dollars.' },
     { id: 'contributed', label: 'Total contributed', format: 'currency', info: 'Your starting amount plus all contributions — the money that came out of your pocket.' },
     { id: 'growth', label: 'Investment growth', format: 'currency', info: 'Investment earnings: the future value minus what you contributed.' },
+    { id: 'growthShare', label: 'Share of the final value that is growth', format: 'percent', precision: 1, info: 'Investment growth divided by the future value: the part of the final pot that is market growth rather than your own deposits.' },
+    { id: 'multiple', label: 'Future value as a multiple of what you put in', precision: 2, suffix: '×', info: 'Future value divided by total contributed. Hidden when nothing is contributed.' },
     { id: 'realValue', label: 'Value in today\'s dollars', format: 'currency', info: 'The future value adjusted for inflation, i.e. what it would buy in today\'s prices.' },
   ],
   compute: (v) => {
@@ -67,6 +69,8 @@ export default defineCalculator({
       futureValue,
       contributed,
       growth: futureValue - contributed,
+      ...(futureValue > 0 ? { growthShare: (futureValue - contributed) / futureValue } : {}),
+      ...(contributed > 0 ? { multiple: futureValue / contributed } : {}),
       realValue,
       chart: growthCharts(idx.map((j) => +(j / m).toFixed(2)), idx.map((j) => P + C * j), idx.map(balAt)),
       steps: [
@@ -93,12 +97,13 @@ export default defineCalculator({
       { q: 'Does contributing at the start of the period make a big difference?', a: 'It adds one period of growth to every contribution. With monthly contributions the difference is small (about half a percent of the contributions\' growth at 7%); with yearly contributions it is more noticeable.' },
       { q: 'Are fees and taxes included?', a: 'No. Subtract your fund\'s expense ratio from the expected return to account for fees — a 1% fee on a 7% return leaves 6%. Taxes depend on the account type; 401(k)s and IRAs defer or avoid them.' },
       { q: 'What return should I assume?', a: 'There is no right answer. Running the numbers at a low, middle and high rate (say 4%, 6% and 8%) shows a realistic range rather than a single precise-looking figure.' },
+      { q: 'Why does the growth share rise with time more than with bigger deposits?', a: 'Growth earns growth, so the longer money stays invested the larger the share of the final value that comes from returns. Bigger deposits raise your contributions and the growth on them together: at the same return and years, doubling every deposit leaves the growth share unchanged. For example, $1,000 a year at 10% for 3 years grows to $3,310 from $3,000 contributed, so growth is $310, or 9.4% of the final value.' },
     ],
   },
   related: ['compound-interest', 'retirement', 'roi', 'inflation', 'savings-goal', 'portfolio-rebalance'],
   examples: [
-    { values: { initial: 0, contribution: 1000, frequency: '1', timing: 'end', returnRate: 10, years: 3, inflation: null }, expect: { futureValue: 3310, contributed: 3000 } },
+    { values: { initial: 0, contribution: 1000, frequency: '1', timing: 'end', returnRate: 10, years: 3, inflation: null }, expect: { futureValue: 3310, contributed: 3000, growthShare: 0.0936556, multiple: 1.1033333 }, tolerance: 1e-6 }, // growth 310; 310/3310 = 0.0936556; 3310/3000 = 1.10333
     { values: { initial: 0, contribution: 1000, frequency: '1', timing: 'begin', returnRate: 10, years: 3, inflation: 0 }, expect: { futureValue: 3641 } },
-    { values: { initial: 10000, contribution: 0, frequency: '12', timing: 'end', returnRate: 7, years: 10, inflation: 2 }, expect: { futureValue: 19671.51357, realValue: 16137.43 }, tolerance: 0.00001 },
+    { values: { initial: 10000, contribution: 0, frequency: '12', timing: 'end', returnRate: 7, years: 10, inflation: 2 }, expect: { futureValue: 19671.51357, realValue: 16137.43, growthShare: 0.4916507, multiple: 1.9671514 }, tolerance: 0.00001 }, // 9,671.51 / 19,671.51 = 0.49165; 19,671.51 / 10,000 = 1.96715
   ],
 });
