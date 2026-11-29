@@ -2691,3 +2691,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: /math/percentage-change/ gets "change needed to get back" and "same change again" plus an FAQ (50 -> 65: -23.08%, again 84.5; 80 -> 60: +33.33%, again 45). /finance/apr/ gets APR gap and fee share plus an FAQ (20,000, 600 fees, 7%, 5 yr: 3.0% share, APR 8.28613%, gap 1.286 points, bisection re-checked independently). https://cappycalc.com/math/percentage-change/ https://cappycalc.com/finance/apr/
 - verify green (887 pages, 0 problems). Not browser-checked.
 - Next: 714 rent vs buy, 715 savings challenge; 695 needs an IRS source.
+
+## Cycle 20:51 UTC, item 21 (rank 715 savings challenge)
+- Shipped: /finance/savings-challenge/ shows the four hardest weeks and first-13-weeks total, plus a December-crunch FAQ. Hand-checked: 1+1/week x 52 -> 202 and 91; reverse from 52 -> 202 and 598 (example tests). https://cappycalc.com/finance/savings-challenge/
+- verify green (887 pages, 0 problems). Not browser-checked.
+- Next: 714 rent vs buy; 695 needs an IRS source.

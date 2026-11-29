@@ -29,6 +29,8 @@ export default defineCalculator({
   outputs: [
     { id: 'total', label: 'Total saved', format: 'currency', primary: true, info: 'The sum of every weekly deposit. It does not include any interest.' },
     { id: 'finalDeposit', label: 'Final week deposit', format: 'currency', info: 'What you put in during the last week: the start plus or minus the change, repeated for every week after the first.' },
+    { id: 'hardestFour', label: 'Your four hardest weeks add up to', format: 'currency', info: 'The four largest weekly deposits added together: the last four weeks when increasing, the first four when decreasing.' },
+    { id: 'firstQuarter', label: 'Saved in the first 13 weeks', format: 'currency', info: 'The sum of the first 13 weekly deposits, or all of them if you chose fewer weeks.' },
     { id: 'average', label: 'Average weekly deposit', format: 'currency', info: 'Total saved divided by the number of weeks.' },
   ],
   compute: (v) => {
@@ -46,6 +48,14 @@ export default defineCalculator({
     }
     const total = (n / 2) * (2 * a + (n - 1) * d);
     const average = total / n;
+    const dep = (k: number) => a + (k - 1) * d;
+    const sumWeeks = (from: number, to: number) => {
+      let t = 0;
+      for (let k = from; k <= to; k++) t += dep(k);
+      return t;
+    };
+    const hardestFour = dec ? sumWeeks(1, Math.min(4, n)) : sumWeeks(Math.max(1, n - 3), n);
+    const firstQuarter = sumWeeks(1, Math.min(13, n));
 
     const x: number[] = [];
     const cum: number[] = [];
@@ -64,6 +74,8 @@ export default defineCalculator({
     return {
       total,
       finalDeposit: last,
+      hardestFour,
+      firstQuarter,
       average,
       tone,
       badge,
@@ -100,6 +112,7 @@ export default defineCalculator({
       { q: 'How much does the 52-week challenge save?', a: 'Starting at $1 and adding $1 each week for 52 weeks saves $1,378. The final week deposit is $52, and the average deposit is $26.50 a week.' },
       { q: 'What if I start at $5 and add $5 a week?', a: 'Everything is 5 times bigger, so 52 weeks saves $6,890. The last deposit is $260 and the average is $132.50 a week.' },
       { q: 'What is the reverse savings challenge?', a: 'You start with the biggest deposit and lower it each week. Starting at $52 and dropping $1 a week for 52 weeks saves $1,378, the same as the classic version, and the final deposit is $1.' },
+      { q: 'Why does the 52-week challenge get hard in December?', a: 'The increasing version is back-loaded: the last four weeks ask for $49, $50, $51 and $52, which is $202, just as holiday spending peaks. If December is tight, switch the direction to decrease so the biggest deposits come first. The first 13 weeks of the increasing version save only $91, but the decreasing version saves $598 in its first 13.' },
       { q: 'Does this include interest?', a: 'No. The total is only the money you deposit. Interest from a savings account would add a little on top.' },
       { q: 'Why do I get an error when I choose decrease?', a: 'Each week the deposit falls by your weekly change. If it would go below $0 before the last week, the plan cannot work, so lower the weekly change or the number of weeks. For example, starting at $10 and dropping $2 a week works for up to 6 weeks.' },
     ],
@@ -130,5 +143,9 @@ export default defineCalculator({
       values: { start: 2, step: 3, weeks: 10, direction: 'increase' },
       expect: { total: 155, finalDeposit: 29, average: 15.5 },
     },
+    // start 1, step 1, 52 weeks: last four 49 + 50 + 51 + 52 = 202; first 13 weeks = 13 x 14 / 2 = 91
+    { values: { start: 1, step: 1, weeks: 52, direction: 'increase' }, expect: { hardestFour: 202, firstQuarter: 91 } },
+    // decrease from 52: first four 52 + 51 + 50 + 49 = 202; first 13 = 52 + 51 + ... + 40 = 598
+    { values: { start: 52, step: 1, weeks: 52, direction: 'decrease' }, expect: { hardestFour: 202, firstQuarter: 598 } },
   ],
 });
