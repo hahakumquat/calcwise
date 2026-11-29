@@ -2616,3 +2616,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: /finance/auto-loan/ compares payment and interest at 48/60/72/84 months, plus FAQ and related links. Hand-checked (33,250 at 6.9%): 794.67 / 656.82 / 565.28 / 500.21 per month; interest 4,894.20 / 6,159.33 / 7,450.46 / 8,767.45 (in example test). https://cappycalc.com/finance/auto-loan/
 - verify green (880 pages, 0 problems). Not browser-checked.
 - Next: 702 budget split, 696/697 new calculators; 695 needs IRS source.
+
+## Cycle 20:51 UTC, item 5 (rank 702 budget split)
+- Shipped: /finance/budget-50-30-20/ split selector (50/30/20 default, 60/20/20, 70/20/10), needs and wants gap outputs, FAQ on high rent. Hand-checked: 4,000 at 70/20/10 -> 2,800 / 800 / 400; classic with needs 2,300 -> 300 over. 80/20 skipped (no needs/wants split). https://cappycalc.com/finance/budget-50-30-20/
+- verify green (880 pages, 0 problems). Not browser-checked.
+- Next: 696 original-price-from-sale and 697 perfect-streak-odds (new calculators); 695 needs IRS source; product-research refill soon.

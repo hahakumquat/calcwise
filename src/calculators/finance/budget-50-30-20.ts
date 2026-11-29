@@ -11,14 +11,28 @@ export default defineCalculator({
   keywords: ['50/30/20 budget calculator', '50 30 20 rule', 'budget calculator', 'needs wants savings', 'monthly budget planner', 'how to split my paycheck'],
   updated: '2026-11-17',
   inputs: [
+    {
+      id: 'split',
+      label: 'Split (needs / wants / savings)',
+      type: 'select',
+      default: '50-30-20',
+      options: [
+        { value: '50-30-20', label: '50 / 30 / 20 (the classic rule)' },
+        { value: '60-20-20', label: '60 / 20 / 20 (higher rent)' },
+        { value: '70-20-10', label: '70 / 20 / 10 (tight budget)' },
+      ],
+      info: 'The classic rule is 50/30/20. If housing takes a big share of your pay, 60/20/20 or 70/20/10 are more realistic starting points.',
+    },
     { id: 'income', label: 'Monthly take-home pay', type: 'number', prefix: '$', default: 4000, min: 0, step: 50, info: 'Pay after tax and payroll deductions, the amount that lands in your account each month.' },
     { id: 'needs', label: 'What you spend on needs', type: 'number', prefix: '$', default: 2300, min: 0, step: 50, info: 'Rent or mortgage, utilities, groceries, insurance, transport to work, minimum debt payments. Leave at 0 to see only the targets.' },
     { id: 'wants', label: 'What you spend on wants', type: 'number', prefix: '$', default: 1100, min: 0, step: 50, info: 'Eating out, subscriptions, hobbies, travel, shopping. Leave at 0 to see only the targets.' },
   ],
   outputs: [
-    { id: 'needsTarget', label: 'Needs target (50%)', format: 'currency', primary: true, info: '50% of take-home pay.' },
-    { id: 'wantsTarget', label: 'Wants target (30%)', format: 'currency', info: '30% of take-home pay.' },
-    { id: 'savingsTarget', label: 'Savings and debt target (20%)', format: 'currency', info: '20% of take-home pay, for saving, investing and paying debt down faster than the minimum.' },
+    { id: 'needsTarget', label: 'Needs target', format: 'currency', primary: true, info: 'Your chosen needs share of take-home pay (50% in the classic rule).' },
+    { id: 'wantsTarget', label: 'Wants target', format: 'currency', info: 'Your chosen wants share of take-home pay (30% in the classic rule).' },
+    { id: 'savingsTarget', label: 'Savings and debt target', format: 'currency', info: 'Your chosen savings share of take-home pay (20% in the classic rule), for saving, investing and paying debt down faster than the minimum.' },
+    { id: 'needsGap', label: 'Needs vs target (positive = over)', format: 'currency', info: 'What you spend on needs minus the needs target. Positive means over the target.' },
+    { id: 'wantsGap', label: 'Wants vs target (positive = over)', format: 'currency', info: 'What you spend on wants minus the wants target. Positive means over the target.' },
     { id: 'savings', label: 'Left over for savings', format: 'currency', info: 'Take-home pay minus the needs and wants you entered.' },
     { id: 'savingsRate', label: 'Your savings rate', format: 'percent', precision: 1, info: 'Left over ÷ take-home pay.' },
   ],
@@ -27,9 +41,10 @@ export default defineCalculator({
     const needs = num(v.needs) ?? 0;
     const wants = num(v.wants) ?? 0;
     if (income === null || income <= 0 || needs < 0 || wants < 0) return { needsTarget: null };
-    const nT = income * 0.5;
-    const wT = income * 0.3;
-    const sT = income * 0.2;
+    const [np, wp, sp] = String(v.split || '50-30-20').split('-').map(Number);
+    const nT = (income * np) / 100;
+    const wT = (income * wp) / 100;
+    const sT = (income * sp) / 100;
     const spent = needs + wants;
     const compare = spent > 0;
     const left = income - spent;
@@ -41,18 +56,18 @@ export default defineCalculator({
       savingsTarget: sT,
       chart: {
         type: 'donut',
-        title: showActual ? 'Where your pay goes' : 'The 50/30/20 split',
+        title: showActual ? 'Where your pay goes' : `The ${np}/${wp}/${sp} split`,
         slices: showActual
           ? [{ label: 'Needs', value: needs }, { label: 'Wants', value: wants }, { label: 'Savings', value: left }]
-          : [{ label: 'Needs (50%)', value: nT }, { label: 'Wants (30%)', value: wT }, { label: 'Savings (20%)', value: sT }],
+          : [{ label: `Needs (${np}%)`, value: nT }, { label: `Wants (${wp}%)`, value: wT }, { label: `Savings (${sp}%)`, value: sT }],
         format: { format: 'currency' },
         centerLabel: showActual ? 'Saved' : 'Take-home',
         centerValue: showActual ? `${fmt(rate * 100, 0)}%` : `$${fmt(income)}`,
       },
       steps: [
-        `Needs: $${fmt(income, 2)} × 50% = $${fmt(nT, 2)}`,
-        `Wants: $${fmt(income, 2)} × 30% = $${fmt(wT, 2)}`,
-        `Savings and debt: $${fmt(income, 2)} × 20% = $${fmt(sT, 2)}`,
+        `Needs: $${fmt(income, 2)} × ${np}% = $${fmt(nT, 2)}`,
+        `Wants: $${fmt(income, 2)} × ${wp}% = $${fmt(wT, 2)}`,
+        `Savings and debt: $${fmt(income, 2)} × ${sp}% = $${fmt(sT, 2)}`,
       ],
     };
     if (!compare) {
@@ -61,19 +76,21 @@ export default defineCalculator({
     }
     out.savings = left;
     out.savingsRate = rate;
+    out.needsGap = needs - nT;
+    out.wantsGap = wants - wT;
     (out.steps as string[]).push(`Left over: $${fmt(income, 2)} − $${fmt(needs, 2)} − $${fmt(wants, 2)} = $${fmt(left, 2)} (${fmt(rate * 100, 1)}%)`);
     if (left < 0) {
       out.tone = 'bad';
       out.badge = 'Overspending';
-      out.note = `You spend $${fmt(-left, 2)} more than you take home each month. Wants are $${fmt(Math.abs(wants - wT), 2)} ${wants > wT ? 'over' : 'under'} the 30% target and needs are $${fmt(Math.abs(needs - nT), 2)} ${needs > nT ? 'over' : 'under'} the 50% target.`;
-    } else if (rate >= 0.2) {
+      out.note = `You spend $${fmt(-left, 2)} more than you take home each month. Wants are $${fmt(Math.abs(wants - wT), 2)} ${wants > wT ? 'over' : 'under'} the ${wp}% target and needs are $${fmt(Math.abs(needs - nT), 2)} ${needs > nT ? 'over' : 'under'} the ${np}% target.`;
+    } else if (rate >= sp / 100) {
       out.tone = 'good';
       out.badge = 'On track';
-      out.note = `You keep ${fmt(rate * 100, 1)}% of your pay, at or above the 20% target. That is $${fmt(left * 12, 0)} a year.`;
+      out.note = `You keep ${fmt(rate * 100, 1)}% of your pay, at or above the ${sp}% target. That is $${fmt(left * 12, 0)} a year.`;
     } else {
       out.tone = 'ok';
       out.badge = 'Below target';
-      out.note = `You keep ${fmt(rate * 100, 1)}%, short of the 20% target by $${fmt(sT - left, 2)} a month. Needs are ${fmt((needs / income) * 100, 1)}% and wants ${fmt((wants / income) * 100, 1)}% of your pay.`;
+      out.note = `You keep ${fmt(rate * 100, 1)}%, short of the ${sp}% target by $${fmt(sT - left, 2)} a month. Needs are ${fmt((needs / income) * 100, 1)}% and wants ${fmt((wants / income) * 100, 1)}% of your pay.`;
     }
     return out;
   },
@@ -106,6 +123,7 @@ export default defineCalculator({
     ],
     faq: [
       { q: 'What is the 50/30/20 rule?', a: 'Spend 50% of take-home pay on needs, 30% on wants and put 20% towards savings and debt repayment. On $4,000 a month that is $2,000, $1,200 and $800.' },
+      { q: 'What if rent takes more than 50% of my pay?', a: 'That is common in high-rent cities, and 50/30/20 is a rule of thumb, not a law. Pick the 60/20/20 or 70/20/10 split, keep some savings share every month, and trim wants first. On $4,000 at 70/20/10 the targets are $2,800 needs, $800 wants and $400 savings.' },
       { q: 'Is it based on pre-tax or after-tax pay?', a: 'After-tax. Use the amount that reaches your bank account. Pre-tax retirement contributions and benefits are already taken out of it.' },
       { q: 'Do debt payments count as needs or savings?', a: 'Minimum payments are needs. Anything above the minimum counts towards the 20% savings and debt share.' },
       { q: 'What savings rate do I have if I spend $2,300 on needs and $1,100 on wants from $4,000?', a: 'You spend $3,400, leaving $600, which is 15% of your pay and $200 short of the $800 target.' },
@@ -117,5 +135,9 @@ export default defineCalculator({
     { values: { income: 4000, needs: 2300, wants: 1100 }, expect: { needsTarget: 2000, wantsTarget: 1200, savingsTarget: 800, savings: 600, savingsRate: 0.15 }, tolerance: 1e-9 },
     // 3000: targets 1500/900/600; left 3000 − 1500 − 900 = 600; rate 0.2.
     { values: { income: 3000, needs: 1500, wants: 900 }, expect: { needsTarget: 1500, wantsTarget: 900, savingsTarget: 600, savingsRate: 0.2, savings: 600 }, tolerance: 1e-9 },
+    // 70/20/10 on 4000: 2800 / 800 / 400; needs 2300 is 500 under, wants 1100 is 300 over.
+    { values: { split: '70-20-10', income: 4000, needs: 2300, wants: 1100 }, expect: { needsTarget: 2800, wantsTarget: 800, savingsTarget: 400, needsGap: -500, wantsGap: 300 }, tolerance: 1e-9 },
+    // classic split: needs 2,300 vs 2,000 target is 300 over; wants 1,100 vs 1,200 is 100 under.
+    { values: { split: '50-30-20', income: 4000, needs: 2300, wants: 1100 }, expect: { needsGap: 300, wantsGap: -100 }, tolerance: 1e-9 },
   ],
 });
