@@ -2538,3 +2538,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: /finance/loan/ now has "Extra per month" (default 0), "Payments with extra", "Interest saved" (approximate to within a payment) and "Months saved", a short-vs-long-term section and 3 FAQs. Hand-checked by script: 20,000 at 8%/60 months, extra 100 -> 47 payments, 13 saved, about 1,036 interest saved. Note: the backlog row's 24,331.80 total was slightly off; correct total interest is 4,331.67. https://cappycalc.com/finance/loan/
 - verify green (877 pages, 0 problems), re-run by lead. Not browser-checked; r=0 branch untested.
 - Next: 681-683 (new calculators: debt consolidation, rental property, solar payback). Deploy status of both pushes to be checked by next cycle's health check.
+
+## Cycle 16:51 UTC, item 3 (rank 681 debt consolidation)
+- Shipped: new /finance/debt-consolidation/ (up to 3 debts vs one new loan with financed fee; net saving, new monthly, interest now vs new, months debt-free, break-even/costs-more badge and longer-term warning). Hand-checked by script: 8,000@24% paying 300 + 4,000@19% paying 150 vs 11%/48 mo/3% fee: interest now 4,784.02, new cost 3,347.44, saving 1,436.58, monthly 450 -> 319.74. https://cappycalc.com/finance/debt-consolidation/
+- verify green (878 pages, 0 problems), re-run by lead. Not browser-checked. Source link is the generic Ask CFPB page (label made honest).
+- Health: deploys for 688/686 pushes queued/green at last look; next cycle should confirm. Next: 682 rental property, 683 solar payback.
