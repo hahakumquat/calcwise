@@ -2641,3 +2641,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /finance/lump-sum-vs-dca/ (assumed steady return, copy says past returns do not predict and no advice). Hand-checked: 12,000 at 1%/month over 12 months -> lump 13,521.90, spread 12,809.33, lump ahead 712.57; 0% return -> equal (example tests). https://cappycalc.com/finance/lump-sum-vs-dca/
 - verify green (884 pages, 0 problems). Not browser-checked.
 - Next: 708 inflation, 710 roi, 705 gold, 709 calories burned, 711 unit price; refill again after.
+
+## Cycle 20:51 UTC, item 10 (rank 708 inflation)
+- Shipped: /finance/inflation/ gets halving time and optional "your own return" real growth, FAQ, related links. Hand-checked: 3% -> 23.45 years; 5% growth vs 3% inflation -> 1.94% real (example test). https://cappycalc.com/finance/inflation/
+- verify green (884 pages, 0 problems). Not browser-checked.
+- Next: 710 roi, 705 gold, 709 calories burned, 711 unit price; refill again after.

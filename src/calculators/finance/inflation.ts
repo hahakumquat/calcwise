@@ -14,11 +14,14 @@ export default defineCalculator({
     { id: 'startYear', label: 'From year', type: 'number', default: 2000, step: 1, info: 'The year the amount is from.' },
     { id: 'endYear', label: 'To year', type: 'number', default: 2026, step: 1, info: 'The year you want to express the amount in. It can be earlier than the start year to convert backwards.' },
     { id: 'rate', label: 'Average annual inflation', type: 'number', suffix: '%', default: 2.6, step: 0.1, help: 'U.S. CPI inflation has averaged roughly 2.5–3% a year over recent decades.', info: 'Average yearly inflation over the period. U.S. CPI has averaged around 2.5–3% over recent decades.' },
+    { id: 'growth', label: 'Your own yearly return or raise', type: 'number', suffix: '%', step: 0.1, optional: true, placeholder: '0', info: 'Optional. Your savings return or pay raise per year, to see how much it grows after inflation. Leave blank to skip.' },
   ],
   outputs: [
     { id: 'equivalent', label: 'Equivalent amount', format: 'currency', primary: true, info: 'The amount in the \'to\' year that buys the same as the original amount did in the \'from\' year.' },
     { id: 'cumulative', label: 'Cumulative price change', format: 'percent', precision: 2, info: 'How much prices rose (or fell) in total over the whole period.' },
     { id: 'purchasingPower', label: 'Original amount\'s buying power', format: 'currency', help: 'What the original amount buys, measured in start-year money.', info: 'What the original amount is worth in start-year money once inflation over the period is removed.' },
+    { id: 'halfLife', label: 'Years to lose half its buying power', format: 'number', precision: 1, suffix: 'years', info: 'ln 2 ÷ ln(1 + inflation): how long until money buys half as much at this inflation rate. Needs inflation above zero.' },
+    { id: 'realGrowth', label: 'Your growth after inflation', format: 'percent', precision: 2, info: '(1 + your return) ÷ (1 + inflation) − 1. Shown only when you enter your own return or raise.' },
     { id: 'powerLost', label: 'Purchasing power lost', format: 'percent', precision: 2, info: 'The share of buying power the original amount loses over the period.' },
   ],
   compute: (v) => {
@@ -37,7 +40,10 @@ export default defineCalculator({
     for (let k = 0; k <= span; k += stepY) ks.push(k);
     if (ks[ks.length - 1] !== span) ks.push(span);
     const dir = years >= 0 ? 1 : -1;
+    const g = num(v.growth);
     return {
+      ...(rate > 0 ? { halfLife: Math.log(2) / Math.log(1 + rate / 100) } : {}),
+      ...(g !== null && g > -100 ? { realGrowth: (1 + g / 100) / (1 + rate / 100) - 1 } : {}),
       equivalent,
       cumulative: factor - 1,
       purchasingPower,
@@ -59,12 +65,15 @@ export default defineCalculator({
     ],
     faq: [
       { q: 'What inflation rate should I use for planning?', a: 'The U.S. Federal Reserve targets 2% a year over the long run. Many planners use 2.5–3% to stay on the safe side for long-term goals like retirement.' },
+      { q: 'Why does a savings account still lose ground to inflation?', a: 'Because what counts is your return after inflation. If prices rise 3% and your account pays 1%, you gain 1.01 ÷ 1.03 − 1 = about −1.94% in buying power each year. Even at 5% growth you only gain 1.05 ÷ 1.03 − 1 = 1.94% in real terms, not 2%. See the real rate of return calculator and the rule of 72.' },
       { q: 'How fast does inflation halve the value of money?', a: 'Divide 72 by the inflation rate. At 3%, prices double — and money\'s buying power halves — in about 24 years.' },
     ],
   },
-  related: ['compound-interest', 'investment', 'retirement', 'cd'],
+  related: ['real-rate-of-return', 'rule-of-72', 'compound-interest', 'investment', 'retirement', 'cd'],
   examples: [
     { values: { amount: 100, startYear: 2000, endYear: 2026, rate: 3 }, expect: { equivalent: 215.659127 }, tolerance: 1e-6 },
     { values: { amount: 100, startYear: 2020, endYear: 2010, rate: 0 }, expect: { equivalent: 100, powerLost: 0 } },
+    // 3% inflation: ln 2 / ln 1.03 = 0.693147 / 0.029559 = 23.45 years; 5% growth: 1.05 / 1.03 - 1 = 0.019417
+    { values: { amount: 100, startYear: 2000, endYear: 2026, rate: 3, growth: 5 }, expect: { halfLife: 23.4498, realGrowth: 0.019417 }, tolerance: 1e-4 },
   ],
 });
