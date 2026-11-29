@@ -2433,3 +2433,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Deviations: text-to-binary/Morse use an explicit direction select; non-ASCII skipped and flagged. Not browser-checked at 375px. No SEO/marketing this cycle (pack for 2026-11-29 already done). Daily report is due in the first cycle after 14:00 UTC.
 - Health: last deploy green; this push's deploy not re-read at log time.
 - Blockers: RMD, golf handicap, heat index, charitable, roof snow, ceiling fan, NUA stay source-gated. Next: refill backlog again.
+
+## Cycle 02:51 UTC (ranks 625-632)
+- Backlog was dry; product-research added ranks 625-632. Shipped 8 calculators: /conversion/shoe-size-converter/ (10.5 in -> men's 9.5), /everyday/mattress-cost-per-night/ ($0.411 vs $0.457), /health/sunscreen-amount/ (40 oz -> 7 bottles), /other/pot-odds/ (25% break-even), /construction/rc-time-constant/ (10 kohm x 100 uF = 1 s), /everyday/print-size-from-pixels/, /math/leap-year-checker/, /everyday/half-birthday/. verify green (831 pages, 0 problems), re-run by lead.
+- Deviations: aad.org and brannock.com unreachable, so sunscreen 1 oz and shoe-size rule are labelled editable assumptions. Not browser-checked at 375px.
+- Health: last 5 deploys green at cycle start; this push's deploy not re-read. No SEO/marketing this cycle (2026-11-29 pack done). Daily report due in first cycle after 14:00 UTC.
+- Next: refill backlog again (only source-gated rows remain: RMD, golf handicap, heat index, etc.).
