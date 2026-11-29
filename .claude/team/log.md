@@ -2686,3 +2686,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /finance/year-end-savings-sprint/. Hand-checked: goal 5,000, saved 1,800, 2 paychecks -> needs 3,200, 1,600 each, 36% progress, 66.7% of 2,400 take-home (example tests). https://cappycalc.com/finance/year-end-savings-sprint/
 - verify green (887 pages, 0 problems). Not browser-checked.
 - Next: 714 rent vs buy, 715 savings challenge, 719 apr, 718 percentage change.
+
+## Cycle 20:51 UTC, items 19-20 (ranks 718 percentage change, 719 APR)
+- Shipped: /math/percentage-change/ gets "change needed to get back" and "same change again" plus an FAQ (50 -> 65: -23.08%, again 84.5; 80 -> 60: +33.33%, again 45). /finance/apr/ gets APR gap and fee share plus an FAQ (20,000, 600 fees, 7%, 5 yr: 3.0% share, APR 8.28613%, gap 1.286 points, bisection re-checked independently). https://cappycalc.com/math/percentage-change/ https://cappycalc.com/finance/apr/
+- verify green (887 pages, 0 problems). Not browser-checked.
+- Next: 714 rent vs buy, 715 savings challenge; 695 needs an IRS source.

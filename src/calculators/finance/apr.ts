@@ -29,6 +29,8 @@ export default defineCalculator({
   ],
   outputs: [
     { id: 'apr', label: 'APR', format: 'percent', precision: 3, primary: true, info: 'The yearly rate that makes your payments exactly repay the cash you actually received — the true cost including fees.' },
+    { id: 'aprGap', label: 'APR above the interest rate', format: 'number', precision: 2, suffix: 'points', info: 'APR minus the stated interest rate, in percentage points: how much the fees add to the yearly cost.' },
+    { id: 'feeShare', label: 'Fees as a share of the loan', format: 'percent', precision: 1, info: 'Upfront fees divided by the loan amount.' },
     { id: 'payment', label: 'Monthly payment', format: 'currency', info: 'Your fixed monthly payment at the stated interest rate.' },
     { id: 'interest', label: 'Total interest', format: 'currency', info: 'Interest paid over the life of the loan, not counting fees.' },
     { id: 'financeCharge', label: 'Total finance charge (interest + fees)', format: 'currency', info: 'Everything borrowing costs you: interest plus the upfront fees.' },
@@ -59,6 +61,8 @@ export default defineCalculator({
     const interest = payment * n - principal;
     return {
       apr,
+      aprGap: apr * 100 - rate,
+      feeShare: fees / amount,
       payment,
       interest,
       financeCharge: payment * n - received,
@@ -80,13 +84,16 @@ export default defineCalculator({
     ],
     faq: [
       { q: 'Which fees are included in APR?', a: 'Finance charges required to get the loan: origination fees, discount points, mortgage broker fees and some closing costs. Third-party fees like appraisals, title insurance and recording fees are usually excluded on mortgages.' },
+      { q: 'Why is the APR higher than the interest rate?', a: 'Because the fees are a cost on top of interest. When fees are taken at closing you receive less cash but still repay the full loan, so the true yearly cost rises. On $20,000 at 7% for 5 years with $600 of fees (3% of the loan), the APR is 8.286%, 1.29 points above the rate. A longer term spreads the same fees over more years, so the gap shrinks. Compare offers with the loan comparison and loan calculators.' },
       { q: 'Is APR the same as APY?', a: 'No. APR is a simple annual rate (monthly rate × 12) used for loans. APY includes compounding and is used for savings. A 12% APR charged monthly equals about a 12.68% APY.' },
     ],
   },
-  related: ['loan', 'mortgage', 'auto-loan', 'credit-card-payoff', 'refinance'],
+  related: ['loan-comparison', 'loan', 'mortgage', 'auto-loan', 'credit-card-payoff', 'refinance'],
   examples: [
     { values: { amount: 20000, fees: 0, feeHandling: 'deducted', rate: 7, term: 5 * YEAR_S }, expect: { apr: 0.07 }, tolerance: 1e-9 },
     { values: { amount: 1000, fees: 50, feeHandling: 'deducted', rate: 0, term: 12 * MONTH_S }, expect: { apr: 0.0957705 }, tolerance: 0.00001 },
     { values: { amount: 20000, fees: 600, feeHandling: 'deducted', rate: 7, term: 5 * YEAR_S }, expect: { apr: 0.0828613, payment: 396.024 }, tolerance: 0.00001 },
+    // 600 / 20,000 = 3%; APR 8.28613% (solved by bisection) so gap = 8.28613 - 7 = 1.28613 points
+    { values: { amount: 20000, fees: 600, feeHandling: 'deducted', rate: 7, term: 5 * YEAR_S }, expect: { feeShare: 0.03, aprGap: 1.28613 }, tolerance: 1e-4 },
   ],
 });

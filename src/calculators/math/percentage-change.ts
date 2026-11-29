@@ -18,6 +18,8 @@ export default defineCalculator({
     { id: 'direction', info: 'Whether the value increased, decreased or stayed the same.', label: 'Direction', format: 'text' },
     { id: 'diff', info: 'The plain difference: new value minus original value.', label: 'Absolute change', precision: 6 },
     { id: 'factor', info: 'What you multiply the original by to get the new value. 1.3 means a 30% increase.', label: 'Multiplier (new ÷ original)', precision: 6 },
+    { id: 'reverse', info: 'The percentage change needed to get from the new value back to the original: original ÷ new − 1. Hidden when the new value is zero.', label: 'Change needed to get back', format: 'percent', precision: 2 },
+    { id: 'again', info: 'The value you would reach if the same percentage change happened once more: new × (new ÷ original). Hidden when the new value is zero.', label: 'Same change again', precision: 4 },
     { id: 'pctDiff', info: 'The gap between the two values compared with their average. Use it when neither value is the “starting” one.', label: 'Percentage difference (symmetric)', format: 'percent', precision: 4, help: 'Difference relative to the average of the two values' },
   ],
   compute: (v) => {
@@ -34,6 +36,7 @@ export default defineCalculator({
       direction,
       diff,
       factor: b / a,
+      ...(b !== 0 ? { reverse: a / b - 1, again: (b * b) / a } : {}),
       pctDiff: avg ? Math.abs(diff) / avg : null,
       chart: { type: 'bar', title: `${direction} of ${fmt(Math.abs(change) * 100, 4)}%`, categories: ['Original', 'New'], series: [{ name: 'Value', values: [a, b] }], highlight: 1 },
       steps: [
@@ -54,6 +57,7 @@ export default defineCalculator({
     faq: [
       { q: 'What is the difference between percent change and percentage points?', a: 'Percentage points measure the plain gap between two percentages. An interest rate going from 4% to 5% is a rise of 1 percentage point, but a 25% increase in the rate itself.' },
       { q: 'Why can’t the original value be zero?', a: 'Percentage change divides by the original value. Dividing by zero is undefined, so any change starting from zero can’t be expressed as a percentage.' },
+      { q: 'Why does a 30% rise need a 23.1% fall to undo it?', a: 'The fall applies to the larger new value. Going from 50 to 65 is up 30%, and getting back needs 50 ÷ 65 − 1 = −23.08%. Likewise 80 to 60 is down 25%, and getting back needs +33.33%. A percentage up and the same percentage down never cancel.' },
       { q: 'How do I reverse a percentage increase?', a: 'Divide by the multiplier rather than subtracting the same percentage. After a 25% increase (×1.25), divide by 1.25 to get back — that is a 20% decrease.' },
     ],
   },
@@ -61,5 +65,9 @@ export default defineCalculator({
   examples: [
     { values: { from: 50, to: 65 }, expect: { change: 0.3, direction: 'Increase', diff: 15 } },
     { values: { from: 80, to: 60 }, expect: { change: -0.25, direction: 'Decrease' } },
+    // 50 -> 65: reverse 50/65 - 1 = -0.230769; again 65 x 1.3 = 84.5
+    { values: { from: 50, to: 65 }, expect: { reverse: -0.230769, again: 84.5 }, tolerance: 1e-5 },
+    // 80 -> 60: reverse 80/60 - 1 = 0.333333; again 60 x 0.75 = 45
+    { values: { from: 80, to: 60 }, expect: { reverse: 0.333333, again: 45 }, tolerance: 1e-5 },
   ],
 });
