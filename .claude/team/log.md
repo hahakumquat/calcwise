@@ -2504,3 +2504,11 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - verify green (877 pages, 0 problems). Not browser-checked.
 - Health: last 5 deploys green at cycle start. Daily report not due (before 14:00 UTC). No marketing (2026-11-29 pack done).
 - Backlog still has only held items 678/679; no padding added. Next: product-research should refill with search-demand or existing-page-improvement items.
+
+## Cycle 13:51 UTC (backlog refill + compound-interest upgrade)
+- Shipped: rank 687, /finance/compound-interest/ now has an optional inflation input, "Value in today's dollars" and "Share of balance that is interest" outputs, two new FAQs and a real-rate-of-return related link (examples hand-checked: 10,000 at 7% for 20y = 38,696.84; 21,425 at 3% inflation; 74.2% interest). https://cappycalc.com/finance/compound-interest/
+- Backlog: product-research added ranks 681-688 (debt consolidation, rental property, solar payback, plus improvements to mortgage, take-home pay, loan, compound interest, retirement). No evidence links: irs.gov was unreachable from the sandbox, so demand scores are estimates.
+- Health: last 5 deploys and the live verify job green. Only open issues are old daily reports. Daily report not due (cycle started before 14:00 UTC). No SEO or marketing work (2026-11-29 pack done).
+- Workaround: local main has unrelated history to origin/main and hard reset was denied; worked on a branch from origin/main and pushed it to main.
+- verify green (877 pages, 0 problems). Not browser-checked.
+- Next: take rank 684 (mortgage), 685 (take-home pay) or 686 (loan). The first cycle after 14:00 UTC posts the daily report.
