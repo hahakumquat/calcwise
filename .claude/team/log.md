@@ -2646,3 +2646,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: /finance/inflation/ gets halving time and optional "your own return" real growth, FAQ, related links. Hand-checked: 3% -> 23.45 years; 5% growth vs 3% inflation -> 1.94% real (example test). https://cappycalc.com/finance/inflation/
 - verify green (884 pages, 0 problems). Not browser-checked.
 - Next: 710 roi, 705 gold, 709 calories burned, 711 unit price; refill again after.
+
+## Cycle 20:51 UTC, item 11 (rank 710 ROI)
+- Shipped: /finance/roi/ gets optional inflation input with after-inflation annualized return, gain needed to recover a loss (loss only), 2 FAQs, related links. Hand-checked: 14.47% annualized -> 11.14% at 3% inflation; 2,000 -> 1,500 needs 33.33% (example tests). https://cappycalc.com/finance/roi/
+- verify green (884 pages, 0 problems). Not browser-checked.
+- Next: 705 gold, 709 calories burned, 711 unit price; refill again after.
