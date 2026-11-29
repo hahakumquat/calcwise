@@ -12,12 +12,15 @@ export default defineCalculator({
     { id: 'sizeA', label: 'Package A size', type: 'number', default: 16, min: 0, help: 'Any unit — ounces, grams, count… use the same unit for both.', info: 'How much the first package contains — weight, volume or item count, as printed on the label.' },
     { id: 'priceB', label: 'Package B price', type: 'number', prefix: '$', default: 5.49, min: 0, step: 0.01, info: 'The shelf price of the second package.' },
     { id: 'sizeB', label: 'Package B size', type: 'number', default: 24, min: 0, info: 'How much the second package contains, in the same unit as package A.' },
+    { id: 'usage', label: 'Units you use per month', type: 'number', min: 0, step: 1, optional: true, placeholder: '0', info: 'Optional. How many units (ounces, sheets, items) you use a month, in the same unit as the sizes, to see what the better deal saves. Leave blank to skip.' },
   ],
   outputs: [
     { id: 'best', label: 'Better deal', format: 'text', primary: true, info: 'The package with the lower price per unit.' },
     { id: 'unitA', label: 'Package A price per unit', format: 'currency', precision: 4, info: 'Package A price divided by its size.' },
     { id: 'unitB', label: 'Package B price per unit', format: 'currency', precision: 4, info: 'Package B price divided by its size.' },
     { id: 'savings', label: 'Saving per unit with the better deal', format: 'percent', precision: 1, info: 'How much cheaper the better deal is per unit, as a share of the dearer unit price.' },
+    { id: 'monthlySaving', label: 'Saving per month at your usage', format: 'currency', info: 'The difference in price per unit multiplied by the units you use each month. Shown only when you enter your usage.' },
+    { id: 'yearlySaving', label: 'Saving per year at your usage', format: 'currency', info: 'The monthly saving multiplied by 12.' },
     { id: 'equivalent', label: 'Package B price that would match A', format: 'currency', info: 'The break-even price: what package B would need to cost to have the same unit price as package A.' },
   ],
   compute: (v) => {
@@ -31,7 +34,10 @@ export default defineCalculator({
     const diff = Math.abs(unitA - unitB);
     const same = diff < 1e-12;
     const hi = Math.max(unitA, unitB);
+    const usage = num(v.usage);
+    const monthly = usage !== null && usage > 0 ? diff * usage : null;
     return {
+      ...(monthly !== null ? { monthlySaving: monthly, yearlySaving: monthly * 12 } : {}),
       best: same ? 'Same price per unit' : unitA < unitB ? 'Package A' : 'Package B',
       unitA,
       unitB,
@@ -57,12 +63,15 @@ export default defineCalculator({
     ],
     faq: [
       { q: 'Is the bigger package always cheaper per unit?', a: 'Often, but not always. Sales and coupons on smaller sizes regularly beat the bulk price, which is why it pays to check the unit price every time.' },
+      { q: 'When is the bigger pack not cheaper in the end?', a: 'When you cannot use all of it before it spoils, or when storing it costs you space or a membership fee. Enter your monthly usage to see the real saving: at 48 units a month, a 2.06 cent difference per unit is only about $0.99 a month, or $11.88 a year. See the bulk-buy and warehouse membership break-even calculators.' },
       { q: 'What does “Package B price that would match A” mean?', a: 'It is what package B would have to cost to have exactly the same unit price as package A — a handy break-even figure when one item is on sale.' },
     ],
   },
-  related: ['tip', 'gas-cost', 'percentage'],
+  related: ['bulk-buy-break-even', 'warehouse-membership-break-even', 'tip', 'gas-cost', 'percentage'],
   examples: [
     { values: { priceA: 3.99, sizeA: 16, priceB: 5.49, sizeB: 24 }, expect: { best: 'Package B', unitA: 0.249375, unitB: 0.22875, savings: 0.0827067669, equivalent: 5.985 }, tolerance: 1e-6 },
     { values: { priceA: 2, sizeA: 10, priceB: 4, sizeB: 20 }, expect: { best: 'Same price per unit', savings: 0 } },
+    // difference 0.249375 - 0.22875 = 0.020625 per unit; x 48 = 0.99 a month; x 12 = 11.88 a year
+    { values: { priceA: 3.99, sizeA: 16, priceB: 5.49, sizeB: 24, usage: 48 }, expect: { monthlySaving: 0.99, yearlySaving: 11.88 }, tolerance: 1e-9 },
   ],
 });
