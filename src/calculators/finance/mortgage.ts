@@ -31,6 +31,7 @@ export default defineCalculator({
     { id: 'insurance', label: 'Homeowners insurance (per year)', type: 'number', prefix: '$', default: 1800, min: 0, optional: true, info: 'Your annual homeowners policy premium. Get a quote from an insurer; $1,200–$3,000 is typical, more in storm-prone areas.' },
     { id: 'hoa', label: 'HOA dues (per month)', type: 'number', prefix: '$', min: 0, optional: true, placeholder: '0', info: 'Monthly homeowners-association fees for condos and planned communities. The listing usually states them; leave blank if none.' },
     { id: 'pmiRate', label: 'PMI rate (per year)', type: 'number', suffix: '% of loan', default: 0.5, min: 0, step: 0.05, optional: true, help: 'Only charged when the down payment is under 20%.', info: 'Private mortgage insurance, charged yearly as a percentage of the loan when you put down less than 20%. Typically 0.3%–1.5% depending on credit score.' },
+    { id: 'holdYears', label: 'Years until you sell or compare', type: 'number', suffix: 'years', default: 7, min: 0, step: 1, optional: true, help: 'Used for the balance, equity and interest figures below. Not a claim about how long people stay.', info: 'Pick a point in time, such as when you might sell or refinance. The calculator shows what you would still owe and have paid by then. It is capped at the loan term.' },
   ],
   outputs: [
     { id: 'monthly', label: 'Total monthly payment', format: 'currency', primary: true, info: 'Everything you pay each month: principal, interest, property tax, insurance, HOA and PMI combined.' },
@@ -42,6 +43,10 @@ export default defineCalculator({
     { id: 'loanAmount', label: 'Loan amount', format: 'currency', info: 'The amount you borrow: the home price minus your down payment.' },
     { id: 'downPaid', label: 'Down payment', format: 'currency', info: 'Your down payment in dollars, whichever way you entered it.' },
     { id: 'totalInterest', label: 'Total interest over the loan', format: 'currency', info: 'All interest paid if you keep the loan for its full term with no extra payments.' },
+    { id: 'holdBalance', label: 'Loan balance at that point', format: 'currency', info: 'What you would still owe on the loan after the chosen number of years of regular payments.' },
+    { id: 'holdEquity', label: 'Equity at that point', format: 'currency', info: 'Home price minus the remaining balance. It assumes the home is still worth the purchase price, so it ignores any rise or fall in value.' },
+    { id: 'holdInterest', label: 'Interest paid by then', format: 'currency', info: 'The interest portion of all principal-and-interest payments made up to that point.' },
+    { id: 'holdPrincipal', label: 'Principal paid by then', format: 'currency', info: 'How much of the loan you have paid down by that point, not counting your down payment.' },
     { id: 'months', label: 'Payments', format: 'integer', suffix: 'months', info: 'The number of monthly payments in the loan term.' },
   ],
   compute: (v) => {
@@ -69,9 +74,29 @@ export default defineCalculator({
     const years: number[] = [0];
     const balance: number[] = [loan];
     const equity: number[] = [downPaid];
+    const holdYrs = Math.max(0, num(v.holdYears) ?? 7);
+    const holdN = Math.min(n, Math.round(holdYrs * 12));
+    let holdBalance = loan;
+    const barYears: string[] = [];
+    const yearPrincipal: number[] = [];
+    const yearInterest: number[] = [];
+    let yp = 0;
+    let yi = 0;
     let bal = loan;
     for (let m = 1; m <= n; m++) {
-      bal = Math.max(0, bal - (pi - bal * r));
+      const interest = bal * r;
+      const principal = Math.min(bal, pi - interest);
+      yi += interest;
+      yp += principal;
+      bal = Math.max(0, bal - principal);
+      if (m === holdN) holdBalance = bal;
+      if (m % 12 === 0 || m === n) {
+        barYears.push(String(Math.ceil(m / 12)));
+        yearPrincipal.push(yp);
+        yearInterest.push(yi);
+        yp = 0;
+        yi = 0;
+      }
       if (m % 12 === 0 || m === n) {
         years.push(+(m / 12).toFixed(2));
         balance.push(bal);
@@ -88,6 +113,10 @@ export default defineCalculator({
       loanAmount: loan,
       downPaid,
       totalInterest,
+      holdBalance,
+      holdEquity: price - holdBalance,
+      holdInterest: pi * holdN - (loan - holdBalance),
+      holdPrincipal: loan - holdBalance,
       months: n,
       chart: [
         moneyDonut(
@@ -103,6 +132,7 @@ export default defineCalculator({
           'per month',
         ),
         { type: 'line', title: 'Loan balance and equity (at purchase price)', x: years, xLabel: 'Years', yFormat: CURRENCY, series: [{ name: 'Loan balance', values: balance }, { name: 'Your equity', values: equity }] },
+        { type: 'bar', title: 'Principal vs interest paid each year', categories: barYears, format: CURRENCY, stacked: true, series: [{ name: 'Principal', values: yearPrincipal }, { name: 'Interest', values: yearInterest }] },
       ],
       steps: [
         `Loan = ${money(price, 0)} − ${money(downPaid, 0)} down = ${money(loan, 0)} (loan-to-value ${pct(ltv, 1)})`,
@@ -122,6 +152,22 @@ export default defineCalculator({
       'L = home price − down payment, r = annual rate ÷ 12, n = years × 12',
       'Monthly payment = P&I + property tax ÷ 12 + insurance ÷ 12 + HOA + PMI',
     ],
+    sections: [
+      {
+        heading: 'Why early payments are mostly interest',
+        paragraphs: [
+          'Each month the interest is the current balance times the monthly rate, and whatever is left of the payment reduces the balance. At the start the balance is at its highest, so interest takes most of the payment. On a $320,000 loan at 6.5%, the first payment of $2,022.62 includes $1,733.33 of interest and only $289.29 of principal.',
+          'As the balance falls, the interest share shrinks and the principal share grows, even though the payment stays the same. The yearly bar chart shows this shift. It is also why extra principal early in the loan saves the most interest.',
+        ],
+      },
+      {
+        heading: 'How a rate change moves the payment',
+        paragraphs: [
+          'For the same loan and term, a higher rate raises the payment and the total interest. Try changing the rate by 0.5 points and watch the principal-and-interest line. On a 30-year loan the payment moves by roughly 5% for every half point.',
+          'Refinancing or buying points changes the rate, but the balance you owe by a given year still follows the same math. The balance, equity and interest figures above update with every input so you can compare options side by side.',
+        ],
+      },
+    ],
     body: [
       'A mortgage payment has two layers. The core is principal and interest (P&I): a fixed amount, set by the loan size, rate and term, that pays the loan off exactly on schedule. On top of that most lenders collect property tax and homeowners insurance through an escrow account, and some homes add HOA dues and private mortgage insurance. Lenders call the full bundle PITI — principal, interest, taxes and insurance.',
       'Property tax is entered as a yearly percentage of the home price because that is how it is usually quoted; U.S. effective rates range from about 0.3% to over 2% depending on the state and county. Check the listing or the county assessor for the real figure, since a new purchase often triggers a reassessment.',
@@ -134,13 +180,26 @@ export default defineCalculator({
       { q: 'Why will my real payment differ from this estimate?', a: 'Escrow amounts change when tax bills and insurance premiums change, and lenders may hold a cushion in escrow. Your Loan Estimate shows the exact figures for your loan.' },
       { q: 'When does this calculator add PMI?', a: 'It adds PMI whenever the loan is more than 80% of the home price, meaning less than 20% down. The monthly charge is the loan amount times your PMI rate, divided by 12. For example, $300,000 with $30,000 down at a 0.6% PMI rate adds $135 a month. At exactly 20% down or more, PMI is zero.' },
       { q: 'How much interest will I pay over a 30-year mortgage?', a: 'Total interest is the principal-and-interest payment times the number of payments, minus the loan. On a $400,000 home with 20% down at 6.5% over 30 years, the payment is about $2,022.62 and total interest is roughly $408,000, more than the $320,000 borrowed.' },
+      { q: 'How much do I still owe after 7 years?', a: 'Balance after k payments is L·(1 + r)^k − P&I·((1 + r)^k − 1) ÷ r. For $320,000 at 6.5% over 30 years, 84 payments leave a balance of about $289,332, so you have paid down about $30,668 of principal and roughly $139,232 in interest. Use the "years until you sell or compare" box to change the point in time.' },
+      { q: 'How is equity calculated here?', a: 'Equity is the home price minus the remaining loan balance, so it includes your down payment. It assumes the home is worth what you paid. A real sale price, selling costs and any price change will move your actual equity.' },
+      { q: 'Why does my balance fall so slowly at first?', a: 'Early payments are mostly interest, because interest is charged on the full balance. In year 1 of the $320,000 example only about $3,577 of the $24,271 paid goes to principal. The share grows every year.' },
     ],
   },
-  related: ['home-affordability', 'refinance', 'loan', 'apr', 'income-tax', 'arm-payment-reset', 'extra-mortgage-payment', 'biweekly-mortgage', 'mortgage-points', 'rent-vs-buy'],
+  related: ['mortgage-recast', 'home-affordability', 'refinance', 'loan', 'apr', 'income-tax', 'arm-payment-reset', 'extra-mortgage-payment', 'biweekly-mortgage', 'mortgage-points', 'rent-vs-buy'],
   examples: [
     {
       values: { price: 400000, downType: 'percent', downPercent: 20, downAmount: null, rate: 6.5, term: 30 * YEAR_S, taxRate: 1.1, insurance: 1800, hoa: null, pmiRate: 0.5 },
       expect: { pi: 2022.62, monthlyTax: 366.67, monthlyPmi: 0, monthly: 2539.29, loanAmount: 320000 },
+      tolerance: 0.00001,
+    },
+    {
+      values: { price: 400000, downType: 'percent', downPercent: 20, downAmount: null, rate: 6.5, term: 30 * YEAR_S, taxRate: 1.1, insurance: 1800, hoa: null, pmiRate: 0.5, holdYears: 7 },
+      expect: { holdBalance: 289331.98, holdEquity: 110668.02, holdPrincipal: 30668.02, holdInterest: 139231.87 },
+      tolerance: 0.00001,
+    },
+    {
+      values: { price: 400000, downType: 'percent', downPercent: 20, downAmount: null, rate: 6.5, term: 30 * YEAR_S, taxRate: 1.1, insurance: 1800, hoa: null, pmiRate: 0.5, holdYears: 1 },
+      expect: { holdBalance: 316423.28, holdPrincipal: 3576.72, holdInterest: 20694.69 },
       tolerance: 0.00001,
     },
     {

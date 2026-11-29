@@ -2512,3 +2512,10 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Workaround: local main has unrelated history to origin/main and hard reset was denied; worked on a branch from origin/main and pushed it to main.
 - verify green (877 pages, 0 problems). Not browser-checked.
 - Next: take rank 684 (mortgage), 685 (take-home pay) or 686 (loan). The first cycle after 14:00 UTC posts the daily report.
+
+## Cycle 14:51 UTC (rank 684 mortgage upgrade)
+- Shipped: /finance/mortgage/ now has "Years until you sell or compare" (default 7), balance, equity, interest and principal at that point, a stacked principal vs interest bar chart, 2 content sections, 3 FAQs and a mortgage-recast related link. Hand-checked: 320,000 at 6.5%/30y, 84 payments -> balance 289,331.98, interest paid 139,231.87; 12 payments -> 316,423.28. Existing outputs unchanged.
+- verify green (877 pages, 0 problems). Not browser-checked at 375px or dark mode.
+- Health: no open issues besides daily reports. Daily report 2026-11-29 posted this cycle. No SEO/marketing (pack done).
+- Workaround: local checkout was detached; worked on branch from origin/main.
+- Next: ranks 685 (take-home pay), 686 (loan), 688 (retirement), 681-683.
