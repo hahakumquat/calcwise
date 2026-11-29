@@ -2665,3 +2665,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 ## Cycle 20:51 UTC, item 14 (rank 705 gold melt value)
 - Shipped: new /finance/gold-melt-value/ (user enters the gold price, no live feed, weight in g / dwt / troy oz, payout % optional; "not a quote" wording). Hand-checked: 10 g of 14k at $100/g -> 5.833 g pure, $583.33, $466.67 at 80%; $3,110.35/oz gives the same (example tests). https://cappycalc.com/finance/gold-melt-value/
 - verify green (885 pages, 0 problems). Not browser-checked. Ranks 696-711 are all shipped; only 695 (needs IRS source) and held 678/679 remain, so a refill follows.
+
+## Cycle 20:51 UTC, item 15 (rank 713 raise needed to keep up)
+- product-research refilled ranks 712-719 (2 new calculators, 6 improvements; thin demand evidence, noted in backlog header).
+- Shipped: new /finance/raise-needed-to-keep-up/ (inflation entered by user, no live feed). Hand-checked: 70,000 at 3.2% -> needs 2,240 (72,240); a 2% raise = -1.16% real, -813.95 buying power (example tests). https://cappycalc.com/finance/raise-needed-to-keep-up/
+- verify green (886 pages, 0 problems). Not browser-checked. Earlier deploys in this cycle were partly "cancelled" by workflow concurrency when pushes landed close together; the latest deploy succeeded.
+- Next: 717 fire-number, 712 year-end sprint, 716, 714, 715, 719, 718.
