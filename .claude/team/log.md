@@ -2519,3 +2519,10 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: no open issues besides daily reports. Daily report 2026-11-29 posted this cycle. No SEO/marketing (pack done).
 - Workaround: local checkout was detached; worked on branch from origin/main.
 - Next: ranks 685 (take-home pay), 686 (loan), 688 (retirement), 681-683.
+
+## Cycle 15:51 UTC (rank 685 take-home pay)
+- Shipped: /finance/take-home-pay/ now shows take-home per month, week and hour (netAnnual /12, /52, /2080), 4 new FAQs (January paycheck, Roth vs traditional, bonus withholding, hourly take-home) and related links to ss-wage-base-paycheck-bump and pretax-contribution-cost. Hand-checked on 85k example: 5,106.25 / 1,178.37 / 29.46. https://cappycalc.com/finance/take-home-pay/
+- verify green (877 pages, 0 problems). Not browser-checked at 375px or dark mode.
+- Health/daily report/SEO/marketing: report already posted at 14:51; no other work this cycle (done by one item; small cycle).
+- Workaround: detached local checkout; worked on branch from origin/main.
+- Next: ranks 686 (loan), 688 (retirement), 681-683.

@@ -47,6 +47,9 @@ export default defineCalculator({
   outputs: [
     { id: 'net', label: 'Take-home pay per paycheck', format: 'currency', primary: true, info: 'Estimated money that lands in your bank account each payday after taxes and pre-tax deductions.' },
     { id: 'netAnnual', label: 'Take-home pay per year', format: 'currency', info: 'Estimated take-home pay for the whole year.' },
+    { id: 'netMonthly', label: 'Take-home pay per month', format: 'currency', help: 'Yearly take-home ÷ 12.', info: 'Estimated take-home pay for an average month, the yearly figure divided by 12.' },
+    { id: 'netWeekly', label: 'Take-home pay per week', format: 'currency', help: 'Yearly take-home ÷ 52.', info: 'Estimated take-home pay for an average week, the yearly figure divided by 52.' },
+    { id: 'netHourly', label: 'Take-home pay per hour', format: 'currency', help: 'Yearly take-home ÷ 2,080 hours (40-hour weeks).', info: 'Yearly take-home divided by 2,080 hours, which assumes 40 hours a week for 52 weeks.' },
     { id: 'federal', label: 'Federal income tax (year)', format: 'currency', info: 'Estimated federal income tax for the year after the standard deduction and pre-tax contributions.' },
     { id: 'socialSecurity', label: 'Social Security (year)', format: 'currency', info: '6.2% of wages up to the yearly wage base. Pre-tax 401(k) money is still taxed.' },
     { id: 'medicare', label: 'Medicare (year)', format: 'currency', info: '1.45% of all wages, plus 0.9% on wages above the Additional Medicare Tax threshold.' },
@@ -79,6 +82,9 @@ export default defineCalculator({
     return {
       net: netAnnual / periods,
       netAnnual,
+      netMonthly: netAnnual / 12,
+      netWeekly: netAnnual / 52,
+      netHourly: netAnnual / 2080,
       federal: fed.tax,
       socialSecurity: fica.socialSecurity,
       medicare: fica.medicare,
@@ -118,13 +124,17 @@ export default defineCalculator({
       { q: 'How much of an $85,000 salary do I actually keep?', a: 'With a 5% 401(k), single filing, 5% flat state tax and no other deductions, the estimate is $61,275 a year, or $2,356.73 every two weeks. Federal tax is $8,935, Social Security $5,270, Medicare $1,232.50 and state tax $4,037.50. Change the state rate and filing status to see your own numbers.' },
       { q: 'Why do Social Security and Medicare ignore my 401(k)?', a: 'Traditional 401(k) deferrals are still wages for FICA, so the calculator charges Social Security and Medicare on your salary minus only the other pre-tax deductions you enter (premiums, HSA, FSA). Those cafeteria-plan items do reduce FICA wages. Social Security stops once wages reach the annual wage base, so higher earners see a bigger share of each paycheck come back late in the year.' },
       { q: 'Does a higher salary always mean a higher total tax rate?', a: 'Generally yes, because brackets are progressive. At a $50,000 salary with no 401(k) and 5% state tax, the calculator gives a total tax rate of 20.29% and take-home of $39,855 a year; at $120,000 it gives 27.29% and $87,250. A raise never lowers take-home pay, because only the extra income is taxed at the higher rate.' },
+      { q: 'Why does my first paycheck in January look different?', a: 'Payroll taxes and 401(k) percentages start fresh each year, and a new job, raise or W-4 change can shift withholding at the same time. Social Security tax also stops once your wages pass the annual wage base, so people near or above it see paychecks grow later in the year. See the Social Security wage base paycheck bump calculator for when that happens.' },
+      { q: 'Is a Roth 401(k) different from a traditional one for take-home pay?', a: 'Yes. Roth contributions are made after income tax, so they do not reduce your federal or state tax and your paycheck drops by the full amount. A traditional contribution lowers tax now, so take-home falls by less. The pre-tax contribution cost calculator shows the difference for your numbers.' },
+      { q: 'Why is tax withheld from a bonus so high?', a: 'Employers often withhold bonuses at a flat 22% federal rate plus payroll taxes, which can be higher than your usual rate. It is withholding, not extra tax, and any excess comes back when you file. The bonus tax calculator estimates the check you will see.' },
+      { q: 'What is my hourly take-home pay?', a: 'The calculator divides yearly take-home by 2,080 hours (40 hours a week for 52 weeks). With the default inputs that is $61,275 ÷ 2,080 = $29.46 an hour, against $40.87 an hour gross. Your own hours will change this, so divide by the hours you actually work.' },
     ],
   },
-  related: ['income-tax', 'bonus-tax', 'hsa-fsa-savings', 'salary-to-hourly', 'retirement', 'rsu-tax', 'home-affordability', 'rent-affordability', 'fire-number', 'tax-refund-estimator'],
+  related: ['ss-wage-base-paycheck-bump', 'pretax-contribution-cost', 'income-tax', 'bonus-tax', 'hsa-fsa-savings', 'salary-to-hourly', 'retirement', 'rsu-tax', 'home-affordability', 'rent-affordability', 'fire-number', 'tax-refund-estimator'],
   examples: [
     {
       values: { salary: 85000, frequency: 'biweekly', status: 'single', k401: 5, otherPretax: null, stateRate: 5, localRate: null },
-      expect: { federal: 8935, socialSecurity: 5270, medicare: 1232.5, state: 4037.5, netAnnual: 61275, net: 2356.730769, marginal: 0.22 },
+      expect: { netMonthly: 5106.25, netWeekly: 1178.365385, netHourly: 29.459135, federal: 8935, socialSecurity: 5270, medicare: 1232.5, state: 4037.5, netAnnual: 61275, net: 2356.730769, marginal: 0.22 },
     },
     {
       values: { salary: 250000, frequency: 'monthly', status: 'single', k401: 0, otherPretax: 0, stateRate: 0, localRate: 0 },
