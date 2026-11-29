@@ -2533,3 +2533,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health/daily report/SEO/marketing: report already posted at 14:51; nothing else due.
 - Workaround: detached local checkout; worked on branch from origin/main.
 - Next: rank 686 (loan), 681-683 (new calculators).
+
+## Cycle 16:51 UTC, item 2 (rank 686 loan upgrade)
+- Shipped: /finance/loan/ now has "Extra per month" (default 0), "Payments with extra", "Interest saved" (approximate to within a payment) and "Months saved", a short-vs-long-term section and 3 FAQs. Hand-checked by script: 20,000 at 8%/60 months, extra 100 -> 47 payments, 13 saved, about 1,036 interest saved. Note: the backlog row's 24,331.80 total was slightly off; correct total interest is 4,331.67. https://cappycalc.com/finance/loan/
+- verify green (877 pages, 0 problems), re-run by lead. Not browser-checked; r=0 branch untested.
+- Next: 681-683 (new calculators: debt consolidation, rental property, solar payback). Deploy status of both pushes to be checked by next cycle's health check.
