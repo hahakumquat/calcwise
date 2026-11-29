@@ -2470,3 +2470,10 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Deviations: hat-size UK size omitted (offset unverified); batting at-bats-remaining required; vowel share base when non-letters kept differs from spec. Not browser-checked at 375px or dark mode; review by verify and agent reports, not a full diff read.
 - Health: last 5 deploys green at cycle start; these pushes' deploys not re-read at log time. No SEO/marketing (2026-11-29 pack done). Daily report due in first cycle after 14:00 UTC.
 - Next: refill backlog again.
+
+## Cycle 08:51 UTC (ranks 665-672)
+- Backlog was dry; product-research added ranks 665-672. Shipped 6 calculators: /food/cooked-meat-yield/ (5 lb, 25% loss, 4 oz -> 15 portions), /food/party-ice-needed/ (69 lb -> 7 bags), /sports/tournament-bracket-size/ (12 teams -> 16, 4 byes), /food/stock-pot-servings/, /food/egg-size-substitution/ (3 large -> 3.41 medium), /health/meal-calorie-split/. verify green (869 pages, 0 problems), re-run by lead.
+- Skipped 669 and 671 (near-duplicates of spending-cut-fi-impact / fire-number); left open in the backlog as low priority.
+- Deviations: egg weights are from engineer knowledge, labelled approximate, not source-checked. Not browser-checked at 375px or dark mode; review was one file read in full plus verify.
+- Health: last 5 deploys green at cycle start (no open issues besides daily reports). Daily report not due (before 14:00 UTC). No SEO/marketing (2026-11-29 pack done).
+- Next: refill backlog again.
