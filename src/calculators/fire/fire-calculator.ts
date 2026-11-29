@@ -28,6 +28,9 @@ export default defineCalculator({
     { id: 'fiAge', label: 'Financial independence at age', primary: true, precision: 1, suffix: 'years old', info: 'The age at which your invested portfolio is projected to reach your FIRE number, so withdrawals can cover your spending.' },
     { id: 'timeToFi', label: 'Time to financial independence', format: 'text', info: 'How long from today until you reach your FIRE number, if you keep saving at your current rate.' },
     { id: 'fiNumber', label: 'Your FIRE number', format: 'currency', precision: 0, info: 'The portfolio you need: retirement spending divided by your withdrawal rate. At 4% that is 25 times your spending. In today\'s dollars.' },
+    { id: 'fiNumber3', label: 'FIRE number at 3% withdrawal', format: 'currency', precision: 0, info: 'Retirement spending divided by 3%: a more cautious target for a retirement of 40 years or more. In today\'s dollars.' },
+    { id: 'fiNumber35', label: 'FIRE number at 3.5% withdrawal', format: 'currency', precision: 0, info: 'Retirement spending divided by 3.5%, a common middle ground for early retirees. In today\'s dollars.' },
+    { id: 'fiNumber4', label: 'FIRE number at 4% withdrawal', format: 'currency', precision: 0, info: 'Retirement spending divided by 4%, the classic 25-times-spending rule tested on 30-year retirements. In today\'s dollars.' },
     { id: 'savingsRate', label: 'Savings rate', format: 'percent', precision: 1, info: 'The share of your take-home income you save. It is the biggest single driver of how soon you can retire.' },
     { id: 'annualSavings', label: 'Saved each year', format: 'currency', precision: 0, info: 'Income minus spending: the amount you add to investments each year, in today\'s dollars.' },
     { id: 'nominalFi', label: 'FIRE number in future dollars', format: 'currency', precision: 0, info: 'Your FIRE number expressed in the dollars of the year you reach it, after inflation. It looks bigger but buys the same lifestyle.' },
@@ -47,7 +50,7 @@ export default defineCalculator({
     const target = fireNumber(spendRet, swr);
     const growth = (num(v.raise) ?? 0) / 100;
     const months = monthsToTarget({ start, savings: Math.max(0, savings), real, target, savingsGrowth: growth });
-    const base = { fiNumber: target, savingsRate: income > 0 ? savings / income : 0, annualSavings: savings };
+    const base = { fiNumber: target, fiNumber3: fireNumber(spendRet, 3), fiNumber35: fireNumber(spendRet, 3.5), fiNumber4: fireNumber(spendRet, 4), savingsRate: income > 0 ? savings / income : 0, annualSavings: savings };
     if (months === null) {
       return {
         ...base,
@@ -115,12 +118,13 @@ export default defineCalculator({
       { q: 'Should I use 4% or a lower withdrawal rate?', a: 'The 4% rule was tested over 30-year retirements. If you might be retired for 40–50 years, 3.25–3.75% gives a larger margin of safety. Try both here to see how much later each one makes your date.' },
       { q: 'Should I count my home equity?', a: 'Usually not. Your home does not produce income you can spend unless you sell or rent it. Instead, make sure your retirement spending reflects whether you will still have a mortgage or rent.' },
       { q: 'Why does the portfolio shrink slowly after financial independence?', a: 'You withdraw about 4% a year while the portfolio earns a little under 4% after inflation, so the balance drifts down gradually but lasts for decades. In a real retirement, market swings will make the line bumpier.' },
+      { q: 'How much bigger is my FIRE number at 3% than at 4%?', a: 'A third bigger: spending ÷ 0.03 is 33.3 times spending versus 25 times at 4%. On $50,000 a year that is $1,666,667 versus $1,250,000, so the cautious target adds $416,667 and usually years of saving. Compare all three above and pick the rate that matches how long you expect to be retired.' },
     ],
     sources: [SOURCES.bengen, SOURCES.trinity, SOURCES.mmm],
   },
-  related: ['fire-number', 'years-to-fi', 'coast-fire', 'safe-withdrawal-rate', 'rsu-fire', 'retirement'],
+  related: ['fire-number', 'years-to-fi', 'coast-fire', 'safe-withdrawal-rate', 'spending-cut-fi-impact', 'rsu-fire', 'retirement'],
   examples: [
-    { values: { age: 30, portfolio: 0, income: 100000, spendNow: 50000, spendRetired: null, returnRate: 3, inflation: 3, swr: 4, raise: null }, expect: { fiAge: 55, fiNumber: 1250000, savingsRate: 0.5 }, tolerance: 0.01 },
+    { values: { age: 30, portfolio: 0, income: 100000, spendNow: 50000, spendRetired: null, returnRate: 3, inflation: 3, swr: 4, raise: null }, expect: { fiAge: 55, fiNumber: 1250000, fiNumber3: 1666666.6667, fiNumber35: 1428571.4286, fiNumber4: 1250000, savingsRate: 0.5 }, tolerance: 0.01 },
     { values: { age: 40, portfolio: 2000000, income: 100000, spendNow: 50000, spendRetired: null, returnRate: 7, inflation: 3, swr: 4, raise: null }, expect: { fiAge: 40, timeToFi: 'You are already there' } },
   ],
 });

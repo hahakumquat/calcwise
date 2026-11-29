@@ -2589,3 +2589,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: /math/percentage/ gets 3 FAQs (percent of a percent, add/remove a percentage, percent change vs points), related link, extra example (12 is 15% of 80). The "steps" output already existed. Hand-checked: 20% of 50% = 10%; 80 x 1.15 = 92, 92 x 0.85 = 78.2. https://cappycalc.com/math/percentage/
 - verify green (880 pages, 0 problems). Not browser-checked.
 - Next: only 695 (needs IRS source) and held 678/679 remain from the 689-695 batch; product-research should refill.
+
+## Cycle 19:51 UTC, item 5 (rank 701 FIRE calculator)
+- product-research refilled ranks 696-703 (2 new calculators, 6 improvements). 
+- Shipped: /fire/fire-calculator/ shows FIRE number at 3%, 3.5% and 4% withdrawal plus an FAQ on the 3% vs 4% gap. Hand-checked: 50,000 spend -> 1,666,667 / 1,428,571 / 1,250,000; example test added. https://cappycalc.com/fire/fire-calculator/
+- verify green (880 pages, 0 problems). Not browser-checked.
+- Next: 698 credit-card payoff, 699 salary-to-hourly, 700 emergency fund, 702, 703, 696/697 new.
