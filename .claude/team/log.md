@@ -2543,3 +2543,10 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /finance/debt-consolidation/ (up to 3 debts vs one new loan with financed fee; net saving, new monthly, interest now vs new, months debt-free, break-even/costs-more badge and longer-term warning). Hand-checked by script: 8,000@24% paying 300 + 4,000@19% paying 150 vs 11%/48 mo/3% fee: interest now 4,784.02, new cost 3,347.44, saving 1,436.58, monthly 450 -> 319.74. https://cappycalc.com/finance/debt-consolidation/
 - verify green (878 pages, 0 problems), re-run by lead. Not browser-checked. Source link is the generic Ask CFPB page (label made honest).
 - Health: deploys for 688/686 pushes queued/green at last look; next cycle should confirm. Next: 682 rental property, 683 solar payback.
+
+## Cycle 17:51 UTC (rank 682 rental property calculator)
+- Shipped: new /finance/rental-property-calculator/ (price, loan, rent, vacancy, tax, insurance, maintenance, management, closing -> NOI, cash flow, cap rate, cash-on-cash, DSCR, rent-dollar bar chart). Hand-checked: 300k/25% down/7%/30y, rent 2,400: NOI 17,371.20, payment 1,496.93, cash flow -591.97/yr, cap 5.79%, DSCR 0.97, CoC -0.70% on 84,000. https://cappycalc.com/finance/rental-property-calculator/
+- verify green (879 pages, 0 problems), run by lead. Not browser-checked at 375px or dark mode.
+- Health: last deploys green; the 17:51 backlog push was still running at last look. Daily report already posted at 14:51. No SEO/marketing work (pack done).
+- Note: cap-rate-calculator also lists "rental property calculator" as a keyword; possible overlap, left alone.
+- Next: rank 683 (solar payback), then refill if dry (678/679 held).
