@@ -2491,3 +2491,10 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Deviations: not browser-checked at 375px or dark mode; review by verify, agent report and one formula spot-check.
 - Health: last 5 deploys green at cycle start. Daily report not due (before 14:00 UTC). No SEO/marketing (2026-11-29 pack done).
 - Next: pick 678/679 or refill backlog.
+
+## Cycle 11:51 UTC (housekeeping)
+- Health: last 5 deploys green. No new GitHub issues needed. Daily report not due (before 14:00 UTC); no SEO/marketing (2026-11-29 pack done).
+- Found the backlog "open" items 148, 197, 247, 248, 257, 258, 262, 264, 422 already exist as calculators (slugs in src/calculators); marked them shipped. Did not build duplicates.
+- Backlog now has only held items 678 (ride-surge-fare, low value) and 679 (BAC estimate: a bac.ts calculator already exists, so likely a duplicate). Not refilled this cycle to avoid padding the catalog with thin pages.
+- Workaround: local main is stale/diverged and hard reset was denied; worked on branch from origin/main and pushed to main.
+- Next: product-research should refill with higher-value items (search-demand driven, existing-page improvements) rather than more niche arithmetic pages.
