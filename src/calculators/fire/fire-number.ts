@@ -24,6 +24,8 @@ export default defineCalculator({
   outputs: [
     { id: 'fireNumber', label: 'Your FIRE number', primary: true, format: 'currency', precision: 0, info: 'The invested portfolio that supports your spending at the chosen withdrawal rate, after any guaranteed income. In today\'s dollars.' },
     { id: 'multiple', label: 'Times your yearly gap', precision: 1, suffix: '×', info: 'The FIRE number divided by the yearly amount your portfolio must cover. The 4% rule gives 25×; 3.5% gives about 28.6×.' },
+    { id: 'leanNumber', label: 'Lean FIRE number (75% of spending)', format: 'currency', precision: 0, info: 'A simple scenario: your target if you spent 75% of your planned amount, after guaranteed income. The 75% is an illustration, not an official definition.' },
+    { id: 'fatNumber', label: 'Fat FIRE number (150% of spending)', format: 'currency', precision: 0, info: 'A simple scenario: your target if you spent 150% of your planned amount, after guaranteed income. The 150% is an illustration, not an official definition.' },
     { id: 'gap', label: 'Spending your portfolio must cover', format: 'currency', precision: 0, info: 'Retirement spending minus guaranteed income: what you will withdraw from investments each year.' },
     { id: 'monthly', label: 'Monthly withdrawal', format: 'currency', precision: 0, info: 'The yearly withdrawal divided by 12 — roughly the "paycheck" your portfolio pays you.' },
     { id: 'progress', label: 'Progress so far', format: 'percent', precision: 1, info: 'Your current investments as a share of your FIRE number. Shown when you enter what you have invested.' },
@@ -56,6 +58,8 @@ export default defineCalculator({
           : { tone: have / target >= 0.5 ? ('ok' as const) : ('warn' as const), badge: `${Math.floor((have / target) * 100)}% funded` }
         : {}),
       multiple: 100 / swr,
+      leanNumber: fireNumber(Math.max(0, spending * 0.75 - income), swr),
+      fatNumber: fireNumber(Math.max(0, spending * 1.5 - income), swr),
       gap,
       monthly: gap / 12,
       progress: have !== null && target > 0 ? have / target : null,
@@ -92,6 +96,7 @@ export default defineCalculator({
     ],
     faq: [
       { q: 'Is my FIRE number in today\'s dollars?', a: 'Yes. If you spend $60,000 today, a $1.5 million FIRE number means $1.5 million of today\'s purchasing power. In 15 years at 3% inflation the nominal figure would be about $2.3 million.' },
+      { q: 'What do lean, regular and fat FIRE mean?', a: 'They describe how much you plan to spend in retirement. Lean FIRE is a frugal budget, regular is your current lifestyle, and fat FIRE leaves room for travel and extras. There is no official cutoff; here lean is 75% and fat is 150% of your spending, as an illustration. On $60,000 at 4%, that is $1,125,000 lean, $1,500,000 regular and $2,250,000 fat.' },
       { q: 'What is the 25x rule?', a: 'It is the 4% rule turned around: 1 ÷ 4% = 25, so you need 25 times your yearly spending. At 3.5% the multiple is about 28.6, and at 3% it is about 33.3.' },
       { q: 'Should I include Social Security?', a: 'Only if you will retire close to when you can claim it. Early retirees usually have a gap of 20+ years before benefits start, so they leave it out of the FIRE number and treat it as a later safety margin.' },
       { q: 'Does my FIRE number include taxes?', a: 'Only if your spending figure does. Withdrawals from traditional 401(k)s and IRAs are taxed as income, so add your expected tax to your spending, or use the Fat FIRE calculator, which grosses spending up by a tax rate.' },
@@ -102,5 +107,9 @@ export default defineCalculator({
   examples: [
     { values: { spending: 60000, swr: 4, income: null, portfolio: null }, expect: { fireNumber: 1500000, multiple: 25 } },
     { values: { spending: 60000, swr: 4, income: 20000, portfolio: 500000 }, expect: { fireNumber: 1000000, progress: 0.5, remaining: 500000 } },
+    // 60,000 x 0.75 = 45,000 / 0.04 = 1,125,000; 60,000 x 1.5 = 90,000 / 0.04 = 2,250,000
+    { values: { spending: 60000, swr: 4, income: null, portfolio: null }, expect: { leanNumber: 1125000, fatNumber: 2250000 } },
+    // with 20,000 income: lean (45,000 - 20,000) / 0.04 = 625,000; fat (90,000 - 20,000) / 0.04 = 1,750,000
+    { values: { spending: 60000, swr: 4, income: 20000, portfolio: null }, expect: { leanNumber: 625000, fatNumber: 1750000 } },
   ],
 });

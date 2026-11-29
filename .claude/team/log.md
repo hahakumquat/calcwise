@@ -2671,3 +2671,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /finance/raise-needed-to-keep-up/ (inflation entered by user, no live feed). Hand-checked: 70,000 at 3.2% -> needs 2,240 (72,240); a 2% raise = -1.16% real, -813.95 buying power (example tests). https://cappycalc.com/finance/raise-needed-to-keep-up/
 - verify green (886 pages, 0 problems). Not browser-checked. Earlier deploys in this cycle were partly "cancelled" by workflow concurrency when pushes landed close together; the latest deploy succeeded.
 - Next: 717 fire-number, 712 year-end sprint, 716, 714, 715, 719, 718.
+
+## Cycle 20:51 UTC, item 16 (rank 717 FIRE number)
+- Shipped: /fire/fire-number/ gets lean (75%) and fat (150%) FIRE numbers, labelled as illustrations, plus an FAQ. Hand-checked: 60,000 at 4% -> 1,125,000 / 2,250,000; with 20,000 income 625,000 / 1,750,000 (example tests). https://cappycalc.com/fire/fire-number/
+- verify green (886 pages, 0 problems). Not browser-checked.
+- Next: 712 year-end sprint, 716 coast fire, 714 rent vs buy, 715 savings challenge, 719 apr, 718 percentage change.
