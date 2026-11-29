@@ -30,6 +30,8 @@ export default defineCalculator({
     { id: 'yearsRule', label: 'Years to double (Rule of 72)', format: 'number', precision: 2, suffix: 'years', primary: true, showWhen: { input: 'mode', is: 'years' }, info: '72 divided by the annual rate in percent. A quick mental estimate.' },
     { id: 'yearsExact', label: 'Exact years to double', format: 'number', precision: 3, suffix: 'years', showWhen: { input: 'mode', is: 'years' }, info: 'ln(2) ÷ ln(1 + rate), the exact compound-growth answer.' },
     { id: 'yearsDiff', label: 'Rule of 72 minus exact', format: 'number', precision: 3, suffix: 'years', showWhen: { input: 'mode', is: 'years' }, info: 'How far the shortcut is from the exact answer. Negative means the rule is slightly short, positive means slightly long.' },
+    { id: 'yearsQuad', label: 'Exact years to quadruple', format: 'number', precision: 2, suffix: 'years', showWhen: { input: 'mode', is: 'years' }, info: 'ln(4) ÷ ln(1 + rate): two doublings, so about twice the doubling time.' },
+    { id: 'yearsTen', label: 'Exact years to grow tenfold', format: 'number', precision: 2, suffix: 'years', showWhen: { input: 'mode', is: 'years' }, info: 'ln(10) ÷ ln(1 + rate), the exact compound-growth answer for 10 times your money.' },
     { id: 'rateRule', label: 'Rate needed (Rule of 72)', format: 'number', precision: 2, suffix: '% a year', primary: true, showWhen: { input: 'mode', is: 'rate' }, info: '72 divided by the years you want to take. A quick mental estimate.' },
     { id: 'rateExact', label: 'Exact rate needed', format: 'number', precision: 3, suffix: '% a year', showWhen: { input: 'mode', is: 'rate' }, info: '(2^(1 ÷ years) − 1) × 100, the exact compound-growth answer.' },
     { id: 'rateDiff', label: 'Rule of 72 minus exact', format: 'number', precision: 3, suffix: '% points', showWhen: { input: 'mode', is: 'rate' }, info: 'How far the shortcut is from the exact answer, in percentage points.' },
@@ -59,6 +61,8 @@ export default defineCalculator({
         yearsRule: rule,
         yearsExact: exact,
         yearsDiff: diff,
+        yearsQuad: Math.log(4) / Math.log(1 + r / 100),
+        yearsTen: Math.log(10) / Math.log(1 + r / 100),
         tone: accurate ? 'good' : 'ok',
         badge: accurate ? 'In the sweet spot for the rule' : 'Rough estimate at this rate',
         chart,
@@ -109,6 +113,7 @@ export default defineCalculator({
       { q: 'How long does it take to double money at 8%?', a: 'The Rule of 72 gives 72 ÷ 8 = 9 years. The exact answer is about 9.006 years, so the shortcut is off by less than a day.' },
       { q: 'How accurate is the Rule of 72?', a: 'It is most accurate for rates of roughly 6 to 10%. At 6% it says 12 years against an exact 11.896. At 2% it says 36 years against an exact 35.003, and at 12% it says 6 years against 6.116.' },
       { q: 'What rate do I need to double my money in 9 years?', a: 'The rule gives 72 ÷ 9 = 8% a year. The exact rate is (2^(1/9) − 1) × 100, which is about 8.006% a year.' },
+      { q: 'How long does it take to quadruple money?', a: 'Quadrupling is two doublings, so it takes about twice the doubling time. At 8% doubling takes 9.01 years and quadrupling takes 18.01. The "144 rule" is just 2 × 72 and is a rough estimate. Growing tenfold at 8% takes 29.92 years.' },
       { q: 'Why 72 and not 70 or 69?', a: '72 divides evenly by many numbers (2, 3, 4, 6, 8, 9, 12), so it is easy to use in your head, and it is accurate around the common 6 to 10% range. The most exact constant for very low rates is about 69.3, which is 100 × ln(2).' },
       { q: 'Does the Rule of 72 include extra deposits?', a: 'No. It assumes a single lump sum growing at a steady rate with no added deposits, fees or taxes. For regular contributions, use a compound interest or investment calculator.' },
     ],
@@ -137,5 +142,7 @@ export default defineCalculator({
       expect: { rateRule: 8, rateExact: 8.00597, rateDiff: -0.00597 },
       tolerance: 1e-4,
     },
+    // 8%: ln 4 / ln 1.08 = 1.386294 / 0.076961 = 18.0129; ln 10 / ln 1.08 = 2.302585 / 0.076961 = 29.9188
+    { values: { mode: 'years', rate: 8 }, expect: { yearsQuad: 18.0129, yearsTen: 29.9188 }, tolerance: 1e-3 },
   ],
 });

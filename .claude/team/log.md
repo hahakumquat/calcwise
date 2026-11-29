@@ -2700,3 +2700,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 ## Cycle 20:51 UTC, item 22 (rank 714 rent vs buy)
 - Shipped: /finance/rent-vs-buy/ shows owning vs renting per month and the monthly gap, plus an FAQ on why monthly and long-run answers differ. Hand-checked on defaults: payment 2,022.62 + tax 366.67 + upkeep 500 = 2,889.28 vs rent 2,400, gap 489.28 (backlog said .29; exact value is 489.284). https://cappycalc.com/finance/rent-vs-buy/
 - verify green (887 pages, 0 problems). Not browser-checked. Backlog buildable list is now empty except 695 (needs IRS source) and held 678/679; next cycle must refill.
+
+## Cycle 20:51 UTC, item 23 (rank 720 rule of 72)
+- product-research refilled ranks 720-727 (6 improvements, 2 new; no web evidence, noted in header; it flagged held 679 `bac-estimate` as a likely duplicate of `health/bac`).
+- Shipped: /finance/rule-of-72/ shows exact years to quadruple and to grow tenfold plus an FAQ. Hand-checked: 8% -> 18.0129 and 29.9188 years (example test). https://cappycalc.com/finance/rule-of-72/
+- verify green (887 pages, 0 problems). Not browser-checked.
