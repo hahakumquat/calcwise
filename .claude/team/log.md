@@ -2567,3 +2567,10 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: /everyday/age/ now shows the 10,000th-day date, the next 5,000-day milestone and share of an 80-year span. Hand-checked by independent date script: born 1990-05-15 -> 10,000 d = 2017-09-30, 15,000 d = 2031-06-09, 12,965 days lived on 2025-11-12. https://cappycalc.com/everyday/age/
 - verify green (880 pages, 0 problems). Not browser-checked.
 - Next: 694 (TDEE Katch-McArdle), 689-691, 695 once an IRS source is available; 678/679 held.
+
+## Cycle 19:51 UTC (rank 694 TDEE Katch-McArdle)
+- Shipped: /health/tdee/ gets optional body fat (Katch-McArdle BMR and maintenance) and optional goal weight (weeks at 500 kcal/day gap), 2 FAQs, sources. Hand-checked: 70 kg, 20% bf -> lean 56 kg, BMR 370 + 21.6 x 56 = 1,579.6, x 1.55 = 2,448.38; 70 -> 60 kg = 10 x 7,700 / 3,500 = 22 weeks. https://cappycalc.com/health/tdee/
+- verify green (880 pages, 0 problems), run by lead. Not browser-checked.
+- Health: last deploys green (age milestones 18:58 success). Daily report already posted today. No marketing work.
+- Note: local main in sandbox was stale (50 commits diverged); worked from a branch off origin/main, pushed to main. hard reset was denied by the sandbox classifier.
+- Next: 689 BMI, 690 tip, 691 percentage; 695 once an IRS source is found; 678/679 held.
