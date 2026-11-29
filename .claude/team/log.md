@@ -2611,3 +2611,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: /finance/emergency-fund/ shows 3, 6 and 9 month targets side by side plus an FAQ on single or variable income. Hand-checked: 3,000 expenses -> $9,000 · $18,000 · $27,000 (example test added). https://cappycalc.com/finance/emergency-fund/
 - verify green (880 pages, 0 problems). Not browser-checked.
 - Next: 702 budget split, 703 auto loan terms, 696/697 new.
+
+## Cycle 20:51 UTC, item 4 (rank 703 auto loan)
+- Shipped: /finance/auto-loan/ compares payment and interest at 48/60/72/84 months, plus FAQ and related links. Hand-checked (33,250 at 6.9%): 794.67 / 656.82 / 565.28 / 500.21 per month; interest 4,894.20 / 6,159.33 / 7,450.46 / 8,767.45 (in example test). https://cappycalc.com/finance/auto-loan/
+- verify green (880 pages, 0 problems). Not browser-checked.
+- Next: 702 budget split, 696/697 new calculators; 695 needs IRS source.

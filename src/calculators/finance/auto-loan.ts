@@ -34,6 +34,7 @@ export default defineCalculator({
   outputs: [
     { id: 'payment', label: 'Monthly payment', format: 'currency', primary: true, info: 'Your fixed monthly loan payment for the amount financed.' },
     { id: 'loanAmount', label: 'Amount financed', format: 'currency', info: 'The amount you borrow after adding tax and fees and subtracting your down payment and trade-in equity.' },
+    { id: 'termCompare', label: 'Same loan at 48, 60, 72 and 84 months', format: 'text', info: 'Monthly payment and total interest for the same amount financed and rate over four common terms.' },
     { id: 'salesTax', label: 'Sales tax', format: 'currency', info: 'Sales tax on the purchase, which is added to what you finance.' },
     { id: 'totalInterest', label: 'Total interest', format: 'currency', info: 'Interest paid over the whole loan on top of the amount financed.' },
     { id: 'totalCost', label: 'Total cost of the car', format: 'currency', help: 'Payments + down payment + trade-in equity used.', info: 'Everything the car costs you: all loan payments plus your down payment and the trade-in equity you used.' },
@@ -60,8 +61,15 @@ export default defineCalculator({
     const r = rate / 100 / 12;
     const idx = monthIdx(n);
     const bal = idx.map((m) => Math.max(0, r === 0 ? loanAmount - payment * m : loanAmount * (1 + r) ** m - (payment * ((1 + r) ** m - 1)) / r));
+    const termCompare = [48, 60, 72, 84]
+      .map((t) => {
+        const pay = amortizedPayment(loanAmount, rate, t);
+        return `${t} mo: ${money(pay)}/mo, ${money(pay * t - loanAmount)} interest`;
+      })
+      .join(' · ');
     return {
       payment,
+      termCompare,
       loanAmount,
       salesTax,
       totalInterest,
@@ -92,14 +100,15 @@ export default defineCalculator({
     faq: [
       { q: 'How much should I put down on a car?', a: 'Around 20% on a new car (10% on used) is a common target. It keeps the loan below the car\'s value as it depreciates and lowers both the payment and total interest.' },
       { q: 'Is the dealer\'s rate the same as APR?', a: 'Usually the quoted auto rate is the APR. If the lender adds separate loan fees, the true APR is higher; use the APR calculator to check.' },
+      { q: 'Why does a longer loan cost more interest?', a: 'You borrow the money for more months, so interest has longer to build on the balance you still owe. On a $33,250 loan at 6.9% APR, 48 months costs $4,894 in interest and 84 months costs $8,767, even though the 84-month payment is about $294 a month lower. Compare the term table above, and see the car affordability and keep-vs-replace calculators before you stretch a term to fit a payment.' },
       { q: 'What credit score do I need for the best rate?', a: 'Lenders typically reserve their lowest rates for scores above about 720. Getting pre-approved by a bank or credit union before visiting the dealer gives you a rate to compare against.' },
     ],
   },
-  related: ['loan', 'apr', 'sales-tax', 'take-home-pay'],
+  related: ['loan', 'apr', 'sales-tax', 'take-home-pay', 'car-affordability', 'keep-vs-replace-car'],
   examples: [
     {
       values: { price: 35000, down: 5000, tradeIn: null, tradeOwed: null, taxRate: 7, taxTrade: 'net', fees: 800, rate: 6.9, term: 60 * MONTH_S },
-      expect: { salesTax: 2450, loanAmount: 33250, payment: 656.8222 },
+      expect: { salesTax: 2450, loanAmount: 33250, payment: 656.8222, termCompare: '48 mo: $794.67/mo, $4,894.20 interest · 60 mo: $656.82/mo, $6,159.33 interest · 72 mo: $565.28/mo, $7,450.46 interest · 84 mo: $500.21/mo, $8,767.45 interest' },
       tolerance: 0.00001,
     },
     {
