@@ -2656,3 +2656,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: /everyday/unit-price/ gets optional monthly usage with monthly and yearly saving, an FAQ and related links. Hand-checked: 0.020625 per unit x 48 = 0.99 a month, 11.88 a year (example test). https://cappycalc.com/everyday/unit-price/
 - verify green (884 pages, 0 problems). Not browser-checked.
 - Next: 705 gold, 709 calories burned; refill again after.
+
+## Cycle 20:51 UTC, item 13 (rank 709 calories burned)
+- Shipped: /health/calories-burned/ shows minutes to burn 100, 250 and 500 kcal plus an FAQ (no food values asserted, rough-estimate wording). Hand-checked: running 8.3 MET, 70 kg -> 10.3 / 25.8 / 51.6 min (example test). https://cappycalc.com/health/calories-burned/
+- verify green (884 pages, 0 problems). Not browser-checked.
+- Next: 705 gold melt value (needs spot price as an input, no price asserted); then refill.

@@ -55,6 +55,9 @@ export default defineCalculator({
   outputs: [
     { id: 'calories', label: 'Calories burned', primary: true, precision: 0, suffix: 'kcal', info: 'Total energy used during the activity, including what you would have burned at rest anyway.' },
     { id: 'perHour', label: 'Rate', precision: 0, suffix: 'kcal/hour', info: 'Calories per hour at this activity and body weight: MET × weight in kg.' },
+    { id: 'min100', label: 'Time to burn 100 kcal', format: 'text', info: 'Minutes of this activity to burn 100 kcal in total (gross, not above resting), at your weight.' },
+    { id: 'min250', label: 'Time to burn 250 kcal', format: 'text', info: 'Minutes of this activity to burn 250 kcal in total, at your weight.' },
+    { id: 'min500', label: 'Time to burn 500 kcal', format: 'text', info: 'Minutes of this activity to burn 500 kcal in total, at your weight.' },
     { id: 'netCalories', label: 'Net (above resting)', precision: 0, suffix: 'kcal', help: 'Extra calories beyond what you would have burned sitting still.', info: 'Calories burned beyond your resting rate. Use this figure if you add exercise calories back to a diet budget.' },
   ],
   compute: (v) => {
@@ -69,6 +72,9 @@ export default defineCalculator({
     return {
       calories,
       perHour: met * kg,
+      min100: `${((100 * 60) / (met * kg)).toFixed(1)} min`,
+      min250: `${((250 * 60) / (met * kg)).toFixed(1)} min`,
+      min500: `${((500 * 60) / (met * kg)).toFixed(1)} min`,
       netCalories: Math.max(0, met - 1) * kg * h,
       chart: {
         type: 'bar',
@@ -91,12 +97,15 @@ export default defineCalculator({
     ],
     faq: [
       { q: 'Why does my fitness tracker show a different number?', a: 'Trackers combine heart rate, motion and their own formulas, and they often overestimate. Neither method is exact; use one consistently to compare workouts.' },
+      { q: 'How long does it take to burn off a treat?', a: 'Divide the treat\'s calories by your burn per minute, which is MET × weight in kg ÷ 60. Running at 8.3 MET at 70 kg burns about 9.7 kcal a minute, so 100 kcal takes 10.3 minutes, 250 takes 25.8 and 500 takes 51.6. Look up the treat\'s calories on its label, and see the food burn-off and holiday burn-off calculators. These are rough estimates, not a rule for how much to eat.' },
       { q: 'Does walking a mile burn the same as running a mile?', a: 'Running burns more per mile — roughly 1.5 to 2 times as much at typical speeds — because the bouncing motion takes more energy, though the gap is smaller than the per-minute difference suggests.' },
     ],
   },
-  related: ['steps-to-distance', 'food-burn-off', 'tdee', 'pace', 'heart-rate-zones', 'weight-loss-goal', 'bmr'],
+  related: ['holiday-weight-burn-off', 'steps-to-distance', 'food-burn-off', 'tdee', 'pace', 'heart-rate-zones', 'weight-loss-goal', 'bmr'],
   examples: [
     { values: { activity: 'run-5', weight: 70, duration: 1800, met: null }, expect: { calories: 290.5, perHour: 581, netCalories: 255.5 }, tolerance: 1e-6 },
     { values: { activity: 'custom', weight: 80, duration: 3600, met: 5 }, expect: { calories: 400 }, tolerance: 1e-6 },
+    // 8.3 MET x 70 kg = 581 kcal/h = 9.6833 per min: 100 -> 10.3, 250 -> 25.8, 500 -> 51.6 minutes
+    { values: { activity: 'run-5', weight: 70, duration: 1800, met: null }, expect: { min100: '10.3 min', min250: '25.8 min', min500: '51.6 min' } },
   ],
 });
