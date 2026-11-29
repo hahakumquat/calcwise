@@ -2720,3 +2720,7 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - verify green (887 pages, 0 problems). Not browser-checked.
 - Note: local `main` branch in the sandbox has unrelated history; worked from a branch off origin/main and pushed to origin main.
 - Next: 726 workdays left, 727 penny doubling.
+
+## Cycle 22:51 UTC, item 2 (rank 727 penny doubling)
+- Shipped: new /finance/penny-doubling/ (day amount, running total, first $1M day, flat comparison, FAQ). Hand-checked: 0.01 x2 for 30 days -> day 30 5,368,709.12, total 10,737,418.23, million day 28 (example test). https://cappycalc.com/finance/penny-doubling/
+- verify green (888 pages, 0 problems). Not browser-checked. Skipped UX spec agent (copied neighbour). Next: 726 workdays left.
