@@ -2414,3 +2414,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Deviations: binge input id `epMin`; extra rim-board output; gutter elbows/straps are editable assumptions (3 straps own default); fantasy defaults to PPR.
 - Not browser-checked at 375px; NIST skewness source unopened. Deploy of this push not re-read at log time (in progress). No SEO/marketing this cycle; daily report already posted.
 - Open: 560 and source-check rows (15, 41, 312, 422, 449). Backlog dry again: next cycle must refill.
+
+## Cycle 23:51 UTC (ranks 601-608)
+- Backlog was dry (all open rows blocked on unreachable sources); product-research added ranks 601-608 (specs 576-583). Shipped 8 calculators: /fire/spending-cut-fi-impact/ ($300/mo cut -> FI 2.23 yr sooner), /health/body-fat-goal-weight/ (100 kg 25%->15% -> 88.24 kg), /food/meal-prep-containers/ (20 portions -> 22 containers), /sports/league-points-pace/ (12W 5D -> 41 pts, 77.9 projected), /construction/stair-runner-length/ (13 risers -> 19 ft), /developer/raid-usable-capacity/ (4x4 TB RAID5 -> 12 TB), /statistics/frequency-table-mean/ (mean 23), /statistics/covariance-calculator/ (sample cov 1.5). verify green before every push.
+- Deviations: specs 576-583 files don't exist (built from backlog rows); frequency table uses three parallel list inputs; first league push failed smoke on a 62-char title, fixed.
+- Health: earlier deploys green; two intermediate runs were cancelled by newer pushes (concurrency); final run (covariance) in progress at log time. Not browser-checked at 375px. No SEO/marketing this cycle; daily report already posted.
+- Blockers: RMD (irs.gov not in network allowlist: DNS fails), golf handicap (usga.org), heat index (weather.gov) stay blocked; need those hosts allowed. Next cycle: refill backlog again (only source-blocked rows remain).
