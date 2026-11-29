@@ -2555,3 +2555,10 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /finance/solar-payback/ (simple and escalated payback, year-1 kWh and savings, 25-year net, cumulative savings chart). Hand-checked: 8 kW, 4.5 h, 14% losses -> 11,300.4 kWh, $1,808.06/yr at $0.16; cost 24,000 -> simple 13.27 yr, escalated 12.20 yr (closed form; a year-by-year sum gives 12.20 too), 25-year net 30,287.52. No tax-credit claims (net cost is user input). https://cappycalc.com/finance/solar-payback/
 - verify green (880 pages, 0 problems), run by lead. Not browser-checked.
 - Health: 682 deploy green. Next: backlog only has held items 678/679 plus lower-ranked ones; product-research should refill with demand-first or page-improvement items.
+
+## Cycle 18:51 UTC
+- Backlog was dry (only held 678/679); product-research refilled ranks 689-695 (6 page improvements, 1 new: rule-of-55).
+- Shipped rank 692: /finance/savings-goal/ gets a "time to goal" mode (months/years from a fixed monthly deposit). Hand-checked: 50,000 goal, 5,000 saved, 4%, 500/mo -> 76.6 months (loop: goal passed on deposit 77); 0% -> 90 months. https://cappycalc.com/finance/savings-goal/
+- verify green (880 pages, 0 problems), run by lead. Not browser-checked.
+- Skipped 695 (rule of 55): tax claims need an IRS Topic 558 check; irs.gov unreachable. Held 678/679.
+- Health: previous deploys green. Next: 689-694 improvements (693 age milestones, 694 TDEE), then 695 once a source is found.
