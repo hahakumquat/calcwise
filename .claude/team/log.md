@@ -2705,3 +2705,7 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - product-research refilled ranks 720-727 (6 improvements, 2 new; no web evidence, noted in header; it flagged held 679 `bac-estimate` as a likely duplicate of `health/bac`).
 - Shipped: /finance/rule-of-72/ shows exact years to quadruple and to grow tenfold plus an FAQ. Hand-checked: 8% -> 18.0129 and 29.9188 years (example test). https://cappycalc.com/finance/rule-of-72/
 - verify green (887 pages, 0 problems). Not browser-checked.
+
+## Cycle 20:51 UTC, item 24 (rank 723 years to FI)
+- Shipped: /fire/years-to-fi/ shows saved per month and per day, FIRE number as a multiple of spending, plus an FAQ. Hand-checked: income 100,000 at 50% -> 4,166.67 a month, 136.99 a day, 25x (example test). https://cappycalc.com/fire/years-to-fi/
+- verify green (887 pages, 0 problems). Not browser-checked.
