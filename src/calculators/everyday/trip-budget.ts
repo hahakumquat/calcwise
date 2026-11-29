@@ -22,6 +22,8 @@ export default defineCalculator({
     { id: 'usable', label: 'Spendable after buffer', format: 'currency', info: 'Remaining × (1 − buffer).' },
     { id: 'held', label: 'Held back as buffer', format: 'currency', info: 'Remaining × buffer.' },
     { id: 'perDayNoBuffer', label: 'Per day with no buffer', format: 'currency', info: 'Remaining ÷ days.' },
+    { id: 'paidShare', label: 'Share already paid', format: 'percent', precision: 0, info: 'Already paid ÷ total budget × 100.' },
+    { id: 'bufferDays', label: 'Buffer in days of spending', format: 'number', precision: 1, info: 'Buffer held back ÷ per-day amount with no buffer, which equals days × buffer %.' },
   ],
   compute: (v) => {
     const total = num(v.total);
@@ -39,6 +41,8 @@ export default defineCalculator({
         usable: 0,
         held: 0,
         perDayNoBuffer: 0,
+        paidShare: total > 0 ? (paid / total) * 100 : null,
+        bufferDays: 0,
         tone: 'bad',
         badge: `Over budget by ${money(-remaining, 0)}`,
         note: `Your paid costs of ${money(paid)} already exceed your ${money(total)} budget by ${money(-remaining)}, so there is nothing left for daily spending. Raise the budget or trim costs.`,
@@ -55,6 +59,8 @@ export default defineCalculator({
       usable,
       held,
       perDayNoBuffer,
+      paidShare: total > 0 ? (paid / total) * 100 : null,
+      bufferDays: d * (bufferPct / 100),
       tone: perDay > 0 ? 'good' : 'ok',
       badge: `${money(perDay, 0)} a day for ${d} ${d === 1 ? 'day' : 'days'}`,
       note: `After ${money(paid)} of paid costs you have ${money(remaining)} left. Holding back ${bufferPct}% (${money(held)}) leaves ${money(usable)}, or ${money(perDay)} a day. Without a buffer it would be ${money(perDayNoBuffer)} a day.`,
@@ -90,15 +96,17 @@ export default defineCalculator({
       { q: 'How big should the buffer be?', a: 'That is your call. 10% is the default here, but you might choose more for a long or unpredictable trip, or 0% if everything is booked.' },
       { q: 'What if I am already over budget?', a: 'The calculator shows how much you are over and sets the daily budget to $0. You would need to raise the total or reduce the costs already committed.' },
       { q: 'What should count as already paid?', a: 'Anything fixed before you leave: flights, hotels, tours, visas, travel insurance. Daily costs like meals and local transport belong in the daily budget.' },
+      { q: 'What should I trim first if most of the trip is already booked?', a: 'That is our suggestion, not a rule: when the share already paid is high, the daily number is what is left to flex, so look at the buffer and the number of days first. With $1,200 of $2,000 paid (60%), the remaining $800 has to cover everything else.' },
+      { q: 'What does the buffer in days mean?', a: 'It shows how many days of spending the safety buffer is worth. With $800 left over 7 days and a 10% buffer, you hold back $80, which is 0.7 days of the $114.29 no-buffer daily amount.' },
     ],
     sources: [{ label: 'USA.gov: Travel tips and planning', url: 'https://www.usa.gov/travel' }],
   },
   related: ['sinking-fund', 'foreign-transaction-fee', 'drive-vs-fly-cost', 'holiday-spending-total'],
   examples: [
     // 2000 - 1200 = 800; × 0.9 = 720; 720 / 7 = 102.857143; no buffer 800 / 7 = 114.285714; held 80.
-    { values: { total: 2000, paid: 1200, days: 7, buffer: 10 }, expect: { perDay: 102.8571, remaining: 800, usable: 720, held: 80, perDayNoBuffer: 114.2857 }, tolerance: 1e-3 },
+    { values: { total: 2000, paid: 1200, days: 7, buffer: 10 }, expect: { perDay: 102.8571, remaining: 800, usable: 720, held: 80, perDayNoBuffer: 114.2857, paidShare: 60, bufferDays: 0.7 }, tolerance: 1e-3 },
     // No buffer: 800 / 7 = 114.2857.
-    { values: { total: 2000, paid: 1200, days: 7, buffer: 0 }, expect: { perDay: 114.2857, usable: 800, held: 0 }, tolerance: 1e-3 },
+    { values: { total: 2000, paid: 1200, days: 7, buffer: 0 }, expect: { perDay: 114.2857, usable: 800, held: 0, bufferDays: 0 }, tolerance: 1e-3 },
     // Over budget: 500 - 700 = -200; daily 0.
     { values: { total: 500, paid: 700, days: 5, buffer: 10 }, expect: { remaining: -200, perDay: 0 }, tolerance: 1e-6 },
   ],
