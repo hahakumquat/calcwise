@@ -2601,3 +2601,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - verify green (880 pages, 0 problems). Not browser-checked. Ran solo (no role agents) to stay in budget.
 - Note: local `main` branch in the sandbox had diverged from origin/main; worked on branch `cycle` from origin/main, pushed to main.
 - Next: 699 salary-to-hourly, 700 emergency fund, 702, 703, 696/697 new; 695 needs an IRS source.
+
+## Cycle 20:51 UTC, item 2 (rank 699 salary-to-hourly)
+- Shipped: /finance/salary-to-hourly/ gets optional commute and unpaid-break hours, an effective hourly output (hidden when blank), FAQ, related links. Hand-checked: 60,000, 40 h, 52 wk, 5 commute h -> 25.64 vs 28.85 (11.1% lower). https://cappycalc.com/finance/salary-to-hourly/
+- verify green (880 pages, 0 problems). Not browser-checked.
+- Next: 700 emergency fund, 702, 703, 696/697 new.

@@ -26,10 +26,13 @@ export default defineCalculator({
     { id: 'hourly', label: 'Hourly wage', type: 'number', prefix: '$', default: 25, min: 0, step: 0.25, showWhen: { input: 'mode', is: 'toSalary' }, info: 'Your gross pay per hour before taxes.' },
     { id: 'hours', label: 'Hours per week', type: 'number', suffix: 'hours', default: 40, min: 0, max: 168, step: 0.5, info: 'Hours you are paid for in a typical week. Full time is usually 40.' },
     { id: 'weeks', label: 'Paid weeks per year', type: 'number', suffix: 'weeks', default: 52, min: 0, max: 53, step: 1, help: 'Use 52 if you get paid time off; fewer if unpaid weeks.', info: 'Weeks you are paid for each year. Use 52 if you get paid holidays and vacation.' },
+    { id: 'commute', label: 'Commute per week', type: 'number', suffix: 'hours', min: 0, max: 80, step: 0.5, optional: true, info: 'Optional. Total hours a week you spend getting to and from work. Leave blank to skip the effective-wage line.' },
+    { id: 'unpaid', label: 'Unpaid breaks per week', type: 'number', suffix: 'hours', min: 0, max: 40, step: 0.5, optional: true, info: 'Optional. Unpaid lunch or other time at work that is not in your paid hours. Leave blank to skip.' },
   ],
   outputs: [
     { id: 'hourlyRate', label: 'Hourly wage', format: 'currency', primary: true, showWhen: { input: 'mode', is: 'toHourly' }, info: 'Your gross pay per hour of paid work: salary divided by paid hours in a year.' },
     { id: 'annual', label: 'Annual salary', format: 'currency', primary: true, showWhen: { input: 'mode', is: 'toSalary' }, info: 'Gross pay for the year: hourly wage × hours per week × paid weeks.' },
+    { id: 'effectiveHourly', label: 'Effective hourly (with commute and breaks)', format: 'currency', info: 'Annual pay divided by every hour the job takes: paid hours plus commute plus unpaid breaks. Shown only when you enter one of them.' },
     { id: 'daily', label: 'Daily (5-day week)', format: 'currency', info: 'Gross pay for one day, assuming your weekly hours are spread over five days.' },
     { id: 'weekly', label: 'Weekly', format: 'currency', info: 'Gross pay for one week of work.' },
     { id: 'biweekly', label: 'Every two weeks', format: 'currency', info: 'Gross pay per paycheck if you are paid every two weeks (26 checks a year).' },
@@ -56,8 +59,11 @@ export default defineCalculator({
       hourlyRate = s / hoursPerYear;
     }
     const weekly = annual / weeks;
+    const extra = Math.max(0, num(v.commute) ?? 0) + Math.max(0, num(v.unpaid) ?? 0);
+    const effective = extra > 0 && annual > 0 ? annual / ((hours + extra) * weeks) : undefined;
     return {
       hourlyRate,
+      ...(effective !== undefined ? { effectiveHourly: effective } : {}),
       chart: { type: 'bar', title: 'Gross pay by period', categories: ['Hour', 'Day', 'Week', '2 weeks', 'Month'], series: [{ name: 'Gross pay', values: [hourlyRate, weekly / 5, weekly, annual / 26, annual / 12] }], format: CURRENCY },
       daily: weekly / 5,
       weekly,
@@ -69,7 +75,9 @@ export default defineCalculator({
         `Hours per year = ${hours} × ${weeks} = ${hoursPerYear}`,
         v.mode === 'toSalary' ? `Salary = ${money(hourlyRate)} × ${hoursPerYear} = ${money(annual)}` : `Hourly = ${money(annual)} ÷ ${hoursPerYear} = ${money(hourlyRate)}`,
       ],
-      note: 'These are gross (pre-tax) figures. Use the take-home pay calculator to see pay after taxes.',
+      note: effective !== undefined
+        ? `Counting commute and unpaid breaks, your effective rate is ${money(effective)} an hour, ${((1 - effective / hourlyRate) * 100).toFixed(1)}% below the headline. These are gross (pre-tax) figures.`
+        : 'These are gross (pre-tax) figures. Use the take-home pay calculator to see pay after taxes.',
     };
   },
   content: {
@@ -82,12 +90,14 @@ export default defineCalculator({
     faq: [
       { q: 'How many work hours are in a year?', a: '2,080 hours for 40 hours a week over 52 weeks. Subtract unpaid time off to get your actual paid hours.' },
       { q: 'How do I compare a salaried job with a contract rate?', a: 'Contractors usually pay both halves of payroll tax and get no benefits or paid leave, so a contract hourly rate needs to be noticeably higher — often 25–40% — than the salaried equivalent to come out even.' },
+      { q: 'Why is my real hourly pay lower than the offer maths?', a: 'The headline rate only counts paid hours. Commuting and unpaid lunch also take your time. On $60,000 for 40 hours over 52 weeks the headline is $28.85, but with 5 commute hours a week the effective rate is $60,000 ÷ (45 × 52) = $25.64, about 11% lower. Use it to compare an in-office job with a remote one, and see the commute cost and hours-of-work cost calculators for the money side.' },
       { q: 'Does overtime change the calculation?', a: 'For hourly workers, yes: hours over 40 a week are usually paid at 1.5×. This calculator assumes all hours are paid at the same rate.' },
     ],
   },
-  related: ['take-home-pay', 'income-tax', 'retirement', 'percentage', 'pay-cut-tradeoff'],
+  related: ['take-home-pay', 'income-tax', 'retirement', 'percentage', 'pay-cut-tradeoff', 'commute-cost', 'hours-of-work-cost'],
   examples: [
     { values: { mode: 'toHourly', salary: 60000, hourly: null, hours: 40, weeks: 52 }, expect: { hourlyRate: 28.846153846, biweekly: 2307.6923077 } },
     { values: { mode: 'toSalary', salary: null, hourly: 25, hours: 40, weeks: 50 }, expect: { annual: 50000, weekly: 1000, daily: 200 } },
+    { values: { mode: 'toHourly', salary: 60000, hourly: null, hours: 40, weeks: 52, commute: 5, unpaid: null }, expect: { hourlyRate: 28.846153846, effectiveHourly: 25.641025641 } },
   ],
 });
