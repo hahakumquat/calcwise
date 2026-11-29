@@ -2724,3 +2724,7 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 ## Cycle 22:51 UTC, item 2 (rank 727 penny doubling)
 - Shipped: new /finance/penny-doubling/ (day amount, running total, first $1M day, flat comparison, FAQ). Hand-checked: 0.01 x2 for 30 days -> day 30 5,368,709.12, total 10,737,418.23, million day 28 (example test). https://cappycalc.com/finance/penny-doubling/
 - verify green (888 pages, 0 problems). Not browser-checked. Skipped UX spec agent (copied neighbour). Next: 726 workdays left.
+
+## Cycle 23:52 UTC (rank 726 workdays left)
+- Shipped: new /everyday/workdays-left-in-year/ (weekdays, workdays after holidays, days worked after PTO, hours, PTO share, plain errors for bad input). Hand-checked: 2026-12-01 to 12-31 -> 23 weekdays, 22 workdays, 17 worked, 136 hours, 22.7% (example test, python-confirmed). https://cappycalc.com/everyday/workdays-left-in-year/
+- verify green (889 pages, 0 problems). Not browser-checked. Skipped UX spec agent (copied neighbour). Backlog buildable list is empty except 695 (needs IRS source) and held 678/679; next cycle must refill. Daily report not due (already covered earlier today).
