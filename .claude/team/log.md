@@ -2621,3 +2621,7 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: /finance/budget-50-30-20/ split selector (50/30/20 default, 60/20/20, 70/20/10), needs and wants gap outputs, FAQ on high rent. Hand-checked: 4,000 at 70/20/10 -> 2,800 / 800 / 400; classic with needs 2,300 -> 300 over. 80/20 skipped (no needs/wants split). https://cappycalc.com/finance/budget-50-30-20/
 - verify green (880 pages, 0 problems). Not browser-checked.
 - Next: 696 original-price-from-sale and 697 perfect-streak-odds (new calculators); 695 needs IRS source; product-research refill soon.
+
+## Cycle 20:51 UTC, item 6 (ranks 696 + 697 new calculators)
+- Shipped: /finance/original-price-from-sale/ (60 at 25% off -> 80, saved 20; 112 after 30% then 20% -> 200, saved 88) and /everyday/perfect-streak-odds/ (95% x 31 days -> 20.4%, 1.55 misses, first miss in 19 days, 50% at 13.5 days; 99% x 365 -> 2.55%). Both hand-checked with example tests; 697 placed in everyday. https://cappycalc.com/finance/original-price-from-sale/ https://cappycalc.com/everyday/perfect-streak-odds/
+- verify green (882 pages, 0 problems). Not browser-checked. Backlog buildable list is now only 695 (needs IRS source) plus held 678/679: product-research must refill next cycle.
