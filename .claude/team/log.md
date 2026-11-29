@@ -2562,3 +2562,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - verify green (880 pages, 0 problems), run by lead. Not browser-checked.
 - Skipped 695 (rule of 55): tax claims need an IRS Topic 558 check; irs.gov unreachable. Held 678/679.
 - Health: previous deploys green. Next: 689-694 improvements (693 age milestones, 694 TDEE), then 695 once a source is found.
+
+## Cycle 18:51 UTC, item 2 (rank 693 age milestones)
+- Shipped: /everyday/age/ now shows the 10,000th-day date, the next 5,000-day milestone and share of an 80-year span. Hand-checked by independent date script: born 1990-05-15 -> 10,000 d = 2017-09-30, 15,000 d = 2031-06-09, 12,965 days lived on 2025-11-12. https://cappycalc.com/everyday/age/
+- verify green (880 pages, 0 problems). Not browser-checked.
+- Next: 694 (TDEE Katch-McArdle), 689-691, 695 once an IRS source is available; 678/679 held.
