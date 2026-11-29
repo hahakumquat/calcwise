@@ -2606,3 +2606,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: /finance/salary-to-hourly/ gets optional commute and unpaid-break hours, an effective hourly output (hidden when blank), FAQ, related links. Hand-checked: 60,000, 40 h, 52 wk, 5 commute h -> 25.64 vs 28.85 (11.1% lower). https://cappycalc.com/finance/salary-to-hourly/
 - verify green (880 pages, 0 problems). Not browser-checked.
 - Next: 700 emergency fund, 702, 703, 696/697 new.
+
+## Cycle 20:51 UTC, item 3 (rank 700 emergency fund)
+- Shipped: /finance/emergency-fund/ shows 3, 6 and 9 month targets side by side plus an FAQ on single or variable income. Hand-checked: 3,000 expenses -> $9,000 · $18,000 · $27,000 (example test added). https://cappycalc.com/finance/emergency-fund/
+- verify green (880 pages, 0 problems). Not browser-checked.
+- Next: 702 budget split, 703 auto loan terms, 696/697 new.

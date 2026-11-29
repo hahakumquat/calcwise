@@ -34,6 +34,7 @@ export default defineCalculator({
   ],
   outputs: [
     { id: 'target', label: 'Target emergency fund', format: 'currency', primary: true, info: 'Monthly essential expenses multiplied by the months of cover you chose.' },
+    { id: 'targets', label: '3, 6 and 9 months side by side', format: 'text', info: 'Monthly essential expenses multiplied by 3, 6 and 9 months, so you can compare common targets.' },
     { id: 'shortfall', label: 'Still to save', format: 'currency', info: 'The target minus what you already have, never below zero.' },
     { id: 'coverNow', label: 'Months of cover you have now', format: 'number', precision: 1, suffix: 'months', info: 'Your emergency savings divided by monthly essential expenses.' },
     { id: 'monthsToGo', label: 'Months to reach the target', format: 'integer', suffix: 'months', info: 'Whole months of saving needed, with interest if you entered an APY. Zero means you are already there.' },
@@ -116,6 +117,7 @@ export default defineCalculator({
 
     return {
       target,
+      targets: `${money(expenses * 3, 0)} · ${money(expenses * 6, 0)} · ${money(expenses * 9, 0)}`,
       shortfall,
       coverNow,
       monthsToGo: n,
@@ -176,6 +178,7 @@ export default defineCalculator({
       { q: 'How much does a 4% savings account speed that up?', a: 'With the same $6,000 start and $500 a month, a 4% APY compounded monthly reaches $18,000 in 23 months instead of 24. After 22 months you have $17,849.44, and after 23 months $18,408.94.' },
       { q: 'What if I already have more than my target?', a: 'The result shows a shortfall of $0, 0 months to go, and a Fully funded badge. For example, $7,000 saved against $2,000 of monthly essentials covers 3.5 months, which is above a 3-month target of $6,000.' },
       { q: 'What if I cannot save anything each month?', a: 'With $500 saved against $3,000 of expenses, a $0 monthly amount and a 0% APY, there is no way to reach the target, so the months to go and ready by date show a dash. The badge says you have 0.2 months of cover. Even $25 a month starts the habit.' },
+      { q: 'Should a single-income household or variable income save more than 6 months?', a: 'Many planners suggest leaning toward 9 months if one paycheck supports the household, or if your income swings from month to month, because a gap would hit harder. Dual stable incomes often get by on 3 months. Six months is a rule of thumb, not a rule: use the side-by-side targets above and pick the one that lets you sleep.' },
     ],
     sources: [
       { label: 'CFPB: Consumer tools on saving and emergencies', url: 'https://www.consumerfinance.gov/consumer-tools/' },
@@ -187,7 +190,7 @@ export default defineCalculator({
     {
       // target 3,000 × 6 = 18,000; shortfall 12,000; cover 6,000 ÷ 3,000 = 2; months 12,000 ÷ 500 = 24.
       values: { expenses: 3000, months: '6', current: 6000, monthly: 500, apy: 0 },
-      expect: { target: 18000, shortfall: 12000, coverNow: 2, monthsToGo: 24 },
+      expect: { target: 18000, shortfall: 12000, coverNow: 2, monthsToGo: 24, targets: '$9,000 · $18,000 · $27,000' },
     },
     {
       // i = 0.04/12 = 0.0033333. T·i = 60, S·i = 20: n = ln(560 ÷ 520) ÷ ln(1.0033333) = 0.074108 ÷ 0.0033278 = 22.27 -> 23.
