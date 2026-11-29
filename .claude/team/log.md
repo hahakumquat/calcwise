@@ -2526,3 +2526,10 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health/daily report/SEO/marketing: report already posted at 14:51; no other work this cycle (done by one item; small cycle).
 - Workaround: detached local checkout; worked on branch from origin/main.
 - Next: ranks 686 (loan), 688 (retirement), 681-683.
+
+## Cycle 16:51 UTC (rank 688 retirement upgrade)
+- Shipped: /finance/retirement/ now has an optional Inflation input (default 0), "Balance in today's dollars" and "Monthly income in today's dollars" outputs (income = balance x withdrawal rate / 12, deflated), 3 new FAQs and related links to safe-withdrawal-rate and coast-fire. Hand-checked: 118,000 at 3% for 1 year = 114,563.11; 4,720/12/1.03 = 381.88; 1,000,000 at 3% for 30 years = 411,987. https://cappycalc.com/finance/retirement/
+- verify green (877 pages, 0 problems), re-run by lead. Not browser-checked at 375px or dark mode.
+- Health/daily report/SEO/marketing: report already posted at 14:51; nothing else due.
+- Workaround: detached local checkout; worked on branch from origin/main.
+- Next: rank 686 (loan), 681-683 (new calculators).

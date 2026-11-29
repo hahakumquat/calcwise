@@ -21,6 +21,7 @@ export default defineCalculator({
     { id: 'salaryGrowth', label: 'Annual raise', type: 'number', suffix: '%', default: 2, min: 0, step: 0.5, optional: true, info: 'Average yearly raise you expect. 2–3% roughly tracks inflation.' },
     { id: 'returnRate', label: 'Annual return', type: 'number', suffix: '%', default: 7, step: 0.1, info: 'Average yearly investment return you expect before retirement. 5–7% is a common planning range.' },
     { id: 'withdrawal', label: 'Withdrawal rate in retirement', type: 'number', suffix: '%', default: 4, min: 0, step: 0.1, optional: true, info: 'The share of the balance you plan to withdraw in your first retirement year. 4% is the well-known rule of thumb.' },
+    { id: 'inflation', label: 'Inflation', type: 'number', suffix: '% per year', default: 0, min: 0, step: 0.1, optional: true, info: 'Expected yearly inflation. Leave at 0 to see future dollars only; enter about 2.5 to also see today\'s-dollar values.' },
   ],
   outputs: [
     { id: 'total', label: 'Balance at retirement', format: 'currency', precision: 0, primary: true, info: 'Projected account balance on your retirement date, in future dollars.' },
@@ -28,6 +29,8 @@ export default defineCalculator({
     { id: 'employerContributions', label: 'Employer match', format: 'currency', precision: 0, info: 'The total your employer adds through matching — effectively free money.' },
     { id: 'growth', label: 'Investment growth', format: 'currency', precision: 0, info: 'Investment earnings on top of everything contributed.' },
     { id: 'income', label: 'Estimated annual retirement income', format: 'currency', precision: 0, info: 'A rough first-year income from the balance using your withdrawal rate, before taxes.' },
+    { id: 'totalReal', label: 'Balance in today\'s dollars', format: 'currency', precision: 0, info: 'The balance at retirement divided by (1 + inflation) for each year until you retire. Equals the nominal balance when inflation is 0.' },
+    { id: 'incomePerMonthReal', label: 'Monthly income in today\'s dollars', format: 'currency', precision: 0, info: 'The annual retirement income (balance × your withdrawal rate) divided by 12, then adjusted for inflation to today\'s dollars.' },
   ],
   compute: (v) => {
     const age = num(v.age);
@@ -77,18 +80,26 @@ export default defineCalculator({
       sGrowth.push(Math.max(0, balance - balance0 - mine - employer));
     }
     const income = (balance * (num(v.withdrawal) ?? 0)) / 100;
+    const infl = num(v.inflation) ?? 0;
+    if (infl <= -100) return { total: null };
+    const deflator = (1 + infl / 100) ** years;
+    const totalReal = balance / deflator;
+    const incomePerMonthReal = income / 12 / deflator;
     return {
       total: balance,
       yourContributions: mine,
       employerContributions: employer,
       growth: balance - balance0 - mine - employer,
       income,
+      totalReal,
+      incomePerMonthReal,
       chart: [{ type: 'area', title: 'Balance by age', x: ages, xLabel: 'Age', yFormat: CURRENCY, stacked: true, series: [{ name: 'Your money', values: sYou }, { name: 'Employer match', values: sEmp }, { name: 'Growth', values: sGrowth }] }, moneyDonut('At retirement', [{ label: 'Your money', value: balance0 + mine }, { label: 'Employer match', value: employer }, { label: 'Growth', value: Math.max(0, balance - balance0 - mine - employer) }])],
       steps: [
         `${years} years of contributions, growing ${R}% a year`,
         `Year 1: you put in ${money(firstYou)}, your employer adds ${money(firstMatch)}`,
         `Each year: balance = balance × (1 + ${R}%) + contributions; salary rises ${g * 100}%`,
         `Retirement income ≈ ${money(balance, 0)} × ${num(v.withdrawal) ?? 0}% = ${money(income, 0)} a year`,
+        `In today's dollars (${infl}% inflation for ${years} years): ${money(balance, 0)} ÷ ${deflator.toFixed(4)} = ${money(totalReal, 0)}, and ${money(income, 0)} ÷ 12 ÷ ${deflator.toFixed(4)} = ${money(incomePerMonthReal, 0)} a month`,
       ],
       note: capped
         ? `Your contribution was capped at the ${TAX_YEAR} IRS limit (${money(LIMIT_401K, 0)}, or ${money(LIMIT_401K + CATCHUP_401K, 0)} from age 50) in some years. Limits usually rise with inflation, so this is conservative.`
@@ -99,7 +110,8 @@ export default defineCalculator({
     formula: [
       'Each year: B = B × (1 + r) + your contribution + match',
       'Match = match % × min(your contribution, match limit % × salary)',
-      'Income ≈ final balance × withdrawal rate',
+      'Income ≈ final balance × withdrawal rate (a yearly figure; the monthly line divides it by 12)',
+      "Today's dollars = future amount ÷ (1 + inflation) ^ years to retirement",
     ],
     body: [
       'This calculator projects a 401(k), 403(b) or similar workplace plan year by year. Each year you contribute a percentage of your salary, your employer adds its match, the whole balance earns the assumed return, and your salary rises by the raise you enter. Contributions are credited at the end of each year, which keeps the estimate slightly conservative.',
@@ -109,15 +121,23 @@ export default defineCalculator({
     ],
     faq: [
       { q: 'How much do I need to retire?', a: 'A common estimate is 25 times the yearly spending your portfolio must cover (the inverse of the 4% rule). Subtract expected Social Security and pensions from your spending first.' },
-      { q: 'Is the result in today\'s dollars?', a: 'No — it is in future dollars. The note under the result shows roughly what it would be worth in today\'s money at 2.5% inflation. To plan in today\'s dollars, you can instead enter a real return (return minus inflation) and set the raise to your expected real raise.' },
+      { q: 'Is the result in today\'s dollars?', a: 'The main balance is in future dollars. Enter an inflation rate and the calculator also shows the balance and monthly income in today\'s dollars. With inflation left at 0, the two are the same.' },
+      { q: 'Is a big future number misleading?', a: 'It can be. A balance of $1,000,000 in 30 years sounds large, but at 3% inflation prices roughly 2.43 times higher by then, so it buys what about $411,987 buys today. Today\'s dollars show what the money can actually buy, which is the fairer way to judge whether it is enough.' },
+      { q: 'What withdrawal rate does the income figure use?', a: 'The annual income is your final balance times the withdrawal rate you enter, 4% by default, before taxes. The monthly figure divides that by 12 and adjusts for inflation. To test other rates, try the safe withdrawal rate calculator.' },
+      { q: 'What if I start saving late?', a: 'You have fewer years of growth, so the final balance is lower and each extra year of saving matters more. Try a higher contribution or a later retirement age to see the effect. The coast FIRE calculator shows how much you would need saved now to stop adding and still reach your goal.' },
       { q: 'What return should I use?', a: 'Many planners use 5–7% for a stock-heavy portfolio and lower for one with more bonds. Small changes compound over decades, so try a few values to see the range.' },
     ],
   },
-  related: ['investment', 'compound-interest', 'take-home-pay', 'net-worth', 'inflation'],
+  related: ['investment', 'compound-interest', 'take-home-pay', 'net-worth', 'inflation', 'safe-withdrawal-rate', 'coast-fire'],
   examples: [
     {
       values: { age: 64, retireAge: 65, balance: 100000, salary: 100000, contribution: 10, match: 50, matchLimit: 6, salaryGrowth: 0, returnRate: 5, withdrawal: 4 },
       expect: { total: 118000, employerContributions: 3000, income: 4720, growth: 5000 },
+    },
+    {
+      // 1 year, 3% inflation: 118000 / 1.03 = 114563.11; 4720 / 12 / 1.03 = 381.88
+      values: { age: 64, retireAge: 65, balance: 100000, salary: 100000, contribution: 10, match: 50, matchLimit: 6, salaryGrowth: 0, returnRate: 5, withdrawal: 4, inflation: 3 },
+      expect: { total: 118000, totalReal: 114563.1067961165, incomePerMonthReal: 381.87702265372167 },
     },
     {
       values: { age: 40, retireAge: 42, balance: 0, salary: 50000, contribution: 10, match: 100, matchLimit: 4, salaryGrowth: 10, returnRate: 10, withdrawal: 4 },
