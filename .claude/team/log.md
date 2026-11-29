@@ -2696,3 +2696,7 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: /finance/savings-challenge/ shows the four hardest weeks and first-13-weeks total, plus a December-crunch FAQ. Hand-checked: 1+1/week x 52 -> 202 and 91; reverse from 52 -> 202 and 598 (example tests). https://cappycalc.com/finance/savings-challenge/
 - verify green (887 pages, 0 problems). Not browser-checked.
 - Next: 714 rent vs buy; 695 needs an IRS source.
+
+## Cycle 20:51 UTC, item 22 (rank 714 rent vs buy)
+- Shipped: /finance/rent-vs-buy/ shows owning vs renting per month and the monthly gap, plus an FAQ on why monthly and long-run answers differ. Hand-checked on defaults: payment 2,022.62 + tax 366.67 + upkeep 500 = 2,889.28 vs rent 2,400, gap 489.28 (backlog said .29; exact value is 489.284). https://cappycalc.com/finance/rent-vs-buy/
+- verify green (887 pages, 0 problems). Not browser-checked. Backlog buildable list is now empty except 695 (needs IRS source) and held 678/679; next cycle must refill.

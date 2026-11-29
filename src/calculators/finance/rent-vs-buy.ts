@@ -67,6 +67,9 @@ export default defineCalculator({
     { id: 'buyNet', label: 'Net cost of buying', format: 'currency', info: 'Down payment, closing costs, mortgage payments, tax and upkeep, plus the investment return you give up, minus what you get back when you sell.' },
     { id: 'rentNet', label: 'Total cost of renting', format: 'currency', info: 'All the rent you pay over the stay, with the yearly increase.' },
     { id: 'breakEven', label: 'Break-even year', format: 'text', info: 'The first year of staying when buying costs no more than renting. "Not within 30 years" if it never does.' },
+    { id: 'ownMonthly', label: 'Owning per month (payment + tax + upkeep)', format: 'currency', info: 'Mortgage payment plus property tax and insurance and upkeep, each as a monthly share of the yearly cost, in the first year.' },
+    { id: 'rentMonthly', label: 'Renting per month', format: 'currency', info: 'The monthly rent you entered, in the first year.' },
+    { id: 'monthlyGap', label: 'Owning costs more each month by', format: 'currency', info: 'Monthly cost of owning minus rent. Positive means owning costs more each month; negative means it costs less.' },
     { id: 'payment', label: 'Monthly mortgage payment', format: 'currency', info: 'Principal and interest only, before tax and upkeep.' },
     { id: 'equity', label: 'Cash back when you sell', format: 'currency', info: 'Sale price minus selling costs minus the remaining loan balance.' },
   ],
@@ -130,6 +133,9 @@ export default defineCalculator({
       rentNet: rentTotal,
       breakEven: breakEven === null ? 'Not within 30 years' : `Year ${breakEven}`,
       payment: buy.pmt,
+      ownMonthly: buy.pmt + (price * p.taxPct) / 100 / 12 + (price * p.maintPct) / 100 / 12,
+      rentMonthly: rent,
+      monthlyGap: buy.pmt + (price * p.taxPct) / 100 / 12 + (price * p.maintPct) / 100 / 12 - rent,
       equity: buy.proceeds,
       chart,
       tone: cheaper ? 'good' : 'warn',
@@ -165,6 +171,7 @@ export default defineCalculator({
       { q: 'Is it cheaper to rent or buy?', a: 'With the default inputs ($400,000 home, 20% down, 6.5% rate, $2,400 rent, 7 years) buying comes out about $21,626 cheaper than renting ($199,053 net cost against $220,679 of rent), and the break-even year is year 6. Change the inputs to match your own market, because local prices, rents and rates vary widely.' },
       { q: 'How long do I need to stay for buying to make sense?', a: 'With the default inputs the break-even is year 6, so a 7-year stay just clears it. Selling costs of around 6% and closing costs of about 3% usually take several years of lower monthly costs or price growth to recover.' },
       { q: 'Why does the calculator charge buyers an opportunity cost?', a: 'Money used for a down payment cannot be invested elsewhere. The calculator charges the buyer the return that cash could have earned, so renting and buying are compared fairly. Set the return to 0% to switch this off.' },
+      { q: 'Why can owning cost more each month but still win overall?', a: 'Monthly cost and long-run cost are different questions. With the default inputs owning costs about $2,889 a month against $2,400 rent, $489 more, yet over a long stay the home can still come out ahead because part of each payment builds equity and the home may rise in value. Rent also climbs each year while a fixed-rate payment does not. A short stay flips the answer because buying and selling costs are paid up front and on exit.' },
       { q: 'Does this include the mortgage interest deduction?', a: 'No. Deductions depend on your tax situation and many households take the standard deduction, so including it would overstate the benefit of buying for them.' },
     ],
     sources: [
@@ -182,5 +189,8 @@ export default defineCalculator({
     // 10% growth for 2 years: sale 363,000; balance 240,000 − 16,000 = 224,000; proceeds 139,000. Upfront 60,000 + running 16,000.
     // Opportunity 60,000 × (1.05² − 1) = 6,150. Buy = 76,000 + 6,150 − 139,000 = −56,850. Rent 2,000 × 24 = 48,000.
     { values: { price: 300000, down: 20, rate: 0, term: 30, tax: 0, maint: 0, closing: 0, sell: 0, appreciation: 10, rent: 2000, rentGrowth: 0, invest: 5, years: 2 }, expect: { buyNet: -56850, rentNet: 48000, difference: 104850 }, tolerance: 1e-3 },
+    // Defaults: loan 320,000 at 6.5% over 30 years = 2,022.62; tax 400,000 x 1.1% / 12 = 366.67; upkeep 400,000 x 1.5% / 12 = 500;
+    // owning 2,889.28 vs rent 2,400: gap 489.28 a month.
+    { values: { price: 400000, down: 20, rate: 6.5, term: 30, tax: 1.1, maint: 1.5, closing: 3, sell: 6, appreciation: 3, rent: 2400, rentGrowth: 3, invest: 5, years: 7 }, expect: { payment: 2022.62, ownMonthly: 2889.28, rentMonthly: 2400, monthlyGap: 489.28 }, tolerance: 0.01 },
   ],
 });
