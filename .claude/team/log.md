@@ -2631,3 +2631,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: /finance/net-worth/ optional "net worth a year ago" input with change, change %, per-month outputs (hidden when blank) and 2 FAQs. Hand-checked: 173,000 vs 150,000 -> +23,000, 15.33%, 1,916.67/month (example test). https://cappycalc.com/finance/net-worth/
 - verify green (882 pages, 0 problems). Not browser-checked.
 - Next: 706 card surcharge, 704 lump sum vs DCA, 708 inflation, 710 roi, 705, 709, 711.
+
+## Cycle 20:51 UTC, item 8 (rank 706 card surcharge vs cash)
+- Shipped: new /finance/card-surcharge-vs-cash/. Hand-checked: 200, 3% fee, 2% rewards -> charged 206, reward 4.12, net 201.88, cash saves 1.88, break-even 2.913%; with 2% cash discount break-even 4.85% (example tests). No legal claim on surcharges. https://cappycalc.com/finance/card-surcharge-vs-cash/
+- verify green (883 pages, 0 problems). Not browser-checked.
+- Next: 704 lump sum vs DCA, 708 inflation, 710 roi, 705, 709, 711.
