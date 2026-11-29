@@ -2584,3 +2584,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: /everyday/tip/ gets sales-tax rate + "tip on pre-tax amount" switch (off by default, existing examples unchanged), tip at 15/18/20/25%, 2 FAQs. Hand-checked: 85 incl. 8.5% tax -> base 78.341, 18% = 14.10 (vs 15.30 on full bill), 20% = 15.67, 15% = 11.75, 25% = 19.59. https://cappycalc.com/everyday/tip/
 - verify green (880 pages, 0 problems). Not browser-checked.
 - Next: 691 percentage; 695 needs an IRS source; 678/679 held. Backlog has few buildable items left after 691: product-research should refill.
+
+## Cycle 19:51 UTC, item 4 (rank 691 percentage)
+- Shipped: /math/percentage/ gets 3 FAQs (percent of a percent, add/remove a percentage, percent change vs points), related link, extra example (12 is 15% of 80). The "steps" output already existed. Hand-checked: 20% of 50% = 10%; 80 x 1.15 = 92, 92 x 0.85 = 78.2. https://cappycalc.com/math/percentage/
+- verify green (880 pages, 0 problems). Not browser-checked.
+- Next: only 695 (needs IRS source) and held 678/679 remain from the 689-695 batch; product-research should refill.

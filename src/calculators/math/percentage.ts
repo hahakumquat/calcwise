@@ -56,11 +56,15 @@ export default defineCalculator({
     faq: [
       { q: 'How do I calculate 20% of a number in my head?', a: 'Find 10% by moving the decimal point one place left, then double it. 20% of 85 is 8.5 × 2 = 17.' },
       { q: 'Is X% of Y the same as Y% of X?', a: 'Yes. Multiplication is commutative, so 8% of 50 equals 50% of 8 — both are 4. This trick often makes mental math easier.' },
+      { q: 'How do I find a percent of a percent?', a: 'Multiply the two as decimals. 20% of 50% is 0.20 × 0.50 = 0.10, which is 10%. Use the first question with X set to the percentage you are starting from.' },
+      { q: 'How do I add or remove a percentage from a number?', a: 'To add 15% to 80, multiply by 1.15 to get 92. To remove 15%, multiply by 0.85 to get 68. The two do not cancel: adding 15% and then removing 15% gives 92 × 0.85 = 78.2, not 80.' },
+      { q: 'What is the difference between percent change and percentage points?', a: 'Percent change compares a new value with the old one as a share of the old one, so going from 4% to 5% is a 25% rise. Percentage points are the plain gap between two percentages, so that same move is 1 point. See the percentage change and percentage points calculators.' },
     ],
   },
-  related: ['percentage-change', 'percent-error', 'fraction'],
+  related: ['percentage-change', 'percentage-points', 'percent-error', 'fraction'],
   examples: [
     { values: { mode: 'of', p: 15, x: 80, y: null }, expect: { result: 12 } },
+    { values: { mode: 'is', p: null, x: 80, y: 12 }, expect: { result: '15%' } },
     { values: { mode: 'whole', p: 25, x: null, y: 10 }, expect: { result: 40 } },
   ],
 });
