@@ -29,6 +29,8 @@ export default defineCalculator({
   outputs: [
     { id: 'bmr', label: 'Basal metabolic rate', primary: true, precision: 0, suffix: 'kcal/day', info: 'Calories your body would burn in 24 hours at complete rest, just to keep your organs running.' },
     { id: 'other', label: 'Other equation', precision: 0, suffix: 'kcal/day', info: 'The result from the equation you did not pick, so you can see how much they differ.' },
+    { id: 'sedentary', label: 'Sedentary daily calories', precision: 0, suffix: 'kcal/day', info: 'Your BMR x 1.2, the standard activity factor for desk work and no exercise. See the TDEE calculator for other activity levels.' },
+    { id: 'weekly', label: 'Resting burn per week', precision: 0, suffix: 'kcal/week', info: 'Your BMR x 7: what your body burns in a week at complete rest, before any activity.' },
     { id: 'perHour', label: 'Per hour', precision: 1, suffix: 'kcal/h', info: 'Your BMR divided by 24 — roughly what you burn per hour while resting.' },
   ],
   compute: (v) => {
@@ -51,6 +53,8 @@ export default defineCalculator({
     return {
       bmr,
       other: useHb ? mif : hb,
+      sedentary: bmr * ACTIVITY_LEVELS[0].factor,
+      weekly: bmr * 7,
       perHour: bmr / 24,
       chart: {
         type: 'bar',
@@ -80,11 +84,17 @@ export default defineCalculator({
     faq: [
       { q: 'Is BMR the same as RMR?', a: 'Nearly. Resting metabolic rate is measured under slightly less strict conditions and usually comes out a few percent higher, but the terms are often used interchangeably.' },
       { q: 'Can I raise my BMR?', a: 'Building muscle raises it modestly, because muscle tissue uses more energy than fat at rest. Age, height and genetics play a bigger role and cannot be changed.' },
+      { q: 'Is my BMR the number of calories I should eat?', a: 'No. BMR is only what you burn at complete rest, so it is not a calorie target. Your daily burn is higher once you add movement. For the default inputs (a 35-year-old man, 170 lb, 5 ft 9 in) the BMR is about 1,696 kcal/day, and the sedentary figure is about 2,036 kcal/day. Use the TDEE calculator to match your activity level.' },
+      { q: 'What does the sedentary figure assume?', a: 'It multiplies your BMR by 1.2, the standard factor for desk work and little or no exercise. If you walk a lot, train, or have a physical job, your real daily burn is higher. It is an estimate, not medical advice.' },
     ],
   },
   related: ['tdee', 'macro', 'body-fat', 'bmi', 'calories-burned'],
   examples: [
     { values: { formula: 'mifflin', sex: 'male', age: 30, weight: 70, height: 1.75 }, expect: { bmr: 1648.75, other: 1695.667 }, tolerance: 1e-6 },
     { values: { formula: 'harris', sex: 'female', age: 25, weight: 60, height: 1.65 }, expect: { bmr: 1405.333, other: 1345.25 }, tolerance: 1e-6 },
+    // Mifflin, male 35, 170 lb = 77.1107 kg, 69 in = 1.7526 m: 771.107 + 1095.375 - 175 + 5 = 1696.482; x1.2 = 2035.778; x7 = 11875.374
+    { values: { formula: 'mifflin', sex: 'male', age: 35, weight: 77.1107, height: 1.7526 }, expect: { bmr: 1696.48, sedentary: 2035.78, weekly: 11875.37 }, tolerance: 0.01 },
+    // Mifflin, female 30, 60 kg, 1.65 m: 600 + 1031.25 - 150 - 161 = 1320.25; x1.2 = 1584.3; x7 = 9241.75
+    { values: { formula: 'mifflin', sex: 'female', age: 30, weight: 60, height: 1.65 }, expect: { bmr: 1320.25, sedentary: 1584.3, weekly: 9241.75 }, tolerance: 0.01 },
   ],
 });
