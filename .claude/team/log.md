@@ -2748,3 +2748,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 ## Cycle 00:52 UTC, item 4 (ranks 729, 731, 732)
 - Shipped: /finance/markup/ (price and markup for a target margin), /finance/simple-interest/ (compound comparison, 360 vs 365 day FAQ), /finance/break-even/ (profit at expected units, margin of safety, operating leverage). Hand-checked: cost 50 at 40% margin -> price 83.33, markup 66.67%; 1,000 at 5% 3 yr compounded -> 1,157.63 (example tests). Note: simple-interest converts days at 365.2425, so a 90-day example is 123.21, not the backlog's 123.29; FAQ states all three. https://cappycalc.com/finance/markup/ https://cappycalc.com/finance/simple-interest/ https://cappycalc.com/finance/break-even/
 - verify green (891 pages, 0 problems). Not browser-checked. Backlog buildable list now empty except 695 (needs IRS source) and held 678/679; next cycle must refill. Daily report not due before 14:00 UTC.
+
+## Cycle 00:52 UTC, item 5 (ranks 741, 742)
+- product-research refilled ranks 736-743 (WebSearch gave competitor pages only, demand is estimated).
+- Shipped: new /finance/paycheck-savings-goal/ and /finance/trade-cost-break-even/. Hand-checked: 5,000 goal split into paychecks -> 384.62 over 13 paychecks; 2,000 invested, 5 commission, 0.2% spread -> cost 14, move 0.70%, break-even 50.35 (example tests). https://cappycalc.com/finance/paycheck-savings-goal/ https://cappycalc.com/finance/trade-cost-break-even/
+- verify green. Not browser-checked.
+- Next: 736-740, 743 (all improvements).
