@@ -2829,3 +2829,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: /health/ideal-weight/ now shows average of the four formulas, spread, and gap from optional current weight (backlog 768). Examples hand-checked (72.325 kg avg, 4.7 spread, +9.3216 kg gap).
 - verify green (912 pages, 0 problems); not browser-checked. SEO/marketing: none; no daily report due (before 14:00 UTC).
 - Next: buildable list is nearly empty (679 duplicates health/bac, 695 needs IRS source); refill first.
+
+## Cycle 10:52 UTC 2026-11-30
+- Health: deploy green on the 09:53 push.
+- Shipped: new /everyday/garland-length/ (12 ft run, 36 in spacing, 8 in droop -> 4 swags, 13.58 ft, 2 pieces), /food/pie-slices-needed/ (14 guests x 1.5, 8 per pie -> 3 pies), /everyday/electric-blanket-cost/ (100 W, 3 h, 90 nights, 0.17/kWh -> 4.59 a season vs heater 91.80). Examples hand-checked in python.
+- Not browser-checked. SEO/marketing: none; no daily report due (before 14:00 UTC).
+- Next: buildable list is empty; refill first.
