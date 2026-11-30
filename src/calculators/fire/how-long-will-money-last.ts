@@ -27,6 +27,8 @@ export default defineCalculator({
     { id: 'rate', label: 'Withdrawal rate', format: 'percent', precision: 2, info: 'First-year withdrawal divided by savings. 4% or less is often considered sustainable for 30 years.' },
     { id: 'total', label: 'Total withdrawn', format: 'currency', precision: 0, info: 'The sum of all withdrawals until the money runs out (or over 100 years), in future dollars.' },
     { id: 'forever', label: 'Withdrawal that lasts indefinitely', format: 'currency', precision: 0, info: 'The largest first-year withdrawal that never depletes your savings at a constant return — you spend only the growth.' },
+    { id: 'sustain30', label: 'First-year withdrawal that lasts 30 years', format: 'currency', precision: 0, info: 'The first-year withdrawal that uses up your savings exactly after 30 yearly withdrawals, with your return and inflation setting. A planning figure; ignores tax and fees.' },
+    { id: 'sustain40', label: 'First-year withdrawal that lasts 40 years', format: 'currency', precision: 0, info: 'The first-year withdrawal that uses up your savings exactly after 40 yearly withdrawals, with your return and inflation setting. A planning figure; ignores tax and fees.' },
   ],
   compute: (v) => {
     const B0 = num(v.balance);
@@ -58,6 +60,9 @@ export default defineCalculator({
     // Sustainable withdrawal: spend only real growth (start-of-year withdrawals).
     const real = (1 + r) / (1 + g) - 1;
     const forever = real > 0 ? (B0 * real) / (1 + real) : 0;
+    // Withdrawal W that exhausts B0 exactly after N start-of-year withdrawals: B0 = W x (1 - q^N) / (1 - q), q = (1 + g) / (1 + r).
+    const q = (1 + g) / (1 + r);
+    const sustain = (n: number) => (Math.abs(q - 1) < 1e-12 ? B0 / n : (B0 * (1 - q)) / (1 - q ** n));
     const x = path.map((_, i) => i);
     return {
       tone: years === null ? 'good' : years >= 30 ? 'ok' : years >= 20 ? 'warn' : 'bad',
@@ -67,6 +72,8 @@ export default defineCalculator({
       rate: B0 > 0 ? W0 / B0 : null,
       total,
       forever,
+      sustain30: B0 > 0 ? sustain(30) : null,
+      sustain40: B0 > 0 ? sustain(40) : null,
       chart: [
         {
           type: 'area',
@@ -88,7 +95,7 @@ export default defineCalculator({
     };
   },
   content: {
-    formula: ['Each year: balance = (balance − withdrawal) × (1 + return)', 'With inflation: next withdrawal = withdrawal × (1 + inflation)', 'Lasts forever if withdrawal ≤ balance × real return ÷ (1 + real return)'],
+    formula: ['Each year: balance = (balance − withdrawal) × (1 + return)', 'With inflation: next withdrawal = withdrawal × (1 + inflation)', 'Lasts forever if withdrawal ≤ balance × real return ÷ (1 + real return)', 'Withdrawal that lasts N years = balance × (1 − q) ÷ (1 − q^N), where q = (1 + inflation) ÷ (1 + return) (inflation 0 if adjustment is off); balance ÷ N if q = 1'],
     body: [
       'This calculator plays your retirement forward one year at a time: take out the year\'s withdrawal, let the rest earn your expected return, raise next year\'s withdrawal for inflation, and repeat until the money runs out. The answer is the number of years your savings support you.',
       'If your withdrawal is small enough that investment growth replaces it each year, the money lasts indefinitely. The "withdrawal that lasts indefinitely" figure shows the largest amount that achieves that at a steady return.',
@@ -107,6 +114,7 @@ export default defineCalculator({
       { q: 'Are withdrawals before or after tax?', a: 'Before tax. If your savings are in a traditional 401(k) or IRA, part of each withdrawal will go to income tax, so withdraw enough to cover both spending and tax.' },
       { q: 'What return should I use in retirement?', a: 'It depends on your mix of stocks and bonds. A 60/40 portfolio has historically returned around 6–8% before inflation, but many planners use 4–6% to stay on the safe side.' },
       { q: 'Does this include Social Security?', a: 'No. If you will receive Social Security or a pension, subtract it from your yearly withdrawal to see how long your savings need to cover the rest.' },
+      { q: 'What can I withdraw to make my money last exactly 30 or 40 years?', a: 'The calculator shows both. With $1,000,000, a 6% return and 3% inflation (withdrawals raised each year), the first-year withdrawal that runs the balance down to zero after 30 years is $49,017.02, and after 40 years it is $41,446.25. With 0% return and 0% inflation it is simply $1,000,000 ÷ 30 = $33,333.33. These are planning figures, not advice, and they ignore tax and fees.' },
     ],
     sources: [SOURCES.bengen, SOURCES.ssa],
   },
@@ -114,5 +122,9 @@ export default defineCalculator({
   examples: [
     { values: { balance: 100000, withdrawal: 10000, returnRate: 0, inflation: 0, adjust: 'on' }, expect: { years: 10, lasts: '10 years' } },
     { values: { balance: 1000000, withdrawal: 10000, returnRate: 5, inflation: 0, adjust: 'off' }, expect: { lasts: 'Indefinitely' } },
+    // 1,000,000 x (1 - q) / (1 - q^N), q = 1.03 / 1.06 = 0.971698: N=30 -> 49,017.02; N=40 -> 41,446.25.
+    { values: { balance: 1000000, withdrawal: 60000, returnRate: 6, inflation: 3, adjust: 'on' }, expect: { sustain30: 49017.02, sustain40: 41446.25 }, tolerance: 0.01 },
+    // 0% return, 0% inflation: 1,000,000 / 30 = 33,333.33.
+    { values: { balance: 1000000, withdrawal: 60000, returnRate: 0, inflation: 0, adjust: 'on' }, expect: { sustain30: 33333.33 }, tolerance: 0.01 },
   ],
 });
