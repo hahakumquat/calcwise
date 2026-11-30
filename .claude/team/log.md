@@ -2734,3 +2734,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /finance/average-vs-geometric-return/ (average vs geometric return, ending balance vs average-implied, chart, FAQ). Hand-checked: 20,-10,15,5,-25 -> avg 1%, geo -0.4424%, end 9,780.75, implied 10,510.10 (example tests). https://cappycalc.com/finance/average-vs-geometric-return/
 - verify green (890 pages, 0 problems). Not browser-checked. Daily report not due (before 14:00 UTC).
 - Next: 735 portfolio blended return, 728-733 improvements; 695 needs IRS source; 679 likely duplicate of health/bac.
+
+## Cycle 00:52 UTC, item 2 (rank 735)
+- Shipped: new /fire/portfolio-blended-return/ (blended return, ending balance, all-stock comparison, cost of the safer mix, weight-sum error). Hand-checked: 60/30/10 at 7/4/2, 10,000, 20y -> 5.60%, 29,735.71, 38,696.84, cost 8,961.13 (example tests). https://cappycalc.com/fire/portfolio-blended-return/
+- verify green (891 pages, 0 problems). Not browser-checked. Deploy #805 for rank 734 was in progress at push time.
+- Next: 728-733 improvements (home-affordability 733 first); 695 needs IRS source.
