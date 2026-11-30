@@ -1543,3 +1543,4 @@ Added 2026-11-17 (lead): `finance/cost-per-use` — shipped 2026-11-17 (/finance
 - 2026-11-20 — #68 Price-to-book ratio: shipped 2026-11-20(/finance/price-to-book-ratio-calculator/; no browser/375px check)- 2026-11-22 — #185 Protein cost per gram: shipped 2026-11-22(/health/protein-cost/; no browser/375px check)
 - 2026-11-22 — #189 Meal kit vs groceries: shipped 2026-11-22(/food/meal-kit-vs-groceries/; no browser/375px check)
 - 2026-11-22 — #191 Keep or replace the car: shipped 2026-11-22(/finance/keep-vs-replace-car/; no browser/375px check)
+- 2026-11-30 — #792 Garland length calculator: shipped 2026-11-30(/everyday/garland-length/; no browser/375px check)
