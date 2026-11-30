@@ -1570,3 +1570,6 @@ Added 2026-11-17 (lead): `finance/cost-per-use` — shipped 2026-11-17 (/finance
 - 2026-11-30 — #792 Garland length calculator: shipped 2026-11-30(/everyday/garland-length/; no browser/375px check)
 - 2026-11-30 — #793 Pie slices needed: shipped 2026-11-30(/food/pie-slices-needed/; no browser/375px check)
 - 2026-11-30 — #794 Electric blanket running cost: shipped 2026-11-30(/everyday/electric-blanket-cost/; no browser/375px check)
+- 2026-11-30 — #814 Christmas ornaments needed: shipped 2026-11-30(/everyday/christmas-ornaments-needed/; no browser/375px check)
+- 2026-11-30 — #815 Backyard ice rink water: shipped 2026-11-30(/everyday/backyard-ice-rink-water/; no browser/375px check)
+- 2026-11-30 — #816 Winter bird seed needed: shipped 2026-11-30(/everyday/bird-seed-needed/; no browser/375px check)
