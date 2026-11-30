@@ -18,6 +18,8 @@ export default defineCalculator({
     { id: 'payment', label: 'Monthly payment', format: 'currency', primary: true, info: 'The fixed amount you pay every month. Each payment covers that month’s interest plus some principal.' },
     { id: 'interest', label: 'Total interest', format: 'currency', info: 'Everything you pay on top of the amount borrowed over the whole term — the true cost of the loan.' },
     { id: 'total', label: 'Total of all payments', format: 'currency', info: 'Loan amount plus total interest: the sum of every monthly payment.' },
+    { id: 'interestShare', label: 'Interest share of total paid', format: 'percent', precision: 2, info: 'Total interest ÷ total of all payments, from the plain schedule with no extra payments. Blank when the loan amount is 0.' },
+    { id: 'costPerDollar', label: 'Cost per $1 borrowed', format: 'currency', precision: 4, info: 'Total of all payments ÷ amount borrowed, from the plain schedule. 1.20 means every $1 borrowed costs $1.20. Blank when the loan amount is 0.' },
     { id: 'months', label: 'Number of payments', format: 'integer', info: 'The loan term expressed in monthly payments.' },
     { id: 'payoffMonths', label: 'Payments with extra', format: 'integer', info: 'How many monthly payments it takes to clear the loan when you add the extra amount. The last payment is smaller. Equals the term when extra is 0.' },
     { id: 'interestSaved', label: 'Interest saved', format: 'currency', info: 'Approximate interest you avoid by paying extra, to within about one payment. 0 when extra is 0.' },
@@ -75,6 +77,8 @@ export default defineCalculator({
       payment,
       total,
       interest: total - P,
+      interestShare: P > 0 ? (total - P) / total : undefined,
+      costPerDollar: P > 0 ? total / P : undefined,
       months: n,
       payoffMonths,
       interestSaved,
@@ -91,14 +95,19 @@ export default defineCalculator({
     ],
     faq: [
       { q: 'Why is so much of my early payment interest?', a: 'Interest is charged on the outstanding balance, which is largest at the start. As the balance shrinks, the interest part of each payment shrinks and more goes to principal.' },
+      { q: 'What does interest share and cost per $1 mean?', a: 'Interest share is the part of everything you pay that is interest, and cost per $1 is total paid ÷ amount borrowed. A $25,000 loan at 7.5% over 5 years costs $30,056.92 in total, so 16.82% of it is interest and every $1 borrowed costs about $1.20. Both come from the plain schedule, without extra payments.' },
       { q: 'Does this include fees or insurance?', a: 'No. Origination fees, insurance and taxes are extra. Compare loans using the APR, which folds required fees into the rate.' },
       { q: 'What is the difference between the interest rate and the APR?', a: 'The interest rate is the yearly cost of borrowing the money, and it is the number this calculator uses. The APR adds required fees to that rate, so it is usually a little higher. Compare offers by APR, then enter the plain rate here to see the payment. The APR calculator can work the APR out for you.' },
       { q: 'Should I pay extra on a loan?', a: 'Usually it saves interest, as long as the loan has no prepayment penalty and you are not carrying higher-rate debt. On $20,000 at 8% over 60 months, adding $100 a month finishes the loan in 47 payments (13 fewer) and saves about $1,036 in interest. Check how your lender applies extra money, and see the Rule of 78 payoff calculator if your loan uses that method.' },
       { q: 'Why does a longer term cost more interest?', a: 'Interest is charged on the balance you still owe, so a longer term leaves more principal outstanding for more months. The monthly payment falls, but total interest rises. At 8% on $20,000, 60 months costs $4,331.67 in interest, while 84 months costs about $6,185.' },
     ],
   },
-  related: ['mortgage', 'compound-interest', 'apr', 'student-loan-payoff', 'student-loan-accrual', 'rule-of-78-payoff'],
+  related: ['loan-comparison', 'apr', 'loan-amount-from-payment', 'mortgage', 'compound-interest', 'student-loan-payoff', 'student-loan-accrual', 'rule-of-78-payoff'],
   examples: [{ values: { principal: 10000, rate: 6, term: 60 * 2629746 }, expect: { payment: 193.328 }, tolerance: 0.01 },
+    // 25,000 at 7.5% over 60 months: payment 500.95, total 30,056.92, interest 5,056.92; share 5,056.92 / 30,056.92 = 16.82%; per dollar 1.2023.
+    { values: { principal: 25000, rate: 7.5, term: 60 * 2629746 }, expect: { payment: 500.95, interest: 5056.92, total: 30056.92, interestShare: 0.1682, costPerDollar: 1.2023 }, tolerance: 0.01 },
+    // 10,000 at 6% over 36 months: payment 304.22, interest 951.90, share 8.69%, per dollar 1.0952.
+    { values: { principal: 10000, rate: 6, term: 36 * 2629746 }, expect: { payment: 304.22, interest: 951.9, interestShare: 0.0869, costPerDollar: 1.0952 }, tolerance: 0.01 },
     // 20,000 at 8% over 60 months: M = 405.5279, interest = 405.5279*60 - 20,000 = 4,331.67.
     // Extra 100: M' = 505.5279, n' = 46.0809 (47 payments), interest = M'*n' - P = 3,295.18,
     // saved = 4,331.67 - 3,295.18 = 1,036.49; months saved = 60 - 47 = 13 (checked with a month-by-month loop: 47 payments, 1,036.37 saved with the smaller last payment).

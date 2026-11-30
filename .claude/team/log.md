@@ -2810,3 +2810,10 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: improved debt-payoff-planner (minimums-only baseline: 57 months, 5,242.95 interest vs 27 months, 1,773.50 with extra 200), final-grade (need for 90/80/70/60), overtime-pay (rate, share, year-if-repeated), down-payment-savings (months at own deposit), fi-progress-percent (+/-0.5 pt rate). New: /finance/loan-amount-from-payment/ (500 at 7%, 60 months -> 25,250.997), /finance/move-in-cost/ (6,300), /finance/save-or-finance/ (34 months wait vs 3,385.29 interest). Examples recomputed in python by builders.
 - verify green (908 pages, 0 problems). Not browser-checked. SEO/marketing: none; no daily report due (before 14:00 UTC).
 - Next: buildable list is empty again; refill first.
+
+## Cycle 07:51 UTC (ranks 784-791)
+- Health: deploy green on the 06:51 push.
+- Backlog refilled: ranks 784-791 (no web evidence; demand scores are estimates).
+- Shipped: improved dry-january (lb equivalent, per day), holiday-savings-plan (monthly, daily), loan (interest share, cost per $1), age (birth weekday), tip (round-total tip). New: /math/split-by-ratio/ (1,000 in 3:2:1 -> 500, 333.33, 166.67), /sports/magic-number/ (162, 95 wins, 60 losses -> 8), /construction/feet-inches-calculator/ (5'7 6/16" + 3'9 11/16" = 9'5 1/16").
+- verify green (911 pages, 0 problems). Not browser-checked. SEO/marketing: none; no daily report due (before 14:00 UTC).
+- Next: buildable list is empty again; refill first.
