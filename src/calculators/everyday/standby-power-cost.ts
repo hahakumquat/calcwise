@@ -83,7 +83,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['electricity-cost', 'energy-converter', 'energy-upgrade-payback'],
+  related: ['electricity-cost', 'electricity-rate-from-bill', 'energy-converter', 'energy-upgrade-payback'],
   examples: [
     // total 31.5 W * 20 * 365 /1000 = 229.95 kWh; *0.16 = 36.792; month 3.066; top 15W -> 109.5*0.16=17.52
     { values: { w1: 15, w2: 10, w3: 1.5, w4: 3, w5: 2, hours: 20, rate: 0.16 }, expect: { kwh: 229.95, yearCost: 36.792, monthCost: 3.066, topCost: 17.52 }, tolerance: 0.01 },

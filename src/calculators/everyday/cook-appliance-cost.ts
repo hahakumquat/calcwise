@@ -92,7 +92,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['oven-cost', 'electricity-cost', 'laundry-cost', 'energy-upgrade-payback'],
+  related: ['oven-cost', 'electricity-cost', 'electricity-rate-from-bill', 'laundry-cost', 'energy-upgrade-payback'],
   examples: [
     // oven 2.4*1=2.4kWh*.16=0.384; air 1.5*25/60=0.625*.16=0.10; slow .2*8=1.6*.16=0.256
     // save (0.384-0.10)*3*52 = 0.284*156 = 44.304

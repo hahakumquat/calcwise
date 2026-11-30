@@ -80,7 +80,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['heating-cost', 'space-heater-size', 'heating-fuel-cost', 'hot-tub-cost', 'draft-sealing-payback'],
+  related: ['heating-cost', 'electricity-rate-from-bill', 'space-heater-size', 'heating-fuel-cost', 'hot-tub-cost', 'draft-sealing-payback'],
   examples: [
     // 100 × 3 / 1000 = 0.3 kWh; × 0.17 = 0.051; × 90 = 4.59; kWh 27; heater 1.5 × 4 = 6 kWh × 0.17 = 1.02 × 90 = 91.80; diff 87.21
     { values: { watts: 100, hours: 3, nights: 90, rate: 0.17, heaterW: 1500, heaterH: 4 }, expect: { night: 0.051, season: 4.59, kwh: 27, heaterSeason: 91.8, saving: 87.21 }, tolerance: 1e-6 },
