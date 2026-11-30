@@ -99,6 +99,10 @@ export default defineCalculator({
     { id: 'snowballMonths', label: 'Debt-free in (snowball)', format: 'integer', suffix: 'months', info: 'Months until every debt is at zero if you target the smallest balance first.' },
     { id: 'snowballInterest', label: 'Total interest (snowball)', format: 'currency', info: 'All interest paid across every debt using the snowball order.' },
     { id: 'saved', label: 'Interest saved by avalanche', format: 'currency', info: 'Snowball interest minus avalanche interest. Near zero means the two methods are practically the same for your debts.' },
+    { id: 'minOnlyMonths', label: 'Debt-free with minimums only', format: 'integer', suffix: 'months', info: 'Months to pay everything off with no extra payment (avalanche order, freed minimums still roll forward). Assumes no new charges.' },
+    { id: 'minOnlyInterest', label: 'Total interest with minimums only', format: 'currency', info: 'All interest paid if you never add an extra payment.' },
+    { id: 'extraSavesInterest', label: 'Interest your extra payment saves', format: 'currency', info: 'Minimums-only interest minus avalanche interest with your extra payment. Hidden when extra is 0.' },
+    { id: 'extraSavesMonths', label: 'Months your extra payment saves', format: 'integer', suffix: 'months', info: 'Minimums-only months minus avalanche months. Hidden when extra is 0.' },
     { id: 'avalancheOrder', label: 'Avalanche payoff order', format: 'text', info: 'The order your debts reach zero when targeting the highest APR first.' },
     { id: 'snowballOrder', label: 'Snowball payoff order', format: 'text', info: 'The order your debts reach zero when targeting the smallest balance first.' },
   ],
@@ -132,6 +136,7 @@ export default defineCalculator({
     const sn = simulate(debts, extra, snowballOrder);
     if (!av.done || !sn.done) return { ...none, error: 'This plan would take more than 100 years to finish. Raise your payments.' };
 
+    const base = extra > 0 ? simulate(debts, 0, avalancheOrder) : av;
     const saved = sn.interest - av.interest;
     const names = (o: number[]) => o.map((i) => debts[i].name).join(' → ');
     const maxM = Math.max(av.months, sn.months);
@@ -155,6 +160,10 @@ export default defineCalculator({
       snowballMonths: sn.months,
       snowballInterest: sn.interest,
       saved,
+      minOnlyMonths: base.months,
+      minOnlyInterest: base.interest,
+      extraSavesInterest: extra > 0 ? base.interest - av.interest : null,
+      extraSavesMonths: extra > 0 ? base.months - av.months : null,
       avalancheOrder: names(av.paidOff),
       snowballOrder: names(sn.paidOff),
       chart,
@@ -211,6 +220,8 @@ export default defineCalculator({
       { q: 'What if I only pay the minimums and nothing extra?', a: 'It takes longer and costs more. With the same three debts and $0 extra, you are debt-free in 57 months with about $5,243 of interest using the avalanche, because the minimums on cleared debts still roll forward. The snowball is nearly identical at about $5,244.' },
       { q: 'Can the two methods give the same result?', a: 'Yes. If your smallest debt also has the highest rate, or all rates are equal, both methods choose the same order and give identical results. With a 0% APR on every debt, for example, interest is zero either way.' },
       { q: 'Why does the planner say my payments are too low?', a: 'If your total monthly payments are not larger than the interest your debts generate in the first month, the balances never fall. Raise a minimum or add extra money. Cases that would take more than 100 years are also rejected.' },
+      { q: 'Why does paying only the minimums take so long?', a: 'Minimums are set low, so a large part of each payment goes to interest and the balance barely moves. In the default example the minimums-only baseline is 57 months and about $5,243 of interest; $200 extra a month cuts that to 27 months and about $1,774, saving about $3,469 and 30 months.' },
+      { q: 'Does the minimums-only baseline assume I add no new charges?', a: 'Yes. Like the rest of the planner, it assumes a fixed APR, no new charges and no fees. It still rolls the minimum of each cleared debt onto the next one, so it is the best case for paying minimums, not what happens if balances grow.' },
       { q: 'Does this include new purchases, fees or changing rates?', a: 'No. It assumes a fixed APR on each debt, no new charges and no late fees. Variable-rate cards or promotional rates that expire will change your real timeline.' },
     ],
     sources: [
@@ -218,7 +229,7 @@ export default defineCalculator({
       { label: 'CFPB: Debt collection and managing debt tools', url: 'https://www.consumerfinance.gov/consumer-tools/debt-collection/' },
     ],
   },
-  related: ['credit-card-payoff', 'emergency-fund', 'loan', 'rent-affordability', 'student-loan-payoff'],
+  related: ['credit-card-payoff', 'minimum-payment-trap', 'debt-consolidation', 'emergency-fund', 'student-loan-payoff'],
   examples: [
     // Two debts: $1,000 at 24% (min $50) and $500 at 12% (min $25), $100 extra. Budget = $175/month.
     // Avalanche targets debt 1 (24%); snowball targets debt 2 ($500). Checked with an independent script.
@@ -226,7 +237,10 @@ export default defineCalculator({
     // 0% APR: $1,300 total at $150/month = 8.67 -> 9 months, no interest. Equal rates tie-break on smaller balance.
     { values: { b1: 1000, r1: 0, m1: 100, b2: 300, r2: 0, m2: 50, b3: null, r3: null, m3: null, b4: null, r4: null, m4: null, extra: 0 }, expect: { months: 9, avalancheInterest: 0, snowballMonths: 9, saved: 0, avalancheOrder: 'Debt 2 → Debt 1' } },
     // Three debts (the defaults). Verified with an independent script.
-    { values: { b1: 4000, r1: 24.99, m1: 100, b2: 1500, r2: 19.99, m2: 45, b3: 6000, r3: 7, m3: 150, b4: null, r4: null, m4: null, extra: 200 }, expect: { months: 27, avalancheInterest: 1773.5, snowballMonths: 28, snowballInterest: 1867.57 }, tolerance: 0.01 },
-    { values: { b1: 4000, r1: 24.99, m1: 100, b2: 1500, r2: 19.99, m2: 45, b3: 6000, r3: 7, m3: 150, b4: null, r4: null, m4: null, extra: 0 }, expect: { months: 57, avalancheInterest: 5242.95, snowballInterest: 5243.88 }, tolerance: 0.01 },
+    // Baseline (extra = 0, avalanche): 57 months, 5,242.95 -> extra saves 5,242.95 - 1,773.50 = 3,469.45 and 57 - 27 = 30 months.
+    { values: { b1: 4000, r1: 24.99, m1: 100, b2: 1500, r2: 19.99, m2: 45, b3: 6000, r3: 7, m3: 150, b4: null, r4: null, m4: null, extra: 200 }, expect: { months: 27, avalancheInterest: 1773.5, snowballMonths: 28, snowballInterest: 1867.57, minOnlyMonths: 57, minOnlyInterest: 5242.95, extraSavesInterest: 3469.45, extraSavesMonths: 30 }, tolerance: 0.01 },
+    // One debt $2,000 at 20%, min $100: extra 0 -> 25 months, 453.21; extra 100 -> 12 months, 206.09; saves 247.12 and 13 months.
+    { values: { b1: 2000, r1: 20, m1: 100, b2: 0, r2: null, m2: null, b3: null, r3: null, m3: null, b4: null, r4: null, m4: null, extra: 100 }, expect: { months: 12, avalancheInterest: 206.09, minOnlyMonths: 25, minOnlyInterest: 453.21, extraSavesInterest: 247.12, extraSavesMonths: 13 }, tolerance: 0.01 },
+    { values: { b1: 4000, r1: 24.99, m1: 100, b2: 1500, r2: 19.99, m2: 45, b3: 6000, r3: 7, m3: 150, b4: null, r4: null, m4: null, extra: 0 }, expect: { months: 57, avalancheInterest: 5242.95, snowballInterest: 5243.88, minOnlyMonths: 57, minOnlyInterest: 5242.95 }, tolerance: 0.01 },
   ],
 });

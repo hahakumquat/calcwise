@@ -25,6 +25,9 @@ export default defineCalculator({
     { id: 'overtime', label: 'Overtime pay', format: 'currency', info: 'Hours above the threshold × hourly rate × overtime multiplier.' },
     { id: 'holiday', label: 'Holiday pay', format: 'currency', info: 'Holiday hours × hourly rate × holiday multiplier.' },
     { id: 'effective', label: 'Effective hourly rate', format: 'currency', info: 'Total gross pay ÷ all hours worked, including holiday hours.' },
+    { id: 'otRate', label: 'Pay per overtime hour', format: 'currency', info: 'Hourly rate × overtime multiplier.' },
+    { id: 'otShare', label: 'Overtime share of gross pay', format: 'percent', precision: 2, info: 'Overtime pay ÷ total gross pay. Hidden when total pay is 0.' },
+    { id: 'yearIfRepeated', label: 'Year if every week looked like this', format: 'currency', info: 'A what-if, not a forecast: total gross pay × 52 weeks.' },
   ],
   compute: (v) => {
     const rate = num(v.rate);
@@ -67,6 +70,9 @@ export default defineCalculator({
 
     return {
       total, regular, overtime, holiday, effective,
+      otRate: rate * mult,
+      otShare: total > 0 ? overtime / total : null,
+      yearIfRepeated: total * 52,
       tone, badge,
       chart,
       note: 'Gross pay only: income tax, Social Security, Medicare and other deductions are not taken out. Overtime can push a paycheck into a higher withholding rate, but it does not raise your actual tax bracket for the whole year.',
@@ -101,16 +107,18 @@ export default defineCalculator({
       { q: 'What if I work exactly 40 hours?', a: 'There is no overtime. At $20 an hour you earn 40 × $20 = $800 gross.' },
       { q: 'How are holiday hours calculated?', a: 'Holiday hours are paid separately at your holiday multiplier. For example, 8 holiday hours at $20 and 2× pay 8 × $20 × 2 = $320. With 45 regular hours that week, total gross pay is $800 + $150 + $320 = $1,270.' },
       { q: 'Is this before or after tax?', a: 'Before. The result is gross pay with no tax or deductions taken out.' },
+      { q: 'Does overtime put me in a higher tax bracket for the whole check?', a: 'No. Overtime makes that paycheck larger, so withholding can look higher, but brackets apply to each slice of your yearly income, not the whole amount. Your actual tax is settled when you file.' },
+      { q: 'What is the yearly figure?', a: 'It is the week’s total gross pay × 52, a what-if for when every week looks like this one. At $20 an hour and 48 hours that is $1,040 × 52 = $54,080. It is not a forecast, since hours and overtime change.' },
       { q: 'Does everyone get overtime?', a: 'No. Exempt employees, such as many salaried managers and professionals, are not covered by FLSA overtime rules, and state laws vary.' },
     ],
     sources: [{ label: 'US Department of Labor: Overtime pay (FLSA)', url: 'https://www.dol.gov/agencies/whd/overtime' }],
   },
-  related: ['hours-worked', 'take-home-pay', 'salary-to-hourly'],
+  related: ['hours-worked', 'holiday-shift-worth', 'overtime-deduction', 'take-home-pay', 'salary-to-hourly'],
   examples: [
     // 40 × 20 = 800; 8 × 20 × 1.5 = 240; total 1,040; 1,040 ÷ 48 = 21.6667.
-    { values: { rate: 20, hours: 48, threshold: 40, mult: 1.5, holidayHours: 0, holidayMult: 2 }, expect: { total: 1040, regular: 800, overtime: 240, holiday: 0, effective: 21.6667 }, tolerance: 1e-3 },
+    { values: { rate: 20, hours: 48, threshold: 40, mult: 1.5, holidayHours: 0, holidayMult: 2 }, expect: { total: 1040, regular: 800, overtime: 240, holiday: 0, effective: 21.6667, otRate: 30, otShare: 0.230769, yearIfRepeated: 54080 }, tolerance: 1e-3 },
     // Exactly 40 h: no overtime, 800.
-    { values: { rate: 20, hours: 40 }, expect: { total: 800, regular: 800, overtime: 0, effective: 20 } },
+    { values: { rate: 20, hours: 40 }, expect: { total: 800, regular: 800, overtime: 0, effective: 20, otRate: 30, otShare: 0, yearIfRepeated: 41600 } },
     // 40 × 20 = 800; 5 × 20 × 1.5 = 150; 8 × 20 × 2 = 320; total 1,270; 1,270 ÷ 53 = 23.9623.
     { values: { rate: 20, hours: 45, holidayHours: 8, holidayMult: 2 }, expect: { total: 1270, regular: 800, overtime: 150, holiday: 320, effective: 23.9623 }, tolerance: 1e-3 },
   ],

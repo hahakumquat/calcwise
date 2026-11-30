@@ -17,12 +17,15 @@ export default defineCalculator({
     { id: 'closing', label: 'Closing costs', type: 'number', suffix: '%', default: 3, min: 0, max: 20, step: 0.5, info: 'Fees paid at closing, often around 2% to 5% of the price. Use 0 to leave them out.' },
     { id: 'saved', label: 'Already saved', type: 'number', prefix: '$', default: 5000, min: 0, step: 500, optional: true, info: 'Money you have set aside for this goal.' },
     { id: 'apy', label: 'Savings interest (APY)', type: 'number', suffix: '%', default: 4, min: 0, max: 30, step: 0.1, optional: true, info: 'Yearly yield of the account holding the money. Use 0 for none.' },
+    { id: 'deposit', label: 'Your monthly deposit (optional)', type: 'number', prefix: '$', min: 0, step: 50, optional: true, info: 'What you can actually save each month. Leave blank to skip. Shows how long it takes at that amount.' },
     { id: 'years', label: 'Years until you buy', type: 'number', default: 3, min: 0.25, max: 40, step: 0.25, info: 'How long you have to save.' },
   ],
   outputs: [
     { id: 'monthly', label: 'Save each month', format: 'currency', precision: 0, primary: true, info: 'Deposit at the end of each month to reach the target on time.' },
     { id: 'target', label: 'Cash needed', format: 'currency', precision: 0, info: 'Down payment plus closing costs.' },
     { id: 'interest', label: 'Interest earned', format: 'currency', precision: 0, info: 'Growth on your savings and deposits.' },
+    { id: 'monthsAtDeposit', label: 'Months at your deposit', format: 'integer', suffix: 'months', info: 'Months of end-of-month deposits at your own amount until savings reach the cash needed. Hidden when the deposit is blank.' },
+    { id: 'yearsAtDeposit', label: 'That is', format: 'text', info: 'The same time in years and months.' },
   ],
   compute: (v) => {
     const price = num(v.price);
@@ -36,6 +39,13 @@ export default defineCalculator({
     if (n < 1) return { monthly: null };
     const target = (price * (down + closing)) / 100;
     const i = Math.pow(1 + apy / 100, 1 / 12) - 1;
+    const p = num(v.deposit);
+    let monthsAtDeposit: number | null = null;
+    if (p !== null && p > 0) {
+      if (saved >= target) monthsAtDeposit = 0;
+      else monthsAtDeposit = Math.ceil((i === 0 ? (target - saved) / p : Math.log((target * i + p) / (saved * i + p)) / Math.log(1 + i)) - 1e-9);
+    }
+    const yearsAtDeposit = monthsAtDeposit === null ? null : [Math.floor(monthsAtDeposit / 12) ? `${Math.floor(monthsAtDeposit / 12)} yr` : '', monthsAtDeposit % 12 ? `${monthsAtDeposit % 12} mo` : ''].filter(Boolean).join(' ') || '0 mo';
     const growth = Math.pow(1 + i, n);
     const savedFv = saved * growth;
     const remaining = Math.max(0, target - savedFv);
@@ -46,6 +56,8 @@ export default defineCalculator({
       monthly,
       target,
       interest,
+      monthsAtDeposit,
+      yearsAtDeposit,
       chart: {
         type: 'bar',
         title: 'Where the cash comes from ($)',
@@ -75,6 +87,8 @@ export default defineCalculator({
       { q: 'How much should I save for a down payment?', a: 'It depends on the loan. Many buyers put down between 3% and 20% of the price, plus about 2% to 5% for closing costs. Set the percentages to match your loan offer.' },
       { q: 'How is the monthly amount worked out?', a: 'Your current savings grow at the interest rate you enter, and the monthly deposit covers the gap to the target. For $400,000 at 10% down plus 3% closing, 0% interest, $4,000 saved and 4 years, the target is $52,000 and the deposit is $48,000 ÷ 48 = $1,000 a month.' },
       { q: 'Does it include the monthly mortgage payment?', a: 'No. It only plans the up-front cash. Use the mortgage calculator for the monthly payment.' },
+      { q: 'How long will it take at my own monthly amount?', a: 'Enter your deposit. With $400,000 at 10% down plus 3% closing, $5,000 saved and 4% APY, $1,000 a month takes 44 months (3 yr 8 mo) and $1,500 a month takes 30 months. At 0% interest, $52,000 with $4,000 saved and $1,000 a month is 48 months.' },
+      { q: 'Should I keep down payment savings in a high-yield account?', a: 'For a goal a few years away, many savers prefer an account where the balance cannot fall, such as an insured savings account. Compare rates and terms yourself; the yield here is just a number you enter.' },
       { q: 'What if I already have enough?', a: 'If your savings plus interest reach the target in the time you set, the monthly deposit shows $0.' },
     ],
     sources: [
@@ -82,10 +96,15 @@ export default defineCalculator({
       { label: 'Consumer Financial Protection Bureau: down payments', url: 'https://www.consumerfinance.gov/ask-cfpb/what-is-a-down-payment-en-110/' },
     ],
   },
-  related: ['mortgage', 'home-affordability', 'savings-goal', 'rent-vs-buy', 'apy-calculator', 'emergency-fund'],
+  related: ['savings-goal', 'home-affordability', 'mortgage', 'rent-vs-buy', 'apy-calculator', 'emergency-fund'],
   examples: [
     // target 400000*0.13 = 52000; 0% interest; (52000-4000)/48 = 1000
     { values: { price: 400000, down: 10, closing: 3, saved: 4000, apy: 0, years: 4 }, expect: { monthly: 1000, target: 52000, interest: 0 }, tolerance: 1e-6 },
+    // i = 1.04^(1/12) - 1; n = ln((52000 i + 1000) / (5000 i + 1000)) / ln(1 + i) = 43.13 -> 44; with 1500: 29.57 -> 30
+    { values: { price: 400000, down: 10, closing: 3, saved: 5000, apy: 4, years: 3, deposit: 1000 }, expect: { monthsAtDeposit: 44, yearsAtDeposit: '3 yr 8 mo', target: 52000 }, tolerance: 1e-6 },
+    { values: { price: 400000, down: 10, closing: 3, saved: 5000, apy: 4, years: 3, deposit: 1500 }, expect: { monthsAtDeposit: 30, yearsAtDeposit: '2 yr 6 mo' }, tolerance: 1e-6 },
+    // zero rate: (52000 - 4000) / 1000 = 48
+    { values: { price: 400000, down: 10, closing: 3, saved: 4000, apy: 0, years: 4, deposit: 1000 }, expect: { monthsAtDeposit: 48, yearsAtDeposit: '4 yr' }, tolerance: 1e-6 },
     // already enough: 100000*20% = 20000, saved 25000, apy 0 -> 0
     { values: { price: 100000, down: 20, closing: 0, saved: 25000, apy: 0, years: 2 }, expect: { monthly: 0, target: 20000, interest: 0 }, tolerance: 1e-6 },
   ],
