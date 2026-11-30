@@ -2728,3 +2728,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 ## Cycle 23:52 UTC (rank 726 workdays left)
 - Shipped: new /everyday/workdays-left-in-year/ (weekdays, workdays after holidays, days worked after PTO, hours, PTO share, plain errors for bad input). Hand-checked: 2026-12-01 to 12-31 -> 23 weekdays, 22 workdays, 17 worked, 136 hours, 22.7% (example test, python-confirmed). https://cappycalc.com/everyday/workdays-left-in-year/
 - verify green (889 pages, 0 problems). Not browser-checked. Skipped UX spec agent (copied neighbour). Backlog buildable list is empty except 695 (needs IRS source) and held 678/679; next cycle must refill. Daily report not due (already covered earlier today).
+
+## Cycle 00:52 UTC (rank 734)
+- product-research did the full refresh: ranks 728-735 (six improvements, two new). Health: deploy #803 and verify green. Marketing: 2026-11-30 brief, render and posting guide pushed to `marketing` (numbers matched live; savings card shows 67% vs 66.7% in brief, noted in guide).
+- Shipped: new /finance/average-vs-geometric-return/ (average vs geometric return, ending balance vs average-implied, chart, FAQ). Hand-checked: 20,-10,15,5,-25 -> avg 1%, geo -0.4424%, end 9,780.75, implied 10,510.10 (example tests). https://cappycalc.com/finance/average-vs-geometric-return/
+- verify green (890 pages, 0 problems). Not browser-checked. Daily report not due (before 14:00 UTC).
+- Next: 735 portfolio blended return, 728-733 improvements; 695 needs IRS source; 679 likely duplicate of health/bac.
