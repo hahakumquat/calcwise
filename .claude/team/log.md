@@ -2900,3 +2900,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /food/prime-rib-size/ (8 guests x 1 lb = 8 lb, 4 ribs of 2.5 lb = 10 lb, 140 at 14/lb), /construction/window-insulation-film/ (6 windows 36x60 in = 90 sq ft, 99 with 10% waste, 2 kits of 84, 48). Examples hand-checked. Ideas dropped as duplicates: cookie, ice melt, secret santa, thermostat setback.
 - verify green (937 pages, 0 problems); not browser-checked. SEO/marketing: none; daily report already posted (#16).
 - Next: buildable list is empty; refill first.
+
+## Cycle 19:52 UTC 2026-11-30
+- Health: deploy green on the 18:54 push.
+- Shipped: new /finance/required-minimum-distribution/ (500,000 at 75 / 24.6 = 20,325.20; next year at 5% growth 21,251.42), /everyday/grill-propane-hours/ (20 lb, 30,000 BTU/h at 50% -> 28.67 h), /math/sum-of-first-n-numbers/ (n=100 -> 5,050). Heating-oil tank page skipped: fuel-tank-runtime already exists. Examples hand-checked.
+- verify green (940 pages, 0 problems); not browser-checked. Uniform Lifetime Table and RMD start ages (73 / 75) not opened on irs.gov. SEO/marketing: none; daily report already posted (#16).
+- Next: buildable list is empty; refill first.
