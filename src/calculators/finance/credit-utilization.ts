@@ -22,6 +22,8 @@ export default defineCalculator({
     { id: 'util', label: 'Overall utilization', format: 'percent', precision: 1, primary: true, info: 'Total balances ÷ total credit limits.' },
     { id: 'balances', label: 'Total balances', format: 'currency', info: 'The sum of all card balances you entered.' },
     { id: 'limits', label: 'Total credit limits', format: 'currency', info: 'The sum of the limits of all cards that have a limit entered.' },
+    { id: 'limitNeeded', label: 'Total limit needed for target', format: 'currency', info: 'Total balances ÷ target %: the total credit limit that would put you at your target with today’s balances.' },
+    { id: 'maxCardUtil', label: 'Busiest single card', format: 'percent', precision: 1, info: 'The highest balance ÷ limit of any one card that has a limit.' },
     { id: 'payDown', label: 'Pay down to reach target', format: 'currency', info: 'Total balances minus target % of total limits. Zero if you are already at or below it.' },
   ],
   compute: (v) => {
@@ -63,6 +65,8 @@ export default defineCalculator({
       util,
       balances: bal,
       limits: lim,
+      limitNeeded: bal / t,
+      maxCardUtil: Math.max(...rows.map((r) => r.b / r.l)),
       payDown,
       tone,
       badge,
@@ -97,6 +101,8 @@ export default defineCalculator({
       { q: 'Does this calculate my credit score?', a: 'No. It only computes the ratio. Your score depends on several factors and the model used.' },
       { q: 'Is utilization calculated per card or overall?', a: 'Scoring models can look at both. This calculator gives the overall ratio and lists each card in the steps.' },
       { q: 'How is the pay-down amount worked out?', a: 'Total balances minus your target percent of total limits. With $2,000 owed on $8,000 of limits and a 10% target, 2,000 − 800 = $1,200.' },
+      { q: 'How much total credit limit would I need to hit my target?', a: 'Total balances ÷ target. With $2,000 owed, a 30% target needs $6,666.67 of total limits and a 10% target needs $20,000. That is a ratio only; this page is not a credit score and does not predict one.' },
+      { q: 'Which card has the highest utilization?', a: 'The busiest single card is the highest balance ÷ limit. In the example, card 1 is $1,500 ÷ $5,000 = 30% and card 2 is $500 ÷ $3,000 = 16.67%, so the busiest is 30%.' },
     ],
     sources: [{ label: 'CFPB: What is a credit utilization ratio?', url: 'https://www.consumerfinance.gov/ask-cfpb/what-is-a-credit-utilization-rate-en-2041/' }],
   },
@@ -106,5 +112,9 @@ export default defineCalculator({
     { values: { bal1: 1500, lim1: 5000, bal2: 500, lim2: 3000, bal3: 0, lim3: 0, bal4: 0, lim4: 0, target: 30 }, expect: { util: 0.25, balances: 2000, limits: 8000, payDown: 0 } },
     // target 10% -> 800 allowed -> 1200.
     { values: { bal1: 1500, lim1: 5000, bal2: 500, lim2: 3000, bal3: 0, lim3: 0, bal4: 0, lim4: 0, target: 10 }, expect: { util: 0.25, payDown: 1200 } },
+    // limitNeeded: 2000 / 0.30 = 6666.67; busiest card: 1500/5000 = 0.30 vs 500/3000 = 0.1667.
+    { values: { bal1: 1500, lim1: 5000, bal2: 500, lim2: 3000, bal3: 0, lim3: 0, bal4: 0, lim4: 0, target: 30 }, expect: { limitNeeded: 6666.67, maxCardUtil: 0.3 }, tolerance: 0.01 },
+    // 2000 / 0.10 = 20000.
+    { values: { bal1: 1500, lim1: 5000, bal2: 500, lim2: 3000, bal3: 0, lim3: 0, bal4: 0, lim4: 0, target: 10 }, expect: { limitNeeded: 20000, maxCardUtil: 0.3 }, tolerance: 0.01 },
   ],
 });

@@ -2759,3 +2759,7 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: /finance/cagr-calculator/ (doubling time, next-period value), /finance/debt-to-income/ (income needed for 36% and 43%), /finance/dividend-calculator/ (yield on cost). Hand-checked: CAGR 12.1353%, doubles in 6.0518 years (example tests; old example comment said 12.1349%, true value 12.1353%). https://cappycalc.com/finance/cagr-calculator/ https://cappycalc.com/finance/debt-to-income/ https://cappycalc.com/finance/dividend-calculator/
 - verify green (893 pages, 0 problems). Not browser-checked.
 - Next: 739, 740, 743; then refill.
+
+## Cycle 00:52 UTC, item 7 (ranks 739, 740, 743)
+- Shipped: /finance/raise-calculator/ (year-5 salary, extra pay), /finance/credit-utilization/ (limit needed for a target), /finance/loan-comparison/ (payment gap, total paid each). Hand-checked against rows by python (example tests). https://cappycalc.com/finance/raise-calculator/ https://cappycalc.com/finance/credit-utilization/ https://cappycalc.com/finance/loan-comparison/
+- verify green (893 pages, 0 problems). Not browser-checked. Backlog buildable list empty except 695 (needs IRS source) and held 678/679; next cycle must refill. Daily report not due before 14:00 UTC.

@@ -22,6 +22,9 @@ export default defineCalculator({
     { id: 'diff', label: 'Difference in total cost', format: 'currency', precision: 0, info: 'How much more the other offer costs overall.' },
     { id: 'payA', label: 'Offer A monthly payment', format: 'currency', info: 'Principal and interest each month.' },
     { id: 'payB', label: 'Offer B monthly payment', format: 'currency', info: 'Principal and interest each month.' },
+    { id: 'payDiff', label: 'Offer B payment minus offer A', format: 'currency', info: 'Offer B monthly payment minus offer A. Positive means B costs more each month; negative means A does.' },
+    { id: 'totalPaidA', label: 'Offer A total paid', format: 'currency', precision: 0, info: 'Monthly payment × months, plus the upfront fee.' },
+    { id: 'totalPaidB', label: 'Offer B total paid', format: 'currency', precision: 0, info: 'Monthly payment × months, plus the upfront fee.' },
     { id: 'costA', label: 'Offer A interest plus fee', format: 'currency', precision: 0, info: 'Total of all payments minus the amount borrowed, plus the fee.' },
     { id: 'costB', label: 'Offer B interest plus fee', format: 'currency', precision: 0, info: 'Total of all payments minus the amount borrowed, plus the fee.' },
   ],
@@ -40,6 +43,9 @@ export default defineCalculator({
       diff: Math.abs(costA - costB),
       payA,
       payB,
+      payDiff: payB - payA,
+      totalPaidA: payA * nA + fA,
+      totalPaidB: payB * nB + fB,
       costA,
       costB,
       chart: {
@@ -51,6 +57,7 @@ export default defineCalculator({
         ...(same ? {} : { highlight: costA < costB ? 0 : 1 }),
       },
       steps: [
+        payB === payA ? 'Monthly payments are the same.' : `${payB > payA ? 'B' : 'A'} costs ${money(Math.abs(payB - payA))} more per month`,
         `A: ${money(payA)} × ${nA} − ${money(amount, 0)} + ${money(fA, 0)} fee = ${money(costA, 0)}`,
         `B: ${money(payB)} × ${nB} − ${money(amount, 0)} + ${money(fB, 0)} fee = ${money(costB, 0)}`,
       ],
@@ -67,10 +74,14 @@ export default defineCalculator({
       { q: 'Is the lower monthly payment the better loan?', a: 'Not necessarily. A lower payment from a longer term usually means more total interest. Compare the total cost as well.' },
       { q: 'Should I enter the APR or the interest rate?', a: 'If you enter the APR, set the fee to 0 because the APR already includes it. If you enter the plain interest rate, add the fee separately.' },
       { q: 'Does it work for car loans and personal loans?', a: 'Yes, for any fixed-rate loan with equal monthly payments.' },
+      { q: 'Why can the lower payment be the more expensive loan?', a: 'A lower payment usually comes from a longer term, so you pay interest for more months. For $10,000, A at 12% over 36 months pays $332.14 a month and $11,957.15 in total; B at 9% over 60 months with a $100 fee pays $207.58 a month, $124.56 less, but $12,555.01 in total. A has the higher payment and is cheaper overall.' },
     ],
   },
   related: ['loan', 'apr', 'auto-loan'],
   examples: [
     { values: { amount: 20000, rateA: 7, monthsA: 60, feeA: 0, rateB: 5.5, monthsB: 48, feeB: 400 }, expect: { best: 'Offer B', payA: 396.02, payB: 465.13, costA: 3761.44, costB: 2726.22, diff: 1035.22 }, tolerance: 1e-2 },
+    { values: { amount: 20000, rateA: 7, monthsA: 60, feeA: 0, rateB: 5.5, monthsB: 48, feeB: 400 }, expect: { payDiff: 69.11, totalPaidA: 23761.44, totalPaidB: 22726.22 }, tolerance: 1e-2 },
+    // 10,000: A 12% x36 = 332.14, B 9% x60 + 100 fee = 207.58; diff -124.56; totals 11,957.15 and 12,555.01; A cheaper overall.
+    { values: { amount: 10000, rateA: 12, monthsA: 36, feeA: 0, rateB: 9, monthsB: 60, feeB: 100 }, expect: { best: 'Offer A', payA: 332.14, payB: 207.58, payDiff: -124.56, totalPaidA: 11957.15, totalPaidB: 12555.01 }, tolerance: 1e-2 },
   ],
 });

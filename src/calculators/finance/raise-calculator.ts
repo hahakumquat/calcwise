@@ -25,6 +25,8 @@ export default defineCalculator({
     { id: 'oldHourly', label: 'Hourly pay now', format: 'currency', info: 'Salary ÷ (hours per week × 52).' },
     { id: 'newHourly', label: 'Hourly pay after the raise', format: 'currency', info: 'New salary ÷ (hours per week × 52).' },
     { id: 'real', label: 'Raise after inflation', format: 'percent', info: '(1 + raise) ÷ (1 + inflation) − 1. Negative means you can buy less than before.' },
+    { id: 'salaryYear5', label: 'Salary after 5 yearly raises', format: 'currency', info: 'Salary × (1 + raise)^5, if you get the same raise every year for five years. Hidden when the raise is 0 or below.' },
+    { id: 'extra5', label: 'Extra earned over 5 years (before tax)', format: 'currency', info: 'Sum for years 1 to 5 of salary × ((1 + raise)^year − 1): the extra pay compared with no raise at all. Hidden when the raise is 0 or below.' },
     { id: 'afterTax', label: 'Extra per year after tax (estimate)', format: 'currency', info: 'Raise × (1 − your tax rate on extra pay).' },
   ],
   compute: (v) => {
@@ -39,6 +41,8 @@ export default defineCalculator({
     const newSalary = salary + raiseYear;
     const real = (1 + r) / (1 + infl / 100) - 1;
     const afterTax = raiseYear * (1 - tax / 100);
+    let extra5 = 0;
+    for (let k = 1; k <= 5; k++) extra5 += salary * ((1 + r) ** k - 1);
     const hourYear = hours * 52;
     const verdict =
       real > 0
@@ -55,6 +59,8 @@ export default defineCalculator({
       newHourly: newSalary / hourYear,
       real,
       afterTax,
+      salaryYear5: r > 0 ? salary * (1 + r) ** 5 : null,
+      extra5: r > 0 ? extra5 : null,
       note: `$${fmt(salary)} plus ${raise}% is $${fmt(newSalary)}, which is $${fmt(raiseYear / 12, 2)} more each month before tax. ${verdict} Tax is a rough estimate.`,
       chart: {
         type: 'bar',
@@ -71,7 +77,7 @@ export default defineCalculator({
     };
   },
   content: {
-    formula: ['New salary = salary × (1 + raise %)', 'Hourly = salary ÷ (hours per week × 52)', 'Real raise = (1 + raise) ÷ (1 + inflation) − 1', 'After-tax raise = raise × (1 − tax rate)'],
+    formula: ['Salary after 5 yearly raises = salary × (1 + raise)^5', 'Extra over 5 years = sum for k = 1 to 5 of salary × ((1 + raise)^k − 1)', 'New salary = salary × (1 + raise %)', 'Hourly = salary ÷ (hours per week × 52)', 'Real raise = (1 + raise) ÷ (1 + inflation) − 1', 'After-tax raise = raise × (1 − tax rate)'],
     body: [
       'A raise sounds simple, but the useful question is what it changes in your life. This calculator turns a percentage into dollars per year, month, week and hour, then shows the same raise after inflation, which is what it does to your buying power.',
       'The after-tax figure uses a single rate that you choose. Your extra pay is taxed at your marginal rate, plus payroll taxes such as Social Security and Medicare, so a rate near 25–30% is a common starting guess for many US workers. It is an estimate, so use your own numbers for a decision.',
@@ -81,6 +87,7 @@ export default defineCalculator({
       { q: 'How much is a 5% raise on $60,000?', a: '$60,000 × 5% = $3,000 more a year, so a new salary of $63,000. That is $250 a month and about $57.69 a week before tax.' },
       { q: 'What is that raise worth after inflation?', a: 'With 3.3% inflation, 1.05 ÷ 1.033 − 1 is about 1.65%. The raise is real, but smaller than the headline 5%.' },
       { q: 'How much of a raise do I keep after tax?', a: 'It depends on your tax rate. At a combined 29.65% (22% federal plus 7.65% payroll tax), $3,000 becomes $2,110.50. State tax would reduce it further.' },
+      { q: 'What is a 5% raise worth over five years?', a: 'Only if the same raise repeats every year. $60,000 at 5% a year reaches $76,576.89 in year 5, and you earn $48,114.77 more over the five years than with no raise, before tax. One raise that is never repeated stays a one-year gain.' },
     ],
     sources: [{ label: 'US Bureau of Labor Statistics: CPI inflation calculator', url: 'https://www.bls.gov/data/inflation_calculator.htm' }],
   },
@@ -89,5 +96,9 @@ export default defineCalculator({
     // 60,000 × 5% = 3,000; 63,000; 250/mo; 57.6923/wk; 60,000/2080 = 28.8462; 63,000/2080 = 30.2885.
     // real = 1.05/1.033 − 1 = 0.016457; after tax 3,000 × 0.7035 = 2,110.5.
     { values: { salary: 60000, raise: 5, hours: 40, inflation: 3.3, tax: 29.65 }, expect: { newSalary: 63000, raiseYear: 3000, raiseMonth: 250, raiseWeek: 3000 / 52, oldHourly: 60000 / 2080, newHourly: 63000 / 2080, real: 1.05 / 1.033 - 1, afterTax: 2110.5 }, tolerance: 1e-6 },
+    // 60,000 × (1.05^5 − 1) etc: year 5 = 76,576.89; extra = 3,000 + 6,150 + 9,457.50 + 12,930.38 + 16,576.89 = 48,114.77.
+    { values: { salary: 60000, raise: 5, hours: 40, inflation: 3, tax: 25 }, expect: { salaryYear5: 76576.89, extra5: 48114.77 }, tolerance: 0.01 },
+    // 50,000 at 3%: 50,000 × 1.03^5 = 57,963.70; extra 23,420.49.
+    { values: { salary: 50000, raise: 3, hours: 40, inflation: 3, tax: 25 }, expect: { salaryYear5: 57963.7, extra5: 23420.49 }, tolerance: 0.01 },
   ],
 });
