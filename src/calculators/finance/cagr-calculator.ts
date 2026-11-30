@@ -21,6 +21,8 @@ export default defineCalculator({
     { id: 'total', label: 'Total growth', format: 'percent', precision: 2, info: '(ending − starting) ÷ starting over the whole period.' },
     { id: 'simple', label: 'Simple average per year', format: 'percent', precision: 2, info: 'Total growth divided by years. It ignores compounding, so it overstates steady growth when the total is positive.' },
     { id: 'gain', label: 'Gain or loss', format: 'currency', precision: 0, info: 'Ending value minus starting value.' },
+    { id: 'doublingYears', label: 'Doubling time at this CAGR', format: 'number', precision: 2, suffix: 'years', info: 'ln(2) ÷ ln(1 + CAGR): how long a steady growth at this rate takes to double a value. Hidden when the CAGR is zero or negative.' },
+    { id: 'nextPeriod', label: 'Next period at the same pace', format: 'currency', precision: 0, info: 'Ending value × (1 + CAGR)^years: where the ending value would be after another period of the same length at the same rate. An illustration, not a forecast.' },
   ],
   compute: (v) => {
     const s = num(v.start);
@@ -45,6 +47,8 @@ export default defineCalculator({
       total,
       simple,
       gain: e - s,
+      doublingYears: cagr > 0 ? Math.log(2) / Math.log(1 + cagr) : null,
+      nextPeriod: e * Math.pow(1 + cagr, y),
       tone: up ? 'good' : 'bad',
       badge: up ? 'Growing' : 'Shrinking',
       chart: {
@@ -58,6 +62,7 @@ export default defineCalculator({
       steps: [
         `Ratio = ${fmt(e)} ÷ ${fmt(s)} = ${fmt(ratio, 4)}`,
         `CAGR = ${fmt(ratio, 4)}^(1 ÷ ${fmt(y)}) − 1 = ${fmt(cagr * 100, 3)}%`,
+        ...(cagr > 0 ? [`Doubling time = ln 2 ÷ ln(${fmt(1 + cagr, 4)}) = ${fmt(Math.log(2) / Math.log(1 + cagr), 2)} years`] : []),
         `Total growth = ${fmt(total * 100, 2)}%, simple average = ${fmt(total * 100, 2)}% ÷ ${fmt(y)} = ${fmt(simple * 100, 2)}% a year`,
       ],
       note: `Going from $${fmt(s)} to $${fmt(e)} in ${fmt(y)} years is a CAGR of ${fmt(cagr * 100)}% a year.`,
@@ -68,6 +73,8 @@ export default defineCalculator({
       'CAGR = (ending value ÷ starting value)^(1 ÷ years) − 1',
       'Total growth = (ending − starting) ÷ starting',
       'Simple average per year = total growth ÷ years',
+      'Doubling time = ln(2) ÷ ln(1 + CAGR)',
+      'Next period = ending value × (1 + CAGR)^years',
     ],
     body: [
       'CAGR stands for compound annual growth rate. It is the single steady yearly rate that would take a starting value to an ending value over a set number of years, as if growth happened at the same pace every year. It smooths out the bumps, so you can compare two investments, two businesses or two time periods on equal terms.',
@@ -80,6 +87,7 @@ export default defineCalculator({
       { q: 'What is a good CAGR?', a: 'It depends on the asset and the risk. Compare against a benchmark over the same years and remember to adjust for inflation. This calculator does not judge the number, it only computes it.' },
       { q: 'Can CAGR be negative?', a: 'Yes. If the ending value is below the starting value the CAGR is negative. For $100 falling to $50 over 5 years it is 0.5^(0.2) − 1, about −12.94% a year.' },
       { q: 'Why is CAGR lower than the simple average growth?', a: 'Because growth compounds. Each year grows from a bigger base, so a smaller steady rate reaches the same total. The two only match when growth is zero.' },
+      { q: 'Is the doubling time just 72 divided by the CAGR?', a: 'No, 72 ÷ CAGR is a shortcut. The exact figure is ln(2) ÷ ln(1 + CAGR). At 12.14% the shortcut gives 5.93 years but the exact doubling time is 6.05 years. The two agree best for rates around 8%.' },
       { q: 'Does CAGR include dividends or deposits?', a: 'Only if you include them in the starting and ending values yourself. It does not model contributions during the period, fees or taxes.' },
     ],
     sources: [
@@ -94,6 +102,18 @@ export default defineCalculator({
       values: { start: 10000, end: 25000, years: 8 },
       expect: { cagr: 0.121349, total: 1.5, simple: 0.1875, gain: 15000 },
       tolerance: 1e-4,
+    },
+    {
+      // 2.5^(1/8) - 1 = 12.1353%; doubling ln2/ln(1.121353) = 6.0518 years; next 8 years 25000 x 2.5 = 62500.
+      values: { start: 10000, end: 25000, years: 8 },
+      expect: { cagr: 0.121353, doublingYears: 6.0518, nextPeriod: 62500 },
+      tolerance: 1e-3,
+    },
+    {
+      // Doubles in exactly 10 years: doubling time 10.0000, next 10 years 40000.
+      values: { start: 10000, end: 20000, years: 10 },
+      expect: { cagr: 0.071773, doublingYears: 10, nextPeriod: 40000 },
+      tolerance: 1e-3,
     },
     {
       // 2^(0.1) = 1.071773 → 7.1773%; total 100%, simple 10%.

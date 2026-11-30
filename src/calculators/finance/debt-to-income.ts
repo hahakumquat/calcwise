@@ -19,6 +19,8 @@ export default defineCalculator({
     { id: 'front', label: 'Housing ratio (front-end)', format: 'percent', precision: 1, info: 'Housing payment ÷ gross monthly income.' },
     { id: 'total', label: 'Total monthly debt payments', format: 'currency', info: 'Housing plus other debt payments.' },
     { id: 'toBench', label: 'Payments to clear to reach 36%', format: 'currency', info: 'How much monthly debt payment would need to go away to bring the ratio down to 36%. Zero if you are already at or below it.' },
+    { id: 'incomeFor36', label: 'Monthly income needed for 36%', format: 'currency', info: 'Total payments ÷ 0.36: the gross monthly income at which your current payments sit at the 36% benchmark.' },
+    { id: 'incomeFor43', label: 'Monthly income needed for 43%', format: 'currency', info: 'Total payments ÷ 0.43: the gross monthly income at which your current payments sit at the 43% benchmark.' },
   ],
   compute: (v) => {
     const inc = num(v.income);
@@ -50,6 +52,8 @@ export default defineCalculator({
       front,
       total,
       toBench,
+      incomeFor36: total / 0.36,
+      incomeFor43: total / 0.43,
       tone: back <= 0.36 ? 'good' : back <= 0.43 ? 'warn' : 'bad',
       badge: label,
       chart,
@@ -57,6 +61,7 @@ export default defineCalculator({
       steps: [
         `Total payments = ${money(h, 2)} + ${money(d, 2)} = ${money(total, 2)}`,
         `DTI = ${money(total, 2)} ÷ ${money(inc, 2)} = ${(back * 100).toFixed(1)}%`,
+        `Income needed = ${money(total, 2)} ÷ 0.36 = ${money(total / 0.36, 2)} for 36%, ${money(total / 0.43, 2)} for 43%`,
         `Housing ratio = ${money(h, 2)} ÷ ${money(inc, 2)} = ${(front * 100).toFixed(1)}%`,
       ],
     };
@@ -81,6 +86,7 @@ export default defineCalculator({
     faq: [
       { q: 'What is a good debt-to-income ratio?', a: 'Many lenders like 36% or less. Between 36% and 43% is often workable, and above 43% makes approval harder. Each lender sets its own limits.' },
       { q: 'Is the 43% limit a rule?', a: 'It was long used as a mortgage benchmark, but lenders now apply their own standards by loan type. Use it as a guide, not a guarantee.' },
+      { q: 'Should I raise income or cut payments to lower my DTI?', a: 'Either works, they are two routes to the same ratio. With $2,100 of payments you reach 36% at $5,833.33 of gross monthly income, or you can keep your income and cut payments to 36% of it. The income needed is shown above.' },
       { q: 'Does DTI use gross or net income?', a: 'Gross, meaning before taxes and deductions. This calculator uses gross monthly income.' },
       { q: 'What debts count?', a: 'Your housing payment and the minimum monthly payments on car loans, student loans, credit cards and personal loans. Groceries, utilities and insurance not in your mortgage are not counted.' },
     ],
@@ -92,5 +98,9 @@ export default defineCalculator({
     { values: { income: 6000, housing: 1500, debts: 600 }, expect: { back: 0.35, front: 0.25, total: 2100, toBench: 0 } },
     // 3000/5000 = 0.6; front 0.4; 0.36*5000=1800 -> clear 1200.
     { values: { income: 5000, housing: 2000, debts: 1000 }, expect: { back: 0.6, front: 0.4, total: 3000, toBench: 1200 } },
+    // 2100/0.36 = 5833.33; 2100/0.43 = 4883.72.
+    { values: { income: 6000, housing: 1500, debts: 600 }, expect: { incomeFor36: 5833.33, incomeFor43: 4883.72 }, tolerance: 0.01 },
+    // 3000/0.36 = 8333.33; 3000/0.43 = 6976.74.
+    { values: { income: 5000, housing: 2000, debts: 1000 }, expect: { incomeFor36: 8333.33, incomeFor43: 6976.74 }, tolerance: 0.01 },
   ],
 });

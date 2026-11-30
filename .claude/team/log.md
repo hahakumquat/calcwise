@@ -2754,3 +2754,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /finance/paycheck-savings-goal/ and /finance/trade-cost-break-even/. Hand-checked: 5,000 goal split into paychecks -> 384.62 over 13 paychecks; 2,000 invested, 5 commission, 0.2% spread -> cost 14, move 0.70%, break-even 50.35 (example tests). https://cappycalc.com/finance/paycheck-savings-goal/ https://cappycalc.com/finance/trade-cost-break-even/
 - verify green. Not browser-checked.
 - Next: 736-740, 743 (all improvements).
+
+## Cycle 00:52 UTC, item 6 (ranks 736, 737, 738)
+- Shipped: /finance/cagr-calculator/ (doubling time, next-period value), /finance/debt-to-income/ (income needed for 36% and 43%), /finance/dividend-calculator/ (yield on cost). Hand-checked: CAGR 12.1353%, doubles in 6.0518 years (example tests; old example comment said 12.1349%, true value 12.1353%). https://cappycalc.com/finance/cagr-calculator/ https://cappycalc.com/finance/debt-to-income/ https://cappycalc.com/finance/dividend-calculator/
+- verify green (893 pages, 0 problems). Not browser-checked.
+- Next: 739, 740, 743; then refill.

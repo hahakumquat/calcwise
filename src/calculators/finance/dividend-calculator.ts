@@ -23,6 +23,8 @@ export default defineCalculator({
     { id: 'lastYear', label: 'Dividend income in the last year', format: 'currency', info: 'Value at the start of the last year × yield.' },
     { id: 'totalDiv', label: 'Total dividends over the period', format: 'currency', info: 'All dividends paid, whether reinvested or taken as cash.' },
     { id: 'contributed', label: 'Money you put in', format: 'currency', info: 'Starting amount plus all monthly additions.' },
+    { id: 'yieldOnCost', label: 'Yield on cost in the last year', format: 'percent', precision: 2, info: 'Last-year dividends ÷ money you put in. Hidden when you put in nothing.' },
+    { id: 'lastMonthly', label: 'Dividend income per month in the last year', format: 'currency', info: 'Last-year dividends ÷ 12, as an average.' },
   ],
   compute: (v) => {
     const start = num(v.start);
@@ -66,6 +68,8 @@ export default defineCalculator({
       lastYear: last,
       totalDiv: total,
       contributed,
+      yieldOnCost: contributed > 0 ? last / contributed : null,
+      lastMonthly: last / 12,
       tone: 'ok',
       badge: `${money(last)} a year in dividends by year ${years}`,
       note: drip
@@ -105,6 +109,7 @@ export default defineCalculator({
       { q: 'How much will $10,000 at a 4% yield pay a year?', a: '$400 in the first year. If the holding grows, so do the dividends: with 5% price growth and DRIP, year 10 pays about $869.' },
       { q: 'What does DRIP do?', a: 'It reinvests each dividend into more shares. In this calculator that adds the yield to the yearly growth rate, so $10,000 at 4% yield and 5% price growth becomes $23,673.64 in 10 years.' },
       { q: 'Does this include dividend growth or tax?', a: 'No. Yield and price growth are constant, and tax and fees are ignored. Many companies raise dividends over time and some cut them, so test a few yields.' },
+      { q: 'Why does yield on cost climb while the market yield stays fixed?', a: 'Yield on cost divides dividends by what you paid in, not by today\'s value. The market yield stays at 4% here, but the holding grows, so last-year dividends of $868.76 on $10,000 put in is 8.69%. That works out to about $72.40 a month.' },
       { q: 'When are monthly additions counted?', a: 'At the end of each year, so they start earning from the following year. That is slightly cautious compared with investing each month.' },
     ],
     sources: [{ label: 'SEC Investor.gov: Dividend reinvestment plans', url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/dividend-reinvestment-plan' }],
@@ -117,5 +122,7 @@ export default defineCalculator({
     { values: { start: 10000, yield: 4, growth: 5, years: 10, drip: 'off' }, expect: { finalValue: 16288.95, totalDiv: 5031.16 } },
     // +$100/month: 23673.64 + 1200*(1.09^10-1)/0.09 = 23673.64 + 18231.52 = 41905.16; contributed 10000+12000
     { values: { start: 10000, yield: 4, growth: 5, years: 10, monthly: 100, drip: 'on' }, expect: { finalValue: 41905.16, contributed: 22000 } },
+    // yield on cost = 868.7573 / 10000 = 0.086876; monthly = 868.7573 / 12 = 72.3964
+    { values: { start: 10000, yield: 4, growth: 5, years: 10, drip: 'on' }, expect: { yieldOnCost: 0.086876, lastMonthly: 72.3964 }, tolerance: 1e-4 },
   ],
 });
