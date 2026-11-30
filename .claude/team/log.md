@@ -2842,3 +2842,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /food/cake-servings/ (13x9 pan, 2x2 slices -> 29; 10 in round -> 19), /math/divisibility-checker/ (123456 -> 2,3,4,6,8). Improved sales-tax (tax share), simple-interest (monthly, daily, years to double), markup (break-even units, max discount), bmi (BMI at goal weight). Examples hand-checked.
 - verify green (917 pages, 0 problems); not browser-checked. SEO/marketing: none; no daily report due (before 14:00 UTC).
 - Open: college-savings-goal, stock-concentration-risk (rows 792, 793). Next: build them.
+
+## Cycle 12:03 UTC 2026-11-30 (continuation)
+- Health: deploy green on the 11:58 push.
+- Shipped: new /finance/college-savings-goal/ ($30k/yr, 4% inflation, 10 yrs, $5k saved, 6% -> need 172,262.62, 995.64 a month) and /finance/stock-concentration-risk/ (60k + 140k, 50% drop -> 15% portfolio loss, sell 40,000 for a 10% cap). Numbers re-checked in python.
+- verify green (919 pages, 0 problems); not browser-checked. SEO/marketing: none; no daily report due (before 14:00 UTC).
+- Next: buildable list is empty; refill first.
