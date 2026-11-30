@@ -39,6 +39,8 @@ export default defineCalculator({
     { id: 'pv', label: 'Present value', format: 'currency', precision: 2, info: 'What the whole payment stream is worth today at this rate.' },
     { id: 'paid', label: 'Total paid in', format: 'currency', precision: 2, info: 'Payment × number of payments.' },
     { id: 'interest', label: 'Interest earned', format: 'currency', precision: 2, info: 'Future value minus total paid in.' },
+    { id: 'dueGain', label: 'Extra from paying at the start', format: 'currency', precision: 2, info: 'Future value with start-of-period payments minus future value with end-of-period payments. It equals the ordinary future value × the rate per period, whichever timing you pick.' },
+    { id: 'interestShare', label: 'Share of the total that is interest', format: 'percent', precision: 2, info: 'Interest earned ÷ future value, for the timing you picked. Left blank when the future value is 0.' },
   ],
   compute: (v) => {
     const pmt = num(v.pmt);
@@ -52,6 +54,7 @@ export default defineCalculator({
     const grow = Math.pow(1 + i, n);
     let fv = i === 0 ? pmt * n : (pmt * (grow - 1)) / i;
     let pv = i === 0 ? pmt * n : (pmt * (1 - 1 / grow)) / i;
+    const dueGain = fv * i;
     if (due) {
       fv *= 1 + i;
       pv *= 1 + i;
@@ -74,6 +77,8 @@ export default defineCalculator({
       pv,
       paid,
       interest: fv - paid,
+      dueGain,
+      interestShare: fv > 0 ? (fv - paid) / fv : null,
       chart: {
         type: 'line',
         title: 'Balance vs money paid in',
@@ -108,6 +113,8 @@ export default defineCalculator({
       { q: 'What is the future value of an annuity?', a: 'The total a stream of equal payments grows to by the end, with interest. Paying $500 a month at 6% for 10 years gives about $81,939.67.' },
       { q: 'What is the present value of an annuity?', a: 'The lump sum today that is equal to the whole payment stream at the chosen rate. For those same payments it is about $45,036.73.' },
       { q: 'Ordinary annuity vs annuity due?', a: 'An ordinary annuity pays at the end of each period; an annuity due pays at the start. The due version is worth (1 + i) times more.' },
+      { q: 'Why is an annuity due worth more?', a: 'Every payment sits in the account one period longer, so the whole stream earns exactly one extra period of interest: the due value is the ordinary value × (1 + i), and the gain is the ordinary value × i. For $500 a month at 6% for 10 years that is $81,939.67 ordinary versus $82,349.37 due, a gain of $409.70.' },
+      { q: 'How much of the future value is interest?', a: 'It depends on the rate and the term. For $500 a month at 6% for 10 years, interest is 26.78% of the $81,939.67 (27.14% if paid at the start of each month). For $1,000 a year at 5% for 20 years it is 39.51% ordinary and 42.40% due.' },
       { q: 'What if the rate is 0%?', a: 'There is no interest, so the future value and present value both equal payment × number of payments.' },
     ],
     sources: [
@@ -134,6 +141,30 @@ export default defineCalculator({
       values: { pmt: 1000, rate: 5, years: 3, freq: '1', timing: '1' },
       expect: { fv: 3310.13, pv: 2859.41 },
       tolerance: 1e-2,
+    },
+    {
+      // 500/mo, 6%, 10y: ordinary 81939.67, due = x1.005 = 82349.37, gain = 81939.67*0.005 = 409.70; share (81939.67-60000)/81939.67 = 0.267754.
+      values: { pmt: 500, rate: 6, years: 10, freq: '12', timing: '0' },
+      expect: { dueGain: 409.7, interestShare: 0.267754 },
+      tolerance: 1e-4,
+    },
+    {
+      // Due: 82349.37; share (82349.37-60000)/82349.37 = 0.271397; gain unchanged at 409.70.
+      values: { pmt: 500, rate: 6, years: 10, freq: '12', timing: '1' },
+      expect: { fv: 82349.37, dueGain: 409.7, interestShare: 0.271397 },
+      tolerance: 1e-4,
+    },
+    {
+      // 1000/yr, 5%, 20y: ordinary 33065.95, due 34719.25, gain 1653.30; share 13065.95/33065.95 = 0.395148.
+      values: { pmt: 1000, rate: 5, years: 20, freq: '1', timing: '0' },
+      expect: { fv: 33065.95, dueGain: 1653.3, interestShare: 0.395148 },
+      tolerance: 1e-4,
+    },
+    {
+      // Due: 34719.25; share 14719.25/34719.25 = 0.423951.
+      values: { pmt: 1000, rate: 5, years: 20, freq: '1', timing: '1' },
+      expect: { fv: 34719.25, dueGain: 1653.3, interestShare: 0.423951 },
+      tolerance: 1e-4,
     },
     { values: { pmt: 100, rate: 0, years: 2, freq: '12', timing: '0' }, expect: { fv: 2400, pv: 2400, interest: 0 }, tolerance: 1e-9 },
   ],
