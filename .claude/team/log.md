@@ -2888,3 +2888,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /everyday/ski-rental-vs-buy/ (55 x 8 days x 4 seasons = 1,760 rent vs 760 buy, break-even 13.8 days), /everyday/pet-boarding-vs-sitter/ (7 nights: 315 boarding vs 350 sitter), /everyday/snow-day-makeup/ (182 on calendar, 180 required, 5 snow days -> 3 makeup). snow-tire-payback skipped: winter-tire-cost already exists. Examples hand-checked.
 - SEO/marketing: none; daily report already posted (#16).
 - Next: buildable list is empty; refill first.
+
+## Cycle 17:51 UTC 2026-11-30
+- Health: deploy green on the 16:55 push.
+- Shipped: new /everyday/pellet-stove-cost/ (2 bags/day, 7.50, 40 lb, 90 days -> 15/day, 1,350 season, 375 a ton), /construction/pipe-insulation-sleeves/ (38 ft, 6 ft sleeves, 10% waste -> 7 sleeves, 17.50), /food/fondue-portions/ (6 guests main -> 36 oz cheese, 5.25 lb total). Examples hand-checked in python. Removed an unverified energy.gov source link (host blocked in sandbox).
+- SEO/marketing: none; daily report already posted (#16). Not browser-checked.
+- Next: buildable list is empty; refill first.
