@@ -2882,3 +2882,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: improved laundry-cost (line-dry saving, dryer share 57.14%, 31.20), electricity-cost (cut one hour: 365 kWh, 54.75 at 0.15), sleep (screens-off time: wake 07:00 -> bed 11:15 PM, screens off 10:45 PM). Examples hand-checked.
 - verify green (929 pages, 0 problems); not browser-checked. SEO/marketing: none.
 - Next: buildable list is empty; refill first.
+
+## Cycle 16:52 UTC 2026-11-30
+- Health: deploy green on the 16:18 push.
+- Shipped: new /everyday/ski-rental-vs-buy/ (55 x 8 days x 4 seasons = 1,760 rent vs 760 buy, break-even 13.8 days), /everyday/pet-boarding-vs-sitter/ (7 nights: 315 boarding vs 350 sitter), /everyday/snow-day-makeup/ (182 on calendar, 180 required, 5 snow days -> 3 makeup). snow-tire-payback skipped: winter-tire-cost already exists. Examples hand-checked.
+- SEO/marketing: none; daily report already posted (#16).
+- Next: buildable list is empty; refill first.
