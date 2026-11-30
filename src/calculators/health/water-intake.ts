@@ -44,6 +44,8 @@ export default defineCalculator({
   outputs: [
     { id: 'water', label: 'Water to drink per day', primary: true, unit: 'volume', units: VOL, defaultUnit: 'floz', precision: 0, info: 'Estimated fluids to drink per day, including water, tea, coffee and milk. Food provides extra on top.' },
     { id: 'glasses', label: '8-oz glasses', precision: 1, suffix: 'glasses', info: 'The daily total expressed as standard 8 fl oz (237 mL) glasses.' },
+    { id: 'bottles', label: '500 mL bottles', precision: 1, suffix: 'bottles', info: 'The daily total as standard 500 mL bottles (about 16.9 fl oz each).' },
+    { id: 'perHour', label: 'Per waking hour (16 h)', unit: 'volume', units: VOL, defaultUnit: 'floz', precision: 1, info: 'The daily total spread evenly over 16 waking hours. The 16 hours is an assumption; adjust if you are awake for more or fewer.' },
     { id: 'base', label: 'Baseline (before exercise and heat)', unit: 'volume', units: VOL, defaultUnit: 'floz', precision: 0, info: 'The weight-based part of the estimate: 35 mL per kg of body weight.' },
   ],
   compute: (v) => {
@@ -59,6 +61,8 @@ export default defineCalculator({
     return {
       water,
       base: baseMl * ML,
+      bottles: water / (500 * ML),
+      perHour: water / 16,
       glasses: water / (8 * 2.95735295625e-5),
       chart: {
         type: 'donut',
@@ -96,11 +100,18 @@ export default defineCalculator({
     faq: [
       { q: 'Do I really need eight glasses a day?', a: '"Eight glasses" is a memorable approximation, not a scientific rule. Smaller, less active people may need less; larger or very active people in warm weather may need much more.' },
       { q: 'Does coffee dehydrate you?', a: 'Caffeine has a mild diuretic effect, but in regular coffee drinkers the fluid in the cup more than makes up for it, so it still counts toward your daily intake.' },
+      { q: 'How many 500 mL bottles is that?', a: 'Divide your daily total in millilitres by 500. For a 70 kg person with no exercise in a mild climate the total is 2,450 mL, which is 4.9 bottles of 500 mL (about 16.9 fl oz each).' },
+      { q: 'How much should I drink each hour?', a: 'The calculator spreads your total evenly over 16 waking hours, which is an assumption. For 2,450 mL that is about 153 mL per hour, a few big sips. Sip steadily rather than catching up all at once.' },
+      { q: 'Does food and other drinks count toward the total?', a: 'Yes. Thirst, food, tea, coffee, milk and other drinks all contribute. Food supplies roughly a fifth of your water, so you do not need to hit the figure with plain water alone. This is a general estimate, not medical advice.' },
     ],
   },
   related: ['calories-burned', 'tdee', 'bmi', 'protein'],
   examples: [
     { values: { weight: 70, exercise: 0, climate: 'temperate', status: 'none' }, expect: { water: 0.00245 }, tolerance: 1e-9 },
+    // 70 kg: 2450 mL; bottles 2450/500 = 4.9; per hour 2450/16 = 153.125 mL = 1.53125e-4 m3
+    { values: { weight: 70, exercise: 0, climate: 'temperate', status: 'none' }, expect: { bottles: 4.9, perHour: 0.000153125 }, tolerance: 1e-6 },
     { values: { weight: 80, exercise: 3600, climate: 'hot', status: 'none' }, expect: { water: 0.00402, base: 0.0028 }, tolerance: 1e-9 },
+    // 4020 mL; bottles 8.04; per hour 251.25 mL = 2.5125e-4 m3
+    { values: { weight: 80, exercise: 3600, climate: 'hot', status: 'none' }, expect: { bottles: 8.04, perHour: 0.00025125 }, tolerance: 1e-6 },
   ],
 });
