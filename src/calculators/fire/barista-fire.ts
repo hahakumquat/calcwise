@@ -28,6 +28,7 @@ export default defineCalculator({
     { id: 'baristaAge', label: 'Semi-retire at age', precision: 1, suffix: 'years old', info: 'Your age when you reach the Barista FIRE number and can switch to part-time work.' },
     { id: 'fullNumber', label: 'Full FIRE number', format: 'currency', precision: 0, info: 'What you would need with no part-time income at all, for comparison.' },
     { id: 'fullAge', label: 'Full FIRE at age', precision: 1, suffix: 'years old', info: 'When you would reach full financial independence if you kept saving at your current rate instead.' },
+    { id: 'yearsSaved', label: 'Time saved by going barista', format: 'text', info: 'How much sooner you can semi-retire than reach full FIRE: the gap between the two ages above. The part-time income is assumed to cover the same spending gap for life and is not taxed here.' },
     { id: 'jobNeededNow', label: 'Part-time income needed to quit today', format: 'currency', precision: 0, info: 'The yearly job income that would let you semi-retire right now: spending minus what your current portfolio can safely provide.' },
   ],
   compute: (v) => {
@@ -60,6 +61,7 @@ export default defineCalculator({
       baristaAge: mB === null ? null : age + mB / 12,
       fullNumber: full,
       fullAge: mF === null ? null : age + mF / 12,
+      yearsSaved: mB !== null && mF !== null ? (mF > mB ? yearsMonths(mF - mB) : 'No difference') : undefined,
       jobNeededNow: Math.max(0, spending - fromPortfolioNow),
       chart: [
         {
@@ -111,11 +113,12 @@ export default defineCalculator({
     faq: [
       { q: 'How is Barista FIRE different from Coast FIRE?', a: 'With Barista FIRE you start withdrawing from your portfolio and work part-time to cover the rest. With Coast FIRE you do not withdraw anything: your job covers all your spending while your investments grow untouched.' },
       { q: 'How much part-time income do I need?', a: 'Your spending minus what your portfolio can safely provide. With $400,000 invested at a 4% withdrawal rate, the portfolio covers $16,000 a year, so $60,000 of spending would need $44,000 of job income. The calculator shows this as "Part-time income needed to quit today".' },
+      { q: 'How many years does going barista save?', a: 'It is the gap between your Barista FIRE age and your full FIRE age. With $400,000 invested, $60,000 of spending, $20,000 of part-time income, a 4% withdrawal rate, 7% returns, 3% inflation and no new savings, you reach the $1,000,000 Barista number about 24 years 1 month from now and the $1,500,000 full number about 34 years 9 months from now, so you semi-retire roughly 10 years 8 months sooner. The calculator shows this as "Time saved by going barista".' },
       { q: 'Does part-time income need to last forever?', a: 'Not necessarily. Many people work part-time until their portfolio grows to a full FIRE number or until Social Security starts. Recalculate as your portfolio grows to see how much less you need to earn.' },
       { q: 'Should I keep saving after I semi-retire?', a: 'The calculator assumes you stop adding money once you switch to part-time work. Any surplus you invest is a bonus that moves you towards full FIRE.' },
     ],
     sources: [SOURCES.bengen, SOURCES.aca],
   },
   related: ['coast-fire', 'fire-calculator', 'fire-number', 'how-long-will-money-last', 'salary-to-hourly'],
-  examples: [{ values: { age: 35, portfolio: 400000, spending: 60000, partTime: 20000, savings: 0, returnRate: 7, inflation: 3, swr: 4 }, expect: { baristaNumber: 1000000, fullNumber: 1500000, jobNeededNow: 44000 } }],
+  examples: [{ values: { age: 35, portfolio: 400000, spending: 60000, partTime: 20000, savings: 0, returnRate: 7, inflation: 3, swr: 4 }, expect: { baristaNumber: 1000000, fullNumber: 1500000, jobNeededNow: 44000, timeTo: '24 years, 1 month', yearsSaved: '10 years, 8 months' } }],
 });
