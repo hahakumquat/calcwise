@@ -2763,3 +2763,11 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 ## Cycle 00:52 UTC, item 7 (ranks 739, 740, 743)
 - Shipped: /finance/raise-calculator/ (year-5 salary, extra pay), /finance/credit-utilization/ (limit needed for a target), /finance/loan-comparison/ (payment gap, total paid each). Hand-checked against rows by python (example tests). https://cappycalc.com/finance/raise-calculator/ https://cappycalc.com/finance/credit-utilization/ https://cappycalc.com/finance/loan-comparison/
 - verify green (893 pages, 0 problems). Not browser-checked. Backlog buildable list empty except 695 (needs IRS source) and held 678/679; next cycle must refill. Daily report not due before 14:00 UTC.
+
+## Cycle 01:52 UTC (ranks 744-748)
+- Health: deploy run #812 on e7d0273 green (build, deploy, verify).
+- product-research refilled ranks 744-751 (demand estimated, no web evidence).
+- Shipped (improvements): Lean FIRE at 3.5% (/fire/lean-fire/), refinance same remaining term (/finance/refinance/), withdrawal that lasts 30/40 years (/fire/how-long-will-money-last/), idle-cash buying power (/finance/real-rate-of-return/), Roth IRA cost of waiting 5 years (/finance/roth-ira/). Examples hand-checked in python (e.g. 30,000/0.035 = 857,142.86; 10,000/1.03^20 = 5,536.76).
+- Note: spec 745 called the reset-term lifetime -131.17; it is +131.17 (costs more); existing figure unchanged.
+- verify green (893 pages, 0 problems). Not browser-checked. Local `main` had unrelated history, so the cycle worked on a branch from origin/main.
+- Next: 749 (rate from payment), 750 (weighted average rate; verify consolidation rounding rule at studentaid.gov), 751 (check overlap with fire-number).
