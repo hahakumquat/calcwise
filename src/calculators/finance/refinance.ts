@@ -35,6 +35,9 @@ export default defineCalculator({
     { id: 'newPayment', label: 'New monthly payment (P&I)', format: 'currency', info: 'The monthly principal and interest on the new loan.' },
     { id: 'breakEven', label: 'Break-even point', format: 'integer', suffix: 'months', info: 'How many months of savings it takes to earn back the closing costs. Refinancing pays off only if you keep the loan longer than this.' },
     { id: 'lifetime', label: 'Lifetime cost change', format: 'currency', help: 'Negative means the refinance costs less overall.', info: 'Total cost of the new loan (payments plus cash costs) minus the remaining payments on the old one. Negative means you save overall.' },
+    { id: 'sameTermPayment', label: 'New payment over your remaining term (P&I)', format: 'currency', info: 'The new loan\'s principal and interest if you kept the same number of months you have left now, so the term does not reset.' },
+    { id: 'sameTermSavings', label: 'Monthly savings, same remaining term', format: 'currency', info: 'Current payment minus the same-term payment: the saving that comes from the lower rate alone, with no extra years added.' },
+    { id: 'sameTermLifetime', label: 'Lifetime cost change, same remaining term', format: 'currency', help: 'Negative means the refinance costs less overall.', info: 'Same-term payment × months left + cash costs − current payment × months left. Negative means you save overall.' },
     { id: 'currentInterest', label: 'Interest left on current loan', format: 'currency', info: 'Interest you would still pay if you keep your current loan to the end.' },
     { id: 'newInterest', label: 'Interest on new loan', format: 'currency', info: 'Interest you would pay over the full term of the new loan.' },
   ],
@@ -56,6 +59,9 @@ export default defineCalculator({
     const currentPayment = amortizedPayment(balance, r1, n1);
     const newPayment = amortizedPayment(newPrincipal, r2, n2);
     const savings = currentPayment - newPayment;
+    const sameTermPayment = amortizedPayment(newPrincipal, r2, n1);
+    const sameTermSavings = currentPayment - sameTermPayment;
+    const sameTermLifetime = sameTermPayment * n1 + cashCosts - currentPayment * n1;
     const currentTotal = currentPayment * n1;
     const newTotal = newPayment * n2 + cashCosts;
     const lifetime = newTotal - currentTotal;
@@ -69,6 +75,9 @@ export default defineCalculator({
       newPayment,
       breakEven,
       lifetime,
+      sameTermPayment,
+      sameTermSavings,
+      sameTermLifetime,
       currentInterest: currentTotal - balance,
       newInterest: newPayment * n2 - newPrincipal,
       chart: [{ type: 'line', title: 'Cumulative savings after costs', x: idx.map(yr), xLabel: 'Years', yFormat: CURRENCY, series: [{ name: 'Net savings', values: cum }], markers: breakEven ? [{ x: yr(breakEven), label: 'Break-even' }] : [] }, { type: 'bar', title: 'Monthly payment (P&I)', categories: ['Current loan', 'New loan'], series: [{ name: 'Payment', values: [currentPayment, newPayment] }], format: CURRENCY, highlight: 1 }],
@@ -77,6 +86,7 @@ export default defineCalculator({
         `New: ${money(newPrincipal, 0)} at ${r2}% over ${n2} months → ${money(newPayment)}/month`,
         `Savings = ${money(currentPayment)} − ${money(newPayment)} = ${money(savings)}`,
         breakEven !== null ? `Break-even = ${money(costs)} ÷ ${money(savings)} ≈ ${breakEven} months` : 'No monthly savings, so the costs are never recovered.',
+        `Same remaining term (${n1} months): ${money(sameTermPayment)}/month, saving ${money(sameTermSavings)} a month and ${money(sameTermLifetime, 0)} lifetime`,
         `Lifetime: ${money(newTotal, 0)} (new) − ${money(currentTotal, 0)} (current) = ${money(lifetime, 0)}`,
       ],
       note:
@@ -88,7 +98,7 @@ export default defineCalculator({
     };
   },
   content: {
-    formula: ['Monthly savings = current P&I − new P&I', 'Break-even (months) = closing costs ÷ monthly savings', 'Lifetime change = new P&I × new n + cash costs − current P&I × remaining n'],
+    formula: ['Monthly savings = current P&I − new P&I', 'Break-even (months) = closing costs ÷ monthly savings', 'Lifetime change = new P&I × new n + cash costs − current P&I × remaining n', 'Same-term view: payment = new loan amortized over your remaining months; lifetime change = that payment × remaining n + cash costs − current P&I × remaining n'],
     body: [
       'Refinancing replaces your mortgage with a new one, usually to get a lower rate, a different term, or to switch from an adjustable to a fixed rate. The new loan comes with closing costs — typically 2% to 5% of the balance — so a refinance only pays off if you keep the home long enough to recover them.',
       'The break-even point divides the closing costs by the monthly savings. If you expect to move or sell before then, the refinance loses money even though the payment is lower.',
@@ -100,14 +110,21 @@ export default defineCalculator({
       { q: 'Does this include taxes and insurance?', a: 'No. Property tax and insurance usually stay the same after a refinance, so the comparison uses principal and interest only.' },
       { q: 'How is the break-even point calculated here?', a: 'It is the closing costs divided by the drop in monthly principal-and-interest payment, rounded up to whole months. With the defaults ($5,000 costs, payment falling from $1,766.95 to $1,458.93, a saving of $308.02), break-even is 17 months.' },
       { q: 'Can a lower payment still cost more overall?', a: 'Yes. Moving from 25 years left to a new 30-year loan lowers the payment but adds five years of interest. In the default example the lifetime cost is about $131 more, even though you save $308 a month. The lifetime figure counts the new payments plus cash costs, minus the remaining payments on the old loan.' },
+      { q: 'Why is a lower payment from a longer term not the same as a lower cost?', a: 'A longer term lowers the payment by spreading the balance over more months, which adds interest. The same-remaining-term rows remove that effect by keeping your 25 years. In the default example, the same-term payment is $1,572.77, a real saving of $194.18 a month, and the lifetime cost falls by about $53,254.60 (194.18 × 300 months − $5,000 costs). That is the gain from the lower rate alone; the 30-year reset gives up most of it.' },
     ],
   },
-  related: ['mortgage', 'home-affordability', 'apr', 'loan', 'mortgage-points', 'extra-mortgage-payment', 'arm-payment-reset', 'loan-comparison'],
+  related: ['mortgage', 'home-affordability', 'apr', 'loan', 'mortgage-points', 'extra-mortgage-payment', 'arm-payment-reset', 'loan-comparison', 'mortgage-term-comparison', 'mortgage-recast'],
   examples: [
     {
       values: { balance: 250000, currentRate: 7, remaining: 25 * YEAR_S, newRate: 5.75, newTerm: 30 * YEAR_S, costs: 5000, rollCosts: 'cash' },
       expect: { currentPayment: 1766.948, newPayment: 1458.932, savings: 308.016, breakEven: 17 },
       tolerance: 0.00001,
+    },
+    // Same remaining term (300 months): 250,000 at 5.75% -> 1,572.77; savings 1,766.95 - 1,572.77 = 194.18; lifetime = 194.18 x -300 + 5,000 = -53,254.60.
+    {
+      values: { balance: 250000, currentRate: 7, remaining: 25 * YEAR_S, newRate: 5.75, newTerm: 30 * YEAR_S, costs: 5000, rollCosts: 'cash' },
+      expect: { sameTermPayment: 1572.77, sameTermSavings: 194.18, sameTermLifetime: -53254.6 },
+      tolerance: 0.01,
     },
   ],
 });
