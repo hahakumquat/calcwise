@@ -2801,4 +2801,5 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: improved /fire/barista-fire/ (time saved by going barista: 24y 1m vs 34y 9m -> 10y 8m) and /fire/fat-fire/ (tax cost 375,000; number at 3.5% 2,857,143). Examples recomputed in python.
 - verify green (902 pages, 0 problems). Not browser-checked. SEO/marketing: none; no daily report due (before 14:00 UTC).
 - Also shipped: typing-speed (minutes per 1,000 words 17.1, 3,504 words/hour at 58.4 net WPM) and coffee-ratio (cost per brew 1.29, 38.60 per 30 days from a bag price). Pushed after a second verify.
-- Next: 773-775 new (narrow, low score), then refill; 695/678/679 still held (need sources/duplicate check).
+- Also shipped: new /everyday/fuel-rewards-value/, /developer/streaming-data-cap/ (5 Mbps, 3 h a day -> 202.5 GB a month), /sports/wins-needed-for-win-pct/ (30-20, 32 left, 60% -> 20 wins). verify green (905 pages).
+- Next: backlog buildable list is empty (695/678/679 held); refill first. Candidate pool is nearly exhausted; 695/678/679 still held (need sources/duplicate check).
