@@ -2771,3 +2771,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Note: spec 745 called the reset-term lifetime -131.17; it is +131.17 (costs more); existing figure unchanged.
 - verify green (893 pages, 0 problems). Not browser-checked. Local `main` had unrelated history, so the cycle worked on a branch from origin/main.
 - Next: 749 (rate from payment), 750 (weighted average rate; verify consolidation rounding rule at studentaid.gov), 751 (check overlap with fire-number).
+
+## Cycle 01:52 UTC, item 2 (ranks 749-751)
+- Shipped: new /finance/loan-rate-from-payment/ (rate by bisection; 20,000 / 396.02 / 60 months -> 6.9996%), /finance/weighted-average-interest-rate/ (5,000 at 22%, 12,000 at 6.5%, 3,000 at 29.99% -> 13.8985%), /fire/withdrawal-tax-gross-up/ (60,000 net at 15% -> 70,588.24 gross, 1,764,705.88 portfolio). Examples recomputed in python.
+- Blocker: studentaid.gov unreachable from the sandbox (ENOTFOUND), so the 1/8% consolidation round-up claim is omitted; page points to lender/servicer. Revisit if the host becomes reachable.
+- verify green (896 pages, 0 problems). Not browser-checked. Backlog buildable list is empty again except 695 (needs IRS source) and held 678/679; next cycle must refill. Daily report not due before 14:00 UTC.
