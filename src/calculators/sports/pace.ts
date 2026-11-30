@@ -29,6 +29,8 @@ export default defineCalculator({
     { id: 'pacePerKm', label: 'Pace per kilometre', format: 'text', info: 'Average minutes and seconds taken to cover each kilometre.' },
     { id: 'speed', label: 'Average speed', unit: 'speed', units: ['mph', 'kph', 'mps'], defaultUnit: 'mph', precision: 2, info: 'Distance divided by time — the treadmill setting that matches your pace.' },
     { id: 'totalTime', label: 'Total time', format: 'text', info: 'Your entered time as h:mm:ss, for checking.' },
+    { id: 'lap400', label: '400 m lap time', format: 'text', info: 'Time for one standard 400 m track lap at this average pace, as m:ss (rounded to the nearest second).' },
+    { id: 'tenFaster', label: 'Marathon time saved at 10 s/mi faster', format: 'text', info: 'Running 10 seconds per mile faster over 42,195 m saves 10 × 42,195 ÷ 1,609.344 = 262 seconds, shown as m:ss. A pace change, not a promise.' },
   ],
   compute: (v) => {
     const d = num(v.distance);
@@ -41,6 +43,8 @@ export default defineCalculator({
       pacePerKm: `${fmtDuration(perKm)} /km`,
       speed: d / t,
       totalTime: fmtDuration(t),
+      lap400: fmtDuration(t / (d / 400)),
+      tenFaster: fmtDuration((10 * 42195) / MILE),
       chart: {
         type: 'bar',
         title: 'Finish times at this pace',
@@ -64,12 +68,17 @@ export default defineCalculator({
     ],
     faq: [
       { q: 'What is a good running pace?', a: 'It depends on age, experience and distance. Many recreational runners run easy miles at 9:00–12:00 per mile; competitive club runners may race 5Ks under 6:00 per mile.' },
+      { q: 'How is the 400 m lap time worked out?', a: 'It is your average pace scaled to one lap: time ÷ (distance ÷ 400 m), shown as m:ss. A 5K in 25:00 is 2:00 per lap. It assumes an even pace, which real laps rarely are.' },
+      { q: 'What is 10 seconds per mile faster worth in a marathon?', a: 'Ten seconds per mile over 42,195 m (26.2 miles) is 10 × 42,195 ÷ 1,609.344 = 262 seconds, or 4:22. It describes a pace change, not a promise that training will deliver it.' },
       { q: 'How do I find the time needed for a target pace?', a: 'Multiply pace by distance. At 8:00 per mile, a 10K (6.21 miles) takes about 49:43.' },
     ],
   },
   related: ['race-time-predictor', 'heart-rate-zones', 'calories-burned', 'one-rep-max'],
   examples: [
     { values: { distance: 5000, hours: 0, minutes: 25, seconds: 0 }, expect: { pacePerKm: '5:00 /km', pacePerMile: '8:03 /mi', speed: 3.333333 }, tolerance: 1e-5 },
-    { values: { distance: 42195, hours: 3, minutes: 30, seconds: 0 }, expect: { pacePerKm: '4:59 /km', pacePerMile: '8:01 /mi', totalTime: '3:30:00' } },
+    { values: { distance: 42195, hours: 3, minutes: 30, seconds: 0 }, expect: { pacePerKm: '4:59 /km', pacePerMile: '8:01 /mi', totalTime: '3:30:00', tenFaster: '4:22' } },
+    // 5K in 25:00: 1,500 s / (5,000 / 400 = 12.5 laps) = 120 s = 2:00; 10K in 1:45:00: 6,300 s / 25 laps = 252 s = 4:12
+    { values: { distance: 5000, hours: 0, minutes: 25, seconds: 0 }, expect: { lap400: '2:00', tenFaster: '4:22' } },
+    { values: { distance: 10000, hours: 1, minutes: 45, seconds: 0 }, expect: { lap400: '4:12', pacePerMile: '16:54 /mi', tenFaster: '4:22' } },
   ],
 });

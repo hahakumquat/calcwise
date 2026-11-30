@@ -22,6 +22,8 @@ export default defineCalculator({
     { id: 'days', label: 'Days needed', format: 'integer', info: 'Energy stored in the weight to lose divided by your daily deficit, rounded up.' },
     { id: 'weeks', label: 'Weeks needed', precision: 1, suffix: 'weeks', info: 'The same time span in weeks.' },
     { id: 'weekly', label: 'Loss per week', unit: 'mass', units: ['kg', 'lb'], defaultUnit: 'lb', precision: 2, info: 'Expected weekly loss: daily deficit × 7 ÷ 7,700 kcal per kg (3,500 kcal per lb).' },
+    { id: 'pctPerWeek', label: 'Loss per week, % of body weight', precision: 2, suffix: '%', info: 'Weekly loss divided by your current weight. Compare it with the 0.5–1% per week guideline; it is arithmetic on the deficit you entered, not advice.' },
+    { id: 'in30', label: 'Weight in 30 days (best case)', unit: 'mass', units: ['kg', 'lb', 'st'], defaultUnit: 'lb', precision: 1, info: 'Current weight minus 30 days of your deficit at 7,700 kcal per kg, stopping at your goal weight. A best-case estimate.' },
     { id: 'toLose', label: 'Weight to lose', unit: 'mass', units: ['kg', 'lb', 'st'], defaultUnit: 'lb', precision: 1, info: 'Current weight minus goal weight.' },
   ],
   compute: (v) => {
@@ -45,6 +47,8 @@ export default defineCalculator({
       days,
       weeks: days / 7,
       weekly,
+      pctPerWeek,
+      in30: cur - Math.min((30 * def) / KCAL_PER_KG, toLose),
       toLose,
       chart: {
         type: 'line',
@@ -78,11 +82,14 @@ export default defineCalculator({
     ],
     faq: [
       { q: 'How do I know my daily deficit?', a: 'Estimate your maintenance calories with the TDEE calculator, then subtract what you actually eat. For example, a TDEE of 2,500 kcal and an intake of 2,000 kcal is a 500 kcal deficit.' },
+      { q: 'What does the percent per week figure mean?', a: 'It is your expected weekly loss divided by your current weight, for example 0.5% per week for 90 kg at a 500 kcal deficit. It is simple arithmetic on the deficit you entered, not advice, and it is compared with the common 0.5–1% guideline only as a reference point.' },
       { q: 'Can exercise count toward the deficit?', a: 'Yes — the deficit is the gap between calories burned and eaten. Just be careful not to overestimate exercise calories, which fitness trackers often do.' },
     ],
   },
   related: ['tdee', 'macro', 'calories-burned', 'steps-to-distance', 'bmi', 'ideal-weight'],
   examples: [
-    { values: { current: 90, goal: 80, deficit: 500, start: '2026-01-01' }, expect: { days: 154, goalDate: 'Thu, June 4, 2026', weeks: 22, weekly: 0.454545 }, tolerance: 1e-5 },
+    { values: { current: 90, goal: 80, deficit: 500, start: '2026-01-01' }, expect: { days: 154, goalDate: 'Thu, June 4, 2026', weeks: 22, weekly: 0.454545, pctPerWeek: 0.505051, in30: 88.0519 }, tolerance: 1e-4 },
+    // 70 to 65 kg at 300 kcal: ceil(5*7700/300)=129 days; weekly 0.272727; 0.272727/70=0.3896%; 30d loss 9000/7700=1.1688 -> 68.8312
+    { values: { current: 70, goal: 65, deficit: 300, start: '2026-01-01' }, expect: { days: 129, pctPerWeek: 0.3896, in30: 68.8312 }, tolerance: 1e-4 },
   ],
 });

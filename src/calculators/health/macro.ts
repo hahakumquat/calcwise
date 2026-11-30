@@ -32,6 +32,7 @@ export default defineCalculator({
     { id: 'pPct', label: 'Protein', type: 'number', suffix: '% of kcal', default: 30, min: 0, max: 100, showWhen: CUSTOM, info: 'Share of calories from protein. 10–35% is the usual range for adults; higher helps preserve muscle when dieting.' },
     { id: 'cPct', label: 'Carbohydrates', type: 'number', suffix: '% of kcal', default: 40, min: 0, max: 100, showWhen: CUSTOM, info: 'Share of calories from carbohydrate. Guidelines suggest 45–65%; low-carb diets go much lower.' },
     { id: 'fPct', label: 'Fat', type: 'number', suffix: '% of kcal', default: 30, min: 0, max: 100, showWhen: CUSTOM, info: 'Share of calories from fat. Guidelines suggest 20–35%. The three percentages must add up to 100.' },
+    { id: 'weight', label: 'Body weight (optional)', type: 'number', unit: 'mass', units: ['kg', 'lb'], defaultUnit: 'lb', optional: true, placeholder: 'Blank to skip', help: 'Only used for protein per kg and per lb.', info: 'Your body weight. Leave blank to skip the protein-per-body-weight figures.' },
     { id: 'meals', label: 'Meals per day', type: 'number', default: 3, min: 1, max: 8, step: 1, info: 'How many meals (or meals plus snacks) you split the day into. Used only for the per-meal figure.' },
   ],
   outputs: [
@@ -39,11 +40,14 @@ export default defineCalculator({
     { id: 'protein', label: 'Protein', precision: 0, suffix: 'g/day', info: 'Protein supplies 4 kcal per gram. Grams = calories × protein % ÷ 4.' },
     { id: 'carbs', label: 'Carbohydrates', precision: 0, suffix: 'g/day', info: 'Carbohydrate supplies 4 kcal per gram. US labels include fiber in total carbs.' },
     { id: 'fat', label: 'Fat', precision: 0, suffix: 'g/day', info: 'Fat supplies 9 kcal per gram, so the same calories mean fewer grams.' },
+    { id: 'proteinPerKg', label: 'Protein per kg of body weight', precision: 2, suffix: 'g/kg', info: 'Daily protein grams divided by your body weight in kg. Needs your weight.' },
+    { id: 'proteinPerLb', label: 'Protein per lb of body weight', precision: 2, suffix: 'g/lb', info: 'Daily protein grams divided by your body weight in lb. Needs your weight.' },
     { id: 'perMeal', label: 'Per meal', format: 'text', info: 'Daily grams divided evenly across your meals (P = protein, C = carbs, F = fat).' },
   ],
   compute: (v) => {
     const kcal = num(v.calories);
     const meals = num(v.meals) ?? 3;
+    const kg = num(v.weight);
     let s: { p: number; c: number; f: number } | undefined = SPLITS[String(v.goal)];
     if (v.goal === 'custom') {
       const p = num(v.pPct);
@@ -64,6 +68,8 @@ export default defineCalculator({
       protein,
       carbs,
       fat,
+      proteinPerKg: kg && kg > 0 ? protein / kg : null,
+      proteinPerLb: kg && kg > 0 ? protein / (kg * 2.2046226218) : null,
       perMeal: `${g(protein / n)} P · ${g(carbs / n)} C · ${g(fat / n)} F`,
       chart: [
         {
@@ -103,6 +109,7 @@ export default defineCalculator({
     ],
     faq: [
       { q: 'Does alcohol count toward my macros?', a: 'Alcohol provides about 7 kcal per gram but is not one of the three macronutrients. If you drink, those calories come out of your total, usually by trimming carbs or fat.' },
+      { q: 'Should I set protein as a percentage of calories or grams per kg?', a: 'They are two different ways to set protein. This page sets it as a percentage of calories, then, if you enter your body weight, also shows the result as grams per kg and per lb. It shows both and does not recommend one. This is not medical or dietitian advice; see the protein calculator for a body-weight target.' },
       { q: 'Should I count fiber as carbohydrate?', a: 'Labels in the US include fiber in total carbohydrate. Fiber provides fewer usable calories, so some people track "net carbs", but for most goals counting total carbs is simpler and fine.' },
     ],
   },
@@ -111,5 +118,9 @@ export default defineCalculator({
     { values: { calories: 2000, goal: 'maintain', pPct: null, cPct: null, fPct: null, meals: 3 }, expect: { protein: 150, carbs: 200, fat: 66.6667, summary: '150 g protein · 200 g carbs · 67 g fat' }, tolerance: 1e-4 },
     { values: { calories: 1800, goal: 'keto', pPct: null, cPct: null, fPct: null, meals: 3 }, expect: { protein: 90, carbs: 22.5, fat: 150 }, tolerance: 1e-6 },
     { values: { calories: 2400, goal: 'custom', pPct: 25, cPct: 50, fPct: 25, meals: 4 }, expect: { protein: 150, carbs: 300, fat: 66.6667 }, tolerance: 1e-4 },
+    // 2,200 kcal maintain, 80 kg: protein 2200*.30/4 = 165 g; 165/80 = 2.0625 g/kg; 80 kg = 176.37 lb, 165/176.37 = 0.9355 g/lb
+    { values: { calories: 2200, goal: 'maintain', pPct: null, cPct: null, fPct: null, weight: 80, meals: 3 }, expect: { protein: 165, carbs: 220, fat: 73.3333, proteinPerKg: 2.0625, proteinPerLb: 0.9355 }, tolerance: 1e-3 },
+    // 2,800 kcal lose, 70 kg: protein 2800*.40/4 = 280 g; 280/70 = 4 g/kg; 70 kg = 154.32 lb, 280/154.32 = 1.8144 g/lb
+    { values: { calories: 2800, goal: 'lose', pPct: null, cPct: null, fPct: null, weight: 70, meals: 3 }, expect: { protein: 280, proteinPerKg: 4, proteinPerLb: 1.8144 }, tolerance: 1e-3 },
   ],
 });

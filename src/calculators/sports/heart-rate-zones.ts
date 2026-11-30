@@ -48,6 +48,8 @@ export default defineCalculator({
   outputs: [
     { id: 'maxHr', label: 'Maximum heart rate', primary: true, format: 'integer', suffix: 'bpm', info: 'The top of your heart rate range, measured or estimated from age. Age estimates can be off by 10–15 bpm.' },
     ...ZONES.map((z) => ({ id: z.id, label: z.name, format: 'text' as const, info: z.info })),
+    { id: 'reserve', label: 'Heart rate reserve', format: 'integer', suffix: 'bpm', info: 'Maximum minus resting heart rate: the range the Karvonen zones are built on. Shown only when you enter a resting rate.' },
+    { id: 'formulaGap', label: 'Tanaka minus 220 − age', format: 'integer', suffix: 'bpm', info: 'How far the two age formulas disagree for your age (Tanaka 208 − 0.7 × age minus Fox 220 − age), in whole bpm. Shown only when estimating from age.' },
     { id: 'method', label: 'Method', format: 'text', info: 'Karvonen uses your heart rate reserve (max − resting); without a resting rate, zones are simple percentages of max.' },
   ],
   compute: (v) => {
@@ -72,6 +74,8 @@ export default defineCalculator({
     return {
       maxHr: Math.round(max),
       ...out,
+      reserve: karvonen ? Math.round(max - rest) : null,
+      formulaGap: v.source === 'measured' ? null : Math.round(208 - 0.7 * age! - (220 - age!)),
       method: karvonen ? 'Karvonen (heart rate reserve)' : 'Percentage of max heart rate',
       chart: [
         {
@@ -109,6 +113,7 @@ export default defineCalculator({
     ],
     faq: [
       { q: 'What is zone 2 training?', a: 'Steady exercise at a conversational effort — you can still talk in full sentences. It builds aerobic base and fat-burning capacity with little fatigue, so endurance athletes spend most of their training time there.' },
+      { q: 'Why do the 220 − age and Tanaka formulas disagree?', a: 'They were fitted to different groups of people. The gap shown is Tanaka (208 − 0.7 × age) minus 220 − age in whole bpm: it is zero at age 40 and grows with distance from 40. Both are population averages with wide individual error, so a measured maximum is better. Not medical advice.' },
       { q: 'How do I measure resting heart rate?', a: 'Count your pulse for 60 seconds right after waking, before getting up, on several mornings, and take the average. Many fitness watches report it automatically.' },
     ],
   },
@@ -120,6 +125,10 @@ export default defineCalculator({
     },
     { values: { source: 'estimate', age: 30, formula: 'fox', maxHrInput: null, restingHr: null }, expect: { maxHr: 190, zone2: '114–133 bpm', zone4: '152–171 bpm' } },
     { values: { source: 'estimate', age: 50, formula: 'tanaka', maxHrInput: null, restingHr: null }, expect: { maxHr: 173 } },
+    // age 60 Fox 160, Tanaka 208-42=166, gap +6; age 30 Fox 190, Tanaka 187, gap -3, reserve 190-60=130; age 40 both 180, gap 0
+    { values: { source: 'estimate', age: 60, formula: 'fox', maxHrInput: null, restingHr: null }, expect: { maxHr: 160, formulaGap: 6 } },
+    { values: { source: 'estimate', age: 30, formula: 'fox', maxHrInput: null, restingHr: 60 }, expect: { maxHr: 190, reserve: 130, formulaGap: -3 } },
+    { values: { source: 'estimate', age: 40, formula: 'fox', maxHrInput: null, restingHr: 60 }, expect: { reserve: 120, formulaGap: 0 } },
     { values: { source: 'measured', age: null, formula: null, maxHrInput: 200, restingHr: 50 }, expect: { maxHr: 200, zone2: '140–155 bpm' } },
   ],
 });

@@ -36,6 +36,7 @@ export default defineCalculator({
     { id: 'category', label: 'Category', format: 'text', info: 'American Council on Exercise category for your body fat percentage and sex.' },
     { id: 'fatMass', label: 'Fat mass', unit: 'mass', units: ['kg', 'lb'], defaultUnit: 'lb', precision: 1, info: 'Weight × body fat percentage: how much of your weight is fat. Needs your weight.' },
     { id: 'leanMass', label: 'Lean body mass', unit: 'mass', units: ['kg', 'lb'], defaultUnit: 'lb', precision: 1, info: 'Everything that is not fat — muscle, bone, organs and water. Needs your weight.' },
+    { id: 'loseFor5', label: 'Fat to lose for 5 points leaner', unit: 'mass', units: ['kg', 'lb'], defaultUnit: 'lb', precision: 1, info: 'Fat to shed to be 5 percentage points leaner while keeping lean mass unchanged. A rough size of the task, since the Navy estimate has real error. Needs your weight.' },
   ],
   compute: (v) => {
     const female = v.sex === 'female';
@@ -87,6 +88,7 @@ export default defineCalculator({
       category: cat,
       fatMass: kg ? (kg * bodyFat) / 100 : null,
       leanMass: kg ? kg * (1 - bodyFat / 100) : null,
+      loseFor5: kg && bodyFat - 5 > 0 ? kg - (kg * (1 - bodyFat / 100)) / (1 - (bodyFat - 5) / 100) : null,
       chart,
       steps: [
         female
@@ -112,6 +114,7 @@ export default defineCalculator({
     faq: [
       { q: 'How accurate is the Navy method?', a: 'Compared with DEXA scans or hydrostatic weighing, it is usually within about 3–4 percentage points. It is less reliable for people with unusual fat distribution or very high or very low body fat.' },
       { q: 'Why does it need my weight?', a: 'It does not need it for the percentage. Weight is used only to split your body into fat mass and lean mass.' },
+      { q: 'Why is the fat to lose for 5 points leaner not 5% of my weight?', a: 'Body fat percentage is fat as a share of total weight, and as fat comes off the total shrinks too. The calculator keeps your lean mass fixed and finds the weight at which fat is 5 points lower, so the loss is a bit less than you might guess. It needs your weight, is hidden if your body fat is 5% or less, and because the Navy estimate has real error, treat it as a rough size of the task.' },
       { q: 'Is body fat a better measure than BMI?', a: 'For individuals, often yes — it separates fat from muscle, which BMI cannot. But both are screening tools; neither diagnoses a health problem on its own.' },
     ],
   },
@@ -119,9 +122,9 @@ export default defineCalculator({
   examples: [
     {
       values: { sex: 'male', weight: 80, height: 1.75, neck: 0.38, waist: 0.85, hip: null },
-      expect: { bodyFat: 16.93, category: 'Fitness', fatMass: 13.54 },
+      expect: { bodyFat: 16.93, category: 'Fitness', fatMass: 13.54, loseFor5: 4.542 },
       tolerance: 0.002,
     },
-    { values: { sex: 'female', weight: 60, height: 1.65, neck: 0.32, waist: 0.7, hip: 0.95 }, expect: { bodyFat: 24.856, category: 'Fitness' }, tolerance: 0.002 },
+    { values: { sex: 'female', weight: 60, height: 1.65, neck: 0.32, waist: 0.7, hip: 0.95 }, expect: { bodyFat: 24.856, category: 'Fitness', loseFor5: 3.743 }, tolerance: 0.005 },
   ],
 });
