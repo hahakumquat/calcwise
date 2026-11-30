@@ -2835,3 +2835,10 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /everyday/garland-length/ (12 ft run, 36 in spacing, 8 in droop -> 4 swags, 13.58 ft, 2 pieces), /food/pie-slices-needed/ (14 guests x 1.5, 8 per pie -> 3 pies), /everyday/electric-blanket-cost/ (100 W, 3 h, 90 nights, 0.17/kWh -> 4.59 a season vs heater 91.80). Examples hand-checked in python.
 - Not browser-checked. SEO/marketing: none; no daily report due (before 14:00 UTC).
 - Next: buildable list is empty; refill first.
+
+## Cycle 11:52 UTC 2026-11-30
+- Health: deploy green on the 10:56 push.
+- Backlog refilled with 8 rows (new rows 792-799; ranks 792-794 duplicate older shipped rows, so identify by slug).
+- Shipped: new /food/cake-servings/ (13x9 pan, 2x2 slices -> 29; 10 in round -> 19), /math/divisibility-checker/ (123456 -> 2,3,4,6,8). Improved sales-tax (tax share), simple-interest (monthly, daily, years to double), markup (break-even units, max discount), bmi (BMI at goal weight). Examples hand-checked.
+- verify green (917 pages, 0 problems); not browser-checked. SEO/marketing: none; no daily report due (before 14:00 UTC).
+- Open: college-savings-goal, stock-concentration-risk (rows 792, 793). Next: build them.

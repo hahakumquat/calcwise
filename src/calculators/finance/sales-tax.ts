@@ -30,6 +30,7 @@ export default defineCalculator({
     { id: 'total', label: 'Total with tax', format: 'currency', primary: true, showWhen: { input: 'mode', is: 'add' }, info: 'What you pay at the register: the price plus sales tax.' },
     { id: 'beforeTax', label: 'Price before tax', format: 'currency', primary: true, showWhen: { input: 'mode', is: 'remove' }, info: 'The item price before sales tax was added to your total.' },
     { id: 'tax', label: 'Sales tax', format: 'currency', info: 'The dollar amount of sales tax included in, or added to, the price.' },
+    { id: 'taxShare', label: 'Tax as a share of the total', format: 'percent', precision: 2, info: 'How much of the total you pay is tax: rate ÷ (1 + rate). It is lower than the tax rate because the rate is measured against the pre-tax price.' },
   ],
   compute: (v) => {
     const remove = v.mode === 'remove';
@@ -44,6 +45,7 @@ export default defineCalculator({
       return {
         beforeTax,
         tax,
+        taxShare: amount > 0 ? tax / amount : null,
         chart: donut(beforeTax, tax),
         steps: [`Price before tax = ${money(amount)} ÷ (1 + ${rate}%) = ${money(beforeTax)}`, `Tax = ${money(amount)} − ${money(beforeTax)} = ${money(tax)}`],
         note: `${money(amount)} includes ${money(tax)} of tax; the item price is ${money(beforeTax)}.`,
@@ -53,6 +55,7 @@ export default defineCalculator({
     return {
       total: amount + tax,
       tax,
+      taxShare: amount > 0 ? tax / (amount + tax) : null,
       chart: donut(amount, tax),
       steps: [`Tax = ${money(amount)} × ${rate}% = ${money(tax)}`, `Total = ${money(amount)} + ${money(tax)} = ${money(amount + tax)}`],
       note: `You will pay ${money(amount + tax)} including ${money(tax)} of sales tax.`,
@@ -69,11 +72,15 @@ export default defineCalculator({
       { q: 'How do I find my local sales tax rate?', a: 'Your state revenue department publishes rates by address or ZIP code. Receipts from local stores also show the combined rate.' },
       { q: 'Is sales tax charged on online purchases?', a: 'Usually yes. Since 2018 states can require online sellers to collect sales tax based on where the item is shipped, and all states with a sales tax now do.' },
       { q: 'Is sales tax deductible?', a: 'If you itemize on your federal return you can deduct either state income tax or sales tax, within the overall cap on state and local tax deductions.' },
+      { q: 'What share of my receipt is tax?', a: 'Tax share = rate ÷ (1 + rate). On a $100 price at 8.25%, the total is $108.25 and the tax is $8.25, so tax is 8.25 ÷ 108.25 = 7.62% of what you pay. Removing tax from a $108.25 total gives the same 7.62%.' },
     ],
   },
   related: ['discount', 'percentage', 'auto-loan', 'markup'],
   examples: [
     { values: { mode: 'add', price: 100, paid: null, rate: 8.25 }, expect: { total: 108.25, tax: 8.25 } },
     { values: { mode: 'remove', price: null, paid: 108, rate: 8 }, expect: { beforeTax: 100, tax: 8 } },
+    // 8.25 / 108.25 = 0.076212; remove mode with paid 108.25 gives the same share
+    { values: { mode: 'add', price: 100, paid: null, rate: 8.25 }, expect: { taxShare: 0.0762 }, tolerance: 0.0001 },
+    { values: { mode: 'remove', price: null, paid: 108.25, rate: 8.25 }, expect: { taxShare: 0.0762 }, tolerance: 0.0001 },
   ],
 });
