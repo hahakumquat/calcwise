@@ -41,6 +41,8 @@ export default defineCalculator({
     { id: 'monthly', label: 'Monthly budget', format: 'currency', precision: 0, info: 'Your yearly budget divided by 12.' },
     { id: 'tier', label: 'FIRE style', format: 'text', info: 'A rough label used in the FIRE community: Lean under about $40,000 a year, regular FIRE up to about $100,000, Fat FIRE above that.' },
     { id: 'timeTo', label: 'Time to Lean FIRE', format: 'text', info: 'How long until your portfolio reaches the Lean FIRE number at your current savings.' },
+    { id: 'leanNumber35', label: 'Lean FIRE number at 3.5%', format: 'currency', precision: 0, info: 'Your annual budget ÷ 3.5%: a larger, safer cushion than your chosen rate. A cushion, not a guarantee. Hidden when your withdrawal rate is already 3.5% or lower.' },
+    { id: 'extraForSafer', label: 'Extra needed for the 3.5% cushion', format: 'currency', precision: 0, info: 'The 3.5% number minus your Lean FIRE number: how much more you would need to save for the safer rate. Hidden when your withdrawal rate is already 3.5% or lower.' },
     { id: 'leanAge', label: 'Lean FIRE at age', precision: 1, suffix: 'years old', info: 'Your age when your portfolio reaches the Lean FIRE number.' },
   ],
   compute: (v) => {
@@ -65,6 +67,8 @@ export default defineCalculator({
       tier: spending < 40000 ? 'Lean FIRE' : spending <= 100000 ? 'Regular FIRE (above a typical lean budget)' : 'Fat FIRE',
       timeTo: m === null ? 'Not within 80 years' : m === 0 ? 'You are already there' : yearsMonths(m),
       leanAge: m === null ? null : age + m / 12,
+      leanNumber35: swr > 3.5 ? spending / 0.035 : null,
+      extraForSafer: swr > 3.5 ? spending / 0.035 - target : null,
       chart: [
         moneyDonut('Your lean budget', parts, money(spending / 12, 0), 'a month'),
         fiPathChart({ age, series: [{ name: 'Portfolio', values: growPath(have, savings, real, years) }], target, targetLabel: 'Lean FIRE number', fiAge: m === null ? null : age + m / 12 }),
@@ -74,7 +78,7 @@ export default defineCalculator({
     };
   },
   content: {
-    formula: ['Annual budget = housing + food + health care + transport + everything else', 'Lean FIRE number = annual budget ÷ withdrawal rate'],
+    formula: ['Annual budget = housing + food + health care + transport + everything else', 'Lean FIRE number = annual budget ÷ withdrawal rate', 'Lean FIRE number at 3.5% = annual budget ÷ 0.035; extra = that number − your Lean FIRE number'],
     body: [
       'Lean FIRE means reaching financial independence on a deliberately modest budget — commonly under about $40,000 a year for a household. A smaller budget means a smaller target, so Lean FIRE can be reached years or decades sooner than a conventional retirement.',
       'Because there is less slack in a lean budget, it pays to build it line by line rather than guess. This calculator adds up housing, food, health care, transport and everything else, shows the split, and turns the total into a Lean FIRE number and a date.',
@@ -98,11 +102,14 @@ export default defineCalculator({
     faq: [
       { q: 'What counts as Lean FIRE?', a: 'There is no official cut-off. In the FIRE community, Lean FIRE usually means spending under about $40,000 a year for a household (some use $25,000 for a single person). The calculator labels your budget so you can see where it falls.' },
       { q: 'How do I handle health insurance on Lean FIRE?', a: 'In the US, marketplace plans under the Affordable Care Act base subsidies on income. Lean FIRE retirees often have low taxable income, which can make premiums much cheaper. Include your realistic premium and out-of-pocket costs in the health care line.' },
-      { q: 'Should I use a lower withdrawal rate for Lean FIRE?', a: 'It is a good idea if your budget has little room to cut. A 3.5% rate needs about 14% more money than 4% but gives more protection against bad markets early in retirement.' },
+      { q: 'Should I use a lower withdrawal rate for Lean FIRE?', a: 'It is a good idea if your budget has little room to cut. A 3.5% rate needs about 14% more money than 4% but gives more protection against bad markets early in retirement. The calculator shows it: on a $30,000 budget, 4% needs $750,000 and 3.5% needs $857,142.86, an extra $107,142.86. Treat 3.5% as a cushion, not a guarantee; the safe withdrawal rate calculator tests rates against history.' },
       { q: 'Is Lean FIRE realistic with kids?', a: 'Yes, but budget carefully for food, health care, activities and possibly college. Many families with children aim a little above the usual lean threshold.' },
     ],
     sources: [SOURCES.mmm, SOURCES.aca],
   },
-  related: ['fat-fire', 'fire-calculator', 'fire-number', 'barista-fire', 'years-to-fi'],
-  examples: [{ values: { housing: 12000, food: 6000, health: 6000, transport: 3000, other: 3000, age: 30, portfolio: 750000, savings: 0, returnRate: 7, inflation: 3, swr: 4 }, expect: { leanNumber: 750000, spending: 30000, tier: 'Lean FIRE', leanAge: 30 } }],
+  related: ['safe-withdrawal-rate', 'fat-fire', 'fire-calculator', 'fire-number', 'barista-fire', 'years-to-fi'],
+  examples: [{ values: { housing: 12000, food: 6000, health: 6000, transport: 3000, other: 3000, age: 30, portfolio: 750000, savings: 0, returnRate: 7, inflation: 3, swr: 4 }, expect: { leanNumber: 750000, spending: 30000, tier: 'Lean FIRE', leanAge: 30 } },
+    // 30,000 / 0.035 = 857,142.86; extra = 857,142.86 - 750,000 = 107,142.86 (14.29% more).
+    { values: { housing: 12000, food: 6000, health: 6000, transport: 3000, other: 3000, age: 30, portfolio: 750000, savings: 0, returnRate: 7, inflation: 3, swr: 4 }, expect: { leanNumber35: 857142.86, extraForSafer: 107142.86 }, tolerance: 0.01 },
+  ],
 });
