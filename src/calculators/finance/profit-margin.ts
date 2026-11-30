@@ -12,11 +12,14 @@ export default defineCalculator({
   inputs: [
     { id: 'cost', label: 'Cost', type: 'number', prefix: '$', default: 60, min: 0, info: 'What the item costs you to buy or make (cost of goods sold). Include other expenses for a net margin.' },
     { id: 'price', label: 'Selling price (revenue)', type: 'number', prefix: '$', default: 100, min: 0, info: 'What you sell the item for, or total revenue.' },
+    { id: 'discount', label: 'Discount to test', type: 'number', suffix: '% off price', min: 0, max: 100, step: 5, optional: true, placeholder: '0', info: 'Optional. A percentage off the selling price, to see what it does to your margin and how many more units you must sell to earn the same total profit.' },
   ],
   outputs: [
     { id: 'margin', label: 'Profit margin', format: 'percent', precision: 2, primary: true, info: 'The share of the selling price you keep as profit.' },
     { id: 'profit', label: 'Profit', format: 'currency', info: 'Selling price minus cost.' },
     { id: 'markup', label: 'Markup', format: 'percent', precision: 2, info: 'Profit as a share of cost — the same profit measured against what you paid.' },
+    { id: 'discountedMargin', label: 'Margin after discount', format: 'percent', precision: 2, info: 'Profit margin at the discounted price. Appears when you enter a discount.' },
+    { id: 'extraUnitsNeeded', label: 'Extra sales needed', format: 'text', info: 'How much more volume you must sell at the discounted price to keep total profit equal. "Never recovers" if the discounted price is at or below cost.' },
   ],
   compute: (v) => {
     const cost = num(v.cost);
@@ -25,8 +28,24 @@ export default defineCalculator({
     const profit = price - cost;
     const margin = profit / price;
     const markup = cost > 0 ? profit / cost : null;
+    const d = num(v.discount);
+    let discountedMargin: number | null = null;
+    let extra: string | null = null;
+    const extraSteps: string[] = [];
+    if (d !== null && d > 0 && d <= 100) {
+      const dp = price * (1 - d / 100);
+      const dProfit = dp - cost;
+      discountedMargin = dp > 0 ? dProfit / dp : null;
+      if (profit <= 0) extra = 'Not applicable (no profit to protect)';
+      else if (dProfit <= 0) extra = 'Never recovers';
+      else extra = `${pct(profit / dProfit - 1, 1)} more units`;
+      extraSteps.push(`At ${d}% off the price is ${money(dp)}, profit ${money(dProfit)}${discountedMargin !== null ? `, margin ${pct(discountedMargin)}` : ''}`);
+      if (profit > 0 && dProfit > 0) extraSteps.push(`Units needed = ${money(profit)} ÷ ${money(dProfit)} − 1 = ${pct(profit / dProfit - 1)} more`);
+    }
     return {
       margin,
+      discountedMargin,
+      extraUnitsNeeded: extra,
       profit,
       markup,
       chart: profit > 0 ? moneyDonut('Selling price', [{ label: 'Cost', value: cost }, { label: 'Profit', value: profit }], pct(margin, 1), 'margin') : { type: 'bar', title: 'Cost vs selling price', categories: ['Cost', 'Selling price'], series: [{ name: 'Amount', values: [cost, price] }], format: CURRENCY },
@@ -34,6 +53,7 @@ export default defineCalculator({
         `Profit = ${money(price)} − ${money(cost)} = ${money(profit)}`,
         `Margin = ${money(profit)} ÷ ${money(price)} = ${pct(margin)}`,
         ...(markup !== null ? [`Markup = ${money(profit)} ÷ ${money(cost)} = ${pct(markup)}`] : []),
+        ...extraSteps,
       ],
       note: profit < 0 ? 'You are selling below cost — this is a loss.' : `You keep ${money(profit)} of every ${money(price)} sale.`,
     };
@@ -48,11 +68,17 @@ export default defineCalculator({
     faq: [
       { q: 'How do I set a price for a target margin?', a: 'Divide cost by (1 − target margin). For a 40% margin on a $60 cost: $60 ÷ 0.6 = $100.' },
       { q: 'What is a good profit margin?', a: 'It depends on the industry. A 10% net margin is often considered healthy for a small business, but retail and restaurants frequently run lower and software or consulting higher.' },
+      { q: 'How many more sales does a discount need?', a: 'Divide your current profit per unit by the profit per unit after the discount, then subtract 1. With a $60 cost and $100 price, 10% off leaves $30 profit instead of $40, so you need 40 ÷ 30 − 1 = 33.3% more units; 20% off leaves $20, so you need 100% more.' },
     ],
   },
   related: ['markup', 'break-even', 'roi', 'discount'],
   examples: [
     { values: { cost: 60, price: 100 }, expect: { margin: 0.4, profit: 40, markup: 0.6666666667 } },
     { values: { cost: 120, price: 100 }, expect: { margin: -0.2, profit: -20 } },
+    // 10% off: price 90, profit 30, margin 1/3; units 40/30 - 1 = 33.3% more
+    { values: { cost: 60, price: 100, discount: 10 }, expect: { margin: 0.4, discountedMargin: 0.3333333333, extraUnitsNeeded: '33.3% more units' } },
+    // 20% off: price 80, profit 20, margin 25%; units 40/20 - 1 = 100% more
+    { values: { cost: 60, price: 100, discount: 20 }, expect: { discountedMargin: 0.25, extraUnitsNeeded: '100% more units' } },
+    { values: { cost: 60, price: 100, discount: 40 }, expect: { discountedMargin: 0, extraUnitsNeeded: 'Never recovers' } },
   ],
 });

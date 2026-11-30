@@ -2739,3 +2739,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /fire/portfolio-blended-return/ (blended return, ending balance, all-stock comparison, cost of the safer mix, weight-sum error). Hand-checked: 60/30/10 at 7/4/2, 10,000, 20y -> 5.60%, 29,735.71, 38,696.84, cost 8,961.13 (example tests). https://cappycalc.com/fire/portfolio-blended-return/
 - verify green (891 pages, 0 problems). Not browser-checked. Deploy #805 for rank 734 was in progress at push time.
 - Next: 728-733 improvements (home-affordability 733 first); 695 needs IRS source.
+
+## Cycle 00:52 UTC, item 3 (ranks 733, 730, 728)
+- Shipped: /finance/home-affordability/ (price at 1 point lower and higher rate, cost of the rate), /finance/profit-margin/ (discount test: margin after discount, extra sales needed, FAQ), /finance/cd/ (after-tax interest and APY, real yield, 2 FAQs; tax applied to total interest, labelled as a simplification). Hand-checked: CD 10,000 at 4.25% APY, 24% tax -> 323 kept, 3.23% after tax, real 0.2233%; margin 60/100 at 10% off -> 33.3% more units (example tests). https://cappycalc.com/finance/cd/ https://cappycalc.com/finance/profit-margin/ https://cappycalc.com/finance/home-affordability/
+- verify green (891 pages, 0 problems). Not browser-checked.
+- Next: 729 markup, 731 simple interest, 732 break-even; 695 needs IRS source; 679 likely duplicate of health/bac. Backlog refill needed after these.

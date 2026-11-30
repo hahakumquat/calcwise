@@ -26,6 +26,9 @@ export default defineCalculator({
     { id: 'loan', label: 'Loan amount', format: 'currency', precision: 0, info: 'The mortgage you would need for that price: the price minus your down payment.' },
     { id: 'payment', label: 'Max monthly housing payment', format: 'currency', info: 'Your monthly housing budget — principal, interest, tax, insurance and HOA — under the stricter of the two ratios.' },
     { id: 'pi', label: 'Principal & interest part', format: 'currency', info: 'The part of the budget left for the loan payment itself after tax, insurance and HOA.' },
+    { id: 'priceRateDown', label: 'Price at 1 point lower rate', format: 'currency', precision: 0, info: 'The affordable price if your rate were one percentage point lower (not below 0%), same budget and down payment.' },
+    { id: 'priceRateUp', label: 'Price at 1 point higher rate', format: 'currency', precision: 0, info: 'The affordable price if your rate were one percentage point higher, same budget and down payment.' },
+    { id: 'rateCost', label: 'Price lost to a 1 point higher rate', format: 'currency', precision: 0, info: 'Your price minus the price at the rate plus one point: how much buying power a one-point rise costs.' },
     { id: 'limit', label: 'Limiting rule', format: 'text', info: 'Which rule caps your budget. If it is the total debt ratio, paying down other debts raises what you can afford.' },
   ],
   compute: (v) => {
@@ -48,10 +51,16 @@ export default defineCalculator({
     const t = (num(v.taxRate) ?? 0) / 100 / 12; // tax per $ of price per month
     const fixed = (num(v.insurance) ?? 0) / 12 + (num(v.hoa) ?? 0);
     if (payment <= fixed) return { price: null, error: 'Your income and debts leave no room for a housing payment at these settings.' };
-    const f = amortizedPayment(1, rate, n); // P&I per $ borrowed
     // payment = (price − down)·f + price·t + fixed  →  solve for price
-    let price = (payment - fixed + down * f) / (f + t);
-    if (price < down) price = t > 0 ? (payment - fixed) / t : down; // cash purchase: no loan needed
+    const solve = (r: number) => {
+      const fr = amortizedPayment(1, r, n); // P&I per $ borrowed
+      const p = (payment - fixed + down * fr) / (fr + t);
+      return p < down ? (t > 0 ? (payment - fixed) / t : down) : p; // cash purchase: no loan needed
+    };
+    const f = amortizedPayment(1, rate, n);
+    const price = solve(rate);
+    const priceRateDown = solve(Math.max(0, rate - 1));
+    const priceRateUp = solve(rate + 1);
     const loan = Math.max(0, price - down);
     const pi = loan * f;
     return {
@@ -59,12 +68,16 @@ export default defineCalculator({
       loan,
       payment,
       pi,
+      priceRateDown,
+      priceRateUp,
+      rateCost: price - priceRateUp,
       limit,
       chart: [moneyDonut('Monthly housing budget', [{ label: 'Principal & interest', value: pi }, { label: 'Property tax', value: price * t }, { label: 'Insurance & HOA', value: fixed }], money(payment, 0), 'per month'), { type: 'bar', title: 'Your gross monthly income', categories: ['Housing', 'Other debts', 'Everything else'], series: [{ name: 'Per month', values: [payment, debts, Math.max(0, monthlyIncome - payment - debts)] }], format: CURRENCY, highlight: 0 }],
       steps: [
         `Monthly income = ${money(income)} ÷ 12 = ${money(monthlyIncome)}`,
         `Front-end cap = ${front}% × income = ${money(frontCap)}; back-end cap = ${back}% × income − ${money(debts)} debts = ${money(backCap)}`,
         `Housing budget = the lower one = ${money(payment)}`,
+        `Same budget at ${+Math.max(0, rate - 1).toFixed(3)}% buys ${money(priceRateDown, 0)}; at ${+(rate + 1).toFixed(3)}% it buys ${money(priceRateUp, 0)}`,
         `Price solves (price − down)·f + price·tax + insurance/HOA = budget, with f = ${f.toFixed(6)} per $ borrowed`,
       ],
       note: `About ${money(price, 0)} with ${money(down, 0)} down — keep closing costs (often 2–5% of the price) and an emergency fund on top of that.`,
@@ -83,7 +96,7 @@ export default defineCalculator({
     ],
     faq: [
       { q: 'Should I use gross or take-home income?', a: 'Use gross (pre-tax) income, because the 28/36 ratios are defined on gross income. If you want a budget based on take-home pay, lower the ratios — many people aim for housing under 25% of net pay.' },
-      { q: 'How does the interest rate change what I can afford?', a: 'A lot. At the same monthly budget, each one-point rise in the rate cuts the affordable price by roughly 10%, because more of every payment goes to interest.' },
+      { q: 'How does the interest rate change what I can afford?', a: 'A lot. At the same monthly budget, each one-point rise in the rate cuts the affordable price by roughly 7–10%, because more of every payment goes to interest. With the default inputs (6.5%, $60,000 down, 30 years), 7.5% buys about $329,109 instead of $354,076, a loss of about $24,967, while 5.5% buys about $382,741, or $28,664 more.' },
       { q: 'What counts as "other monthly debts"?', a: 'Minimum payments that show up on your credit report: car loans, student loans, credit cards, personal loans, child support. Utilities, phone bills and groceries are not included.' },
     ],
   },
@@ -91,7 +104,7 @@ export default defineCalculator({
   examples: [
     {
       values: { income: 100000, debts: 500, down: 60000, rate: 6.5, term: 30 * YEAR_S, taxRate: 1.1, insurance: 1800, hoa: null, front: 28, back: 36 },
-      expect: { payment: 2333.333333, price: 354076.4568, limit: 'Housing ratio (28%)' },
+      expect: { payment: 2333.333333, price: 354076.4568, priceRateDown: 382740.93, priceRateUp: 329109.12, rateCost: 24967.34, limit: 'Housing ratio (28%)' },
       tolerance: 0.00001,
     },
   ],
