@@ -48,6 +48,8 @@ export default defineCalculator({
     { id: 'fixInterest', label: 'Total interest at a fixed payment', format: 'currency', info: 'All interest charged when you keep the payment at the first month\'s minimum. Blank if never paid off.' },
     { id: 'firstPayment', label: 'First month\'s minimum payment', format: 'currency', info: 'The larger of the floor and the percent of your starting balance. This is also the fixed payment.' },
     { id: 'saved', label: 'Interest saved by paying fixed', format: 'currency', info: 'Total interest at the minimum minus total interest at the fixed payment. Blank if either plan never ends.' },
+    { id: 'totalPaidMin', label: 'Total paid at the minimum', format: 'currency', info: 'Your starting balance plus all the interest, which is everything you pay by the time the card is cleared. Blank if the card would never be paid off.' },
+    { id: 'costMultiple', label: 'Dollars paid per dollar borrowed', format: 'number', precision: 2, info: 'Total paid at the minimum divided by the starting balance. 1.00 means no interest; 5.04 means you pay about $5.04 for every $1 on the card. Blank if never paid off.' },
     { id: 'minMonths', label: 'Months at the minimum', format: 'integer', info: 'The same time as above, as a plain number of months. Blank if never paid off.' },
     { id: 'fixMonths', label: 'Months at a fixed payment', format: 'integer', info: 'The same time as above, as a plain number of months. Blank if never paid off.' },
   ],
@@ -58,7 +60,7 @@ export default defineCalculator({
     const floor = num(v.floor);
     if (balance === null || apr === null || p === null || floor === null) return { minTime: null };
     if (balance < 0 || apr < 0 || p < 0 || floor < 0) return { minTime: null, error: 'Values cannot be negative.' };
-    if (balance === 0) return { minTime: '0 mo', fixTime: '0 mo', minInterest: 0, fixInterest: 0, firstPayment: 0, saved: 0, minMonths: 0, fixMonths: 0, note: 'Nothing to pay off.' };
+    if (balance === 0) return { minTime: '0 mo', fixTime: '0 mo', minInterest: 0, fixInterest: 0, firstPayment: 0, saved: 0, totalPaidMin: 0, costMultiple: null, minMonths: 0, fixMonths: 0, note: 'Nothing to pay off.' };
 
     const r = apr / 1200;
     const minPay = (b: number) => Math.max(floor, (p / 100) * b);
@@ -77,6 +79,9 @@ export default defineCalculator({
     ];
     if (a.done && f.done) chart.push({ type: 'bar', title: 'Total interest', categories: ['Minimum payment', 'Fixed payment'], series: [{ name: 'Interest', values: [a.interest, f.interest] }], format: CURRENCY });
 
+    const totalPaidMin = a.done ? balance + a.interest : null;
+    const costMultiple = totalPaidMin === null ? null : totalPaidMin / balance;
+
     const interestPerMonth = balance * r;
     return {
       minTime: label(a),
@@ -85,6 +90,8 @@ export default defineCalculator({
       fixInterest: f.done ? f.interest : null,
       firstPayment: first,
       saved,
+      totalPaidMin,
+      costMultiple,
       minMonths: a.done ? a.months : null,
       fixMonths: f.done ? f.months : null,
       tone: !a.done ? 'bad' : a.months > 120 ? 'warn' : 'ok',
@@ -94,10 +101,11 @@ export default defineCalculator({
         `First month: interest = ${money(balance, 0)} × ${apr}% ÷ 12 = ${money(interestPerMonth)}`,
         `Minimum = max(${money(floor, 0)}, ${p}% × balance) = ${money(first)} in month 1, recomputed each month`,
         `Fixed payment = ${money(first)} every month`,
+        ...(totalPaidMin !== null && costMultiple !== null ? [`Total paid at the minimum = ${money(balance, 0)} + ${money(a.interest)} interest = ${money(totalPaidMin)}, or ${costMultiple.toFixed(2)} dollars paid per dollar borrowed`] : []),
         ...(first <= interestPerMonth ? [`The first payment does not cover the ${money(interestPerMonth)} of monthly interest, so the balance does not fall at first.`] : []),
       ],
       note: a.done && f.done
-        ? `Paying the minimum costs ${money(a.interest)} in interest over ${duration(a.months)}. Paying the same ${money(first)} every month ends in ${duration(f.months)} with ${money(f.interest)} of interest, saving ${money(a.interest - f.interest)}.`
+        ? `Paying the minimum costs ${money(a.interest)} in interest over ${duration(a.months)}, a total of ${money(totalPaidMin as number)}. Paying the same ${money(first)} every month ends in ${duration(f.months)} with ${money(f.interest)} of interest, saving ${money(a.interest - f.interest)}.`
         : `At least one plan never pays the card off within ${MAX_MONTHS} months (100 years), usually because the payment is no larger than the monthly interest. Increase the payment or lower the rate.`,
     };
   },
@@ -122,6 +130,7 @@ export default defineCalculator({
     ],
     faq: [
       { q: 'How long does a $5,000 balance take at the minimum?', a: 'At 20% APR with a minimum of 2% of the balance and a $25 floor, it takes 524 months, about 43 years and 8 months, and costs about $20,210 in interest.' },
+      { q: 'How do I read the dollars-per-dollar multiple?', a: 'It is total paid at the minimum divided by the starting balance, so it is how many dollars you hand over for each $1 you borrowed. A $5,000 balance at 20% APR with a 2% minimum and $25 floor costs about $25,210 in total, a multiple of 5.04. A $2,000 balance at 18% APR with a 3% minimum and $25 floor costs about $3,497, a multiple of 1.75. At 0% APR it is exactly 1.00. It is blank when the card is never paid off.' },
       { q: 'What if I pay the first minimum every month instead?', a: 'On the same card the first minimum is $100. Paying $100 every month clears the balance in 109 months, about 9 years and 1 month, with about $5,840 of interest. That is roughly $14,370 less interest than paying the shrinking minimum.' },
       { q: 'Can a card never be paid off at the minimum?', a: 'Yes. If the minimum percent is not above the monthly rate (APR ÷ 12), the balance does not fall. A $2,000 balance at 24% APR with a 2% minimum has a $40 payment and $40 of interest, so it never ends.' },
       { q: 'Is this exactly what my card issuer does?', a: 'No. Issuers use their own formulas, often percent of balance plus interest, and charge interest on the average daily balance. Use this as a close estimate and enter your own percent and floor.' },
@@ -138,14 +147,23 @@ export default defineCalculator({
       // Minimum: balance 1000×0.9^n while ≥ 250 (13 payments -> 254.24), then month 14 pays 25.42 -> 228.82,
       // then 25/month: 228.82 / 25 = 9.15 -> 10 more payments, 24 total. Checked by script.
       values: { balance: 1000, apr: 0, pct: 10, floor: 25 },
-      expect: { minMonths: 24, fixMonths: 10, firstPayment: 100, minInterest: 0, fixInterest: 0, saved: 0 },
+      // Total paid = 1,000 + 0 interest = 1,000; multiple 1.000.
+      expect: { minMonths: 24, fixMonths: 10, firstPayment: 100, minInterest: 0, fixInterest: 0, saved: 0, totalPaidMin: 1000, costMultiple: 1 },
       tolerance: 1e-9,
     },
     {
       // $5,000, 20% APR, 2% / $25: month-by-month script (interest then payment).
+      // Total paid = 5,000 + 20,209.99 = 25,209.99; multiple 25,209.99 / 5,000 = 5.042.
       // Minimum: 524 months, interest 20,209.99. Fixed $100: 109 months, interest 5,840.10 (script).
       values: { balance: 5000, apr: 20, pct: 2, floor: 25 },
-      expect: { minMonths: 524, fixMonths: 109, firstPayment: 100, minInterest: 20209.99, fixInterest: 5840.1, saved: 14369.9 },
+      expect: { minMonths: 524, fixMonths: 109, firstPayment: 100, minInterest: 20209.99, fixInterest: 5840.1, saved: 14369.9, totalPaidMin: 25209.99, costMultiple: 5.042 },
+      tolerance: 0.01,
+    },
+    {
+      // $2,000, 18% APR, 3% / $25: month-by-month script (interest then payment).
+      // 105 months, interest 1,497.26 -> total paid 3,497.26; multiple 3,497.26 / 2,000 = 1.749.
+      values: { balance: 2000, apr: 18, pct: 3, floor: 25 },
+      expect: { minMonths: 105, minInterest: 1497.26, totalPaidMin: 3497.26, costMultiple: 1.749 },
       tolerance: 0.01,
     },
     {
