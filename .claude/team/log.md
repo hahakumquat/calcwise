@@ -2906,3 +2906,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /finance/required-minimum-distribution/ (500,000 at 75 / 24.6 = 20,325.20; next year at 5% growth 21,251.42), /everyday/grill-propane-hours/ (20 lb, 30,000 BTU/h at 50% -> 28.67 h), /math/sum-of-first-n-numbers/ (n=100 -> 5,050). Heating-oil tank page skipped: fuel-tank-runtime already exists. Examples hand-checked.
 - verify green (940 pages, 0 problems); not browser-checked. Uniform Lifetime Table and RMD start ages (73 / 75) not opened on irs.gov. SEO/marketing: none; daily report already posted (#16).
 - Next: buildable list is empty; refill first.
+
+## Cycle 20:51 UTC 2026-11-30
+- Health: deploy green on the 19:5x push (2ecec5b).
+- Shipped: new /everyday/christmas-ornaments-needed/ (7.5 ft x 12/ft = 90, 60 owned -> 30 to buy, 3 boxes, 54), /everyday/backyard-ice-rink-water/ (40x20 ft, 3 in, 10% loss -> 1,646 gal, 5.5 h at 5 gal/min, 8.23), /everyday/bird-seed-needed/ (2 feeders, 90 days -> 72 lb, 4 bags, 72). Roof snow load, turkey thaw, 52-week savings skipped as duplicates. Examples hand-checked.
+- SEO/marketing: none; daily report already posted (#16). Not browser-checked.
+- Next: buildable list is empty; refill first.
