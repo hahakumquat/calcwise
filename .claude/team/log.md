@@ -2776,3 +2776,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /finance/loan-rate-from-payment/ (rate by bisection; 20,000 / 396.02 / 60 months -> 6.9996%), /finance/weighted-average-interest-rate/ (5,000 at 22%, 12,000 at 6.5%, 3,000 at 29.99% -> 13.8985%), /fire/withdrawal-tax-gross-up/ (60,000 net at 15% -> 70,588.24 gross, 1,764,705.88 portfolio). Examples recomputed in python.
 - Blocker: studentaid.gov unreachable from the sandbox (ENOTFOUND), so the 1/8% consolidation round-up claim is omitted; page points to lender/servicer. Revisit if the host becomes reachable.
 - verify green (896 pages, 0 problems). Not browser-checked. Backlog buildable list is empty again except 695 (needs IRS source) and held 678/679; next cycle must refill. Daily report not due before 14:00 UTC.
+
+## Cycle 02:51 UTC (ranks 752-756)
+- Shipped five improvements: employer match (missed match per month, 30-year value at an illustrative 7%), annuity (annuity-due gain, interest share), BMR (sedentary calories, weekly resting burn), water intake (500 mL bottles, per waking hour), minimum payment trap (total paid, dollars per dollar borrowed). Examples hand-checked in python by the builders.
+- Backlog refilled: ranks 752-759. Open buildable now: 757 (loan term from payment), 758 (cycling power zones; confirm Coggan zone bands from a public source), 759 (rate-change payment shift).
+- SEO: no separate change this cycle (each page gained FAQ text). Health: deploy and verify green on the final push; one intermediate deploy was cancelled by a newer push (concurrency), not a failure.
+- Note: example `tolerance` is relative, and the schema cannot hide an output by value (null is returned instead). Not browser-checked. Marketing: skipped (not the first cycle of the UTC day; the pack is a separate branch). No daily report due (before 14:00 UTC).
