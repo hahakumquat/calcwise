@@ -28,6 +28,8 @@ export default defineCalculator({
     { id: 'fatNumber', label: 'Fat FIRE number', primary: true, format: 'currency', precision: 0, info: 'The portfolio that supports your after-tax spending, once taxes on withdrawals are added, at your withdrawal rate. In today\'s dollars.' },
     { id: 'gross', label: 'Yearly withdrawal before tax', format: 'currency', precision: 0, info: 'What you need to withdraw so that, after tax, you have your spending: spending ÷ (1 − tax rate).' },
     { id: 'taxes', label: 'Estimated tax each year', format: 'currency', precision: 0, info: 'The part of each year\'s withdrawal that goes to tax.' },
+    { id: 'taxCost', label: 'Extra portfolio needed because of tax', format: 'currency', precision: 0, info: 'The Fat FIRE number minus the number with no tax: how much more you must invest because withdrawals are taxed at your effective rate.' },
+    { id: 'numberAt35', label: 'Fat FIRE number at a 3.5% withdrawal rate', format: 'currency', precision: 0, info: 'The same before-tax withdrawal divided by 3.5%, a common cautious rate. It equals your Fat FIRE number when your rate is already 3.5%.' },
     { id: 'timeTo', label: 'Time to Fat FIRE', format: 'text', info: 'How long until your portfolio reaches the Fat FIRE number at your current savings.' },
     { id: 'fatAge', label: 'Fat FIRE at age', precision: 1, suffix: 'years old', info: 'Your age when your portfolio reaches the Fat FIRE number.' },
     { id: 'monthlyAfterTax', label: 'Monthly spending money', format: 'currency', precision: 0, info: 'Your after-tax spending per month once you are retired.' },
@@ -52,6 +54,8 @@ export default defineCalculator({
       ...timelineVerdict(m === null ? null : m / 12),
       gross,
       taxes: gross - spending,
+      taxCost: target - fireNumber(spending, swr),
+      numberAt35: fireNumber(gross, 3.5),
       timeTo: m === null ? 'Not within 80 years' : m === 0 ? 'You are already there' : yearsMonths(m),
       fatAge: m === null ? null : age + m / 12,
       monthlyAfterTax: spending / 12,
@@ -87,6 +91,8 @@ export default defineCalculator({
     ],
     faq: [
       { q: 'How much do you need for Fat FIRE?', a: 'It depends on your spending. $150,000 a year after tax, with a 15% tax rate and a 3.5% withdrawal rate, needs about $5 million. At 4% with no tax it would be $3.75 million.' },
+      { q: 'How much extra does tax add to the Fat FIRE number?', a: 'It is the Fat FIRE number minus the number you would need with no tax. With $85,000 of after-tax spending, a 15% tax rate and a 4% withdrawal rate, the withdrawal before tax is $100,000, the Fat FIRE number is $2,500,000 and the no-tax number is $2,125,000, so tax adds $375,000, exactly 15% of the number. The calculator shows this as "Extra portfolio needed because of tax".' },
+      { q: 'What is the Fat FIRE number at a 3.5% withdrawal rate?', a: 'Divide the withdrawal before tax by 0.035. With $100,000 of yearly withdrawals before tax that is about $2,857,143, against $2,500,000 at 4%. If your own rate is already 3.5% the two numbers are the same. The calculator shows this as "Fat FIRE number at a 3.5% withdrawal rate".' },
       { q: 'What is a good withdrawal rate for Fat FIRE?', a: 'Many Fat FIRE planners use 3–3.5% because they expect a long retirement and want room for market downturns. A larger portfolio also makes it easier to cut discretionary spending in bad years.' },
       { q: 'Is Fat FIRE the same as being rich?', a: 'Not quite. It is a lifestyle choice about how much you spend in retirement, not a net-worth threshold. Someone with $3 million and modest spending is regular FIRE; someone with $5 million who spends $200,000 a year may not yet be Fat FIRE.' },
       { q: 'Should I include my home in my Fat FIRE number?', a: 'No — count only investments that can fund withdrawals. Do include the running costs of your home (property tax, insurance, maintenance) in your spending.' },
@@ -94,5 +100,9 @@ export default defineCalculator({
     sources: [SOURCES.ern, SOURCES.irs525],
   },
   related: ['lean-fire', 'fire-calculator', 'rsu-fire', 'safe-withdrawal-rate', 'income-tax'],
-  examples: [{ values: { spending: 85000, tax: 15, swr: 4, age: 40, portfolio: 2500000, savings: 0, returnRate: 7, inflation: 3 }, expect: { gross: 100000, fatNumber: 2500000, taxes: 15000, fatAge: 40 } }],
+  examples: [
+    { values: { spending: 85000, tax: 15, swr: 4, age: 40, portfolio: 2500000, savings: 0, returnRate: 7, inflation: 3 }, expect: { gross: 100000, fatNumber: 2500000, taxes: 15000, fatAge: 40, taxCost: 375000, numberAt35: 2857142.857142857 } },
+    // Spending 120,000, tax 20%: gross 120,000 / 0.8 = 150,000; number at 3.5% = 150,000 / 0.035 = 4,285,714.29; no-tax number 120,000 / 0.035 = 3,428,571.43; taxCost 857,142.86.
+    { values: { spending: 120000, tax: 20, swr: 3.5, age: 40, portfolio: 1000000, savings: 0, returnRate: 7, inflation: 3 }, expect: { gross: 150000, fatNumber: 4285714.285714286, taxCost: 857142.8571428573, numberAt35: 4285714.285714286 } },
+  ],
 });
