@@ -21,12 +21,16 @@ export default defineCalculator({
   inputs: [
     { id: 'sex', label: 'Sex', type: 'select', options: SEX_OPTIONS, default: 'male', segmented: true, info: 'Each formula has separate constants for men and women.' },
     { id: 'height', label: 'Height', type: 'number', unit: 'length', units: ['cm', 'in', 'ft'], defaultUnit: 'in', default: 69, info: 'Your height without shoes. The formulas add a fixed amount per inch above 5 ft (152.4 cm).' },
+    { id: 'current', label: 'Your current weight', type: 'number', unit: 'mass', units: ['kg', 'lb'], defaultUnit: 'lb', optional: true, help: 'Optional. Shows how far you are from the average.', info: 'Leave blank to skip. If filled in, the result shows the gap between your weight and the average of the four formulas.' },
   ],
   outputs: [
     { id: 'devine', label: 'Ideal weight (Devine)', primary: true, ...MASS, info: 'The Devine (1974) formula, the one most used in hospitals, e.g. for drug dosing.' },
     { id: 'robinson', label: 'Robinson (1983)', ...MASS, info: 'A 1983 refinement of Devine based on population data; usually a little lower for tall men.' },
     { id: 'miller', label: 'Miller (1983)', ...MASS, info: 'Another 1983 formula with a smaller increase per inch, so it is flatter across heights.' },
     { id: 'hamwi', label: 'Hamwi (1964)', ...MASS, info: 'An older clinical rule of thumb that tends to give the highest values for tall people.' },
+    { id: 'average', label: 'Average of the four', ...MASS, info: 'The mean of the Devine, Robinson, Miller and Hamwi results. A middle figure, not a target.' },
+    { id: 'spread', label: 'Spread between formulas', ...MASS, info: 'Highest formula minus lowest. The bigger it is, the less the formulas agree.' },
+    { id: 'gapToAverage', label: 'Your weight minus the average', ...MASS, info: 'Your current weight minus the average of the four formulas. Positive means above it. Needs your current weight.' },
     { id: 'bmiMin', label: 'Healthy BMI range from', ...MASS, info: 'The weight that gives a BMI of 18.5 at your height — the bottom of the healthy range.' },
     { id: 'bmiMax', label: 'Healthy BMI range to', ...MASS, info: 'The weight that gives a BMI of 24.9 at your height — the top of the healthy range.' },
   ],
@@ -44,10 +48,17 @@ export default defineCalculator({
     const vals = Object.values(res);
     const lo = Math.min(...vals);
     const hi = Math.max(...vals);
+    const average = vals.reduce((a, b) => a + b, 0) / vals.length;
+    const spread = hi - lo;
+    const cur = num(v.current);
+    const gapToAverage = cur !== null && cur > 0 ? cur - average : null;
     const bmiMin = 18.5 * m * m;
     const bmiMax = 24.9 * m * m;
     return {
       ...res,
+      average,
+      spread,
+      gapToAverage,
       bmiMin,
       bmiMax,
       chart: {
@@ -74,6 +85,7 @@ export default defineCalculator({
       'Robinson: men 52 kg + 1.9 kg/in; women 49 kg + 1.7 kg/in',
       'Miller: men 56.2 kg + 1.41 kg/in; women 53.1 kg + 1.36 kg/in',
       'Hamwi: men 48 kg + 2.7 kg/in; women 45.5 kg + 2.2 kg/in',
+      'Average = (Devine + Robinson + Miller + Hamwi) ÷ 4; spread = highest − lowest',
       'Healthy BMI range: 18.5 × height² to 24.9 × height² (height in m)',
     ],
     body: [
@@ -82,13 +94,15 @@ export default defineCalculator({
       'None of these formulas consider frame size, muscle mass or age. The healthy BMI range is wider and often more practical: anywhere within it is generally associated with lower health risk. This is general information, not medical advice.',
     ],
     faq: [
+      { q: 'Why do the four formulas give different answers?', a: 'Each starts from a different base weight at 5 ft and adds a different amount per inch. For a 70 in man they give 70.3 to 75.0 kg, a spread of 4.7 kg, with an average of 72.3 kg. They are population rules of thumb, not a health target.' },
       { q: 'Which formula is the most accurate?', a: 'None is "accurate" for an individual, because they ignore body composition. Devine is the clinical standard; Robinson and Miller tend to give slightly lower values for tall men.' },
       { q: 'I am muscular and above my ideal weight. Is that a problem?', a: 'Not necessarily. Muscle is dense, so athletic people often weigh more than these formulas suggest. A body-fat or waist-to-height measurement is more informative.' },
     ],
   },
   related: ['bmi', 'body-fat', 'waist-to-height-ratio', 'weight-loss-goal', 'tdee'],
   examples: [
-    { values: { sex: 'male', height: 70 * 0.0254 }, expect: { devine: 73, robinson: 71, miller: 70.3, hamwi: 75 }, tolerance: 1e-6 },
+    { values: { sex: 'male', height: 70 * 0.0254 }, expect: { devine: 73, robinson: 71, miller: 70.3, hamwi: 75, average: 72.325, spread: 4.7 }, tolerance: 1e-6 },
     { values: { sex: 'female', height: 64 * 0.0254 }, expect: { devine: 54.7, robinson: 55.8, miller: 58.54, hamwi: 54.3 }, tolerance: 1e-6 },
+    { values: { sex: 'male', height: 70 * 0.0254, current: 81.6466 }, expect: { average: 72.325, gapToAverage: 9.3216 }, tolerance: 1e-4 },
   ],
 });

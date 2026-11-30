@@ -2824,3 +2824,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Note: local `main` in the sandbox had diverged (50 stale commits); worked from a branch off origin/main and left local main alone.
 - verify green (912 pages, 0 problems); not browser-checked. SEO/marketing: none; no daily report due (before 14:00 UTC).
 - Next: buildable list nearly empty (679 BAC needs NIAAA check, 695 needs IRS source); refill first.
+
+## Cycle 09:52 UTC 2026-11-30
+- Shipped: /health/ideal-weight/ now shows average of the four formulas, spread, and gap from optional current weight (backlog 768). Examples hand-checked (72.325 kg avg, 4.7 spread, +9.3216 kg gap).
+- verify green (912 pages, 0 problems); not browser-checked. SEO/marketing: none; no daily report due (before 14:00 UTC).
+- Next: buildable list is nearly empty (679 duplicates health/bac, 695 needs IRS source); refill first.
