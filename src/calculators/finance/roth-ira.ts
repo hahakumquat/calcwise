@@ -42,6 +42,8 @@ export default defineCalculator({
     { id: 'allowed', label: `Allowed contribution this year`, format: 'currency', info: `The most you can put in this year (${TAX_YEAR} rules) given your age and income. Your planned amount is capped at this.` },
     { id: 'totalContributed', label: 'Total you contribute', format: 'currency', info: 'The yearly contributions added from now until retirement, not counting your current balance.' },
     { id: 'taxFreeGrowth', label: 'Tax-free growth', format: 'currency', info: 'Final balance minus your current balance and everything you contribute. This is the part that grows tax-free.' },
+    { id: 'balanceIfLater', label: 'Balance if you start 5 years later', format: 'currency', info: 'The same plan with five fewer years of contributions and growth (same balance, contribution and return). An illustration with a constant return. Hidden when you have 5 years or fewer.' },
+    { id: 'delayCost', label: 'Cost of waiting 5 years', format: 'currency', info: 'Balance at retirement minus the balance if you start 5 years later. Hidden when you have 5 years or fewer.' },
     { id: 'years', label: 'Years of contributions', format: 'integer', suffix: 'years', info: 'Retirement age minus current age.' },
   ],
   compute: (v) => {
@@ -108,9 +110,11 @@ export default defineCalculator({
       totalContributed,
       taxFreeGrowth: growth,
       years: n,
+      balanceIfLater: n > 5 ? balAt(n - 5) : null,
+      delayCost: n > 5 ? final - balAt(n - 5) : null,
       tone,
       badge,
-      note: `${incomeText}${cappedText} By age ${age + n} your balance could reach ${money(final, 0)}, of which ${money(growth, 0)} is tax-free growth. Contributions are assumed at the end of each year with annual compounding, at this year's allowed amount.`,
+      note: `${incomeText}${cappedText} By age ${age + n} your balance could reach ${money(final, 0)}, of which ${money(growth, 0)} is tax-free growth. ${n > 5 ? ` Starting five years later would leave ${money(balAt(n - 5), 0)}, which is ${money(final - balAt(n - 5), 0)} less.` : ''} Contributions are assumed at the end of each year with annual compounding, at this year's allowed amount.`,
       steps,
       chart: charts,
     };
@@ -119,6 +123,7 @@ export default defineCalculator({
     formula: [
       'Balance = B x (1 + r)^n + C x ((1 + r)^n - 1) / r  (C x n if r = 0)',
       'B = current balance, C = allowed yearly contribution, r = annual return, n = years to retirement',
+      'Balance if you start 5 years later = same formula with n - 5 years; cost of waiting = balance - that balance',
       'Reduced limit = limit - limit x (MAGI - lower) / (upper - lower), rounded up to the next $10, minimum $200',
     ],
     body: [
@@ -149,6 +154,7 @@ export default defineCalculator({
       { q: 'How is the reduced limit worked out?', a: 'You subtract limit x (MAGI - lower) / (upper - lower) from the limit, round up to the next $10, and use at least $200. A single filer aged 30 with MAGI of $160,500 is halfway through the range, so the $7,500 limit drops to $3,750.' },
       { q: 'Does the 50+ catch-up apply automatically?', a: `Yes. If your age is 50 or more, ${money(IRA_CATCHUP, 0)} is added to the ${money(IRA_LIMIT, 0)} base limit. The phase-out then applies to the larger ${money(IRA_LIMIT + IRA_CATCHUP, 0)} figure. For example, a married couple filing jointly at age 55 with MAGI of $247,000 gets $4,300.` },
       { q: 'Are Roth IRA withdrawals really tax-free?', a: 'Qualified withdrawals are: generally after age 59 and a half and once the account has been open five years. You can also take out your own contributions at any time without tax. Rules for earnings are in IRS Publication 590-B.' },
+      { q: 'What does waiting five more years cost?', a: 'It removes five years of contributions and growth. With the defaults (30 to 65, $10,000 saved, $7,500 a year, 7%), 35 years gives $1,143,542.40 and 30 years gives $784,578.45, so waiting costs $358,963.95. With nothing saved, $5,000 a year and 6%, 20 years gives $183,927.96 versus $116,379.85 for 15 years, a cost of $67,548.11. It is an illustration with a constant return, not a forecast.' },
     ],
     sources: [
       { label: 'IRS: 401(k) limit increases to $24,500 for 2026, IRA limit increases to $7,500 (Notice 2025-67)', url: 'https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500' },
@@ -156,7 +162,7 @@ export default defineCalculator({
       { label: 'IRS Publication 590-B: Distributions from Individual Retirement Arrangements', url: 'https://www.irs.gov/publications/p590b' },
     ],
   },
-  related: ['roth-vs-traditional', '401k-max-out', 'retirement', 'compound-interest'],
+  related: ['roth-vs-traditional', 'cost-of-waiting', '401k-max-out', 'retirement', 'compound-interest'],
   examples: [
     // defaults: limit 7500, n = 35. Balance = 10000 x 1.07^35 + 7500 x (1.07^35 - 1)/0.07 = 1143542.40; contributed 262500; growth = 871042.40
     {
@@ -187,6 +193,18 @@ export default defineCalculator({
     {
       values: { age: 30, retireAge: 32, balance: 1000, contribution: 7500, ret: 10, status: 'single', magi: 170000 },
       expect: { allowed: 0, balanceAtRetirement: 1210, badge: 'Over income limit', tone: 'bad' },
+    },
+    // 35 years 1,143,542.40 vs 30 years 784,578.45: cost 358,963.95.
+    {
+      values: { age: 30, retireAge: 65, balance: 10000, contribution: 7500, ret: 7, status: 'single', magi: 100000 },
+      expect: { balanceIfLater: 784578.45, delayCost: 358963.95 },
+      tolerance: 0.01,
+    },
+    // 0 start, 5,000 a year, 6%: 20 years 183,927.96 vs 15 years 116,379.85: cost 67,548.11.
+    {
+      values: { age: 30, retireAge: 50, balance: 0, contribution: 5000, ret: 6, status: 'single', magi: 100000 },
+      expect: { balanceAtRetirement: 183927.96, balanceIfLater: 116379.85, delayCost: 67548.11 },
+      tolerance: 0.01,
     },
   ],
 });
