@@ -1573,3 +1573,6 @@ Added 2026-11-17 (lead): `finance/cost-per-use` — shipped 2026-11-17 (/finance
 - 2026-11-30 — #814 Christmas ornaments needed: shipped 2026-11-30(/everyday/christmas-ornaments-needed/; no browser/375px check)
 - 2026-11-30 — #815 Backyard ice rink water: shipped 2026-11-30(/everyday/backyard-ice-rink-water/; no browser/375px check)
 - 2026-11-30 — #816 Winter bird seed needed: shipped 2026-11-30(/everyday/bird-seed-needed/; no browser/375px check)
+- 2026-11-30 — #817 Winter daylight hours: shipped 2026-11-30(/everyday/winter-daylight-hours/; no browser/375px check)
+- 2026-11-30 — #818 Eggnog servings: shipped 2026-11-30(/food/eggnog-servings/; no browser/375px check)
+- 2026-11-30 — #819 Snow blower time and fuel: shipped 2026-11-30(/everyday/snow-blower-time-fuel/; no browser/375px check)
