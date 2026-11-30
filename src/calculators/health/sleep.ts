@@ -27,10 +27,12 @@ export default defineCalculator({
     },
     { id: 'time', label: 'Time', type: 'text', default: '06:30', placeholder: 'HH:MM, e.g. 06:30 or 10:45 pm', help: '24-hour "HH:MM", or add am/pm.', info: 'Your alarm time or planned bedtime. Use 24-hour time like 22:45, or 12-hour time with am/pm.' },
     { id: 'latency', label: 'Time to fall asleep', type: 'number', suffix: 'min', default: 15, min: 0, max: 120, info: 'How long it usually takes you to drift off after getting into bed. 10–20 minutes is typical.' },
+    { id: 'windDown', label: 'Wind-down before bed', type: 'number', suffix: 'min', default: 30, min: 0, max: 240, optional: true, showWhen: WAKE, info: 'Your own routine: minutes before bedtime you put screens away and slow down.' },
   ],
   outputs: [
     { id: 'bedtime', label: 'Go to bed at (5 cycles, 7.5 h sleep)', primary: true, format: 'text', showWhen: WAKE, info: 'Bedtime that gives five full 90-minute cycles before your alarm, after allowing time to fall asleep.' },
     { id: 'wakeTime', label: 'Wake up at (5 cycles, 7.5 h sleep)', primary: true, format: 'text', showWhen: BED, info: 'Alarm time that lands at the end of your fifth 90-minute cycle, when sleep is lightest.' },
+    { id: 'screensOff', label: 'Screens off at', format: 'text', showWhen: WAKE, info: 'Your 5-cycle bedtime minus your own wind-down time.' },
     { id: 'six', label: '6 cycles (9 h sleep)', format: 'text', info: 'Option with six full cycles — the upper end of the 7–9 hours most adults need.' },
     { id: 'four', label: '4 cycles (6 h sleep)', format: 'text', info: 'Option with four cycles. Fine occasionally, but too little sleep for most adults night after night.' },
     { id: 'three', label: '3 cycles (4.5 h sleep)', format: 'text', info: 'Emergency option with three cycles. Expect to feel short on sleep.' },
@@ -45,7 +47,9 @@ export default defineCalculator({
     const at = (cycles: number) => fmtClock(wakeMode ? t - cycles * CYCLE - lat : t + lat + cycles * CYCLE);
     const verb = wakeMode ? 'Go to bed at' : 'Set your alarm for';
     const options = [6, 5, 4, 3];
+    const wd = num(v.windDown) ?? 30;
     return {
+      ...(wakeMode && wd >= 0 ? { screensOff: fmtClock(t - 5 * CYCLE - lat - wd) } : {}),
       [primaryId]: at(5),
       six: at(6),
       four: at(4),
@@ -76,11 +80,12 @@ export default defineCalculator({
     faq: [
       { q: 'How long does it take a normal person to fall asleep?', a: 'Typically 10–20 minutes. Falling asleep in under 5 minutes every night can be a sign that you are not getting enough sleep.' },
       { q: 'What time format can I enter?', a: 'Use 24-hour time like 06:30 or 22:45, or 12-hour time with am/pm such as 6:30 am or 10:45 pm.' },
+      { q: 'When should I stop using my phone before bed?', a: 'That is up to your own routine. In wake mode the calculator subtracts your wind-down minutes (30 by default) from your bedtime. For a 7:00 AM alarm and 15 minutes to fall asleep, bedtime is 11:15 PM, so screens go off at 10:45 PM. This is a planning aid, not medical advice.' },
     ],
   },
   related: ['water-intake', 'tdee', 'bmi', 'calories-burned'],
   examples: [
-    { values: { mode: 'wake', time: '07:00', latency: 15 }, expect: { bedtime: '11:15 PM', six: '9:45 PM', four: '12:45 AM', three: '2:15 AM' } },
+    { values: { mode: 'wake', time: '07:00', latency: 15, windDown: 30 }, expect: { bedtime: '11:15 PM', screensOff: '10:45 PM', six: '9:45 PM', four: '12:45 AM', three: '2:15 AM' } },
     { values: { mode: 'bed', time: '10:30 pm', latency: 15 }, expect: { wakeTime: '6:15 AM', six: '7:45 AM' } },
   ],
 });

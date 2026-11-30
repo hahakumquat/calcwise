@@ -21,11 +21,14 @@ export default defineCalculator({
     { id: 'gal', label: 'Water per load', type: 'number', default: 20, min: 0, step: 1, suffix: 'gal', info: 'Your estimate of water used by the washer per load.' },
     { id: 'water', label: 'Water and sewer price', type: 'number', prefix: '$', default: 6, min: 0, step: 0.1, suffix: 'per 1,000 gal', info: 'On your water bill. Combined water and sewer if billed.' },
     { id: 'soap', label: 'Detergent cost per load', type: 'number', prefix: '$', default: 0.25, min: 0, step: 0.05, info: 'Detergent price divided by the loads in the container.' },
+    { id: 'lineDry', label: 'Loads you would air-dry', type: 'number', default: 25, min: 0, max: 100, step: 5, suffix: '%', optional: true, info: 'Your own estimate: the share of loads you would hang up instead of using the dryer.' },
   ],
   outputs: [
     { id: 'perLoad', label: 'Cost per load', format: 'currency', precision: 2, primary: true, info: 'Electricity, water and detergent for one load.' },
     { id: 'perYear', label: 'Cost per year', format: 'currency', precision: 2, info: 'Cost per load × loads per week × 52.' },
     { id: 'dryerCost', label: 'Dryer share per load', format: 'currency', precision: 2, info: 'Dryer kW × hours × electricity price.' },
+    { id: 'dryerShare', label: 'Dryer share of each load', format: 'number', precision: 1, suffix: '%', info: 'Dryer cost ÷ cost per load × 100.' },
+    { id: 'lineDrySaving', label: 'Saved per year by line-drying', format: 'currency', precision: 2, info: 'Dryer cost × loads per week × 52 × share of loads air-dried.' },
     { id: 'kwh', label: 'Energy per load', format: 'number', precision: 2, suffix: 'kWh', info: 'Washer kWh plus dryer kW × minutes ÷ 60.' },
   ],
   compute: (v) => {
@@ -42,10 +45,15 @@ export default defineCalculator({
     const perLoad = washCost + dryerCost + waterCost + soap!;
     const loads = perWeek! * 52;
     const perYear = perLoad * loads;
+    const ld = num(v.lineDry) ?? 25;
+    const showDry = ld >= 0 && ld <= 100;
+    const dryerShare = perLoad > 0 ? (dryerCost / perLoad) * 100 : 0;
+    const lineDrySaving = dryerCost * loads * (ld / 100);
     return {
       perLoad,
       perYear,
       dryerCost,
+      ...(showDry ? { dryerShare, lineDrySaving } : {}),
       kwh,
       tone: 'ok',
       badge: `${money(perYear)} a year`,
@@ -80,6 +88,7 @@ export default defineCalculator({
       { q: 'How much does a load of laundry cost?', a: 'With the default estimates, $1.05: $0.68 of electricity, $0.12 of water and $0.25 of detergent. Your own energy use, prices and detergent change this.' },
       { q: 'How much does laundry cost per year?', a: 'At 4 loads a week with the defaults, 208 loads cost $218.40 a year. Change the loads per week to match your household.' },
       { q: 'How much of the cost is the dryer?', a: 'With the defaults, the dryer is $0.60 of the $1.05 load, because a 5 kW dryer running 45 minutes uses 3.75 kWh at $0.16. Shorter dryer time lowers it directly.' },
+      { q: 'How much does the dryer add to laundry?', a: 'With the defaults, the dryer is $0.60 of the $1.05 load, which is 57.1%. If you air-dry 25% of your 208 yearly loads (your own estimate), you skip the dryer on 52 of them and save $31.20 a year.' },
       { q: 'Where do I find my numbers?', a: 'Use machine labels or a plug-in power meter for kWh, the dryer data plate for power, and your utility bills for prices. These are estimates, so treat the result as approximate.' },
     ],
     sources: [],
@@ -87,7 +96,9 @@ export default defineCalculator({
   related: ['electricity-cost', 'shower-cost', 'oven-cost', 'energy-upgrade-payback'],
   examples: [
     // energy 0.5 + 5*45/60 = 4.25 kWh; *0.16 = 0.68; water 20/1000*6 = 0.12; soap 0.25 -> 1.05; year 1.05*4*52 = 218.40; dryer 3.75*0.16 = 0.60
-    { values: { perWeek: 4, washKwh: 0.5, dryerKw: 5, dryerMin: 45, energy: 0.16, gal: 20, water: 6, soap: 0.25 }, expect: { perLoad: 1.05, perYear: 218.4, dryerCost: 0.6, kwh: 4.25 }, tolerance: 0.01 },
+    { values: { perWeek: 4, washKwh: 0.5, dryerKw: 5, dryerMin: 45, energy: 0.16, gal: 20, water: 6, soap: 0.25, lineDry: 25 }, expect: { perLoad: 1.05, perYear: 218.4, dryerCost: 0.6, kwh: 4.25, lineDrySaving: 31.2 }, tolerance: 0.01 },
+    // dryer share 0.60 / 1.05 = 57.1429 percent; saving 0.60 * 208 * 0.25 = 31.20
+    { values: { perWeek: 4, washKwh: 0.5, dryerKw: 5, dryerMin: 45, energy: 0.16, gal: 20, water: 6, soap: 0.25, lineDry: 25 }, expect: { dryerShare: 57.1429, lineDrySaving: 31.2 }, tolerance: 0.001 },
     // energy 0.3 + 3*60/60 = 3.3 kWh; *0.2 = 0.66; water 15/1000*4 = 0.06; soap 0.4 -> 1.12; year 1.12*2*52 = 116.48; dryer 3*0.2 = 0.60
     { values: { perWeek: 2, washKwh: 0.3, dryerKw: 3, dryerMin: 60, energy: 0.2, gal: 15, water: 4, soap: 0.4 }, expect: { perLoad: 1.12, perYear: 116.48, dryerCost: 0.6, kwh: 3.3 }, tolerance: 0.01 },
   ],
