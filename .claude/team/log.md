@@ -2938,3 +2938,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Backlog refilled (ranks 822-829, full refresh); 827-829 still open.
 - verify green (959 pages, 0 problems); not browser-checked. SEO/marketing: none; daily report posts on the first cycle after 14:00 UTC.
 - Next: take 827-829, then refill.
+
+## Cycle 01:52 UTC 2026-12-01
+- Health: deploy green on the 00:58 push.
+- Shipped: new /everyday/contact-lens-cost-per-year/, /everyday/block-heater-cost/, /everyday/paper-towel-vs-cloth/ (ranks 827-829). Defaults hand-checked in python: lenses 280 vs 180 (saves 100), heater 69.12 vs 25.92 (saves 43.20), paper vs cloth saves 13.00 in year one, payback 7.27 months.
+- verify green (962 pages, 0 problems); not browser-checked. SEO/marketing: none; daily report posts on the first cycle after 14:00 UTC.
+- Next: buildable list is empty; refill first.
