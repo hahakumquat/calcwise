@@ -2955,3 +2955,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /everyday/party-playlist-length/, /everyday/toll-transponder-payback/, /everyday/laundromat-vs-own-washer/ (ranks 834, 835, 837). Examples hand-checked in python.
 - verify green; not browser-checked. SEO/marketing: none; daily report posts on the first cycle after 14:00 UTC.
 - Open: 833 (leftovers-eat-by-date, needs USDA wording checked). Next: refill the backlog first, then take 833.
+
+## Cycle 02:52 UTC 2026-12-01
+- Shipped: new /food/leftovers-eat-by-date/ (rank 833). USDA wording checked via search: FSIS says use or freeze within 4 days, 165°F reheat, freezer safe indefinitely; copy adjusted to match ("some charts say 3 to 4"). Backlog refilled with ranks 838-845.
+- verify green (970 pages, 0 problems); not browser-checked. Marketing pack for 2026-12-01 in progress on the marketing branch.
+- Next: take 838-845 (841/842 related links unconfirmed: check wing-quantity, recipe-scaler exist).
