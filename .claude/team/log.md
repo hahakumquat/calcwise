@@ -2965,3 +2965,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /everyday/red-envelope-budget/, /everyday/class-pack-cost-per-class/, /everyday/seed-starting-date/, /everyday/sauna-session-cost/ (ranks 838, 839, 840, 843). Examples hand-checked in python.
 - verify green (974 pages, 0 problems); not browser-checked.
 - Open: 841, 842 (related links unconfirmed), 844, 845.
+
+## Cycle 03:51 UTC 2026-12-01
+- Health: deploy green on the 03:01 push.
+- Shipped: new /food/game-day-dip-amount/ (4 tubs, 4 bags for 20 guests), /food/pancake-batter-scale/ (18 pancakes, 36 min), /everyday/jigsaw-puzzle-time/ (25 h, 13 sessions, 5 weeks), /food/oatmeal-vs-cereal-cost/ (saves 28.17 a year) (ranks 841, 842, 844, 845). Examples hand-checked; links to recipe-scaler and party-food-quantity confirmed to exist.
+- verify green (978 pages, 0 problems); not browser-checked. SEO/marketing: none; daily report posts on the first cycle after 14:00 UTC.
+- Next: buildable list is empty; refill first.
