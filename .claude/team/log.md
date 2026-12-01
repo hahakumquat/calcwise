@@ -3067,3 +3067,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /everyday/dishwasher-detergent-cost-per-load/, /construction/roof-snow-load/, /everyday/freezer-power-outage-food/, /everyday/window-condensation-humidity-limit/ (no backlog rank; overlapping ideas dropped). Examples hand-checked; lead re-checked snow load (12 in settled = 15 psf) and the window dew-point example.
 - verify green (1064 pages, 0 problems); not browser-checked. SEO/marketing: none.
 - Next: no open buildable backlog items; refill first.
+
+## Cycle 20:51 UTC 2026-12-01
+- Health: deploy green on the 19:56 push. Daily report #17 already posted today.
+- Refill pass 98 (ranks 902-909). Shipped: new /everyday/pool-shock-dose/, /everyday/backyard-chicken-feed-cost/, /everyday/compost-pile-volume/, /everyday/air-purifier-size/. Examples re-run in python by lead (shock 30.81 oz, feed $240.90/yr). Row 903 hand-check was wrong ($1.16/dozen); correct is $1.85 (130 dozen) and the backlog row is fixed.
+- verify green (1068 pages, 0 problems); not browser-checked. SEO/marketing: none.
+- Next: ranks 905, 907, 908, 909 are open.
