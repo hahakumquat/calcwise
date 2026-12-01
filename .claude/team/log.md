@@ -2977,3 +2977,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /everyday/raised-bed-soil/, /everyday/lawn-watering-cost/, /food/rice-water-ratio/, /construction/countertop-area/ (ranks 846, 850, 851, 847). Backlog refilled (846-853). Examples hand-checked in python.
 - verify green (982 pages, 0 problems); not browser-checked. SEO/marketing: none; daily report posts on the first cycle after 14:00 UTC.
 - Next: take 848 (check roofing calculator first), 849, 852, 853, then refill.
+
+## Cycle 05:51 UTC 2026-12-01
+- Health: deploy green on the 04:57 push.
+- Shipped: new /construction/shingle-bundles/ (1,800 ft² at 10% waste = 60 bundles), /construction/thinset-bags/ (120 ft² = 2 bags), /other/bolt-pattern-pcd/ (5 lugs at 67.18 mm = 114.3 mm) (ranks 848, 852, 853). Rank 849 closed: significant-figures already exists. Examples hand-checked in python.
+- verify green (985 pages, 0 problems); not browser-checked. SEO/marketing: none.
+- Next: buildable list is empty; refill first.
