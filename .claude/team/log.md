@@ -3079,3 +3079,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /everyday/fish-tank-stocking/, /everyday/quilt-backing-yardage/, /everyday/heating-oil-tank-days/, /everyday/hummingbird-nectar/ (ranks 905, 907, 908, 909). Examples hand-checked; lead re-checked quilt (4.89 yd, buy 5) and oil ($396).
 - verify green (1072 pages, 0 problems); not browser-checked. SEO/marketing: none.
 - Next: no open buildable backlog items; refill first.
+
+## Cycle 22:51 UTC 2026-12-01
+- Health: deploy green on the 21:55 push. Daily report #17 already posted today.
+- Shipped: new /construction/sod-rolls-needed/, /construction/sandbags-needed/, /food/chicken-wings-needed/, /everyday/plants-needed-for-bed/ (no backlog rank; slugs confirmed absent). Defaults re-checked by lead in python (63 rolls $315; 66 bags $99; 106 wings 13.25 lb $53; 44 plants $132).
+- verify green (1076 pages, 0 problems); not browser-checked. SEO/marketing: none.
+- Next: no open buildable backlog items; refill first.
