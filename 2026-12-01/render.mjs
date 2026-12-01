@@ -12,7 +12,7 @@ await frames(dir, [
   { caption: 'december gives me *9.5 hours* of daylight and i spent 8 of them at a desk T_T' },
   { ...day1, focus: 'form', caption: 'the *setup*', sub: 'latitude 40, so roughly new york, madrid or beijing, on dec 1' },
   { ...day1, focus: 'stage', caption: 'dec 1: *9.51 hours* of daylight', sub: 'and it loses about a minute by tomorrow' },
-  { ...day1, focus: 'chart', caption: "the year's daylight is a *big smile*", sub: 'december is the bottom of the curve' },
+  { ...day1, focus: 'chart', caption: "the year's daylight is a *hill*", sub: 'and december is the valley on both ends' },
   { ...solstice, focus: 'stage', caption: 'dec 21: *9.32 hours*, the shortest day', sub: "5.69 h less than june's longest. then it climbs T_T" },
   { caption: 'check *your* city', sub: 'cappycalc.com/everyday/winter-daylight-hours' },
 ], { prefix: 'reel' });

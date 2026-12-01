@@ -23,7 +23,7 @@ Beats (one still each, reel-01 to reel-06):
 1. 0 to 1.5 s, text card: "december gives me *9.5 hours* of daylight and i spent 8 of them at a desk T_T" (hook, no calculator yet)
 2. 1.5 to 4 s, daylight inputs (form; lat 40, date 2026-12-01): "the *setup*" / "latitude 40, so roughly new york, madrid or beijing, on dec 1"
 3. 4 to 7.5 s, result card (stage; lat 40, date 2026-12-01): "dec 1: *9.51 hours* of daylight" / "and it loses about a minute by tomorrow"
-4. 7.5 to 10 s, chart (lat 40, date 2026-12-01): "the year's daylight is a *big smile*" / "december is the bottom of the curve"
+4. 7.5 to 10 s, chart (lat 40, date 2026-12-01): "the year's daylight is a *hill*" / "and december is the valley on both ends"
 5. 10 to 12 s, result card (stage; lat 40, date 2026-12-21): "dec 21: *9.32 hours*, the shortest day" / "5.69 h less than june's longest. then it climbs T_T"
 6. 12 to 13.5 s, end card: "check *your* city" / cappycalc.com/everyday/winter-daylight-hours
 Audio mood: soft sleepy lo-fi pad that slowly dims, a tiny "ding" on the result, then a hopeful little rising note on beat 5, no vocals (royalty-free or in-app trend, no named tracks).
