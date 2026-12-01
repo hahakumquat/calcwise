@@ -2950,3 +2950,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: deploy green on the 01:55 push.
 - verify green; not browser-checked. 833-835 and 837 still open (833 needs USDA wording check).
 - Next: take 833-835, 837, then refill.
+
+## Cycle 01:52 UTC 2026-12-01 (third batch, closing)
+- Shipped: new /everyday/party-playlist-length/, /everyday/toll-transponder-payback/, /everyday/laundromat-vs-own-washer/ (ranks 834, 835, 837). Examples hand-checked in python.
+- verify green; not browser-checked. SEO/marketing: none; daily report posts on the first cycle after 14:00 UTC.
+- Open: 833 (leftovers-eat-by-date, needs USDA wording checked). Next: refill the backlog first, then take 833.
