@@ -3085,3 +3085,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /construction/sod-rolls-needed/, /construction/sandbags-needed/, /food/chicken-wings-needed/, /everyday/plants-needed-for-bed/ (no backlog rank; slugs confirmed absent). Defaults re-checked by lead in python (63 rolls $315; 66 bags $99; 106 wings 13.25 lb $53; 44 plants $132).
 - verify green (1076 pages, 0 problems); not browser-checked. SEO/marketing: none.
 - Next: no open buildable backlog items; refill first.
+
+## Cycle 23:51 UTC 2026-12-01
+- Health: deploy green on the 22:55 push. Daily report #17 already posted today.
+- Shipped: new /everyday/heat-pump-vs-furnace-cost/, /everyday/heated-floor-cost/, /everyday/propane-tank-days/, /everyday/heated-driveway-cost/ (no backlog rank; space heater and tree stand ideas dropped as overlaps). Lead re-checked heat pump vs furnace ($879 vs $947/yr). Lead shortened heated-floor meta description (163 to under 160).
+- verify green (1080 pages, 0 problems); not browser-checked. SEO/marketing: none.
+- Next: no open buildable backlog items; refill first. propane-tank-days is close to heating-oil-tank-days; avoid more clones.
