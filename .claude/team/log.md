@@ -2931,3 +2931,10 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /everyday/bottled-water-vs-filter/, /everyday/printer-ink-cost-per-page/, /everyday/driving-speed-time-saved/, /everyday/ereader-payback/, /developer/cloud-storage-vs-drive/ (ranks 817-821). Examples hand-checked in python.
 - verify green (954 pages, 0 problems); not browser-checked. SEO/marketing: none; daily report already posted (#16).
 - Next: buildable list is empty; refill first.
+
+## Cycle 00:52 UTC 2026-12-01
+- Health: deploy green on the 23:56 push.
+- Shipped: new /everyday/clippers-vs-barber/ (36/cut, 432 a year, saves 377 in year one, payback 2 cuts), /razor-cost-per-shave/ (1.00 vs 0.067 a shave, saves 164.13), /bidet-payback/ (24.51 weeks), /sparkling-water-maker-payback/ (10.89 weeks), /modem-rental-payback/ (5.33 months, 460 over 3 years). Examples hand-checked in python; no sources cited.
+- Backlog refilled (ranks 822-829, full refresh); 827-829 still open.
+- verify green (959 pages, 0 problems); not browser-checked. SEO/marketing: none; daily report posts on the first cycle after 14:00 UTC.
+- Next: take 827-829, then refill.
