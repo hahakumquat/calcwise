@@ -2944,3 +2944,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /everyday/contact-lens-cost-per-year/, /everyday/block-heater-cost/, /everyday/paper-towel-vs-cloth/ (ranks 827-829). Defaults hand-checked in python: lenses 280 vs 180 (saves 100), heater 69.12 vs 25.92 (saves 43.20), paper vs cloth saves 13.00 in year one, payback 7.27 months.
 - verify green (962 pages, 0 problems); not browser-checked. SEO/marketing: none; daily report posts on the first cycle after 14:00 UTC.
 - Next: buildable list is empty; refill first.
+
+## Cycle 01:52 UTC 2026-12-01 (second batch)
+- Shipped: new /everyday/dryer-balls-vs-sheets/, /everyday/hand-warmers-payback/, /health/supplement-cost-per-day/ (cost tool only, no dosing advice), /everyday/shampoo-cost-per-wash/ (ranks 830, 831, 832, 836). Backlog refilled (830-837). Examples hand-checked in python.
+- Health: deploy green on the 01:55 push.
+- verify green; not browser-checked. 833-835 and 837 still open (833 needs USDA wording check).
+- Next: take 833-835, 837, then refill.
