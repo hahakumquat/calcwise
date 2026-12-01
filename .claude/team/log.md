@@ -2960,3 +2960,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /food/leftovers-eat-by-date/ (rank 833). USDA wording checked via search: FSIS says use or freeze within 4 days, 165°F reheat, freezer safe indefinitely; copy adjusted to match ("some charts say 3 to 4"). Backlog refilled with ranks 838-845.
 - verify green (970 pages, 0 problems); not browser-checked. Marketing pack for 2026-12-01 in progress on the marketing branch.
 - Next: take 838-845 (841/842 related links unconfirmed: check wing-quantity, recipe-scaler exist).
+
+## Cycle 02:52 UTC 2026-12-01 (second batch)
+- Shipped: new /everyday/red-envelope-budget/, /everyday/class-pack-cost-per-class/, /everyday/seed-starting-date/, /everyday/sauna-session-cost/ (ranks 838, 839, 840, 843). Examples hand-checked in python.
+- verify green (974 pages, 0 problems); not browser-checked.
+- Open: 841, 842 (related links unconfirmed), 844, 845.
