@@ -3049,3 +3049,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /everyday/refrigerator-running-cost/, /everyday/phone-charging-cost/, /everyday/kettle-boil-cost/, /food/gravy-amount-needed/ (no backlog rank; slugs confirmed absent). Examples hand-checked in python; kettle math (334.88 kJ = 0.0930 kWh, 85% efficiency, $0.0186 per boil) re-checked by lead. Lead shortened the kettle meta description (163 to under 160).
 - verify green (1052 pages, 0 problems); not browser-checked. SEO/marketing: none.
 - Next: buildable list is empty; refill first.
+
+## Cycle 17:51 UTC 2026-12-01
+- Health: deploy green on the 16:56 push. Daily report #17 already posted today.
+- Shipped: new /everyday/lawn-mowing-diy-vs-service/, /everyday/led-bulb-savings/, /everyday/tool-rent-vs-buy/, /everyday/rechargeable-batteries-payback/ (no backlog rank; slugs confirmed absent). Lead shortened one meta description (164 to under 160).
+- verify green (1056 pages, 0 problems); not browser-checked. SEO/marketing: none.
+- Next: no open buildable backlog items; refill first.

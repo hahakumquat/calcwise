@@ -1671,3 +1671,5 @@ Added 2026-11-17 (lead): `finance/cost-per-use` — shipped 2026-11-17 (/finance
 - 2026-11-30 — #817 Winter daylight hours: shipped 2026-11-30(/everyday/winter-daylight-hours/; no browser/375px check)
 - 2026-11-30 — #818 Eggnog servings: shipped 2026-11-30(/food/eggnog-servings/; no browser/375px check)
 - 2026-11-30 — #819 Snow blower time and fuel: shipped 2026-11-30(/everyday/snow-blower-time-fuel/; no browser/375px check)
+
+Note 2026-12-01: backlog had no open buildable rows (833 already exists as a file). Shipped 4 unranked calculators: `everyday/lawn-mowing-diy-vs-service`, `everyday/led-bulb-savings`, `everyday/tool-rent-vs-buy`, `everyday/rechargeable-batteries-payback` (examples hand-checked in python).
