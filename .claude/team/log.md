@@ -3061,3 +3061,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /everyday/ceiling-fan-cost/, /everyday/slow-cooker-cost/, /everyday/gaming-pc-electricity-cost/, /everyday/window-ac-cost/ (no backlog rank; slugs confirmed absent). Examples hand-checked in python; window AC default ($0.185/h, $1.48/day, $178.04/season) re-checked by lead.
 - verify green (1060 pages, 0 problems); not browser-checked. SEO/marketing: none.
 - Next: no open buildable backlog items; refill first.
+
+## Cycle 19:51 UTC 2026-12-01
+- Health: deploy green on the 18:54 push. Daily report #17 already posted today.
+- Shipped: new /everyday/dishwasher-detergent-cost-per-load/, /construction/roof-snow-load/, /everyday/freezer-power-outage-food/, /everyday/window-condensation-humidity-limit/ (no backlog rank; overlapping ideas dropped). Examples hand-checked; lead re-checked snow load (12 in settled = 15 psf) and the window dew-point example.
+- verify green (1064 pages, 0 problems); not browser-checked. SEO/marketing: none.
+- Next: no open buildable backlog items; refill first.
