@@ -2995,3 +2995,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /food/popcorn-kernels-needed/, /food/brisket-raw-weight/, /food/fudge-pieces-per-pan/, /construction/weatherstrip-length/, /everyday/firewood-burn-nights/, /construction/gutter-length-needed/, /health/plank-hold-progression/, /food/gingerbread-dough-batches/ (ranks 862-869). Examples re-checked in python. Gutter takes a list of runs (spec's sides multiplier dropped).
 - verify green (1001 pages, 0 problems); not browser-checked. SEO/marketing: none.
 - Next: buildable list is empty; refill first. Daily report posts on first cycle after 14:00 UTC.
+
+## Cycle 08:51 UTC 2026-12-01
+- Health: deploy green on the 07:57 push. Backlog refilled (870-877).
+- Shipped: new /finance/atm-fee-annual-cost/, /health/pill-refill-date/, /everyday/last-ship-date/, /construction/plywood-sheets-needed/, /food/latke-potatoes-needed/, /math/scale-drawing-converter/, /sports/swim-laps-for-distance/, /other/flashcards-per-day/ (ranks 870-877). Examples hand-checked.
+- verify green (1009 pages, 0 problems); not browser-checked. SEO/marketing: none.
+- Next: buildable list is empty; refill first. Daily report posts on first cycle after 14:00 UTC.
