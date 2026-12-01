@@ -3055,3 +3055,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /everyday/lawn-mowing-diy-vs-service/, /everyday/led-bulb-savings/, /everyday/tool-rent-vs-buy/, /everyday/rechargeable-batteries-payback/ (no backlog rank; slugs confirmed absent). Lead shortened one meta description (164 to under 160).
 - verify green (1056 pages, 0 problems); not browser-checked. SEO/marketing: none.
 - Next: no open buildable backlog items; refill first.
+
+## Cycle 18:51 UTC 2026-12-01
+- Health: deploy green on the 17:57 push. Daily report #17 already posted today.
+- Shipped: new /everyday/ceiling-fan-cost/, /everyday/slow-cooker-cost/, /everyday/gaming-pc-electricity-cost/, /everyday/window-ac-cost/ (no backlog rank; slugs confirmed absent). Examples hand-checked in python; window AC default ($0.185/h, $1.48/day, $178.04/season) re-checked by lead.
+- verify green (1060 pages, 0 problems); not browser-checked. SEO/marketing: none.
+- Next: no open buildable backlog items; refill first.
