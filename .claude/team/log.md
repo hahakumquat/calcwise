@@ -3043,3 +3043,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /sports/golf-round-cost/, /food/homemade-bread-cost/, /construction/fence-post-concrete/, /everyday/water-softener-salt-cost/ (no backlog rank; slugs confirmed absent). Examples hand-checked in python; bread and concrete spot-checked by lead.
 - verify green (1048 pages, 0 problems); not browser-checked. SEO/marketing: none.
 - Next: buildable list is empty; refill first.
+
+## Cycle 16:51 UTC 2026-12-01
+- Health: deploy green on the 15:55 push.
+- Shipped: new /everyday/refrigerator-running-cost/, /everyday/phone-charging-cost/, /everyday/kettle-boil-cost/, /food/gravy-amount-needed/ (no backlog rank; slugs confirmed absent). Examples hand-checked in python; kettle math (334.88 kJ = 0.0930 kWh, 85% efficiency, $0.0186 per boil) re-checked by lead. Lead shortened the kettle meta description (163 to under 160).
+- verify green (1052 pages, 0 problems); not browser-checked. SEO/marketing: none.
+- Next: buildable list is empty; refill first.
