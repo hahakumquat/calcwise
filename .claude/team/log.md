@@ -2983,3 +2983,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /construction/shingle-bundles/ (1,800 ft² at 10% waste = 60 bundles), /construction/thinset-bags/ (120 ft² = 2 bags), /other/bolt-pattern-pcd/ (5 lugs at 67.18 mm = 114.3 mm) (ranks 848, 852, 853). Rank 849 closed: significant-figures already exists. Examples hand-checked in python.
 - verify green (985 pages, 0 problems); not browser-checked. SEO/marketing: none.
 - Next: buildable list is empty; refill first.
+
+## Cycle 06:51 UTC 2026-12-01
+- Health: deploy green on the 05:54 push. Backlog refilled (854-861).
+- Shipped: new /construction/pipe-water-volume/, /construction/deck-screws-needed/, /construction/siding-squares/, /construction/deck-stain-gallons/, /construction/insulation-batts/, /finance/529-superfund-gift/, /health/jump-rope-calories/, /everyday/hot-water-showers-per-tank/ (ranks 854-861). Examples hand-checked in python.
+- verify green (993 pages, 0 problems); not browser-checked. Unverified: 2026 gift-tax exclusion (editable input, copy says check IRS), jump-rope MET 11.8 (from memory of the Compendium, editable). SEO/marketing: none (2026-12-01 pack complete).
+- Next: buildable list is empty; refill first. Daily report posts on first cycle after 14:00 UTC.
