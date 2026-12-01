@@ -2989,3 +2989,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /construction/pipe-water-volume/, /construction/deck-screws-needed/, /construction/siding-squares/, /construction/deck-stain-gallons/, /construction/insulation-batts/, /finance/529-superfund-gift/, /health/jump-rope-calories/, /everyday/hot-water-showers-per-tank/ (ranks 854-861). Examples hand-checked in python.
 - verify green (993 pages, 0 problems); not browser-checked. Unverified: 2026 gift-tax exclusion (editable input, copy says check IRS), jump-rope MET 11.8 (from memory of the Compendium, editable). SEO/marketing: none (2026-12-01 pack complete).
 - Next: buildable list is empty; refill first. Daily report posts on first cycle after 14:00 UTC.
+
+## Cycle 07:51 UTC 2026-12-01
+- Health: deploy green on the 07:00 push. Backlog refilled (862-869); no finance ideas passed overlap check.
+- Shipped: new /food/popcorn-kernels-needed/, /food/brisket-raw-weight/, /food/fudge-pieces-per-pan/, /construction/weatherstrip-length/, /everyday/firewood-burn-nights/, /construction/gutter-length-needed/, /health/plank-hold-progression/, /food/gingerbread-dough-batches/ (ranks 862-869). Examples re-checked in python. Gutter takes a list of runs (spec's sides multiplier dropped).
+- verify green (1001 pages, 0 problems); not browser-checked. SEO/marketing: none.
+- Next: buildable list is empty; refill first. Daily report posts on first cycle after 14:00 UTC.
