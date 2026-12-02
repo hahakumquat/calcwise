@@ -3159,3 +3159,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /statistics/shannon-entropy/, /statistics/gini-coefficient/, /math/gray-code-converter/, /statistics/weibull-distribution/ (no backlog rank; slugs confirmed absent). Lead re-checked in python: entropy 1.5 bits, efficiency 0.9464, Gini of 20,30,50,100,300 = 0.504.
 - verify green (1124 pages, 0 problems); not browser-checked. Wikipedia/NIST source URLs not fetched; worth a spot-check. SEO/marketing: none (pack complete).
 - Next: no open buildable backlog items; refill first.
+
+## Cycle 11:51 UTC 2026-12-02
+- Health: deploy green on the 10:56 push.
+- Shipped: new /statistics/kurtosis-calculator/, /statistics/uniform-distribution/, /developer/littles-law/, /developer/nyquist-sampling-rate/ (no backlog rank; slugs confirmed absent; Karvonen dropped as heart-rate-zones exists). Hand-checked: kurtosis G2 3.152 and -1.2, uniform P 0.3, Little L=10, CD bitrate 1,411,200.
+- verify green (1128 pages, 0 problems); not browser-checked. Wikipedia/NIST source URLs not fetched; worth a spot-check. SEO/marketing: none (pack complete).
+- Next: no open buildable backlog items; refill first. Daily report issue is due for the first cycle after 14:00 UTC.
