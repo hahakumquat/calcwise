@@ -32,11 +32,11 @@ Hashtags: #winter #cozy #relatable #heatingbill #math
 
 ## 2. Instagram carousel (6 slides, 4:5): "winter bills, but make it cozy"
 1. Cover: "winter is expensive, here is *the cozy math* T_T" / "(example inputs, links in the caption)"
-2. Electric blanket cost (result card, defaults): "blanket: *$4.59* a winter" / "the 1,500 w heater for 4 h a night is $91.80 (blanket warms you, heater warms the room)"
+2. Electric blanket cost (results table, defaults, shows $4.59 and $91.80): "blanket: *$4.59* a winter" / "the 1,500 w heater for 4 h a night is $91.80 (blanket warms you, heater warms the room)"
 3. Christmas lights (result card, defaults): "10 strings at 40 w = *$17.82* of lights" / "108 kwh over 45 days, my tree is a tiny power plant"
 4. Christmas lights, LED (result card, watts 7): "same 10 strings at 7 w = *$3.12*" / "18.9 kwh, check the label on yours"
 5. Thermostat setback (result card, defaults): "8 degrees down for 8 hours = *$96* a year" / "on a $1,200 heating bill. a rule of thumb, not a promise"
-6. Holiday tipping budget (result card, income 3000): "my thank-you list is *$285*" / "6 people, $47.50 a week for 6 weeks, 9.5% of a $3,000 month"
+6. Holiday tipping budget (result card, income 3000): "my thank-you list is *$285*" / "6 people, set aside $47.50 a week for 6 weeks"
 Caption: winter bills, example inputs, not advice. blanket: 100 w, 3 h, 90 nights at $0.17 per kWh is $4.59; a 1,500 w heater for 4 h is $91.80. lights: 10 strings x 40 w x 6 h x 45 days = 108 kWh = $17.82 at $0.165; at 7 w each, 18.9 kWh = $3.12. thermostat: 8 F for 8 h is about 8% of a $1,200 heating bill = $96 (DOE rule of thumb). tips: $100 + $50 + 3 x $25 + $60 = $285 (you choose every amount). https://cappycalc.com/everyday/electric-blanket-cost/ https://cappycalc.com/everyday/holiday-lights/ https://cappycalc.com/everyday/thermostat-setback/ https://cappycalc.com/everyday/holiday-tipping-budget/
 Hashtags: #winter #holidayseason #relatable #calculator #heatingbill
 
