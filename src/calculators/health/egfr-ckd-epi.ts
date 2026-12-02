@@ -90,9 +90,9 @@ export default defineCalculator({
       { q: 'Is this medical advice?', a: 'No. It is arithmetic for learning. Please discuss any kidney test result with a clinician.' },
     ],
     sources: [
-      { label: 'Inker LA et al. (2021), New creatinine- and cystatin C-based equations to estimate GFR without race, N Engl J Med 385:1737-1749', url: 'https://www.nejm.org/doi/full/10.1056/NEJMoa2102953' },
-      { label: 'KDIGO 2012 Clinical Practice Guideline for the Evaluation and Management of CKD, GFR categories', url: 'https://kdigo.org/guidelines/ckd-evaluation-and-management/' },
-      { label: 'Chronic kidney disease: eGFR (National Kidney Foundation)', url: 'https://www.kidney.org/professionals/gfr_calculator' },
+      { label: 'Inker LA et al. (2021), New creatinine- and cystatin C-based equations to estimate GFR without race, N Engl J Med 385:1737-1749', url: 'https://doi.org/10.1056/NEJMoa2102953' },
+      { label: 'KDIGO 2012 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease, Kidney Int Suppl 3(1):1-150 (GFR categories G1-G5)' },
+      { label: 'NIDDK, Estimating Glomerular Filtration Rate (race-free CKD-EPI 2021 creatinine equation)', url: 'https://www.niddk.nih.gov/health-information/communication-programs/nkdep/laboratory-evaluation/glomerular-filtration-rate/estimating' },
     ],
   },
   related: ['cockcroft-gault', 'corrected-calcium', 'anion-gap', 'body-surface-area'],

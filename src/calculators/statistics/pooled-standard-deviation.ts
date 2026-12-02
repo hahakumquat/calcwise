@@ -71,8 +71,8 @@ export default defineCalculator({
       { q: 'Which standard deviation should I enter?', a: 'The sample SD (dividing by n − 1), which is what most software and calculators report by default.' },
     ],
     sources: [
-      { label: 'Pooled variance (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Pooled_variance' },
-      { label: 'NIST/SEMATECH e-Handbook of Statistical Methods, Two-sample t-test for equal means', url: 'https://www.itl.nist.gov/div898/handbook/eda/section3/eda353.htm' },
+      { label: 'NIST/SEMATECH e-Handbook of Statistical Methods, 7.3.1 Do two processes have the same mean? (pooled standard deviation)', url: 'https://itl.nist.gov/div898/handbook/prc/section3/prc31.htm' },
+      { label: 'NIST/SEMATECH e-Handbook of Statistical Methods, Two-sample t-test for equal means', url: 'https://itl.nist.gov/div898/handbook/eda/section3/eda353.htm' },
     ],
   },
   related: ['standard-deviation', 'cohens-d', 'standard-error', 'confidence-interval'],

@@ -71,8 +71,8 @@ export default defineCalculator({
       { q: 'Does this work if I saw one or more events?', a: 'No. This tool only covers zero observed events. For other counts use a binomial or Wilson interval.' },
     ],
     sources: [
-      { label: 'Rule of three (statistics), Wikipedia', url: 'https://en.wikipedia.org/wiki/Rule_of_three_(statistics)' },
-      { label: 'Hanley JA, Lippman-Hand A (1983), If nothing goes wrong, is everything all right? JAMA 249(13):1743-1745', url: 'https://jamanetwork.com/journals/jama/article-abstract/387497' },
+      { label: 'Eypasch E et al. (1995), Probability of adverse events that have not yet occurred: a statistical reminder, BMJ 311:619', url: 'https://doi.org/10.1136/bmj.311.7005.619' },
+      { label: 'Hanley JA, Lippman-Hand A (1983), If nothing goes wrong, is everything all right? Interpreting zero numerators. JAMA 249(13):1743-1745', url: 'https://doi.org/10.1001/jama.1983.03330370053031' },
       { label: 'Jovanovic BD, Levy PS (1997), A look at the rule of three, The American Statistician 51(2):137-139' },
     ],
   },

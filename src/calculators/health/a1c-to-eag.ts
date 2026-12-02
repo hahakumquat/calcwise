@@ -73,9 +73,9 @@ export default defineCalculator({
       { q: 'Is this medical advice?', a: 'No. It is a unit conversion for learning. Talk to a clinician about your A1C and targets.' },
     ],
     sources: [
-      { label: 'Nathan DM et al. (2008), Translating the A1C assay into estimated average glucose values, Diabetes Care 31(8):1473-1478', url: 'https://diabetesjournals.org/care/article/31/8/1473/24996' },
-      { label: 'American Diabetes Association, Standards of Care: Diagnosis and classification of diabetes', url: 'https://diabetesjournals.org/care/issue' },
-      { label: 'Hanas R, John G (2010), 2010 consensus statement on the worldwide standardization of the HbA1c measurement (IFCC)', url: 'https://diabetesjournals.org/care/article/33/8/1903/26500' },
+      { label: 'Nathan DM et al. (2008), Translating the A1C assay into estimated average glucose values, Diabetes Care 31(8):1473-1478', url: 'https://pubmed.ncbi.nlm.nih.gov/18540046/' },
+      { label: 'Hanas R, John G (2010), 2010 consensus statement on the worldwide standardization of the HbA1c measurement (IFCC)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2909083' },
+      { label: 'NIDDK, The A1C Test & Diabetes (prediabetes 5.7% to 6.4%, diabetes 6.5% or higher)', url: 'https://www.niddk.nih.gov/health-information/diagnostic-tests/a1c-test' },
     ],
   },
   related: ['cholesterol-ratios', 'mean-arterial-pressure', 'bmi', 'tdee'],
