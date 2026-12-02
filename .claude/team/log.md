@@ -3228,3 +3228,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Backlog refilled (ranks 938-941) and shipped: /food/tea-cost-per-cup/, /food/smoothie-vs-cafe-savings/, /everyday/bottle-deposit-refund/, /finance/paper-statement-fees/. Lead re-checked in python: tea $0.17/cup, $124.10/yr; smoothie saves $819.00/yr; deposit $156.00/yr, 67 weeks to $200; paper $111.84/yr.
 - verify green (1173 pages, 0 problems); not browser-checked; no sources cited. SEO/marketing: none (pack complete).
 - Next: no open buildable backlog items; refill first.
+
+## Cycle 22:52 UTC 2026-12-02
+- Health: deploy green on the 21:56 push (091be48).
+- Shipped: new /finance/holiday-lights-electricity-cost/ and /everyday/driveway-salt-needed/ (examples hand-checked in python: lights 43.2 kWh, $7.34, LED $0.92; salt 1.92 lb per application, 1 bag, $9). Dropped two engineer-built near-duplicates (hot cocoa batch, gym break-even) as cannibalising existing pages; see decisions.md.
+- verify green (1175 pages, 0 problems); not browser-checked; no sources cited. SEO/marketing: none (pack complete; daily report #18 already posted).
+- Next: no open buildable backlog items; refill with checks for existing near-duplicates first (the site already has ~1160 calculators).

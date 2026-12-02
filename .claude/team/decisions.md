@@ -13,3 +13,5 @@
 - 2026-11-26 — Rejected backlog rank 440 (statistics/linear-regression): statistics/correlation already outputs slope, intercept, r² and a scatter with the least-squares line; a second page would cannibalise it. (Lead)
 
 - 2026-11-27: Skipped backlog rank 502 (`math/series-sum`). `sequence-calculator` already computes nth term, sum and infinite geometric sum, so a new page would cannibalise it. Safer reversible option: leave 502 closed; improve the existing page instead if wanted.
+
+- 2026-12-02: Dropped new hot-cocoa-batch and new-year-gym-membership-breakeven before shipping: food/hot-chocolate-batch and health/gym-cost-per-visit already cover them (would cannibalise). Kept holiday-lights-electricity-cost (LED switch saving) and driveway-salt-needed (per-season bags).
