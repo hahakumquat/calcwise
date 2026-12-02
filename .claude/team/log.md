@@ -3147,3 +3147,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /other/hyperfocal-distance/, /sports/golf-course-handicap/, /other/nd-filter-exposure-time/, /everyday/boat-hull-speed/ (backlog ranks 918-921; Pythagorean expectation dropped as overlap). Lead re-checked in python: hyperfocal 5.139 m, course handicap 15.1 -> 15, hull speed 6.7 kn.
 - verify green (1116 pages, 0 problems); not browser-checked. Wikipedia source URLs written from memory (not fetched); WHS formula not checked against USGA/R&A page; worth a spot-check. SEO/marketing: none (pack complete).
 - Next: no open buildable backlog items; refill first.
+
+## Cycle 09:51 UTC 2026-12-02
+- Health: deploy green on the 08:56 push.
+- Shipped: new /developer/bloom-filter-false-positive/, /math/stirling-bell-numbers/, /statistics/exponential-distribution/, /text/hamming-distance/ (no backlog rank; slugs confirmed absent). Lead re-checked in python: exp cdf 0.77687, Bloom fpr 0.0081937.
+- verify green (1120 pages, 0 problems); not browser-checked. Sources are Wikipedia/OEIS/NIST URLs, not fetched; worth a spot-check. SEO/marketing: none (pack complete).
+- Next: no open buildable backlog items; refill first.
