@@ -3110,3 +3110,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /health/anion-gap/, /health/alveolar-arterial-gradient/, /health/serum-osmolality/, /statistics/cohens-kappa/ (no backlog rank; slugs confirmed absent). Lead re-checked in python: A-a gradient 9.73 and 155.2, osmolality 290, kappa 0.40 with SE 0.1296.
 - verify green (1092 pages, 0 problems); not browser-checked. SEO/marketing: none (2026-12-02 pack already complete).
 - Next: no open buildable backlog items; refill first.
+
+## Cycle 03:51 UTC 2026-12-02
+- Health: deploy green on the 02:56 push.
+- Shipped: new /health/qtc-correction/, /health/sodium-correction-hyperglycemia/, /statistics/diagnostic-test-metrics/, /math/modular-inverse/ (no backlog rank; MAP, Friedewald, Flesch and cost-per-use ideas dropped as overlaps). Lead re-checked in python: QTc 447.2/430.9, corrected Na 138/142, sensitivity 0.9, specificity 0.85, PPV 0.75, NPV 0.944.
+- verify green (1096 pages, 0 problems); not browser-checked (Chromium would not install). SEO: none. Marketing: 2026-12-02 pack already complete.
+- Next: no open buildable backlog items; refill first.
