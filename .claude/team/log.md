@@ -3122,3 +3122,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /statistics/geometric-distribution/, /statistics/negative-binomial-probability/, /health/cockcroft-gault/, /health/ponderal-index/ (arithmetic-series, BMI prime, WHtR, rule of 72, pace, MAP dropped as overlaps). Lead re-checked in python: geometric 0.128, C-G 88.89 and 41.32, ponderal 13.06.
 - verify green (1100 pages, 0 problems); not browser-checked. SEO: none. Marketing: 2026-12-02 pack already complete.
 - Next: no open buildable backlog items; refill first.
+
+## Cycle 05:51 UTC 2026-12-02
+- Health: deploy green on the 04:55 push.
+- Shipped: new /health/egfr-ckd-epi/, /health/a1c-to-eag/, /statistics/rule-of-three/, /statistics/pooled-standard-deviation/ (odds ratio, NNT, BSA, ideal weight dropped as overlaps). Lead re-checked in python: eGFR 86.16, eAG 154.2 and 8.559, rule of three exact 2.9513%, pooled variance 7.3929.
+- verify green (1104 pages, 0 problems); not browser-checked. Source URLs written from memory (ADA link is the generic issue page); worth a spot-check. SEO: none. Marketing: 2026-12-02 pack already complete.
+- Next: no open buildable backlog items; refill first.
