@@ -3185,3 +3185,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /statistics/chi-square-distribution/, /math/number-of-divisors/, /health/body-roundness-index/, /developer/crc32-adler32-checksum/ (Bayes, Cohen's d, chi-square test already existed). Lead re-checked in python: CRC-32 of "123456789" = 3421780262, Adler-32 152961502, BRI(85,175) = 3.0948.
 - verify green (1140 pages, 0 problems); not browser-checked. Sources not fetched (BRI source is a PubMed search URL); worth a spot-check. SEO/marketing: none (pack complete).
 - Next: no open buildable backlog items; refill first.
+
+## Cycle 15:51 UTC 2026-12-02
+- Health: deploy green on the 14:57 push. Daily report #18 already posted by the previous cycle.
+- Shipped: new /statistics/students-t-distribution/, /statistics/f-distribution/, /statistics/cauchy-distribution/, /math/extended-euclidean-algorithm/ (slugs confirmed absent). Hand-checked: t df=1 cdf at 1 = 0.75, F(2,4) right tail at 2 = 0.25, Cauchy cdf at x0+gamma = 0.75, Euclid 240,46 -> gcd 2, x=-9, y=47.
+- verify green (1144 pages, 0 problems); not browser-checked. Wikipedia/NIST sources not fetched; worth a spot-check. SEO/marketing: none (pack complete).
+- Next: no open buildable backlog items; refill first.
