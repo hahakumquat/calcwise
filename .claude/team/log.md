@@ -3197,3 +3197,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /math/sum-of-divisors/, /math/chinese-remainder-theorem/, /statistics/laplace-distribution/, /statistics/cosine-similarity/ (slugs confirmed absent). Lead re-checked in python: sigma(12)=28, CRT 2/3,3/5,2/7 -> 23 mod 105, Laplace cdf at 1 = 0.81606, cosine (1,2,3),(4,5,6) = 0.97463, 12.933 deg.
 - verify green (1148 pages, 0 problems); not browser-checked. Wikipedia sources not fetched; worth a spot-check. SEO/marketing: none (pack complete).
 - Next: no open buildable backlog items; refill first.
+
+## Cycle 17:51 UTC 2026-12-02
+- Health: deploy green on the 16:56 push.
+- Shipped: new /statistics/rayleigh-distribution/, /math/integer-partitions/, /math/mobius-function/, /math/geometric-series/ (slugs confirmed absent). Lead re-checked in python: Rayleigh sigma=2,x=3 cdf 0.67535, pdf 0.24349; p(10)=42, p(200)=3972999029388; geometric 3,0.5,5 -> 5.8125.
+- verify green (1152 pages, 0 problems); not browser-checked. Sources not fetched. SEO/marketing: none (pack complete).
+- Next: no open buildable backlog items; refill first.
