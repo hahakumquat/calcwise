@@ -3141,3 +3141,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /developer/bitwise-calculator/, /math/pascals-triangle-row/, /health/free-water-deficit/, /health/fractional-excretion-sodium/ (no backlog rank; slugs confirmed absent). Lead re-checked in python: row 6 = 1 6 15 20 15 6 1, free water deficit 3.0 L, older-woman case 3.857 L, FENa 0.357%, 255<<24 = 4278190080, NOT 12 = 4294967283.
 - verify green (1112 pages, 0 problems); not browser-checked. Wikipedia source URLs written from memory (not fetched); worth a spot-check. SEO/marketing: none (pack complete).
 - Next: no open buildable backlog items; refill first.
+
+## Cycle 08:51 UTC 2026-12-02
+- Health: deploy green on the 07:55 push.
+- Shipped: new /other/hyperfocal-distance/, /sports/golf-course-handicap/, /other/nd-filter-exposure-time/, /everyday/boat-hull-speed/ (backlog ranks 918-921; Pythagorean expectation dropped as overlap). Lead re-checked in python: hyperfocal 5.139 m, course handicap 15.1 -> 15, hull speed 6.7 kn.
+- verify green (1116 pages, 0 problems); not browser-checked. Wikipedia source URLs written from memory (not fetched); WHS formula not checked against USGA/R&A page; worth a spot-check. SEO/marketing: none (pack complete).
+- Next: no open buildable backlog items; refill first.
