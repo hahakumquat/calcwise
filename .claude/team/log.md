@@ -3116,3 +3116,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /health/qtc-correction/, /health/sodium-correction-hyperglycemia/, /statistics/diagnostic-test-metrics/, /math/modular-inverse/ (no backlog rank; MAP, Friedewald, Flesch and cost-per-use ideas dropped as overlaps). Lead re-checked in python: QTc 447.2/430.9, corrected Na 138/142, sensitivity 0.9, specificity 0.85, PPV 0.75, NPV 0.944.
 - verify green (1096 pages, 0 problems); not browser-checked (Chromium would not install). SEO: none. Marketing: 2026-12-02 pack already complete.
 - Next: no open buildable backlog items; refill first.
+
+## Cycle 04:51 UTC 2026-12-02
+- Health: deploy green on the 03:56 push.
+- Shipped: new /statistics/geometric-distribution/, /statistics/negative-binomial-probability/, /health/cockcroft-gault/, /health/ponderal-index/ (arithmetic-series, BMI prime, WHtR, rule of 72, pace, MAP dropped as overlaps). Lead re-checked in python: geometric 0.128, C-G 88.89 and 41.32, ponderal 13.06.
+- verify green (1100 pages, 0 problems); not browser-checked. SEO: none. Marketing: 2026-12-02 pack already complete.
+- Next: no open buildable backlog items; refill first.
