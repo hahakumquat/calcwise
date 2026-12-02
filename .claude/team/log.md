@@ -3153,3 +3153,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /developer/bloom-filter-false-positive/, /math/stirling-bell-numbers/, /statistics/exponential-distribution/, /text/hamming-distance/ (no backlog rank; slugs confirmed absent). Lead re-checked in python: exp cdf 0.77687, Bloom fpr 0.0081937.
 - verify green (1120 pages, 0 problems); not browser-checked. Sources are Wikipedia/OEIS/NIST URLs, not fetched; worth a spot-check. SEO/marketing: none (pack complete).
 - Next: no open buildable backlog items; refill first.
+
+## Cycle 10:51 UTC 2026-12-02
+- Health: deploy green on the 09:56 push.
+- Shipped: new /statistics/shannon-entropy/, /statistics/gini-coefficient/, /math/gray-code-converter/, /statistics/weibull-distribution/ (no backlog rank; slugs confirmed absent). Lead re-checked in python: entropy 1.5 bits, efficiency 0.9464, Gini of 20,30,50,100,300 = 0.56.
+- verify green (1124 pages, 0 problems); not browser-checked. Wikipedia/NIST source URLs not fetched; worth a spot-check. SEO/marketing: none (pack complete).
+- Next: no open buildable backlog items; refill first.
