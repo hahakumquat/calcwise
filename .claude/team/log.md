@@ -3203,3 +3203,10 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new /statistics/rayleigh-distribution/, /math/integer-partitions/, /math/mobius-function/, /math/geometric-series/ (slugs confirmed absent). Lead re-checked in python: Rayleigh sigma=2,x=3 cdf 0.67535, pdf 0.24349; p(10)=42, p(200)=3972999029388; geometric 3,0.5,5 -> 5.8125.
 - verify green (1152 pages, 0 problems); not browser-checked. Sources not fetched. SEO/marketing: none (pack complete).
 - Next: no open buildable backlog items; refill first.
+
+## Cycle 18:51 UTC 2026-12-02
+- Health: deploy green on the 17:51 push (per prior log); not re-checked live from sandbox.
+- Shipped: new /finance/rule-of-55/ (rank 695). Penalty capped at the amount actually drawn; calendar-year-of-55 toggle; public-safety 50 toggle; IRA/old-plan case says rule does not apply. Ranks 910-917 had already shipped earlier today.
+- Backlog refilled: ranks 922-929 (snowman volume, weekday count, lasagna noodles, dumpling wrappers, hot pot, knitting cast-on, stockpile days, mac and cheese).
+- verify green (1153 pages, 0 problems); not browser-checked. IRS Topic 558 / §72(t) sources and the public-safety age-50 claim not fetched; worth a spot-check. SEO/marketing: none (pack complete; daily report #18 already posted).
+- Next: build ranks 922-929.
