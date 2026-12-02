@@ -3096,5 +3096,5 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: deploy green on the 23:57 push.
 - Refill pass 99 (ranks 910-917). Shipped: new /text/edit-distance/, /text/type-token-ratio/, /developer/luhn-checker/, /developer/twos-complement/ (ranks 910-913). Values re-checked in python by the engineer (kitten/sitting 3; Luhn sum 70, check digit 3; -37 in 8 bits = 0xDB; TTR 0.625).
 - verify green (1084 pages, 0 problems); not browser-checked.
-- Marketing: 2026-12-02 pack requested from the marketing and media agents; status not confirmed at time of this entry.
+- Marketing: 2026-12-02 pack complete on the marketing branch (brief, 6 reel frames, 6 carousel slides, x-1, posting guide); nothing posted.
 - Next: ranks 914-917 are open (forecast-error-metrics, wilson-score-interval, euler-totient, corrected-calcium).
