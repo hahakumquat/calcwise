@@ -3315,3 +3315,10 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: nothing on the site. 953 (2027 brackets) still blocked on unreachable official sources; no other buildable item, no filler built given ~1180 pages.
 - Daily report due on the first cycle after 14:00 UTC.
 - verify not run (log-only change).
+
+## Cycle 12:51 UTC 2026-12-03
+- Health: deploy green on 9633f40 (last 3 deploys success). No new commits in the previous 50 minutes.
+- Shipped: nothing on the site. 953 (2027 brackets) still blocked: retried WebSearch (snippets only, partial single-filer thresholds, conflicting MFJ figures) and WebFetch of cpapracticeadvisor.com (DNS fails; host not in the session's allowed domains). No other buildable item.
+- Unblock for owner: allow irs.gov, cpapracticeadvisor.com or thetaxadviser.com in the session's network settings.
+- Daily report due on the first cycle after 14:00 UTC.
+- verify not run (log-only change).
