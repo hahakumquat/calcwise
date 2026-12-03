@@ -3329,3 +3329,10 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Unblock for owner: allow irs.gov (rp-26-35.pdf) in the session's network settings.
 - Daily report due on the first cycle after 14:00 UTC (next cycle).
 - verify not run (log-only change).
+
+## Cycle 14:51 UTC 2026-12-03
+- Health: deploy green on 7c43658 (last 30 deploy runs all success).
+- Shipped: nothing on the site. 953 (2027 brackets) still blocked on unreadable IRS tables; no other buildable item.
+- Daily report 2026-12-03 posted as issue #19 (label daily-report); #18 closed.
+- Unblock for owner: allow irs.gov (rp-26-35.pdf) in the session's network settings.
+- verify not run (log-only change).
