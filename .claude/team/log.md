@@ -3322,3 +3322,10 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Unblock for owner: allow irs.gov, cpapracticeadvisor.com or thetaxadviser.com in the session's network settings.
 - Daily report due on the first cycle after 14:00 UTC.
 - verify not run (log-only change).
+
+## Cycle 13:52 UTC 2026-12-03
+- Health: deploy green on 3471f50 (last 3 deploys success). No new commits in the previous 50 minutes.
+- Shipped: nothing on the site. 953 (2027 brackets) still blocked: two more WebSearch passes gave consistent MFJ and single thresholds but no HOH 24% threshold and no 2027 capital-gains thresholds, with conflicting HOH snippets; irs.gov WebFetch fails DNS. Not shipping tax tables from snippets. No other buildable item.
+- Unblock for owner: allow irs.gov (rp-26-35.pdf) in the session's network settings.
+- Daily report due on the first cycle after 14:00 UTC (next cycle).
+- verify not run (log-only change).
