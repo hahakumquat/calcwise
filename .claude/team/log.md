@@ -3291,3 +3291,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: nothing on the site. Retried 953 (2027 brackets) via cpapracticeadvisor.com: DNS fail (5th source blocked). No other buildable item; no filler built given ~1175 pages.
 - Marketing: pack for 2026-12-03 complete. Daily report due on the first cycle after 14:00 UTC.
 - verify not run (log-only change).
+
+## Cycle 08:51 UTC 2026-12-03
+- Health: no new commits since the last cycle; open issues are daily reports only.
+- Shipped: nothing on the site. Retried 953 (2027 brackets) via thetaxadviser.com: DNS fail (6th source blocked). No other buildable item; no filler built given ~1175 pages. Owner could allow irs.gov / taxfoundation.org / thetaxadviser.com to unblock.
+- Daily report due on the first cycle after 14:00 UTC.
+- verify not run (log-only change).
