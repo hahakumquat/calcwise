@@ -3260,3 +3260,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Also: the local `main` branch was stale and diverged from origin/main; reset it to origin/main.
 - Next cycle: pick another open item (many older rows are stale "open" but shipped; the backlog table status cleanup is worth doing) or retry 953 if irs.gov is allowed.
 - Not done: no SEO change, no marketing (pack for 2026-12-03 already complete).
+
+## Cycle 03:51 UTC 2026-12-03
+- Health: deploy green on ffb4471 (latest three deploys all success). No new commits in the previous 50 minutes.
+- Shipped: nothing on the site. Only open rows are 953 (blocked: 2027 brackets unreadable from sandbox), 679 (BAC estimate, health-risk framing, previously skipped) and rows already closed as duplicates (849 `significant-figures` exists). With ~1175 calculators, more micro-calculators risk thin-content SEO harm, so no filler was built.
+- Next cycle: after 14:00 UTC post the daily report; retry 953 if irs.gov becomes reachable; research demand-led depth improvements to top existing pages rather than new near-duplicates.
+- verify not run (log-only change). Marketing: pack for 2026-12-03 already complete.
