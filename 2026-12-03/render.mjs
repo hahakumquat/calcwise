@@ -18,9 +18,9 @@ await frames(dir, [
 ], { prefix: 'reel' });
 
 await cover(out('carousel-1.png'), { title: 'the small boring bills are *not that small* T_T', sub: '(example inputs, links in the caption)' });
-await slide(out('carousel-2.png'), { ...tea, focus: 'dl.rows', caption: 'a cup of tea at home is *$0.17*', sub: '$124.10 a year at 2 a day. bought out at $3.50 a cup that is $2,555.00 (upper bound, you would not buy every cup)' });
-await slide(out('carousel-3.png'), { ...smoothie, focus: 'dl.rows', caption: 'homemade smoothie *$2.25*, cafe *$7.50*', sub: '3 a week for a year is $819.00 of difference. the blender is not included' });
-await slide(out('carousel-4.png'), { ...salt, focus: 'dl.rows', caption: 'my whole driveway needs *1 bag* of salt', sub: '40 x 12 ft, 8 times a winter, 15.36 lb, $9.00. check the rate on your bag' });
-await slide(out('carousel-5.png'), { ...r55, focus: 'dl.rows', caption: 'the 10% penalty on $180,000 is *$18,000*', sub: 'the rule of 55 can let you skip it if you leave your employer in the year you turn 55. still taxed as income, check your plan' });
-await slide(out('x-1.png'), { ...tea, focus: 'dl.rows', caption: 'a cup of tea at home: *$0.17*', sub: 'two a day is $124.10 a year. bought out at $3.50 that is $2,555.00', size: [1600, 900] });
+await slide(out('carousel-2.png'), { ...tea, focus: 'stage', caption: 'a cup of tea at home is *$0.17*', sub: '$124.10 a year at 2 a day. bought out at $3.50 a cup that is $2,555.00 (upper bound, you would not buy every cup)' });
+await slide(out('carousel-3.png'), { ...smoothie, focus: 'stage', caption: 'homemade smoothie *$2.25*, cafe *$7.50*', sub: '3 a week for a year is $819.00 of difference. the blender is not included' });
+await slide(out('carousel-4.png'), { ...salt, focus: 'stage', caption: 'my whole driveway needs *1 bag* of salt', sub: '40 x 12 ft, 8 times a winter, 15.36 lb, $9.00. check the rate on your bag' });
+await slide(out('carousel-5.png'), { ...r55, focus: 'stage', caption: 'the 10% penalty on $180,000 is *$18,000*', sub: 'the rule of 55 can let you skip it if you leave your employer in the year you turn 55. still taxed as income, check your plan' });
+await slide(out('x-1.png'), { ...tea, focus: 'stage', caption: 'a cup of tea at home: *$0.17*', sub: 'two a day is $124.10 a year. bought out at $3.50 that is $2,555.00', size: [1600, 900] });
 await done();
