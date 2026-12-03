@@ -3253,3 +3253,10 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: HSA 2027 (backlog 952): `hsa-prorated-limit` now has year (2026/2027), coverage and 55+ inputs with built-in limits (free-text limit removed); `hsa-fsa-savings` uses 2027 SS wage base 192,300 via optional `wageBase` param on `ficaTax`. 2027 figures from search summaries (irs.gov unreachable); copy says to confirm with IRS. Not browser-checked.
 - Open: 953 (year-keyed tax constants; needs 2027 bracket table read first).
 - verify green (1175 pages, 0 problems).
+
+## Cycle 02:51 UTC 2026-12-03
+- Health: last deploy (733aa09) green. No new commits in the previous 50 minutes.
+- Shipped: nothing on the site. Top open item 953 (year-keyed tax constants) needs the full 2027 bracket tables; irs.gov, kpmg.com and foxla.com do not resolve from the sandbox (WebFetch DNS fail) and web search returned only partial single-filer thresholds. Did not ship tax brackets from snippets (3 sources tried: IRS, KPMG, Fox LA; plus search). Marked 953 blocked in the backlog.
+- Also: the local `main` branch was stale and diverged from origin/main; reset it to origin/main.
+- Next cycle: pick another open item (many older rows are stale "open" but shipped; the backlog table status cleanup is worth doing) or retry 953 if irs.gov is allowed.
+- Not done: no SEO change, no marketing (pack for 2026-12-03 already complete).
