@@ -17,6 +17,8 @@ const HSA_LIMITS: Record<string, { self: number; family: number }> = {
   '2027': { self: 4500, family: 9000 },
 };
 const HSA_CATCHUP = 1000;
+/** Social Security wage base by plan year (2027: SSA announcement; built-in, confirm with SSA). */
+const SS_BASE: Record<string, number> = { '2026': 184500, '2027': 192300 };
 /** Health FSA salary-reduction limits. The 2027 figure is from secondary reports of the IRS Rev. Proc. */
 const FSA_LIMITS: Record<string, number> = { '2026': 3400, '2027': 3500 };
 
@@ -73,8 +75,8 @@ export default defineCalculator({
     const federal = taxWithout - taxWith;
 
     const payrollPart = fsa + (payroll ? hsa : 0);
-    const ficaWithout = ficaTax(salary, status);
-    const ficaWith = ficaTax(Math.max(0, salary - payrollPart), status);
+    const ficaWithout = ficaTax(salary, status, SS_BASE[year]);
+    const ficaWith = ficaTax(Math.max(0, salary - payrollPart), status, SS_BASE[year]);
     const ss = ficaWithout.socialSecurity - ficaWith.socialSecurity;
     const med = ficaWithout.medicare - ficaWith.medicare;
     const fica = ss + med;
@@ -138,7 +140,7 @@ export default defineCalculator({
       {
         heading: 'What this estimate leaves out',
         paragraphs: [
-          'Employer HSA contributions count toward the same yearly limit, so enter only your own part and keep the total under the cap. Dependent care FSAs are not included. State tax is a single flat rate, and a few states (such as California and New Jersey) do not give HSAs the federal tax break. Social Security and Medicare use 2026 rates and the 2026 wage base.',
+          'Employer HSA contributions count toward the same yearly limit, so enter only your own part and keep the total under the cap. Dependent care FSAs are not included. State tax is a single flat rate, and a few states (such as California and New Jersey) do not give HSAs the federal tax break. Social Security and Medicare use the 6.2% and 1.45% rates and the wage base for the year you pick ($184,500 for 2026, $192,300 for 2027). These are built-in figures; confirm with the IRS and SSA.',
         ],
       },
     ],
@@ -147,12 +149,14 @@ export default defineCalculator({
       { q: 'What if I deposit the HSA money myself instead of through payroll?', a: 'You lose the FICA saving. With the same $85,000 salary, $4,400 and 5% state rate, the total saved falls from $1,524.60 to $1,188: $968 federal plus $220 state and no Social Security or Medicare saving.' },
       { q: 'What are the HSA and FSA limits?', a: 'HSA: $4,400 self-only and $8,750 family for 2026, $4,500 and $9,000 for 2027, plus $1,000 at age 55 or older. Health FSA: $3,400 for 2026 and a reported $3,500 for 2027. Anything you enter above the limit is capped.' },
       { q: 'How much can a family aged 55+ save with both accounts?', a: 'For 2027, a $120,000 earner filing single with family coverage and age 55+ can contribute $10,000 to an HSA ($9,000 + $1,000) and $3,500 to a health FSA, $13,500 in all. With a 0% state rate, federal tax falls by $2,970 (all in the 22% bracket) and FICA by $1,032.75, so $4,002.75 is saved.' },
-      { q: 'Do high earners get the Social Security saving?', a: 'Not always. At a $190,000 salary the Social Security wage base ($184,500) is already passed even after a $4,400 payroll deduction, so only Medicare (1.45%, $63.80) is saved. Federal tax saved is $1,056 in the 24% bracket, so the total with no state tax is $1,119.80.' },
+      { q: 'Do high earners get the Social Security saving?', a: 'Not always. In 2026, at a $190,000 salary the Social Security wage base ($184,500) is already passed even after a $4,400 payroll deduction, so only Medicare (1.45%, $63.80) is saved. Federal tax saved is $1,056 in the 24% bracket, so the total with no state tax is $1,119.80. In 2027 the wage base is $192,300, so the same salary with a $4,500 payroll HSA drops to $185,500 of wages, under the base: you save $279 Social Security plus $65.25 Medicare, $344.25 of FICA (7.65%), and $1,080 federal, $1,424.25 in total.' },
       { q: 'Can I lose FSA money?', a: 'Yes. Health FSA funds are generally use-it-or-lose-it by the end of the plan year, unless your employer offers a limited carryover or a grace period. HSA money never expires and stays yours if you change jobs.' },
     ],
     sources: [
       { label: 'IRS Publication 969: HSAs and other tax-favored health plans', url: 'https://www.irs.gov/publications/p969' },
       { label: 'IRS Rev. Proc. 2025-19: 2026 HSA limits', url: 'https://www.irs.gov/pub/irs-drop/rp-25-19.pdf' },
+      { label: 'IRS Rev. Proc. 2026-24: 2027 HSA limits (built-in; confirm with IRS)', url: 'https://www.irs.gov/pub/irs-drop/rp-26-24.pdf' },
+      { label: 'SSA: 2027 Social Security wage base ($192,300)', url: 'https://www.ssa.gov/news/en/mip/2026-10-01-f.html' },
       { label: 'IRS Rev. Proc. 2025-32: 2026 tax brackets and standard deductions', url: 'https://www.irs.gov/irb/2025-45_IRB' },
       { label: 'IRS: Health FSA limits (2027 figure reported, confirm with your plan)', url: 'https://www.irs.gov/newsroom' },
     ],
@@ -185,6 +189,13 @@ export default defineCalculator({
       // Taxable 173,900 and 169,500 both in the 24% bracket: 4,400 × 24% = 1,056. Total 1,119.80.
       values: { year: '2026', coverage: 'self', age55: 'off', hsa: 4400, payroll: 'on', fsa: 0, salary: 190000, status: 'single', stateRate: 0 },
       expect: { federal: 1056, fica: 63.8, total: 1119.8 },
+      tolerance: 1e-9,
+    },
+    {
+      // 2027: wages 190,000 - 4,500 = 185,500 < 192,300, so full 4,500 saves SS 6.2% = 279 and Medicare 1.45% = 65.25 -> FICA 344.25.
+      // Taxable 173,900 and 169,400 both in the 24% bracket: 4,500 x 24% = 1,080. Total 1,424.25.
+      values: { year: '2027', coverage: 'self', age55: 'off', hsa: 4500, payroll: 'on', fsa: 0, salary: 190000, status: 'single', stateRate: 0 },
+      expect: { contrib: 4500, federal: 1080, fica: 344.25, total: 1424.25 },
       tolerance: 1e-9,
     },
   ],

@@ -116,10 +116,10 @@ export const ADDL_MEDICARE_THRESHOLD: Record<FilingStatus, number> = {
   mfs: 125000,
 };
 
-/** Employee share of FICA on `wages` (one earner; Additional Medicare threshold per filing status). */
-export function ficaTax(wages: number, status: FilingStatus) {
+/** Employee share of FICA on `wages` (one earner; Additional Medicare threshold per filing status). `wageBase` defaults to the 2026 Social Security wage base. */
+export function ficaTax(wages: number, status: FilingStatus, wageBase: number = SS_WAGE_BASE) {
   const w = Math.max(0, wages);
-  const socialSecurity = Math.min(w, SS_WAGE_BASE) * SS_RATE;
+  const socialSecurity = Math.min(w, wageBase) * SS_RATE;
   const medicare = w * MEDICARE_RATE + Math.max(0, w - ADDL_MEDICARE_THRESHOLD[status]) * ADDL_MEDICARE_RATE;
   return { socialSecurity, medicare };
 }

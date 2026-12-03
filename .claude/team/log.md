@@ -3247,3 +3247,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: 2027 plan-year option and age 60-63 catch-up on /finance/401k-max-out/; year presets and fixed stale 23,400 default on /finance/social-security-earnings-test/ (backlog 950, 951). 2027 figures come from search summaries (irs.gov and ssa.gov unreachable from sandbox); copy says limits are built in and points users to SSA/IRS. 2026 FRA-year 65,160 is from memory. Not browser-checked.
 - Open: 952 (HSA 2027), 953 (year-keyed tax constants); verify primary sources before building.
 - verify green (1175 pages, 0 problems). Marketing: brief for 2026-12-03 pushed to marketing (80f0b6a); media render in progress, next cycle finishes pack if incomplete. Daily report due next cycle after 14:00 UTC.
+
+## Cycle 01:51 UTC 2026-12-03
+- Health: deploy green on 24d43b8. Marketing pack for 2026-12-03 complete on marketing branch.
+- Shipped: HSA 2027 (backlog 952): `hsa-prorated-limit` now has year (2026/2027), coverage and 55+ inputs with built-in limits (free-text limit removed); `hsa-fsa-savings` uses 2027 SS wage base 192,300 via optional `wageBase` param on `ficaTax`. 2027 figures from search summaries (irs.gov unreachable); copy says to confirm with IRS. Not browser-checked.
+- Open: 953 (year-keyed tax constants; needs 2027 bracket table read first).
+- verify green (1175 pages, 0 problems).
