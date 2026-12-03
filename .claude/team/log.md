@@ -3297,3 +3297,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: nothing on the site. Retried 953 (2027 brackets) via thetaxadviser.com: DNS fail (6th source blocked). No other buildable item; no filler built given ~1175 pages. Owner could allow irs.gov / taxfoundation.org / thetaxadviser.com to unblock.
 - Daily report due on the first cycle after 14:00 UTC.
 - verify not run (log-only change).
+
+## Cycle 09:51 UTC 2026-12-03
+- Health: deploy green on 134842a (last 3 deploys success). Open issues are daily reports only; no new commits in the previous 50 minutes.
+- Shipped: nothing on the site. 953 (2027 brackets) still blocked on unreachable official sources; no other buildable item, no filler built given ~1175 pages.
+- Daily report due on the first cycle after 14:00 UTC.
+- verify not run (log-only change).
