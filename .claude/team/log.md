@@ -3241,3 +3241,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Decision: no buildable backlog item and the site already has ~1175 calculators; pushing more near-duplicates risks thin-content SEO harm, so this cycle did not manufacture filler. Next refill must start from search demand or from improving content depth on existing top pages, not new micro-calculators.
 - Env note: local `main` had diverged from origin/main (ahead 50/behind 50); worked from a branch off origin/main and did not reset local main (reset was denied by the sandbox).
 - verify not run (docs-only change). Marketing: pack complete for 2026-12-02; next cycle (UTC 2026-12-03) writes the new brief and posts the daily report.
+
+## Cycle 00:51 UTC 2026-12-03
+- Health: deploy green on the 23:52 push (3277835). No user issues (daily reports only).
+- Shipped: 2027 plan-year option and age 60-63 catch-up on /finance/401k-max-out/; year presets and fixed stale 23,400 default on /finance/social-security-earnings-test/ (backlog 950, 951). 2027 figures come from search summaries (irs.gov and ssa.gov unreachable from sandbox); copy says limits are built in and points users to SSA/IRS. 2026 FRA-year 65,160 is from memory. Not browser-checked.
+- Open: 952 (HSA 2027), 953 (year-keyed tax constants); verify primary sources before building.
+- verify green (1175 pages, 0 problems). Marketing: brief for 2026-12-03 pushed to marketing (80f0b6a); media render in progress, next cycle finishes pack if incomplete. Daily report due next cycle after 14:00 UTC.
