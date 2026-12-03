@@ -3266,3 +3266,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: nothing on the site. Only open rows are 953 (blocked: 2027 brackets unreadable from sandbox), 679 (BAC estimate, health-risk framing, previously skipped) and rows already closed as duplicates (849 `significant-figures` exists). With ~1175 calculators, more micro-calculators risk thin-content SEO harm, so no filler was built.
 - Next cycle: after 14:00 UTC post the daily report; retry 953 if irs.gov becomes reachable; research demand-led depth improvements to top existing pages rather than new near-duplicates.
 - verify not run (log-only change). Marketing: pack for 2026-12-03 already complete.
+
+## Cycle 04:51 UTC 2026-12-03
+- Health: deploy green on bed1cb1 (last 4 deploys success). Open issues are daily reports only.
+- Shipped: nothing on the site. Retried 953 (2027 brackets) via taxfoundation.org: host not in the sandbox's allowed domains (now 4 sources failed: IRS, KPMG, Fox LA, Tax Foundation). Owner could allow taxfoundation.org/irs.gov to unblock.
+- No buildable backlog item; did not build filler (site has ~1175 calculators).
+- verify not run (log-only change). Marketing: pack for 2026-12-03 complete. Daily report due on first cycle after 14:00 UTC.
