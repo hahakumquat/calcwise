@@ -22,7 +22,7 @@ Lives on the `marketing` branch because `main` is off limits to the marketing cy
 | Mon 11-30 | December kickoff: penny doubling, workdays left in year, year-end savings sprint (just shipped) | /finance/penny-doubling/, /everyday/workdays-left-in-year/, /finance/year-end-savings-sprint/ | december starts tomorrow (brief written); kids-allowance, gift-budget, breakeven-win-rate stay spare |
 | Tue 12-01 | Tiny december math: winter daylight, coffee, dryer balls, eggnog | /everyday/winter-daylight-hours/ | first day of december (done; capital gains slipped) |
 | Wed 12-02 | Cozy and broke: blanket vs heater, thermostat setback, christmas lights, holiday tips | /everyday/electric-blanket-cost/ | heating bills and holiday spending (brief written) |
-| Thu 12-03 | Giving Tuesday follow-up (QCD /finance/qcd-tax-value/ also fits) / year-end HSA (moved from 11-17 and 12-02) | /finance/hsa-fsa-savings/ | use-it-or-lose-it FSA |
+| Thu 12-03 | Home vs out and one big rule: cord cutting, tea, smoothie, driveway salt, rule of 55 (all shipped 12-02) | /finance/cord-cutting-savings/ | audit the small bills before year end (brief written); HSA/FSA and QCD slip to 12-07 or later |
 | Fri 12-04 | Bonus tax round 2 (different salary) | /finance/bonus-tax/ | holiday bonuses |
 | Mon 12-07 | FIRE new-year setup teaser | /fire/ calculators | resolutions lead-in |
 | Wed 12-09 | Self-employment quarterly set-aside | /finance/self-employment-tax/ | |
