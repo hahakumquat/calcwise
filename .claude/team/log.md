@@ -3474,3 +3474,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `finance/bank-account-fee-audit` (973, $144 + $60 = $204), `finance/insurance-bundle-savings` (969, $2,650 to $2,252.50, saves $397.50), `finance/utilities-included-rent-compare` (971, B all-in $1,725, A costs $125 more). verify passes (1195 pages, 0 problems). No 375px browser check. Done by the lead directly.
 - Remaining open: 970 music listening, 974 dried food yield; 950-952 need sourced 2027 figures; 953/40 blocked on irs.gov. Next cycle: 970, 974, then product-research refill.
 - 12:55 also shipped `everyday/music-listening-year` (970: 912.5 h, 38.02 days, 15,643 songs, 15.6%) and `food/dried-food-yield` (974: 312.5 g dried, 687.5 g water removed). verify passes (1197 pages, 0 problems). Remaining: 950-952 need sourced 2027 figures; 953/40 blocked on irs.gov. Next cycle: product-research refill first.
+
+## Cycle 13:51 UTC 2026-12-04
+- Health: deploy green on 87a6594 at start.
+- Backlog: product-research refilled ranks 976-983 (grep-checked).
+- Shipped: `everyday/cold-wash-savings` (976, $42.43), `food/coffee-pod-vs-beans` (977, $169.62), `finance/manicure-diy-vs-salon` (979, $633.33), `everyday/dry-clean-vs-home-wash` (982, $360), `everyday/cleaning-service-cost-per-year` (983, $53.67/h). verify passes (1202 pages, 0 problems). No 375px browser check.
+- Remaining open: 978, 980, 981; 950-952 need sourced 2027 figures; 953/40 blocked on irs.gov. Daily report is due on the next cycle (first after 14:00 UTC).
