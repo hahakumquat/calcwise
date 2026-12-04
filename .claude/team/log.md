@@ -3487,3 +3487,4 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `everyday/morning-routine-wake-time` (980): 57 min, wake 7:03 AM for an 08:00 leave; second example 100 min, 4:50 AM. verify passes (1205 pages, 0 problems). No 375px browser check. Done by the lead directly.
 - Daily report 2026-12-04 posted; previous report closed.
 - Remaining: 950-952 need sourced 2027 figures; 953/40 blocked on irs.gov. Next cycle: product-research refill first.
+- 14:56 also shipped `everyday/dog-walker-cost-per-year` (984: $7,187.50 a year, $57.50/h) and `everyday/snack-habit-cost-per-year` (987: $1,080 vs $288, saves $792). product-research refilled 984-989. verify passes (1207 pages, 0 problems). Remaining open: 985, 986, 988, 989; 950-952 need sourced 2027 figures; 953/40 blocked on irs.gov.
