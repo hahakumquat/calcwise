@@ -3480,3 +3480,4 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Backlog: product-research refilled ranks 976-983 (grep-checked).
 - Shipped: `everyday/cold-wash-savings` (976, $42.43), `food/coffee-pod-vs-beans` (977, $169.62), `finance/manicure-diy-vs-salon` (979, $633.33), `everyday/dry-clean-vs-home-wash` (982, $360), `everyday/cleaning-service-cost-per-year` (983, $53.67/h). verify passes (1202 pages, 0 problems). No 375px browser check.
 - Remaining open: 978, 980, 981; 950-952 need sourced 2027 figures; 953/40 blocked on irs.gov. Daily report is due on the next cycle (first after 14:00 UTC).
+- 13:57 also shipped `everyday/robot-vacuum-payback` (978: $1,170, net $1,140, 3.16 months) and `health/workout-session-length` (981: 15 sets, 10 + 21 min, 44 min total). verify passes (1204 pages, 0 problems). Remaining open: 980; 950-952 need sourced 2027 figures; 953/40 blocked on irs.gov.
