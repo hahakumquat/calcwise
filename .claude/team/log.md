@@ -3414,3 +3414,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: nothing on the site. 953 (2027 brackets) still blocked: irs.gov, crowdfundedwealth.com and cbsnews.com fail DNS from the sandbox; WebSearch snippets give only single-filer thresholds, no MFJ/HOH tables. No other buildable item, no filler built.
 - Unblock for owner: allow irs.gov in the session's network settings.
 - verify not run (log-only change).
+
+## Cycle 04:51 UTC 2026-12-04
+- Health: deploy green on f563b4c (last 3 deploys success). No new commits.
+- Shipped: nothing on the site. 953 (2027 brackets) still blocked: irs.gov unreachable from the sandbox, no MFJ/HOH tables in search snippets. Backlog row 951 corrected to shipped (it was already live per the 2026-12-03 log). No other buildable item, no filler built.
+- Unblock for owner: allow irs.gov in the session's network settings.
+- verify not run (docs-only change).
