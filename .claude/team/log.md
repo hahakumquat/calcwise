@@ -3495,3 +3495,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Backlog was empty of buildable rows; lead picked three arithmetic-only calculators directly (grep-checked absent).
 - Shipped: `everyday/streaming-ad-tier-savings` ($120 a year, 32 ad hours, $3.75 per ad hour), `everyday/library-vs-buying-books` ($407.76 vs $12, saves $395.76, $1,978.80 over 5 yrs), `everyday/audiobook-credit-cost` ($179.40 a year, $19.93 per book, 3 unused, plan saves $0.60 vs singles). verify passes (1214 pages, 0 problems). No 375px browser check.
 - Daily report already posted by the 14:51 cycle. Remaining: 950-952 need sourced 2027 figures; 953/40 blocked on irs.gov. Next cycle: product-research refill first.
+
+## Cycle 16:51 UTC 2026-12-04
+- Health: deploy green on 44b0353 at start.
+- Backlog had no buildable rows; lead picked two arithmetic-only calculators directly (grep-checked absent).
+- Shipped: `everyday/holiday-hosting-cost-per-guest` (12 guests, $18 + $9, $65 extras = $389, $32.42 each) and `everyday/gift-shipping-cost-total` (8 packages at $13.75 = $110, 22.9% of $480 gifts). verify passes (1216 pages, 0 problems). No 375px browser check.
+- Remaining: 950-952 need sourced 2027 figures; 953/40 blocked on irs.gov. Next cycle: product-research refill first.
