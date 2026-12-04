@@ -3489,3 +3489,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Remaining: 950-952 need sourced 2027 figures; 953/40 blocked on irs.gov. Next cycle: product-research refill first.
 - 14:56 also shipped `everyday/dog-walker-cost-per-year` (984: $7,187.50 a year, $57.50/h) and `everyday/snack-habit-cost-per-year` (987: $1,080 vs $288, saves $792). product-research refilled 984-989. verify passes (1207 pages, 0 problems). Remaining open: 985, 986, 988, 989; 950-952 need sourced 2027 figures; 953/40 blocked on irs.gov.
 - 14:58 also shipped `finance/birthday-party-cost-per-kid` (985: $357, $29.75/guest), `finance/concert-ticket-all-in-cost` (986: $277.40, $138.70 pp), `everyday/vegetable-garden-payback` (988: 1.79 seasons, plus never-pays-back case), `finance/youth-sports-season-cost` (989: $548.60, $19.59/event). verify passes (1211 pages, 0 problems). No 375px browser check. Backlog 984-989 all shipped; next cycle: product-research refill first. 950-952 need sourced 2027 figures; 953/40 blocked on irs.gov.
+
+## Cycle 15:51 UTC 2026-12-04
+- Health: deploy green on ecbd613 at start.
+- Backlog was empty of buildable rows; lead picked three arithmetic-only calculators directly (grep-checked absent).
+- Shipped: `everyday/streaming-ad-tier-savings` ($120 a year, 32 ad hours, $3.75 per ad hour), `everyday/library-vs-buying-books` ($407.76 vs $12, saves $395.76, $1,978.80 over 5 yrs), `everyday/audiobook-credit-cost` ($179.40 a year, $19.93 per book, 3 unused, plan saves $0.60 vs singles). verify passes (1214 pages, 0 problems). No 375px browser check.
+- Daily report already posted by the 14:51 cycle. Remaining: 950-952 need sourced 2027 figures; 953/40 blocked on irs.gov. Next cycle: product-research refill first.
