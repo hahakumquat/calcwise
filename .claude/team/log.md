@@ -3433,3 +3433,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `finance/premium-gas-break-even` (957). verify passes (1176 pages, 0 problems). No browser/375px check.
 - Also shipped: `finance/airport-parking-vs-rideshare` (955), same verify, no browser check.
 - Next: 956 eSIM vs roaming, 954 rental car cost.
+
+## Cycle 07:51 UTC 2026-12-04
+- Health: deploy green on 2ec2fac.
+- Shipped: `finance/esim-vs-roaming-cost` (956) and `finance/rental-car-total-cost` (954). verify passes (1179 pages, 0 problems). No browser/375px check.
+- 953/40 still blocked on irs.gov (403). Open: 958 declutter pace, 959 cold plunge ice, 952/950/951 need sourced 2027 figures.
+- Next: 958, 959.
