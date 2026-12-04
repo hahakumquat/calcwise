@@ -3468,3 +3468,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Note: one verify command was blocked by a safety check on a heredoc+verify combo; split into Write and separate runs.
 - 12:00 also shipped `finance/one-car-household-savings` (972): hand-checked $9,960 a year second car, $1,800 rides, $8,160 saved ($680 a month). verify passes (1191 pages, 0 problems).
 - 12:02 also shipped `finance/home-ev-charger-payback` (968): hand-checked 3,428.57 kWh, saving $994.29 a year, payback 1.81 years (22 months). verify passes (1192 pages). Remaining open: 969-971, 973-974. Next cycle: pick 969+ (check deploy on 1ac554e and this commit first).
+
+## Cycle 12:51 UTC 2026-12-04
+- Health: deploy green on 72b5b81 at start (one-car-household run was cancelled by the next push; superseded).
+- Shipped: `finance/bank-account-fee-audit` (973, $144 + $60 = $204), `finance/insurance-bundle-savings` (969, $2,650 to $2,252.50, saves $397.50), `finance/utilities-included-rent-compare` (971, B all-in $1,725, A costs $125 more). verify passes (1195 pages, 0 problems). No 375px browser check. Done by the lead directly.
+- Remaining open: 970 music listening, 974 dried food yield; 950-952 need sourced 2027 figures; 953/40 blocked on irs.gov. Next cycle: 970, 974, then product-research refill.
