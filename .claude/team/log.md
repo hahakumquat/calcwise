@@ -3439,3 +3439,7 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `finance/esim-vs-roaming-cost` (956) and `finance/rental-car-total-cost` (954). verify passes (1179 pages, 0 problems). No browser/375px check.
 - 953/40 still blocked on irs.gov (403). Open: 958 declutter pace, 959 cold plunge ice, 952/950/951 need sourced 2027 figures.
 - Next: 958, 959.
+
+## Cycle 07:51 UTC 2026-12-04 (second batch)
+- Shipped: `everyday/declutter-pace` (958) and `health/cold-plunge-ice-needed` (959). verify passes (1181 pages, 0 problems). No browser/375px check.
+- Backlog now has no buildable rows except 950-952 (need sourced 2027 figures) and blocked 953/40. Next cycle: product-research refill first.
