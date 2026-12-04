@@ -3420,3 +3420,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: nothing on the site. 953 (2027 brackets) still blocked: irs.gov unreachable from the sandbox, no MFJ/HOH tables in search snippets. Backlog row 951 corrected to shipped (it was already live per the 2026-12-03 log). No other buildable item, no filler built.
 - Unblock for owner: allow irs.gov in the session's network settings.
 - verify not run (docs-only change).
+
+## Cycle 05:51 UTC 2026-12-04
+- Health: deploy green on eaf22c9. No new commits.
+- Shipped: nothing. 953 (2027 tax constants) and 40 (RMD) still blocked: irs.gov returns 403 from the agent proxy and thetaxadviser.com does not resolve. No other item with verified sources is buildable.
+- Unblock for owner: allow irs.gov and thetaxadviser.com in the session's network settings.
+- verify not run (docs-only change).
