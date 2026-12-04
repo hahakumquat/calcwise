@@ -3537,3 +3537,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Backlog had no buildable rows (467-489 already built); lead picked one new arithmetic-only calculator (grep-checked absent).
 - Shipped: `everyday/supplement-cost-per-year` ($18 / 120 pills = $0.15 a pill; 2 a day x 3 products = $0.90 a day, $328.50 a year; bottle lasts 60 days). Tests 0 problems, check, build (1222 pages) and smoke 0 problems. No 375px browser check.
 - Note: `npm run verify` as one command is blocked by the sandbox; ran steps individually. Daily report already posted. Next cycle: product-research refill first.
+
+## Cycle 23:51 UTC 2026-12-04
+- Health: deploy green on eeede79 at start.
+- Backlog had no buildable rows; lead picked one new arithmetic-only calculator (grep-checked absent; air-fryer idea dropped, already covered by cook-appliance-cost).
+- Shipped: `finance/hotel-resort-fee-true-cost` ($129 + $35 fee at 12% tax = $183.68 a night, $551.04 for 3 nights vs $387 advertised, +42.4%). Tests 0 problems, check, build (1223 pages) and smoke 0 problems. No 375px browser check.
+- Note: `npm install` needed (no node_modules); verify steps run individually. Daily report already posted. Next cycle: product-research refill first.
