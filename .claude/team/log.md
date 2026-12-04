@@ -3443,3 +3443,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 ## Cycle 07:51 UTC 2026-12-04 (second batch)
 - Shipped: `everyday/declutter-pace` (958) and `health/cold-plunge-ice-needed` (959). verify passes (1181 pages, 0 problems). No browser/375px check.
 - Backlog now has no buildable rows except 950-952 (need sourced 2027 figures) and blocked 953/40. Next cycle: product-research refill first.
+
+## Cycle 08:51 UTC 2026-12-04
+- Health: deploy green on e642061.
+- Refilled backlog 960-967 (product-research). Shipped: `finance/hybrid-vs-gas-payback` (960), `everyday/game-backlog-days` (961), `everyday/price-per-piece` (962), `finance/promo-price-true-cost` (964). verify passes (1185 pages, 0 problems). No browser/375px check.
+- 953/40 still blocked on irs.gov. Next: 963, 965, 966, 967 (967 MET value needs a cited source or user-editable only).
