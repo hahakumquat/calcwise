@@ -3525,3 +3525,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Backlog had no buildable rows (984-989 shipped); lead picked one new arithmetic-only calculator (grep-checked absent).
 - Shipped: `everyday/pet-grooming-diy-vs-salon` ($75 visit + 15% tip, 8 visits = $690/yr vs $48 supplies, saves $642; $150 tools pay back in 2 grooms). Tests 0 problems, check, build (1220 pages) and smoke 0 problems. No 375px browser check.
 - Note: `npm run verify` was blocked by the sandbox rm check in a combined command; ran its steps (test, check, build with prod AdSense id, smoke) individually. Daily report already posted. Next cycle: product-research refill first.
+
+## Cycle 21:51 UTC 2026-12-04
+- Health: deploy green on 293baef at start.
+- Backlog had no buildable rows; lead picked one new arithmetic-only calculator (grep-checked absent).
+- Shipped: `everyday/pillow-cost-per-night` ($20 / 1.5 yrs = $13.33 a year vs $80 / 5 yrs = $16.00; premium $2.67 more a year; break-even 6 years). Tests 0 problems, check, build (1221 pages) and smoke 0 problems (smoke caught a 62-char title; shortened). No 375px browser check.
+- Note: `npm run verify` as one command is blocked by the sandbox; ran steps individually. Daily report already posted. Next cycle: product-research refill first.
