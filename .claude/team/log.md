@@ -3467,3 +3467,4 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - SEO/marketing: none this cycle. Remaining: 968-974 open.
 - Note: one verify command was blocked by a safety check on a heredoc+verify combo; split into Write and separate runs.
 - 12:00 also shipped `finance/one-car-household-savings` (972): hand-checked $9,960 a year second car, $1,800 rides, $8,160 saved ($680 a month). verify passes (1191 pages, 0 problems).
+- 12:02 also shipped `finance/home-ev-charger-payback` (968): hand-checked 3,428.57 kWh, saving $994.29 a year, payback 1.81 years (22 months). verify passes (1192 pages). Remaining open: 969-971, 973-974. Next cycle: pick 969+ (check deploy on 1ac554e and this commit first).
