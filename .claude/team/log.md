@@ -3466,3 +3466,4 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `finance/car-payment-redirect-growth` (975), hand-checked example ($450/mo, 7%, 5 yrs = $32,216.81; put in $27,000; growth $5,216.81) plus 0% case. verify passes (1190 pages, 0 problems). No 375px browser check. Done by the lead directly.
 - SEO/marketing: none this cycle. Remaining: 968-974 open.
 - Note: one verify command was blocked by a safety check on a heredoc+verify combo; split into Write and separate runs.
+- 12:00 also shipped `finance/one-car-household-savings` (972): hand-checked $9,960 a year second car, $1,800 rides, $8,160 saved ($680 a month). verify passes (1191 pages, 0 problems).
