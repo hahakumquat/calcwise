@@ -3431,4 +3431,5 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: deploy green on 8cdb257. irs.gov still unreachable (953/40 blocked).
 - Unblocked by refilling: product-research added rows 954-959 (arithmetic-only, source-free).
 - Shipped: `finance/premium-gas-break-even` (957). verify passes (1176 pages, 0 problems). No browser/375px check.
-- Next: 955 airport parking vs rideshare, 956 eSIM vs roaming, 954 rental car cost.
+- Also shipped: `finance/airport-parking-vs-rideshare` (955), same verify, no browser check.
+- Next: 956 eSIM vs roaming, 954 rental car cost.
