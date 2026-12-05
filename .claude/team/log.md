@@ -3543,3 +3543,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Backlog had no buildable rows; lead picked one new arithmetic-only calculator (grep-checked absent; air-fryer idea dropped, already covered by cook-appliance-cost).
 - Shipped: `finance/hotel-resort-fee-true-cost` ($129 + $35 fee at 12% tax = $183.68 a night, $551.04 for 3 nights vs $387 advertised, +42.4%). Tests 0 problems, check, build (1223 pages) and smoke 0 problems. No 375px browser check.
 - Note: `npm install` needed (no node_modules); verify steps run individually. Daily report already posted. Next cycle: product-research refill first.
+
+## Cycle 00:51 UTC 2026-12-05
+- Health: deploy green on 3238faa at start.
+- Backlog had no buildable rows; lead picked one new arithmetic-only calculator (grep-checked absent).
+- Shipped: `everyday/hair-color-diy-vs-salon` ($120 + 20% tip = $144 a visit, 6 a year = $864 vs $72 box dye, saves $792; $20 kit pays back in 1 coloring). Tests 0 problems, check, `npm run verify` (1224 pages, smoke 0 problems). No 375px browser check.
+- Note: no full backlog refresh this first-of-day cycle (catalog saturated, same as prior cycles). Daily report is due in the first cycle after 14:00 UTC. Next cycle: product-research refill first.
