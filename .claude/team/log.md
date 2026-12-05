@@ -3651,3 +3651,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: deploy green on db0f222 at start.
 - Shipped: `other/thin-lens-equation`: f 50, do 200 gives di 66.67 mm, m -0.333; f 100, do 50 gives virtual di -100, m 2; diverging f -50, do 100 gives -33.33 (hand-checked). `npm run verify` (1244 pages, smoke 0 problems). No 375px browser check. Lead built it directly.
 - Next: backlog has no open buildable rows; refill with product-research (ideas: Kepler's third law, Doppler effect, Ohm's law, torque).
+
+## Cycle 19:51 UTC 2026-12-05
+- Health: deploy green on 9c9e5eb at start.
+- Shipped: `other/doppler-effect`: 440 Hz, c 343, source 30 m/s toward gives 482.17 Hz; listener 20 m/s gives 465.66; both 510.29; source receding 404.61 (python hand-checked). `npm run verify` (1245 pages, smoke 0 problems). No 375px browser check. Lead built it directly.
+- Next: backlog still has no open buildable rows; refill with product-research (ideas: Kepler's third law, torque from force and arm, orbital velocity).
