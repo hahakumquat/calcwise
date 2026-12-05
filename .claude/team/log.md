@@ -3567,3 +3567,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Backlog had no buildable rows; lead picked one new arithmetic-only calculator (grep-checked absent).
 - Shipped: `everyday/gutter-cleaning-diy-vs-pro` ($160 + 10% tip = $176 a cleaning, 2 a year = $352 vs $10 supplies, saves $342; $80 ladder and tools pay back in 1 cleaning). Also fixed a bad related slug in carpet-cleaning-diy-vs-pro. Tests 0 problems, check, build (1227 pages), smoke 0 problems. No 375px browser check.
 - Note: daily report is due in the first cycle after 14:00 UTC. Next cycle: product-research refill first.
+
+## Cycle 04:51 UTC 2026-12-05
+- Health: deploy green on 2258965 at start.
+- Backlog had no buildable rows; lead picked one new arithmetic-only calculator (grep-checked absent).
+- Shipped: `everyday/window-cleaning-diy-vs-pro` ($250 + 15% tip = $287.50 a visit, 2 a year = $575 vs $16 supplies, saves $559; $40 squeegee kit pays back in 1 cleaning). `npm run verify` (1228 pages, smoke 0 problems). No 375px browser check.
+- Note: daily report is due in the first cycle after 14:00 UTC. Next cycle: product-research refill first.
