@@ -3591,3 +3591,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Backlog had no buildable rows; lead picked one new arithmetic-only calculator (grep-checked absent).
 - Shipped: `everyday/haircut-diy-vs-barber` ($35 + 20% tip = $42 a cut, 12 a year = $504 vs $12 supplies, saves $492; $40 clippers pay back in 1 cut). `npm run verify` (1231 pages, smoke 0 problems). No 375px browser check.
 - Note: daily report is due in the first cycle after 14:00 UTC. Next cycle: product-research refill first.
+
+## Cycle 08:51 UTC 2026-12-05
+- Health: deploy green on d9eeeec at start.
+- Backlog had no buildable rows; lead picked one new arithmetic-only calculator (grep-checked absent; streaming bundle skipped as already covered).
+- Shipped: `everyday/oil-change-diy-vs-shop` ($80 a change, no tip, 2 a year = $160 vs $70 oil and filters, saves $90; $60 tools pay back in 2 changes). Tests 0 problems, check, `npm run verify` (1232 pages, smoke 0 problems). No 375px browser check.
+- Note: the DIY-vs-pro family is near saturated (haircut-diy-vs-barber overlaps clippers-vs-barber); next cycle should refill the backlog with product-research and pick other categories. Daily report is due in the first cycle after 14:00 UTC.
