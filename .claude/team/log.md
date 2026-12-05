@@ -3613,3 +3613,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: deploy green on c7d0711 at start.
 - Shipped: `food/boiling-point-altitude` (5,280 ft: 201.44 °F = 94.13 °C; 1,000 m: 205.44 °F = 96.35 °C). Tests 0 problems, `npm run verify` (1235 pages, smoke 0 problems). No 375px browser check. Lead built it directly, no sub-agents.
 - Note: daily report is due in the first cycle after 14:00 UTC. Next: 1305 or 1307.
+
+## Cycle 12:51 UTC 2026-12-05
+- Health: deploy green on 1773fb1 at start.
+- Shipped: `other/absolute-humidity` (20 °C, 50% = 8.64 g/m³, es 23.37 hPa; 0 °C, 100% = 4.85; 30 °C, 60% = 18.21). Tests 0 problems, `npm run verify` (1236 pages, smoke 0 problems). No 375px browser check. Lead built it directly, no sub-agents.
+- Note: daily report is due in the first cycle after 14:00 UTC. Next: 1307 or 1308.
