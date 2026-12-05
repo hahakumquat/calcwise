@@ -3624,3 +3624,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: deploy green on 844e2c6 at start.
 - Shipped: `math/complex-number-calculator` (1307): (1+2i)(3−i) = 5+5i; (1+2i)/(3−i) = 0.1+0.7i; |3+4i| = 5, angle 53.1301°; sub case −2+3i. `npm run verify` (1238 pages, smoke 0 problems). No 375px browser check. Lead built it directly, no sub-agents.
 - Note: daily report is due in the next cycle (first after 14:00 UTC). Also shipped: `statistics/benford-law` (1309): powers of 2 (20 numbers) give 30% ones, chi² 3.6103, MAD 0.0288, fits; all-9s list fails. `npm run verify` (1239 pages, smoke 0 problems). Next: refill or take next open item.
+
+## Cycle 14:51 UTC 2026-12-05
+- Health: deploy green on 10f2022 at start.
+- Daily report posted: issue #21 `Daily report 2026-12-05` (via REST; `gh issue` needs GraphQL, which is refused here); #20 closed.
+- Shipped: `developer/semver-compare` (1303): 1.0.0-beta.2 < 1.0.0-beta.11 < 1.0.0-rc.1 < 1.0.0; 1.10.0 > 1.9.0; build metadata ignored. `npm run verify` (1240 pages, smoke 0 problems; smoke caught a 161-char description, fixed). No 375px browser check. Lead built it directly.
+- Note: no new marketing pack rendered this cycle. Next: 1300 wet-bulb or 1304.
