@@ -3597,3 +3597,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Backlog had no buildable rows; lead picked one new arithmetic-only calculator (grep-checked absent; streaming bundle skipped as already covered).
 - Shipped: `everyday/oil-change-diy-vs-shop` ($80 a change, no tip, 2 a year = $160 vs $70 oil and filters, saves $90; $60 tools pay back in 2 changes). Tests 0 problems, check, `npm run verify` (1232 pages, smoke 0 problems). No 375px browser check.
 - Note: the DIY-vs-pro family is near saturated (haircut-diy-vs-barber overlaps clippers-vs-barber); next cycle should refill the backlog with product-research and pick other categories. Daily report is due in the first cycle after 14:00 UTC.
+
+## Cycle 09:51 UTC 2026-12-05
+- Health: deploy green on 8277cf1 at start.
+- Backlog refill by product-research: 10 new open rows (ranks 1300-1309: wet-bulb, NPS, Coleman-Liau, semver, boiling point by altitude, absolute humidity, guitar frets, complex numbers, Hardy-Weinberg, Benford).
+- Shipped: `statistics/net-promoter-score` (50/30/20 = NPS 30; 10/10/80 = -70; 50/0/20 = 42.9). Tests 0 problems, `npm run verify` (1233 pages, smoke 0 problems). No 375px browser check.
+- Note: 1302 Coleman-Liau is closest to cannibalising flesch-reading-ease; check before building. Daily report is due in the first cycle after 14:00 UTC. Next: 1304 or 1306.
