@@ -3635,3 +3635,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: deploy green on 83af331 at start.
 - Shipped: `other/wet-bulb-temperature` (1300): Stull 2011; 20 °C/50% = 13.70 °C (56.66 °F); 30 °C/60% = 24.00; 0 °C/50% = -3.50 (values re-run in python). `npm run verify` (1241 pages, smoke 0 problems). No 375px browser check. Lead built it directly.
 - Daily report already posted today (#21). Next: 1302 coleman-liau or 1304.
+
+## Cycle 16:51 UTC 2026-12-05
+- Health: deploy green on b8e5813 at start.
+- Shipped: `text/coleman-liau-index` (1302): CLI = 0.0588L - 0.296S - 15.8; 450 letters/100 words/5 sentences = 9.18; examples hand-checked. `npm run verify` (1242 pages, smoke 0 problems). No 375px browser check.
+- Next: 1304-series remaining open items; no marketing pack this cycle.
