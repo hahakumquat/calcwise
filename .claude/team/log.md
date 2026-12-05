@@ -3619,3 +3619,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `other/absolute-humidity` (20 °C, 50% = 8.64 g/m³, es 23.37 hPa; 0 °C, 100% = 4.85; 30 °C, 60% = 18.21). Tests 0 problems, `npm run verify` (1236 pages, smoke 0 problems). No 375px browser check. Lead built it directly, no sub-agents.
 - Also shipped: `statistics/hardy-weinberg` (p 0.3 = 0.09 / 0.42 / 0.49; q² 0.49 gives p 0.3). `npm run verify` (1237 pages, smoke 0 problems; test and smoke caught short tooltips and a 163-char description, fixed).
 - Note: daily report is due in the first cycle after 14:00 UTC. Next: 1307 or 1309.
+
+## Cycle 13:51 UTC (2026-12-05)
+- Health: deploy green on 844e2c6 at start.
+- Shipped: `math/complex-number-calculator` (1307): (1+2i)(3−i) = 5+5i; (1+2i)/(3−i) = 0.1+0.7i; |3+4i| = 5, angle 53.1301°; sub case −2+3i. `npm run verify` (1238 pages, smoke 0 problems). No 375px browser check. Lead built it directly, no sub-agents.
+- Note: daily report is due in the next cycle (first after 14:00 UTC). Next: 1309.
