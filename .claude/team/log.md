@@ -3671,3 +3671,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: deploy green on f3e1f8e at start. Daily report 2026-12-05 already posted (#21).
 - Shipped: `other/reynolds-number`: Re = vD/ν at 20 °C (water 1.004e-6, air 1.516e-5 m²/s); water 1 m/s 50 mm = 49,801 turbulent; air 2 m/s 25 mm = 3,298 transitional (python hand-checked). `npm run verify` (1248 pages, smoke 0 problems). No 375px browser check. Lead built it directly.
 - Next: backlog still has no open buildable rows; refill with product-research (ideas: Bernoulli/pipe flow rate, pressure drop, Mach number).
+
+## Cycle 23:51 UTC 2026-12-05
+- Health: deploy green on 7a80251 at start. Daily report 2026-12-05 already posted (#21).
+- Shipped: `other/mach-number`: a = 331.3·√(1+T/273.15), Mach = v/a; 900 km/h at -50 °C = 0.83 (transonic), 1000 km/h at 15 °C = 0.816, 100 km/h at 20 °C = 0.081 (python hand-checked). `npm run verify` passed (1249 pages, smoke 0 problems). Lead built it directly; no 375px browser check.
+- Marketing: not run this cycle (marketing branch last has 2026-12-03); next cycle after 00:00 UTC should write the 2026-12-06 brief.
+- Next: backlog has no open buildable rows; refill with product-research (ideas: Bernoulli/pipe flow rate, pressure drop, dynamic pressure).
