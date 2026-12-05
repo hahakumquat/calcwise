@@ -3640,3 +3640,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: deploy green on b8e5813 at start.
 - Shipped: `text/coleman-liau-index` (1302): CLI = 0.0588L - 0.296S - 15.8; 450 letters/100 words/5 sentences = 9.18; examples hand-checked. `npm run verify` (1242 pages, smoke 0 problems). No 375px browser check.
 - Next: 1304-series remaining open items; no marketing pack this cycle.
+
+## Cycle 17:51 UTC 2026-12-05
+- Health: deploy green on 00d1667 at start.
+- Backlog had no open buildable rows (679 BAC already covered by `health/bac`; 15, 41, 33 blocked or parked). Lead picked a gap directly.
+- Shipped: `other/snells-law`: n1 1, n2 1.5, 30° gives 19.47°; glass to air critical angle 41.81°; water 45° gives 32.04° (values re-run in python). `npm run verify` (1243 pages, smoke 0 problems). No 375px browser check.
+- Next: refill backlog (product-research) before the next build; no marketing pack this cycle.
