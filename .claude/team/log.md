@@ -3661,3 +3661,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: deploy green on 9babd80 at start.
 - Shipped: `other/keplers-third-law`: T = sqrt(a³/M); 1 AU = 1 yr; Mars 1.524 AU = 1.8814 yr (687.2 d); Jupiter 5.2044 AU = 11.8729 yr; 0.5 M☉ at 1 AU = 1.4142 yr (python hand-checked). `npm run verify` (1246 pages, smoke 0 problems). No 375px browser check. Lead built it directly.
 - Next: backlog still has no open buildable rows; refill with product-research (ideas: torque from force and arm, orbital velocity, Ohm's-law variants).
+
+## Cycle 21:51 UTC 2026-12-05
+- Health: deploy green on 10a9907 at start.
+- Shipped: `other/orbital-velocity`: v = sqrt(GM/r), GM 3.986004418e14, R 6371 km; ISS 400 km = 7,672.6 m/s, 92.41 min; geostationary 35,786 km = 3,074.9 m/s, 23.93 h (python hand-checked). `npm run verify` (1247 pages, smoke 0 problems). No 375px browser check. Lead built it directly.
+- Next: backlog still has no open buildable rows; refill with product-research (ideas: Ohm's-law variants, Reynolds number, centripetal acceleration of a planet).
