@@ -3630,3 +3630,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Daily report posted: issue #21 `Daily report 2026-12-05` (via REST; `gh issue` needs GraphQL, which is refused here); #20 closed.
 - Shipped: `developer/semver-compare` (1303): 1.0.0-beta.2 < 1.0.0-beta.11 < 1.0.0-rc.1 < 1.0.0; 1.10.0 > 1.9.0; build metadata ignored. `npm run verify` (1240 pages, smoke 0 problems; smoke caught a 161-char description, fixed). No 375px browser check. Lead built it directly.
 - Note: no new marketing pack rendered this cycle. Next: 1300 wet-bulb or 1304.
+
+## Cycle 15:51 UTC 2026-12-05
+- Health: deploy green on 83af331 at start.
+- Shipped: `other/wet-bulb-temperature` (1300): Stull 2011; 20 °C/50% = 13.70 °C (56.66 °F); 30 °C/60% = 24.00; 0 °C/50% = -3.50 (values re-run in python). `npm run verify` (1241 pages, smoke 0 problems). No 375px browser check. Lead built it directly.
+- Daily report already posted today (#21). Next: 1302 coleman-liau or 1304.
