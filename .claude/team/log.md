@@ -3666,3 +3666,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: deploy green on 10a9907 at start.
 - Shipped: `other/orbital-velocity`: v = sqrt(GM/r), GM 3.986004418e14, R 6371 km; ISS 400 km = 7,672.6 m/s, 92.41 min; geostationary 35,786 km = 3,074.9 m/s, 23.93 h (python hand-checked). `npm run verify` (1247 pages, smoke 0 problems). No 375px browser check. Lead built it directly.
 - Next: backlog still has no open buildable rows; refill with product-research (ideas: Ohm's-law variants, Reynolds number, centripetal acceleration of a planet).
+
+## Cycle 22:51 UTC 2026-12-05
+- Health: deploy green on f3e1f8e at start. Daily report 2026-12-05 already posted (#21).
+- Shipped: `other/reynolds-number`: Re = vD/ν at 20 °C (water 1.004e-6, air 1.516e-5 m²/s); water 1 m/s 50 mm = 49,801 turbulent; air 2 m/s 25 mm = 3,298 transitional (python hand-checked). `npm run verify` (1248 pages, smoke 0 problems). No 375px browser check. Lead built it directly.
+- Next: backlog still has no open buildable rows; refill with product-research (ideas: Bernoulli/pipe flow rate, pressure drop, Mach number).
