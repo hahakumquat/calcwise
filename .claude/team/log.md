@@ -3677,3 +3677,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `other/mach-number`: a = 331.3·√(1+T/273.15), Mach = v/a; 900 km/h at -50 °C = 0.83 (transonic), 1000 km/h at 15 °C = 0.816, 100 km/h at 20 °C = 0.081 (python hand-checked). `npm run verify` passed (1249 pages, smoke 0 problems). Lead built it directly; no 375px browser check.
 - Marketing: not run this cycle (marketing branch last has 2026-12-03); next cycle after 00:00 UTC should write the 2026-12-06 brief.
 - Next: backlog has no open buildable rows; refill with product-research (ideas: Bernoulli/pipe flow rate, pressure drop, dynamic pressure).
+
+## Cycle 00:51 UTC 2026-12-06
+- Health: deploy green on a757b43 at start.
+- Shipped: `other/pipe-flow-rate`: Q = A·v; 50 mm at 2 m/s = 3.927 L/s, 14.14 m³/h, 62.24 gpm; 100 mm at 1.5 m/s = 11.78 L/s (python hand-checked). `npm run verify` passed (1250 pages, 0 problems). No 375px browser check.
+- Backlog: product-research wrote 8 ideas in `.claude/team/refill-2026-12-06.md` (dynamic-pressure, bernoulli-equation, pipe-pressure-drop, tank-drain-torricelli, terminal-velocity, ...). Marketing agent started on the 2026-12-06 brief on the `marketing` branch.
+- Next: build from refill-2026-12-06.md.
