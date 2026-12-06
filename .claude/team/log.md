@@ -3715,3 +3715,4 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: deploy state read from log; no live break reported.
 - Shipped: `math/polygonal-numbers`: P(s,n)=((s−2)n²−(s−4)n)/2; n=10 → 55/100/145/190 (tri/sq/pent/hex), s=12 n=5 → 105 (hand-checked). `npm run verify` passed (1261 pages, 0 problems). No 375px check.
 - Next: refill-2026-12-06b items 2, 6, 7, 8 (stefan-boltzmann and heat-index need fetched citations).
+- Also shipped: `statistics/spearman-rank-correlation`: Pearson on average ranks; Wikipedia data Σd²=194, n=10 → ρ −0.1758; x² curve → 1; ties case → 0.9487 (hand-checked). verify passed (1262 pages). Open in refill b: 2 stefan-boltzmann, 7 bandwidth-delay-product (RFC 7323), 8 heat-index (need fetched sources).
