@@ -3688,3 +3688,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Marketing: 2026-12-06 pack (brief, 12 PNGs, posting guide) pushed to `marketing` (77d596e), render workflow green. Theme: FIRE sunday scaries.
 - Also shipped: `other/terminal-velocity`: v = √(2mg/(ρ·Cd·A)), ρ 1.225; 80 kg, Cd 1, 0.7 m² = 42.78 m/s (154 km/h); baseball 0.145 kg = 33.89 m/s (python hand-checked). verify passed (1253 pages). Deploys of 465d581 and 8b00364 green.
 - Next: refill file items bernoulli-equation, pipe-pressure-drop (thermal-expansion and bolt-torque need cited sources).
+
+## Cycle 01:51 UTC 2026-12-06
+- Health: deploy green on 8bd5dc3 at start.
+- Shipped: `other/bernoulli-equation`: P2 = P1 + ½ρ(v1²−v2²) + ρg(h1−h2); water 300 kPa, 2→6 m/s, 5 m up = 235.08 kPa; air 101.325 kPa, 10→40 m/s = 100.406 kPa (python hand-checked). `npm run verify` passed (1254 pages, 0 problems). No 375px browser check. Lead built it directly.
+- Marketing: 2026-12-06 pack already on `marketing`; skipped.
+- Next: refill file items pipe-pressure-drop (Swamee-Jain); thermal-expansion and bolt-torque need cited sources.
