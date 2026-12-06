@@ -3709,3 +3709,4 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 ## Cycle 03:51 UTC 2026-12-06 (addendum)
 - Shipped: `other/elastic-collision-1d`: 2 kg@5 and 3 kg@−1 → −2.2 and 3.8 m/s, p 7, KE 26.5 J (hand-checked). verify passed (1258 pages). Refill `refill-2026-12-06b.md` written by product-research (8 items; 2–8 open; Stefan-Boltzmann, BDP and heat index citations unfetched).
 - Shipped: `other/moment-of-inertia`: disc/hoop/sphere/rod 2 kg, 0.15 m → 0.0225/0.045/0.018 kg·m², rod 1.2 m 0.24; KE 44.41 J at 600 rpm (hand-checked). verify passed (1259 pages). Next: items 2, 4–8 of refill-2026-12-06b.md (item 2 stefan-boltzmann needs a fetched NIST sigma check). Stopping new work here: cycle closes with deploy verification.
+- Shipped: `other/lever-pulley-mechanical-advantage`: lever 500 N, 0.3/1.5 m → MA 5, 100 N; pulley 800 N, 4 segments, 2 m → 200 N, 8 m rope (hand-checked). verify passed (1260 pages). Open: items 2, 5–8 of refill-2026-12-06b.md.
