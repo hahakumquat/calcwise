@@ -113,6 +113,15 @@ export default defineCalculator({
       'Income ≈ final balance × withdrawal rate (a yearly figure; the monthly line divides it by 12)',
       "Today's dollars = future amount ÷ (1 + inflation) ^ years to retirement",
     ],
+    sections: [
+      {
+        heading: 'Worked example with the default numbers',
+        paragraphs: [
+          'A 30-year-old earning $75,000 with $25,000 already saved contributes 10% of pay ($7,500 in year 1), and the employer adds a 50% match on the first 6% ($2,250). With a 2% yearly raise and a 7% return, 35 years of this grows to about $1,958,869 at 65. Of that, roughly $374,959 is your own money, $112,488 is employer match and $1,446,423 is investment growth.',
+          'At a 4% withdrawal rate that balance supports about $78,355 a year before tax. Enter 2.5% inflation and the same figures read about $825,411 and $2,751 a month in today\'s dollars, which is the fairer way to judge whether it is enough.',
+        ],
+      },
+    ],
     body: [
       'This calculator projects a 401(k), 403(b) or similar workplace plan year by year. Each year you contribute a percentage of your salary, your employer adds its match, the whole balance earns the assumed return, and your salary rises by the raise you enter. Contributions are credited at the end of each year, which keeps the estimate slightly conservative.',
       `Employee contributions are capped at the ${TAX_YEAR} IRS elective-deferral limit of ${money(LIMIT_401K, 0)}, plus a ${money(CATCHUP_401K, 0)} catch-up from age 50. Workers aged 60–63 may be allowed a larger catch-up, and the limits rise with inflation in most years, so high savers may be able to put in more than shown.`,
@@ -125,11 +134,18 @@ export default defineCalculator({
       { q: 'Is a big future number misleading?', a: 'It can be. A balance of $1,000,000 in 30 years sounds large, but at 3% inflation prices roughly 2.43 times higher by then, so it buys what about $411,987 buys today. Today\'s dollars show what the money can actually buy, which is the fairer way to judge whether it is enough.' },
       { q: 'What withdrawal rate does the income figure use?', a: 'The annual income is your final balance times the withdrawal rate you enter, 4% by default, before taxes. The monthly figure divides that by 12 and adjusts for inflation. To test other rates, try the safe withdrawal rate calculator.' },
       { q: 'What if I start saving late?', a: 'You have fewer years of growth, so the final balance is lower and each extra year of saving matters more. Try a higher contribution or a later retirement age to see the effect. The coast FIRE calculator shows how much you would need saved now to stop adding and still reach your goal.' },
+      { q: 'How much does the employer match add over a career?', a: 'With the default inputs the match adds $2,250 in the first year and about $112,488 over 35 years, before growth. Because it also compounds, the match is a large part of the final balance, which is why getting the full match comes first.' },
       { q: 'What return should I use?', a: 'Many planners use 5–7% for a stock-heavy portfolio and lower for one with more bonds. Small changes compound over decades, so try a few values to see the range.' },
     ],
   },
   related: ['investment', 'compound-interest', 'take-home-pay', 'net-worth', 'inflation', 'safe-withdrawal-rate', 'coast-fire'],
   examples: [
+    {
+      // Defaults: 35 years, 7% return, 2% raises, 10% + 50% match up to 6%. Python-checked year by year.
+      values: { age: 30, retireAge: 65, balance: 25000, salary: 75000, contribution: 10, match: 50, matchLimit: 6, salaryGrowth: 2, returnRate: 7, withdrawal: 4, inflation: 2.5 },
+      expect: { total: 1958869.46, yourContributions: 374958.58, employerContributions: 112487.57, income: 78354.78, totalReal: 825410.91 },
+      tolerance: 0.01,
+    },
     {
       values: { age: 64, retireAge: 65, balance: 100000, salary: 100000, contribution: 10, match: 50, matchLimit: 6, salaryGrowth: 0, returnRate: 5, withdrawal: 4 },
       expect: { total: 118000, employerContributions: 3000, income: 4720, growth: 5000 },
