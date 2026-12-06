@@ -3700,3 +3700,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: deploy green on 00d8b98 at start.
 - Shipped: `construction/thermal-linear-expansion`: ΔL = α·L·ΔT; steel 10 m +40 °C = 4.80 mm; PVC 6 m +30 °C = 9.36 mm; aluminium 3 m −20 °C = −1.38 mm (hand-checked). `npm run verify` passed (1256 pages, 0 problems). No 375px browser check. Lead built it directly.
 - Next: backlog has no open buildable rows; refill with product-research. bolt-torque-preload still needs a cited source.
+
+## Cycle 03:51 UTC 2026-12-06
+- Health: deploy green on beed09c at start.
+- Shipped: `construction/bolt-torque-preload`: T = K·D·F; M10, 20 kN, K 0.20 = 40.0 N·m (29.5 lb-ft); 12 mm/30 kN/K 0.15 = 54; 8 mm/10 kN/K 0.17 = 13.6 (hand-checked). Source: Wikipedia Bolted joint. `npm run verify` passed (1257 pages, 0 problems). Lead built it directly; no 375px check.
+- Next: refill file is exhausted; backlog has no open buildable rows. product-research must refill (gap analysis over `ls src/calculators/*/`).
