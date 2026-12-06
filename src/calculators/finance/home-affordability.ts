@@ -89,15 +89,28 @@ export default defineCalculator({
       'Price = (Budget − insurance − HOA + down × f) ÷ (f + tax rate ÷ 12)',
       'f = r ÷ (1 − (1 + r)^−n), the monthly P&I per dollar borrowed',
     ],
+    sections: [
+      {
+        heading: 'Worked example with the default numbers',
+        paragraphs: [
+          'Income of $100,000 is $8,333.33 a month. The 28% housing cap is $2,333.33 and the 36% total cap less $500 of other debts is $2,500, so the housing cap is the stricter one. Insurance of $1,800 a year takes $150 a month, leaving $2,183.33 for principal, interest and property tax.',
+          'With $60,000 down at 6.5% over 30 years, that budget supports a price of about $354,076: a $294,076 loan with principal and interest of $1,858.76, plus about $324.57 a month of property tax at 1.1%. Raise other debts to $1,200 a month and the 36% cap falls to $1,800, which becomes the limit. The price drops to about $280,385, so clearing a car loan can buy more house than a bigger down payment.',
+        ],
+      },
+    ],
     body: [
       'Lenders judge affordability mainly by your debt-to-income ratio. The traditional "28/36" rule says your total housing payment — principal, interest, property tax, insurance and HOA — should stay under 28% of gross monthly income, and all debt payments together under 36%. This calculator applies both limits and uses whichever is stricter.',
       'Once the monthly budget is known, the calculator works backwards to a price. Part of the budget goes to costs that grow with the price (property tax), part to fixed costs (insurance, HOA), and the rest pays principal and interest on whatever the down payment does not cover.',
       'Many loan programs allow higher ratios — FHA loans often go to 43% or more on the back end — so you may be approved for more than this shows. Treat the result as a comfortable ceiling rather than a target, and adjust the ratios if you want a more aggressive or conservative estimate.',
+      'Next step: test the price you land on in the mortgage calculator to see the full payment and interest, compare it with renting in the rent affordability calculator, and see how much of your pay is left in the take-home pay calculator. All are linked under Related calculators below.',
     ],
     faq: [
       { q: 'Should I use gross or take-home income?', a: 'Use gross (pre-tax) income, because the 28/36 ratios are defined on gross income. If you want a budget based on take-home pay, lower the ratios — many people aim for housing under 25% of net pay.' },
       { q: 'How does the interest rate change what I can afford?', a: 'A lot. At the same monthly budget, each one-point rise in the rate cuts the affordable price by roughly 7–10%, because more of every payment goes to interest. With the default inputs (6.5%, $60,000 down, 30 years), 7.5% buys about $329,109 instead of $354,076, a loss of about $24,967, while 5.5% buys about $382,741, or $28,664 more.' },
       { q: 'What counts as "other monthly debts"?', a: 'Minimum payments that show up on your credit report: car loans, student loans, credit cards, personal loans, child support. Utilities, phone bills and groceries are not included.' },
+      { q: 'Why does paying off a debt raise what I can afford?', a: 'When the total debt ratio is the limit, every dollar of other monthly debt comes straight out of your housing budget. With the defaults but $1,200 of other debts, the 36% cap leaves $1,800 a month and the price is about $280,385. At $500 of debts the 28% housing cap applies instead and the price is about $354,076.' },
+      { q: 'Does a bigger down payment help as much as a lower rate?', a: 'It helps, but less than you might expect, because a dollar of down payment adds roughly a dollar of price while a lower rate raises the loan the same budget can carry. With the defaults, $20,000 down gives a price of about $319,143 against $354,076 with $60,000 down, a gap of about $34,933 for $40,000 more cash.' },
+      { q: 'How does a 15-year term change the price?', a: 'A shorter term raises the monthly principal-and-interest per dollar borrowed, so the same budget supports a smaller loan. With the defaults and a 15-year term the price falls from about $354,076 to about $281,063, but you pay far less interest in total.' },
     ],
   },
   related: ['mortgage', 'take-home-pay', 'rent-affordability', 'refinance', 'net-worth'],
@@ -105,6 +118,11 @@ export default defineCalculator({
     {
       values: { income: 100000, debts: 500, down: 60000, rate: 6.5, term: 30 * YEAR_S, taxRate: 1.1, insurance: 1800, hoa: null, front: 28, back: 36 },
       expect: { payment: 2333.333333, price: 354076.4568, priceRateDown: 382740.93, priceRateUp: 329109.12, rateCost: 24967.34, limit: 'Housing ratio (28%)' },
+      tolerance: 0.00001,
+    },
+    {
+      values: { income: 100000, debts: 1200, down: 60000, rate: 6.5, term: 30 * YEAR_S, taxRate: 1.1, insurance: 1800, hoa: null, front: 28, back: 36 },
+      expect: { payment: 1800, price: 280384.6274, priceRateDown: 301866.1447, priceRateUp: 261673.7849, limit: 'Total debt ratio (36%)' },
       tolerance: 0.00001,
     },
   ],

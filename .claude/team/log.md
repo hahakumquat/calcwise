@@ -3764,3 +3764,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: deepened `finance/auto-loan`, `student-loan-payoff`, `credit-card-payoff`, `debt-consolidation` (worked examples, 3 FAQs each, next-step paragraphs, new examples). Python-checked; verify passed (1314 pages, 0 problems). compute() unchanged.
 - Health: no live break seen. Marketing/SEO: not run. Note: local `main` branch is stale/unrelated; worked from origin/main.
 - Next: product-research refill; backlog ranks 1300+ open; owner still needs AdSense slot vars.
+
+## Cycle 10:51 UTC (2026-12-06)
+- Shipped: deepened `finance/home-affordability` (worked example, 3 FAQs, next-step paragraph, back-end-limited example: $1,200 debts → $1,800 budget, $280,385) and `finance/income-tax` (worked example incl. $6,000 401(k) saving $1,320, 3 FAQs, next-step paragraph, example). Python-checked; verify passed (1314 pages, 0 problems). compute() unchanged.
+- Health: last 3 deploys green. Marketing/SEO/research: not run (single-slice cycle). No blockers.
+- Next: deepen loan, take-home-pay, retirement, fire-calculator; product-research refill; owner still needs AdSense slot vars.
