@@ -3694,3 +3694,4 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `other/bernoulli-equation`: P2 = P1 + ½ρ(v1²−v2²) + ρg(h1−h2); water 300 kPa, 2→6 m/s, 5 m up = 235.08 kPa; air 101.325 kPa, 10→40 m/s = 100.406 kPa (python hand-checked). `npm run verify` passed (1254 pages, 0 problems). No 375px browser check. Lead built it directly.
 - Marketing: 2026-12-06 pack already on `marketing`; skipped.
 - Next: refill file items pipe-pressure-drop (Swamee-Jain); thermal-expansion and bolt-torque need cited sources.
+- Also shipped: `other/pipe-pressure-drop`: Darcy-Weisbach with Swamee-Jain (laminar 64/Re); 60 L/min, 25 mm steel, 50 m = 108.77 kPa, 11.11 m head, Re 50,727, f 0.02626 (python hand-checked). verify passed (1255 pages). Remaining refill items thermal-expansion and bolt-torque need cited sources; backlog needs a refill next cycle.
