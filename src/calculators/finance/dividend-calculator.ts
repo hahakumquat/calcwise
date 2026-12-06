@@ -102,12 +102,16 @@ export default defineCalculator({
         paragraphs: [
           '$10,000 at a 4% yield pays $400 in year 1. With 5% price growth and dividends reinvested, the value grows by 9% a year, so after 10 years it is 10,000 × 1.09^10 = $23,673.64.',
           'With dividends taken as cash instead, the value grows 5% a year to $16,288.95, and the dividends paid over the decade add up to about $5,031.',
+          'The reinvested path ends $7,384.69 ahead on value ($23,673.64 against $16,288.95), and it also pays more dividends over the decade ($6,077.17 against $5,031.16), because each reinvested dividend is itself paid a dividend later. Adding $100 a month on top lifts the final value to $41,905.16 from $22,000 put in.',
+          'Next step: to work backwards from the income you want, use the dividend income goal calculator. To see growth without dividends, use the compound interest calculator, and to check a company\'s payout, use the dividend payout ratio calculator.',
         ],
       },
     ],
     faq: [
       { q: 'How much will $10,000 at a 4% yield pay a year?', a: '$400 in the first year. If the holding grows, so do the dividends: with 5% price growth and DRIP, year 10 pays about $869.' },
       { q: 'What does DRIP do?', a: 'It reinvests each dividend into more shares. In this calculator that adds the yield to the yearly growth rate, so $10,000 at 4% yield and 5% price growth becomes $23,673.64 in 10 years.' },
+      { q: 'How much does reinvesting add over 10 years?', a: 'With a 4% yield and 5% price growth, reinvesting ends at $23,673.64 against $16,288.95 without it, a difference of $7,384.69. Reinvesting also lifts total dividends from $5,031.16 to $6,077.17, since the extra shares pay dividends too.' },
+      { q: 'What if the share price does not grow at all?', a: 'Reinvested dividends alone still compound. $10,000 at a 4% yield with 0% price growth reaches $14,802.44 in 10 years and pays $569.32 in year 10. Taking the dividends as cash instead leaves the value at $10,000 and pays $400 every year, $4,000 in total.' },
       { q: 'Does this include dividend growth or tax?', a: 'No. Yield and price growth are constant, and tax and fees are ignored. Many companies raise dividends over time and some cut them, so test a few yields.' },
       { q: 'Why does yield on cost climb while the market yield stays fixed?', a: 'Yield on cost divides dividends by what you paid in, not by today\'s value. The market yield stays at 4% here, but the holding grows, so last-year dividends of $868.76 on $10,000 put in is 8.69%. That works out to about $72.40 a month.' },
       { q: 'When are monthly additions counted?', a: 'At the end of each year, so they start earning from the following year. That is slightly cautious compared with investing each month.' },
@@ -124,5 +128,9 @@ export default defineCalculator({
     { values: { start: 10000, yield: 4, growth: 5, years: 10, monthly: 100, drip: 'on' }, expect: { finalValue: 41905.16, contributed: 22000 } },
     // yield on cost = 868.7573 / 10000 = 0.086876; monthly = 868.7573 / 12 = 72.3964
     { values: { start: 10000, yield: 4, growth: 5, years: 10, drip: 'on' }, expect: { yieldOnCost: 0.086876, lastMonthly: 72.3964 }, tolerance: 1e-4 },
+    // 0% price growth, DRIP: 10000 x 1.04^10 = 14802.44; year 10 = 10000 x 1.04^9 x 0.04 = 569.32
+    { values: { start: 10000, yield: 4, growth: 0, years: 10, drip: 'on' }, expect: { finalValue: 14802.44, lastYear: 569.32 }, tolerance: 0.01 },
+    // 0% growth, no DRIP: value stays 10,000; dividends 400 x 10 = 4,000; yield on cost 4%
+    { values: { start: 10000, yield: 4, growth: 0, years: 10, drip: 'off' }, expect: { finalValue: 10000, totalDiv: 4000, yieldOnCost: 0.04 }, tolerance: 1e-6 },
   ],
 });

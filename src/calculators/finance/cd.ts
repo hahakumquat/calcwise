@@ -89,8 +89,12 @@ export default defineCalculator({
       'A certificate of deposit pays a fixed rate for a fixed term in exchange for leaving your money untouched. Most banks advertise CDs by their annual percentage yield (APY), which already includes compounding, so the maturity value is simply the deposit grown at the APY for the length of the term.',
       'If your bank instead quotes an interest rate and a compounding schedule, choose "Interest rate" and the calculator converts it to APY. Daily compounding is the most common, and gives a slightly higher APY than the quoted rate — 4.00% compounded daily is a 4.081% APY.',
       'Withdrawing before maturity usually triggers an early-withdrawal penalty, often several months of interest. A CD ladder — splitting money across CDs that mature at different times — keeps some cash available every few months while still earning CD rates.',
+      'Worked example with the default inputs: $10,000 at a 4.25% APY for 12 months. The maturity value is 10,000 × 1.0425 = $10,425.00, so the interest is $425.00. At a 24% tax rate you keep $323.00 of it, which is an after-tax APY of 3.23%. With 3% inflation the real yield is 1.0323 ÷ 1.03 − 1 = 0.22%, so your purchasing power barely grows. Over 5 years at the same APY, $10,000 becomes 10,000 × 1.0425^5 = $12,313.47.',
+      'Next step: to compare a CD with other ways to grow savings, use the compound interest calculator. To see what inflation does to the result, use the inflation calculator, and to plan toward a target amount, use the savings goal calculator.',
     ],
     faq: [
+      { q: 'What do the default inputs give?', a: 'A $10,000 CD at 4.25% APY for 12 months matures at $10,425.00, with $425.00 of interest. After 24% tax you keep $323.00, an after-tax APY of 3.23%, and at 3% inflation the real yield is about 0.22%.' },
+      { q: 'How much does a 5-year CD earn at 4.25% APY?', a: '$10,000 grows to $12,313.47 in 5 years, which is $2,313.47 of interest, because it compounds as 10,000 × 1.0425^5. A 6-month CD at the same APY earns $210.29. In practice longer CDs often pay a different rate, so enter the rate each bank actually quotes for that term.' },
       { q: 'Are CDs safe?', a: 'CDs at FDIC-insured banks (or NCUA-insured credit unions) are protected up to $250,000 per depositor, per institution, per ownership category.' },
       { q: 'Is CD interest taxed each year?', a: 'Yes, in a regular account interest is taxed as ordinary income in the year it is credited, even if you cannot withdraw it until maturity (banks send a 1099-INT). This calculator simplifies by taxing the total interest once. In an IRA the tax is deferred or avoided, so set the tax rate to 0. For example, 10,000 at 4.25% APY for 12 months earns 425.00; at 24% tax you keep 323.00, an after-tax APY of 3.23%.' },
       { q: 'Can a CD lose to inflation?', a: 'Yes. If the after-tax yield is below inflation, your purchasing power falls even though the balance grows. At 3% inflation, a 4.25% APY taxed at 24% is an after-tax 3.23%, a real yield of only about 0.22%; at 4% inflation it would be negative.' },
@@ -105,5 +109,9 @@ export default defineCalculator({
     { values: { deposit: 10000, rate: 4.25, rateType: 'apy', compounding: '365', term: 12 * MONTH_S, taxRate: 24, inflation: 3 }, expect: { interest: 425, afterTaxInterest: 323, afterTaxApy: 0.0323, realYield: 0.0022330097 } },
     // 20,000 at 5%, 24 months: 22,050; interest 2,050; keep 78% = 1,599; (21599/20000)^0.5 - 1
     { values: { deposit: 20000, rate: 5, rateType: 'apy', compounding: '365', term: 24 * MONTH_S, taxRate: 22, inflation: 3 }, expect: { maturity: 22050, interest: 2050, afterTaxInterest: 1599, afterTaxApy: 0.039206 } },
+    // 10,000 at 4.25% APY for 60 months: 1.0425^5 = 1.2313466; maturity 12,313.47, interest 2,313.47
+    { values: { deposit: 10000, rate: 4.25, rateType: 'apy', compounding: '365', term: 60 * MONTH_S }, expect: { maturity: 12313.47, interest: 2313.47, apy: 0.0425 }, tolerance: 0.01 },
+    // 4% quoted, compounded daily: (1 + 0.04/365)^365 - 1 = 4.0808%; 10,000 x 1.040808 = 10,408.08 after a year
+    { values: { deposit: 10000, rate: 4, rateType: 'apr', compounding: '365', term: 12 * MONTH_S, taxRate: 0, inflation: 0 }, expect: { apy: 0.040808, maturity: 10408.08, interest: 408.08 }, tolerance: 0.0001 },
   ],
 });

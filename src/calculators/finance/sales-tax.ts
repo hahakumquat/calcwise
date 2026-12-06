@@ -67,11 +67,15 @@ export default defineCalculator({
       'Sales tax in the United States is set by states, counties and cities, and the combined rate where you shop is what applies. State rates range from 0% to 7.25%, and local add-ons push combined rates above 9% in some places. Five states — Alaska, Delaware, Montana, New Hampshire and Oregon — have no statewide sales tax, though Alaska allows local ones.',
       'To back the tax out of a receipt total, divide by one plus the rate rather than subtracting the rate from the total. Subtracting 8% from $108 gives $99.36, but the real pre-tax price is $108 ÷ 1.08 = $100.',
       'Many states exempt or reduce tax on groceries, prescription drugs and clothing, so the right rate depends on what you are buying. The same calculation works for VAT or GST in other countries.',
+      'Worked example with the default inputs: a $100 price at 8.25% carries $100 × 0.0825 = $8.25 of tax, so you pay $108.25. In the other direction, a $108.25 receipt divided by 1.0825 gives the $100.00 price back. Tax is 7.62% of what you pay, lower than the 8.25% rate because the rate is measured against the pre-tax price.',
+      'Next step: to take a sale price off first, use the discount calculator. To work out how much a markup adds, use the markup calculator, and to add a tip on top, use the tip calculator.',
     ],
     faq: [
       { q: 'How do I find my local sales tax rate?', a: 'Your state revenue department publishes rates by address or ZIP code. Receipts from local stores also show the combined rate.' },
       { q: 'Is sales tax charged on online purchases?', a: 'Usually yes. Since 2018 states can require online sellers to collect sales tax based on where the item is shipped, and all states with a sales tax now do.' },
       { q: 'Is sales tax deductible?', a: 'If you itemize on your federal return you can deduct either state income tax or sales tax, within the overall cap on state and local tax deductions.' },
+      { q: 'What do the default inputs give?', a: 'A $100 price at an 8.25% rate has $8.25 of sales tax, so the total is $108.25. In remove mode, a $108.25 total at 8.25% gives a $100.00 price and the same $8.25 of tax.' },
+      { q: 'How do I take the tax out of a $216.50 receipt?', a: 'Divide by 1.0825: $216.50 ÷ 1.0825 = $200.00, so $16.50 of the total is tax. Subtracting 8.25% of the total instead would give $198.64, which is wrong because the tax was added to the price, not to the total.' },
       { q: 'What share of my receipt is tax?', a: 'Tax share = rate ÷ (1 + rate). On a $100 price at 8.25%, the total is $108.25 and the tax is $8.25, so tax is 8.25 ÷ 108.25 = 7.62% of what you pay. Removing tax from a $108.25 total gives the same 7.62%.' },
     ],
   },
@@ -82,5 +86,9 @@ export default defineCalculator({
     // 8.25 / 108.25 = 0.076212; remove mode with paid 108.25 gives the same share
     { values: { mode: 'add', price: 100, paid: null, rate: 8.25 }, expect: { taxShare: 0.0762 }, tolerance: 0.0001 },
     { values: { mode: 'remove', price: null, paid: 108.25, rate: 8.25 }, expect: { taxShare: 0.0762 }, tolerance: 0.0001 },
+    // $200 at 8.25%: tax 200 x 0.0825 = 16.50; total 216.50
+    { values: { mode: 'add', price: 200, paid: null, rate: 8.25 }, expect: { total: 216.5, tax: 16.5 } },
+    // $216.50 / 1.0825 = 200.00; tax 216.50 - 200 = 16.50
+    { values: { mode: 'remove', price: null, paid: 216.5, rate: 8.25 }, expect: { beforeTax: 200, tax: 16.5 }, tolerance: 1e-6 },
   ],
 });

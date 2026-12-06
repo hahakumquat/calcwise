@@ -3826,3 +3826,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: deepened `finance/compound-interest`, `savings-goal`, `loan`, `emergency-fund`, `roth-ira` (worked examples from defaults, next steps, 2 FAQs each, 12 new examples). Python-checked; verify passed (1218 pages, 0 problems). compute() unchanged.
 - Health: last 3 deploys green. Daily report already posted (#22). Marketing/SEO/research: not run. No blockers.
 - Next: product-research refill; keep deepening finance pages (cd, dividend, net-worth, rent-vs-buy, sales-tax); owner still needs AdSense slot vars.
+
+## Cycle 20:51 UTC (2026-12-06)
+- Shipped: deepened `finance/cd`, `dividend-calculator`, `net-worth`, `rent-vs-buy`, `sales-tax` (worked examples from defaults, next steps, 2 FAQs each, 10 new examples). Python/tsx-checked; verify passed. compute() unchanged.
+- Health: last 3 deploys green. Daily report already posted (#22). Marketing/SEO/research: not run. No blockers.
+- Next: product-research refill; keep deepening finance pages; owner still needs AdSense slot vars.
