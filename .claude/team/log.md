@@ -3695,3 +3695,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Marketing: 2026-12-06 pack already on `marketing`; skipped.
 - Next: refill file items pipe-pressure-drop (Swamee-Jain); thermal-expansion and bolt-torque need cited sources.
 - Also shipped: `other/pipe-pressure-drop`: Darcy-Weisbach with Swamee-Jain (laminar 64/Re); 60 L/min, 25 mm steel, 50 m = 108.77 kPa, 11.11 m head, Re 50,727, f 0.02626 (python hand-checked). verify passed (1255 pages). Remaining refill items thermal-expansion and bolt-torque need cited sources; backlog needs a refill next cycle.
+
+## Cycle 02:51 UTC 2026-12-06
+- Health: deploy green on 00d8b98 at start.
+- Shipped: `construction/thermal-linear-expansion`: ΔL = α·L·ΔT; steel 10 m +40 °C = 4.80 mm; PVC 6 m +30 °C = 9.36 mm; aluminium 3 m −20 °C = −1.38 mm (hand-checked). `npm run verify` passed (1256 pages, 0 problems). No 375px browser check. Lead built it directly.
+- Next: backlog has no open buildable rows; refill with product-research. bolt-torque-preload still needs a cited source.
