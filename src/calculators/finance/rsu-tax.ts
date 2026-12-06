@@ -100,6 +100,15 @@ export default defineCalculator({
       'Actual tax = tax(other income + vest − deduction) − tax(other income − deduction)',
       'Shortfall = actual tax − withheld (federal + state)',
     ],
+    sections: [
+      {
+        heading: 'Worked example with the default numbers',
+        paragraphs: [
+          '500 shares vest at $150, so $75,000 of ordinary income lands on top of $150,000 of other taxable income (single filer). Your employer withholds 22% federal, which is $16,500. Because the vest pushes you into the 32% bracket, the real federal tax it adds is $18,570, about 24.8% of the vest. That leaves a federal gap of $2,070 to cover at filing. With a 5% state rate withheld at the same 5% there is no state gap.',
+          'The fix is simple: set aside the gap when the shares vest (or raise W-4 withholding). If you hold the shares afterwards, your cost basis is the $150 vest price, so only later gains are taxed again.',
+        ],
+      },
+    ],
     body: [
       'When restricted stock units vest, the full market value of the shares becomes ordinary income, exactly like a cash bonus. Your employer must withhold tax, usually by selling some of the shares ("sell to cover") or keeping back shares ("net settlement").',
       'For federal income tax, most employers use the flat supplemental-wage rate: 22% on supplemental pay up to $1 million in the calendar year and 37% on anything above that. The problem is that 22% is often lower than the tax you really owe. If your salary already puts you in the 24%, 32% or 35% bracket, every vested dollar is taxed at that higher rate when you file, and the gap shows up as a balance due in April.',
@@ -108,6 +117,7 @@ export default defineCalculator({
     ],
     faq: [
       { q: 'Do I pay tax again when I sell the shares?', a: 'Only on the change in value after vesting. Your cost basis is the price at vest. If you sell right away there is little or no extra gain; if you hold, the later gain or loss is a capital gain — long-term if held more than a year after vesting.' },
+      { q: 'Why is my withholding lower than what I owe?', a: 'Employers usually withhold a flat 22% on RSUs, but the tax you really owe depends on your bracket. With the default numbers the vest is taxed at about 24.8% overall, so the 22% withholding leaves a $2,070 federal gap. The higher your other income, the larger the gap.' },
       { q: 'Can I ask my employer to withhold more?', a: 'Some employers let you choose a higher supplemental rate for RSUs. If not, you can raise withholding on your regular paycheck through your W-4, or make quarterly estimated tax payments.' },
       { q: 'Will I get a penalty for under-withholding?', a: 'You generally avoid the federal underpayment penalty if withholding and estimated payments cover at least 90% of this year\'s tax or 100% of last year\'s (110% if your prior-year AGI was over $150,000). Large vests can break that, so plan ahead.' },
     ],
