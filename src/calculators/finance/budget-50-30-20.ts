@@ -108,6 +108,13 @@ export default defineCalculator({
     ],
     sections: [
       {
+        heading: 'Worked example: $4,000 a month, $2,300 on needs, $1,100 on wants',
+        paragraphs: [
+          'On the classic split the targets are $2,000 for needs, $1,200 for wants and $800 for savings and debt. Spending $2,300 on needs is $300 over its target, and $1,100 on wants is $100 under. Together that is $3,400, so $600 is left, a 15% savings rate and $200 short of the $800 target.',
+          'Switch to 60/20/20 and the targets become $2,400, $800 and $800. Needs are now $100 under, but wants of $1,100 are $300 over, so the $200 savings shortfall is the same. The split changes how the gap is labelled, not how much is left. The only lever is spending less on wants, or earning more.',
+        ],
+      },
+      {
         heading: 'What counts as a need and what counts as a want',
         paragraphs: [
           'Needs are costs you cannot easily skip: housing, utilities, basic groceries, insurance, transport to work and the minimum payments on debt. Wants are the things you choose: eating out, streaming, travel, upgrades and hobbies.',
@@ -126,6 +133,8 @@ export default defineCalculator({
       { q: 'What if rent takes more than 50% of my pay?', a: 'That is common in high-rent cities, and 50/30/20 is a rule of thumb, not a law. Pick the 60/20/20 or 70/20/10 split, keep some savings share every month, and trim wants first. On $4,000 at 70/20/10 the targets are $2,800 needs, $800 wants and $400 savings.' },
       { q: 'Is it based on pre-tax or after-tax pay?', a: 'After-tax. Use the amount that reaches your bank account. Pre-tax retirement contributions and benefits are already taken out of it.' },
       { q: 'Do debt payments count as needs or savings?', a: 'Minimum payments are needs. Anything above the minimum counts towards the 20% savings and debt share.' },
+      { q: 'What does it show if I spend more than I earn?', a: 'It shows "Overspending". With $4,000 take-home, $2,800 on needs and $1,400 on wants you spend $4,200, which is $200 more than you earn, a savings rate of −5%. Needs are $800 over the 50% target and wants $200 over the 30% target. Cut wants first, then look at the largest need, usually housing or a car payment.' },
+      { q: 'What if I am saving more than 20%?', a: 'You are on track. With $4,000 take-home, $2,000 on needs and $1,000 on wants, $1,000 is left, a 25% savings rate or $12,000 a year. Put the extra above the target toward an emergency fund, high-interest debt or retirement. Next steps: use the emergency fund calculator to size a cash buffer, then the savings goal calculator to put a date on it.' },
       { q: 'What savings rate do I have if I spend $2,300 on needs and $1,100 on wants from $4,000?', a: 'You spend $3,400, leaving $600, which is 15% of your pay and $200 short of the $800 target.' },
     ],
   },
@@ -137,6 +146,12 @@ export default defineCalculator({
     { values: { income: 3000, needs: 1500, wants: 900 }, expect: { needsTarget: 1500, wantsTarget: 900, savingsTarget: 600, savingsRate: 0.2, savings: 600 }, tolerance: 1e-9 },
     // 70/20/10 on 4000: 2800 / 800 / 400; needs 2300 is 500 under, wants 1100 is 300 over.
     { values: { split: '70-20-10', income: 4000, needs: 2300, wants: 1100 }, expect: { needsTarget: 2800, wantsTarget: 800, savingsTarget: 400, needsGap: -500, wantsGap: 300 }, tolerance: 1e-9 },
+    // Overspend: 2,800 + 1,400 = 4,200; left −200; rate −0.05; needs 800 over, wants 200 over.
+    { values: { split: '50-30-20', income: 4000, needs: 2800, wants: 1400 }, expect: { savings: -200, savingsRate: -0.05, needsGap: 800, wantsGap: 200 }, tolerance: 1e-9 },
+    // 60/20/20: 2,400 / 800 / 800; needs 100 under, wants 300 over; left 600 -> 15%.
+    { values: { split: '60-20-20', income: 4000, needs: 2300, wants: 1100 }, expect: { needsTarget: 2400, wantsTarget: 800, savingsTarget: 800, needsGap: -100, wantsGap: 300, savings: 600, savingsRate: 0.15 }, tolerance: 1e-9 },
+    // On track: 4,000 − 2,000 − 1,000 = 1,000 -> 25%.
+    { values: { split: '50-30-20', income: 4000, needs: 2000, wants: 1000 }, expect: { savings: 1000, savingsRate: 0.25, needsGap: 0, wantsGap: -200 }, tolerance: 1e-9 },
     // classic split: needs 2,300 vs 2,000 target is 300 over; wants 1,100 vs 1,200 is 100 under.
     { values: { split: '50-30-20', income: 4000, needs: 2300, wants: 1100 }, expect: { needsGap: 300, wantsGap: -100 }, tolerance: 1e-9 },
   ],

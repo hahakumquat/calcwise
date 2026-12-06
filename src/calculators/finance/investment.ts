@@ -93,17 +93,32 @@ export default defineCalculator({
       'Real markets do not deliver a smooth return. U.S. stocks have historically averaged roughly 9–10% a year before inflation, with large swings; a balanced stock-and-bond portfolio has averaged less. Many planners use 5–7% for long-term projections to stay on the conservative side.',
       'The inflation-adjusted figure shows what the future balance would buy in today\'s prices. Over 20 or 30 years, even 2–3% inflation cuts purchasing power by a third or more, which is why real returns matter when planning for long-term goals.',
     ],
+    sections: [
+      {
+        heading: 'Worked example: $10,000 plus $500 a month at 7% for 20 years',
+        paragraphs: [
+          'The 7% is an effective yearly rate, so the monthly rate is 1.07^(1/12) − 1 = 0.5654%. The $10,000 start grows to $38,696.84 on its own, and the 240 monthly deposits of $500 grow to $253,768.19. The future value is $292,465.03.',
+          'You put in $130,000, so growth is $162,465.03, or 55.6% of the final value, and the pot is 2.25 times what you contributed. After 2.5% a year of inflation it is worth $178,482.91 in today\'s dollars. At 5% instead of 7%, the same plan ends at $229,435.22, about $63,000 less, which is why it helps to test a range of returns.',
+        ],
+      },
+    ],
     faq: [
       { q: 'Does contributing at the start of the period make a big difference?', a: 'It adds one period of growth to every contribution. With monthly contributions the difference is small (about half a percent of the contributions\' growth at 7%); with yearly contributions it is more noticeable.' },
       { q: 'Are fees and taxes included?', a: 'No. Subtract your fund\'s expense ratio from the expected return to account for fees — a 1% fee on a 7% return leaves 6%. Taxes depend on the account type; 401(k)s and IRAs defer or avoid them.' },
       { q: 'What return should I assume?', a: 'There is no right answer. Running the numbers at a low, middle and high rate (say 4%, 6% and 8%) shows a realistic range rather than a single precise-looking figure.' },
       { q: 'Why does the growth share rise with time more than with bigger deposits?', a: 'Growth earns growth, so the longer money stays invested the larger the share of the final value that comes from returns. Bigger deposits raise your contributions and the growth on them together: at the same return and years, doubling every deposit leaves the growth share unchanged. For example, $1,000 a year at 10% for 3 years grows to $3,310 from $3,000 contributed, so growth is $310, or 9.4% of the final value.' },
+      { q: 'How much does another 10 years add to $10,000 plus $500 a month at 7%?', a: 'Going from 20 to 30 years takes the future value from $292,465.03 to $660,848.85. You contribute only $60,000 more ($190,000 in total), yet the pot grows by $368,383.82, and growth becomes 71.2% of the final value. In today\'s dollars at 2.5% inflation it is $315,054.86.' },
+      { q: 'What do I gain by paying at the start of each month instead of the end?', a: 'On $10,000 plus $500 a month at 7% for 20 years, start-of-month deposits end at $293,899.88 instead of $292,465.03, a gain of $1,434.84. Each deposit earns one extra month of growth, so the gain is small for monthly saving. Next steps: compare a retirement target in the retirement calculator, or see what fees do in the investment fee drag calculator.' },
     ],
   },
   related: ['compound-interest', 'retirement', 'roi', 'inflation', 'savings-goal', 'portfolio-rebalance'],
   examples: [
     { values: { initial: 0, contribution: 1000, frequency: '1', timing: 'end', returnRate: 10, years: 3, inflation: null }, expect: { futureValue: 3310, contributed: 3000, growthShare: 0.0936556, multiple: 1.1033333 }, tolerance: 1e-6 }, // growth 310; 310/3310 = 0.0936556; 3310/3000 = 1.10333
     { values: { initial: 0, contribution: 1000, frequency: '1', timing: 'begin', returnRate: 10, years: 3, inflation: 0 }, expect: { futureValue: 3641 } },
+    // Defaults: 10,000 × 1.07^20 = 38,696.84; 500/month at r = 1.07^(1/12) − 1 grows to 253,768.19; total 292,465.03; 292,465.03 / 1.025^20 = 178,482.91. Checked with Python.
+    { values: { initial: 10000, contribution: 500, frequency: '12', timing: 'end', returnRate: 7, years: 20, inflation: 2.5 }, expect: { futureValue: 292465.03, contributed: 130000, growth: 162465.03, growthShare: 0.555502, multiple: 2.249731, realValue: 178482.91 }, tolerance: 0.01 },
+    // 30 years: 660,848.85 from 190,000 contributed; real 315,054.86.
+    { values: { initial: 10000, contribution: 500, frequency: '12', timing: 'end', returnRate: 7, years: 30, inflation: 2.5 }, expect: { futureValue: 660848.85, contributed: 190000, realValue: 315054.86 }, tolerance: 0.01 },
     { values: { initial: 10000, contribution: 0, frequency: '12', timing: 'end', returnRate: 7, years: 10, inflation: 2 }, expect: { futureValue: 19671.51357, realValue: 16137.43, growthShare: 0.4916507, multiple: 1.9671514 }, tolerance: 0.00001 }, // 9,671.51 / 19,671.51 = 0.49165; 19,671.51 / 10,000 = 1.96715
   ],
 });

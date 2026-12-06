@@ -71,17 +71,29 @@ export default defineCalculator({
       'n = compounding periods per year (365 daily, 12 monthly, 4 quarterly, 2 semiannual, 1 annual)',
       'Interest after one year = balance × APY',
     ],
+    sections: [
+      {
+        heading: 'Worked example: 4.5% APR on $10,000',
+        paragraphs: [
+          'Compounded daily, the rate per day is 4.5% ÷ 365 = 0.012329%. After 365 days, (1 + 0.00012329)^365 − 1 = 4.602% APY, so $10,000 earns $460.25 and ends the year at $10,460.25. Compounded monthly it is 4.594% APY and $459.40. Compounded once a year it is exactly 4.5% and $450.00.',
+          'So daily compounding adds $10.25 over annual compounding on this balance. At 24% APR compounded monthly the gap is much larger: the APY is 26.824%, which is what a card balance really costs if you carry it for a year.',
+        ],
+      },
+    ],
     body: [
       'APR is the stated yearly interest rate. APY, the annual percentage yield, is what you actually earn in a year once interest is added to the balance and starts earning interest itself. The more often interest compounds, the higher the APY for the same APR.',
       'To convert, divide the APR by the number of compounding periods, add 1, raise it to the number of periods, and subtract 1. A 4.5% APR compounded daily gives (1 + 0.045 ÷ 365)^365 − 1, about 4.603%. Compounded monthly it is about 4.594%, and annually it is exactly 4.5%.',
       'When comparing savings accounts or CDs, compare APY to APY. For loans and credit cards the same maths works in reverse: a card with a 24% APR compounded monthly costs about 26.82% a year, which is the figure that matches what you really pay.',
       'This assumes the rate stays fixed and ignores deposits, withdrawals, fees and tax. Variable-rate accounts can change their rate at any time.',
+      'Next step: to see the effect over several years with deposits, use the compound interest calculator. To compare your current account with a better one, try the savings account switch calculator.',
     ],
     faq: [
       { q: 'What is the difference between APR and APY?', a: 'APR is the stated rate without the effect of compounding. APY includes it. At 4.5% compounded daily, APR is 4.5% and APY is about 4.603%.' },
       { q: 'How do you convert APR to APY?', a: 'APY = (1 + APR ÷ n)^n − 1, where n is the number of compounding periods per year. For 12% compounded monthly that is (1.01)^12 − 1, about 12.683%.' },
       { q: 'Is a higher APY always better?', a: 'For savings, yes, if you compare accounts with the same terms. Check minimum balances, fees and whether the rate is promotional or variable.' },
       { q: 'When are APR and APY the same?', a: 'When interest compounds only once a year, or when the rate is zero.' },
+      { q: 'How much more does daily compounding earn than monthly on $10,000 at 4.5%?', a: 'Daily compounding gives a 4.602% APY and $460.25 in a year; monthly gives 4.594% and $459.40. The difference is $0.85 a year. Compounding frequency matters far less than the rate itself: a 5% APR compounded daily (5.127% APY, $512.67) beats 4.5% daily by $52.43 a year.' },
+      { q: 'What is the APY on a 24% APR credit card?', a: 'Cards compound monthly, so 24% APR is (1 + 0.24 ÷ 12)^12 − 1 = 26.824% APY. On $10,000 carried for a year that is $2,682.42 of interest, not $2,400. Pay the balance in full each month to avoid it.' },
       { q: 'Does this include taxes or fees?', a: 'No. It computes the yield from the rate and compounding schedule only.' },
     ],
     sources: [
@@ -102,6 +114,18 @@ export default defineCalculator({
       values: { rate: 12, freq: '12', balance: 1000 },
       expect: { apy: 0.126825, interest: 126.825, end: 1126.825 },
       tolerance: 1e-3,
+    },
+    {
+      // 4.5% monthly: 1.00375^12 = 1.045940 -> 4.594%, $459.40. Checked with Python.
+      values: { rate: 4.5, freq: '12', balance: 10000 },
+      expect: { apy: 0.0459398, interest: 459.4, end: 10459.4 },
+      tolerance: 1e-4,
+    },
+    {
+      // 24% monthly: 1.02^12 = 1.268242 -> 26.824%; $10,000 -> $2,682.42
+      values: { rate: 24, freq: '12', balance: 10000 },
+      expect: { apy: 0.2682418, interest: 2682.42 },
+      tolerance: 1e-4,
     },
     {
       // annual compounding: APY = APR
