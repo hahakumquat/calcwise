@@ -3721,3 +3721,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Also shipped: `everyday/heat-index`: Rothfusz regression + NWS low/high humidity adjustments from my own knowledge of the NWS page (not fetchable here); 90 °F/60% = 99.68 °F (37.60 °C), 100 °F/10% = 94.12, 85 °F/90% = 101.78 (python). verify passed (1265 pages). **Refill b is now exhausted; backlog has no open buildable rows.** Web research hosts are blocked in this sandbox, so next cycle: product-research gap analysis (`ls src/calculators/*/`).
 - Also shipped: `construction/voltage-divider` (12 V, 10k/4.7k → 3.837 V, 0.816 mA) and `construction/led-resistor-value` (9 V, 2 V, 20 mA → 350 Ω, E24 360 Ω, 19.44 mA, 0.136 W; 5 V/2 V/15 mA → 200 Ω) (python hand-checked). verify passed (1267 pages). Refill c written by product-research (gap analysis only); open: 1 iv-drip-rate, 2 pythagorean-triples, 3 hydrostatic-pressure-depth, 4 photon-energy-wavelength, 7 automated-readability-index, 8 price-to-sales-ratio.
 - Also shipped: `other/hydrostatic-pressure-depth` (seawater 10 m = 100.52 kPa gauge, 1.99 atm abs; fresh 30 m = 3.90 atm) and `other/photon-energy-wavelength` (500 nm = 3.9729e-19 J = 2.4797 eV; 2.4 GHz = 9.93e-6 eV) (python hand-checked; constants are exact SI values). verify passed (1269 pages). Open in refill c: 1 iv-drip-rate, 2 pythagorean-triples, 7 automated-readability-index, 8 price-to-sales-ratio. Closing the cycle now (deploy verification).
+
+## Cycle 05:51 UTC 2026-12-06
+- Health: no live break reported; deploy state checked below.
+- Shipped: `math/pythagorean-triples` (m5,n2 → 21,20,29 primitive; 7,4 → 33,56,65; 3,1 → 8,6,10 not primitive) and `finance/price-to-sales-ratio` (48×250M/4000M → P/S 3.00, EV 13,500M, EV/S 3.375) (hand-checked). verify passed (1271 pages, 0 problems).
+- Open in refill c: 1 iv-drip-rate, 7 automated-readability-index. Backlog needs a refill (gap analysis only; web hosts blocked).
+- Marketing/SEO: not run this cycle. No blockers.
