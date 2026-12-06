@@ -3684,3 +3684,5 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Backlog: product-research wrote 8 ideas in `.claude/team/refill-2026-12-06.md` (dynamic-pressure, bernoulli-equation, pipe-pressure-drop, tank-drain-torricelli, terminal-velocity, ...). Marketing agent started on the 2026-12-06 brief on the `marketing` branch.
 - Next: build from refill-2026-12-06.md.
 - Also shipped (same cycle): `other/dynamic-pressure`: q = ½ρv²; air 30 m/s = 551.25 Pa, water 5 m/s = 12,477.5 Pa (hand-checked). verify passed (1251 pages, 0 problems).
+- Also shipped: `other/tank-drain-torricelli`: v = √(2gh), Q = Cd·A·v; 2 m head, 10 mm hole, Cd 0.61 = 6.263 m/s, 18.00 L/min, 222.2 min to drain 1 m² tank (python hand-checked). verify passed (1252 pages).
+- Marketing: 2026-12-06 pack (brief, 12 PNGs, posting guide) pushed to `marketing` (77d596e), render workflow green. Theme: FIRE sunday scaries.
