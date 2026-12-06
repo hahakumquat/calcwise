@@ -3733,3 +3733,4 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `health/iv-drip-rate` (1000 mL/8 h at 15 gtt/mL → 125 mL/h, 31.25 gtt/min; 500 mL/4h30/20 → 37.04) and `text/automated-readability-index` (450/100/6 → 8.098; 600/100/10 → 11.83) (hand-checked). verify passed (1273 pages, 0 problems).
 - Refill c is exhausted; backlog has no open buildable rows. Web hosts blocked, so next cycle: product-research gap analysis for refill d.
 - Marketing/SEO: not run this cycle. No blockers.
+- Also shipped: `finance/economic-order-quantity` (12000/$50/$2.40 → EOQ 707.1, 16.97 orders, $1,697.06) and `health/number-needed-to-treat` (20%→15% → ARR 5%, NNT 20, RRR 25%) (python hand-checked). verify passed (1275 pages). Refill d written (product-research); open: 3 rocket-equation, 4 beam-deflection, 5 simpsons-rule, 6 gunning-fog-index, 7 vertical-jump-power, 8 mm1-queue.
