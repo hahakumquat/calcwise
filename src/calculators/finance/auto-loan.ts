@@ -91,17 +91,30 @@ export default defineCalculator({
       'Amount financed = price + sales tax + fees − down payment − (trade-in − amount owed)',
       'Payment = L · r ÷ (1 − (1 + r)^−n), r = APR ÷ 12',
     ],
+    sections: [
+      {
+        heading: 'Worked example: a $30,000 car with a trade-in',
+        paragraphs: [
+          'Say the car costs $30,000, you put $3,000 down, and the dealer gives you $8,000 for a trade-in on which you still owe $2,000. Sales tax is 6% on the price minus the trade-in, fees are $600, and the loan is 7.5% APR over 60 months.',
+          'Tax is ($30,000 − $8,000) × 6% = $1,320. Your trade-in equity is $8,000 − $2,000 = $6,000. The amount financed is $30,000 + $1,320 + $600 − $3,000 − $6,000 = $22,920. The payment is $459.27 a month, total interest is $4,636.19, and the whole car costs $36,556.19 including your down payment and trade-in equity.',
+        ],
+      },
+    ],
     body: [
       'A car payment depends on how much you finance, not just on the sticker price. Sales tax, title and registration fees and dealer documentation fees are usually added to the loan, while your cash down payment and any trade-in equity are subtracted.',
       'Most U.S. states charge sales tax only on the difference between the new car\'s price and your trade-in, which makes trading in at the dealer worth more than its face value. A few states — including California, Michigan and Virginia — tax the full price; choose "Full price" if that applies to you.',
       'If you owe more on your current car than it is worth, the shortfall (negative equity) is typically rolled into the new loan. That raises the payment and means you start the new loan underwater, so it is worth paying down or waiting if you can.',
       'Longer terms like 72 or 84 months lower the payment but raise total interest and keep you owing more than the car is worth for longer. Compare the total cost line, not just the monthly figure.',
+      'Next step: get a pre-approved rate from a bank or credit union so you can compare it with the dealer\'s offer, then check that the payment fits your budget in the car affordability calculator. If you are weighing your current car against a new one, the keep-vs-replace calculator covers that. Both are linked under Related calculators below.',
     ],
     faq: [
       { q: 'How much should I put down on a car?', a: 'Around 20% on a new car (10% on used) is a common target. It keeps the loan below the car\'s value as it depreciates and lowers both the payment and total interest.' },
       { q: 'Is the dealer\'s rate the same as APR?', a: 'Usually the quoted auto rate is the APR. If the lender adds separate loan fees, the true APR is higher; use the APR calculator to check.' },
       { q: 'Why does a longer loan cost more interest?', a: 'You borrow the money for more months, so interest has longer to build on the balance you still owe. On a $33,250 loan at 6.9% APR, 48 months costs $4,894 in interest and 84 months costs $8,767, even though the 84-month payment is about $294 a month lower. Compare the term table above, and see the car affordability and keep-vs-replace calculators before you stretch a term to fit a payment.' },
       { q: 'What credit score do I need for the best rate?', a: 'Lenders typically reserve their lowest rates for scores above about 720. Getting pre-approved by a bank or credit union before visiting the dealer gives you a rate to compare against.' },
+      { q: 'How much does negative equity add to my payment?', a: 'It is added straight to the amount financed. In the $30,000 example above, if you owed $12,000 on a trade-in worth $8,000 instead of $2,000, equity would be −$4,000 instead of +$6,000. The loan would grow from $22,920 to $32,920 and the payment from $459.27 to $659.65 a month, about $200 more, at 7.5% over 60 months.' },
+      { q: 'How much does the loan term change the payment and interest?', a: 'On the $22,920 loan at 7.5%, 48 months is $554.18 a month with $3,680.66 of interest, 60 months is $459.27 with $4,636.19, and 72 months is $396.29 with $5,612.83. Going from 48 to 72 months lowers the payment by about $158 but adds about $1,932 of interest.' },
+      { q: 'Does the trade-in lower my sales tax?', a: 'Only if you choose "Price minus trade-in". In the $30,000 example the $8,000 trade-in cuts the taxable amount to $22,000, so tax at 6% is $1,320 instead of $1,800 on the full price, a difference of $480. In a state that taxes the full price, choose "Full price" and that saving disappears.' },
     ],
   },
   related: ['loan', 'apr', 'sales-tax', 'take-home-pay', 'car-affordability', 'keep-vs-replace-car'],
@@ -115,6 +128,13 @@ export default defineCalculator({
       values: { price: 30000, down: 0, tradeIn: 10000, tradeOwed: 4000, taxRate: 5, taxTrade: 'net', fees: 0, rate: 0, term: 48 * MONTH_S },
       expect: { salesTax: 1000, loanAmount: 25000, payment: 520.8333333 },
       tolerance: 0.00001,
+    },
+    // Worked example: tax (30000-8000)*6% = 1320; equity 8000-2000 = 6000; L = 30000+1320+600-3000-6000 = 22920;
+    // payment at 7.5%/60 = 459.27, interest 459.27*60-22920 = 4636.19, total cost = payments + 3000 + 6000 = 36556.19. Checked with Python.
+    {
+      values: { price: 30000, down: 3000, tradeIn: 8000, tradeOwed: 2000, taxRate: 6, taxTrade: 'net', fees: 600, rate: 7.5, term: 60 * MONTH_S },
+      expect: { salesTax: 1320, loanAmount: 22920, payment: 459.27, totalInterest: 4636.19, totalCost: 36556.19 },
+      tolerance: 0.01,
     },
   ],
 });

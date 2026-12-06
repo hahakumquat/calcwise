@@ -114,11 +114,21 @@ export default defineCalculator({
       'New loan L = total balance ÷ (1 − fee), payment M = L·r ÷ (1 − (1 + r)^−n)',
       'Saving = interest now − (M·n − total balance)',
     ],
+    sections: [
+      {
+        heading: 'Worked example: three cards, one loan',
+        paragraphs: [
+          'You owe $5,000 at 22% paying $200 a month, $3,000 at 18% paying $100, and $2,000 at 26% paying $80. That is $10,000 owed and $380 a month. Paid as they are, the three debts clear in 34, 41 and 37 months, so the last one takes 41 months, and total interest is $3,676.62.',
+          'A 36-month loan at 12% with a 4% origination fee means borrowing $10,000 ÷ 0.96 = $10,416.67. The payment is $345.98, which is $34.02 less than today, and the interest plus fee comes to $2,455.37. Net saving is $1,221.25, and you are debt-free 5 months sooner.',
+        ],
+      },
+    ],
     body: [
       'A debt consolidation loan pays off several cards or loans and replaces them with one new loan, ideally at a lower rate and with one payment to track. This calculator compares the total interest you would pay by carrying on as you are with the total cost of the new loan, fee included.',
       'Enter up to three debts with their balance, APR and what you pay each month. Then enter the new loan\'s APR, term and origination fee. The fee is added to the loan, so you borrow slightly more than you owe. Everything assumes fixed rates and no new charges.',
       'Watch the term. A lower rate stretched over a longer time can cost more in total than your current plan, even though the monthly payment looks smaller. The calculator warns you when the new loan is longer than your current payoff time.',
       'This is an estimate for comparison, not financial advice. Real lenders set rates by credit profile, may charge other fees, and your cards may use daily interest, so check the lender\'s quote before you decide.',
+      'Next step: get a real quote from a lender, ideally a prequalification that uses a soft credit check, and enter its APR, term and fee here. If the saving is small, compare it with simply paying more on the highest-APR card in the credit card payoff calculator or the debt payoff planner. Both are linked under Related calculators below.',
     ],
     faq: [
       { q: 'Does consolidating always save money?', a: 'No. In the default example, $8,000 at 24% paid at $300 a month and $4,000 at 19% paid at $150 a month cost about $4,784 in interest. An 11% loan over 48 months with a 3% fee costs about $3,347, saving about $1,437. But a loan with a longer term or a higher fee can cost more than your current plan.' },
@@ -126,6 +136,9 @@ export default defineCalculator({
       { q: 'Why did my monthly payment fall but the saving is negative?', a: 'Spreading the debt over more months lowers each payment but adds months of interest. If the new term is longer than your current payoff time, total cost can rise even at a lower rate. The calculator shows both months so you can compare.' },
       { q: 'What happens if my current payment is too low?', a: 'If a payment does not cover one month of interest, the balance never falls and there is no payoff date to compare. The calculator asks you to raise that payment.' },
       { q: 'Does this include new purchases or changing rates?', a: 'No. It assumes fixed APRs, fixed payments and no new charges. If you run the cards up again after consolidating, you can end up worse off than before.' },
+      { q: 'What if I choose a longer loan on the same debts?', a: 'In the three-card example, the same 12% rate and 4% fee over 60 months gives a payment of $231.71, which is $148.29 less than your current $380. But interest plus fee rises to $3,902.78, so you lose $226.16 against your current plan. The lower payment comes from stretching the debt, not from saving money.' },
+      { q: 'How much does the origination fee cost in the example?', a: 'On $10,000 of debt a 4% fee means a $10,416.67 loan, so the fee itself is $416.67 and you pay interest on it too. Over 36 months at 12% the payment is $345.98, which is $13.84 a month more than the same loan with no fee ($332.14).' },
+      { q: 'How are months until debt-free counted for my current debts?', a: 'Each debt is paid on its own schedule using n = −ln(1 − r·B ÷ P) ÷ ln(1 + r). The result shows the slowest debt, rounded up. In the example the debts take 33.7, 40.2 and 36.4 months, so the calculator shows 41 months.' },
     ],
     sources: [
       { label: 'CFPB: Ask CFPB (consumer guidance on loans and debt)', url: 'https://www.consumerfinance.gov/ask-cfpb/' },
@@ -139,6 +152,11 @@ export default defineCalculator({
     // Loan L = 12000/0.97 = 12371.1340, r = 11%/12, M = 319.7384 (48 mo), cost = 48M - 12000 = 3347.4444. Saving 1436.5754.
     // Computed independently with a script at full precision.
     { values: { b1: 8000, r1: 24, p1: 300, b2: 4000, r2: 19, p2: 150, b3: null, r3: null, p3: null, newApr: 11, term: 48, fee: 3 }, expect: { saving: 1436.5754492933966, newMonthly: 319.7384240592072, monthlyChange: -130.2615759407928, interestNow: 4784.019804135342, interestNew: 3347.444354841946, monthsNow: 39, monthsNew: 48 }, tolerance: 1e-6 },
+    // Worked example, three debts: 5000@22%/200 -> 33.7478 mo; 3000@18%/100 -> 40.1540 mo; 2000@26%/80 -> 36.3960 mo.
+    // Interest now = 3676.6152; loan 10000/0.96 = 10416.6667, M (36 mo, 12%) = 345.9824, cost = 2455.3662, saving = 1221.2490. Checked with Python.
+    { values: { b1: 5000, r1: 22, p1: 200, b2: 3000, r2: 18, p2: 100, b3: 2000, r3: 26, p3: 80, newApr: 12, term: 36, fee: 4 }, expect: { saving: 1221.25, newMonthly: 345.98, monthlyChange: -34.02, interestNow: 3676.62, interestNew: 2455.37, monthsNow: 41, monthsNew: 36 }, tolerance: 0.01 },
+    // Same debts over 60 months: M = 231.7130, cost = 3902.7798, saving = -226.1646.
+    { values: { b1: 5000, r1: 22, p1: 200, b2: 3000, r2: 18, p2: 100, b3: 2000, r3: 26, p3: 80, newApr: 12, term: 60, fee: 4 }, expect: { saving: -226.16, newMonthly: 231.71, interestNew: 3902.78 }, tolerance: 0.01 },
     // 0% everywhere, no fee: 1000 at 100/month = 10 months; loan 1000/10 = 100/month; nothing saved.
     { values: { b1: 1000, r1: 0, p1: 100, b2: null, r2: null, p2: null, b3: null, r3: null, p3: null, newApr: 0, term: 10, fee: 0 }, expect: { saving: 0, newMonthly: 100, interestNow: 0, interestNew: 0, monthsNow: 10, monthsNew: 10 } },
     // Same with a 3% fee: L = 1000/0.97 = 1030.9278, M = 103.0928, cost = 30.9278, saving = -30.9278.

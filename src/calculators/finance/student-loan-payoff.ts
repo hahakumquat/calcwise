@@ -153,10 +153,23 @@ export default defineCalculator({
         ],
       },
       {
+        heading: 'Worked example: $50,000 at 6.8% with $200 extra',
+        paragraphs: [
+          'You owe $50,000 at 6.8% with 10 years left. The standard payment is $575.40 a month, and paying only that costs $19,048.20 in interest over 120 months.',
+          'Add $200 a month and you pay $775.40. The loan is gone in 81 months (6 yr 9 mo), which is 39 months sooner, and interest falls to $12,404.54, a saving of $6,643.66. The first month shows why: interest is $50,000 × 6.8% ÷ 12 = $283.33, so $292.07 of the standard payment reduces the balance, while the extra $200 reduces it directly.',
+        ],
+      },
+      {
         heading: 'Before you pay extra',
         paragraphs: [
           'Build a small emergency fund first so a surprise bill does not push you into higher-interest debt. If you have credit card balances, they usually cost much more than student loans and deserve the extra money first.',
           'If you are pursuing forgiveness (for example through an income-driven plan or Public Service Loan Forgiveness), paying extra could reduce the amount that is forgiven, so check the rules before paying ahead.',
+        ],
+      },
+      {
+        heading: 'Next step',
+        paragraphs: [
+          'Once you have a number, decide where extra money does the most good. If you carry credit card balances, use the credit card payoff calculator first, since card APRs are usually much higher. To spread several debts across one plan, try the debt payoff planner. Both are linked under Related calculators below.',
         ],
       },
     ],
@@ -165,6 +178,9 @@ export default defineCalculator({
       { q: 'What does a one-time lump sum do?', a: 'It lowers the balance immediately, so less interest accrues from then on. With the defaults, a $5,000 lump sum plus no monthly extra finishes in 99 months (8 yr 3 mo), 21 months early, and saves about $3,251 of interest.' },
       { q: 'Are there prepayment penalties on student loans?', a: 'Federal student loans have no prepayment penalty, and most private lenders do not charge one either. Check your loan agreement if you are unsure.' },
       { q: 'Why does the calculator say my payment is too low?', a: 'If your payment is not larger than the interest added in the first month (balance × APR ÷ 12), the balance never goes down. Raise the payment or the remaining term will not help.' },
+      { q: 'How much does $200 extra a month save on a $50,000 loan?', a: 'At 6.8% with 10 years left, the standard payment is $575.40 and total interest is $19,048.20. Paying $775.40 clears the loan in 81 months instead of 120, saving 39 months and $6,643.66 of interest. Adding only $50 a month saves 13 months and about $2,267 of interest.' },
+      { q: 'Is a lump sum or a monthly extra better?', a: 'Both reduce the balance the same way, so what matters is the total and how soon it is paid. On the $50,000 example, a $3,000 lump sum today saves 10 months and about $2,761 of interest. Paying $50 extra every month saves 13 months and about $2,267, but takes $5,350 over the 107 months it runs, so the lump sum is more efficient per dollar.' },
+      { q: 'How is the standard payment worked out if I leave my payment blank?', a: 'It is the payment that clears the loan exactly at the end of the remaining term: P = B·r ÷ (1 − (1 + r)^−n). For $50,000 at 6.8% over 120 months, r = 0.068 ÷ 12 = 0.5667% and P = $575.40. If your real payment is different, enter it and the comparison uses that instead.' },
       { q: 'Does this work for income-driven plans or variable rates?', a: 'Not exactly. It assumes a fixed rate and a fixed payment. Income-driven payments change with your income and may end in forgiveness, so treat the results as a rough guide.' },
     ],
     sources: [
@@ -180,6 +196,8 @@ export default defineCalculator({
     { values: { balance: 35000, rate: 5.5, term: 120 * MONTH_S, payment: null, extra: 100, lump: 0 }, expect: { standardPayment: 379.84, standardMonths: 120, standardInterest: 10581.04, extraMonths: 89, extraInterest: 7700.56, monthsSaved: 31, interestSaved: 2880.48 }, tolerance: 0.01 },
     // $10,000 at 6% over 5 yr (payment 193.33, the loan.ts example), +$50/month and $1,000 lump sum. Verified with an independent script.
     { values: { balance: 10000, rate: 6, term: 60 * MONTH_S, payment: null, extra: 50, lump: 1000 }, expect: { standardPayment: 193.328, standardMonths: 60, standardInterest: 1599.68, extraMonths: 41, extraInterest: 976.39, monthsSaved: 19, interestSaved: 623.29 }, tolerance: 0.01 },
+    // Worked example: $50,000 at 6.8% over 10 yr -> 575.40; +$200 -> 81 months, interest 12404.54 vs 19048.20. Checked with an independent Python simulation.
+    { values: { balance: 50000, rate: 6.8, term: 120 * MONTH_S, payment: null, extra: 200, lump: 0 }, expect: { standardPayment: 575.40, standardMonths: 120, standardInterest: 19048.20, extraMonths: 81, extraInterest: 12404.54, monthsSaved: 39, interestSaved: 6643.66 }, tolerance: 0.01 },
     // Lump sum only on the defaults.
     { values: { balance: 35000, rate: 5.5, term: 120 * MONTH_S, payment: null, extra: 0, lump: 5000 }, expect: { extraMonths: 99, extraInterest: 7329.76, monthsSaved: 21, interestSaved: 3251.27 }, tolerance: 0.01 },
   ],

@@ -129,17 +129,30 @@ export default defineCalculator({
       'Payment for n months P = B·r ÷ (1 − (1 + r)^−n)',
       'B = balance, r = APR ÷ 12, P = monthly payment',
     ],
+    sections: [
+      {
+        heading: 'Worked example: $4,000 at 21.9% APR',
+        paragraphs: [
+          'The monthly rate is 21.9% ÷ 12 = 1.825%, so the first month adds $4,000 × 1.825% = $73.00 of interest. A $150 payment sends $77.00 to the balance, and the card is paid off in 37 months (3 yr 1 mo) with $1,530.81 of interest.',
+          'At $200 a month the first month sends $127.00 to the balance, and the card is clear in 26 months (2 yr 2 mo) with $1,022.22 of interest. The extra $50 a month saves 11 months and $508.58. If you would rather set a deadline, choose "Payment needed": clearing the card in 24 months takes $207.32 a month and costs $975.56 in interest.',
+        ],
+      },
+    ],
     body: [
       'Credit card interest is charged every month on the balance you carry, so a high APR makes slow repayment expensive. Paying only a little above the interest means most of each payment never touches the actual debt.',
       'Choose "Time to pay off" to see how long a fixed monthly payment takes and what it costs in interest, or "Payment needed" to work out what to pay each month to be debt-free by a deadline. Both assume you make no new purchases and the APR stays the same.',
       'Card issuers calculate interest on the average daily balance, so real statements will differ by a few dollars from this month-by-month estimate. The big picture — how much faster a larger payment gets you out of debt — is what matters.',
       'If you carry balances on several cards, putting extra money toward the highest-APR card first (the avalanche method) minimizes total interest. A 0% balance-transfer offer can also help if you can repay within the promotional period and the transfer fee is lower than the interest saved.',
+      'Next step: if you have more than one card or loan, the debt payoff planner orders them for you. If a single lower-rate loan is on the table, test it in the debt consolidation calculator, or see what minimum payments really cost in the minimum payment trap. All are linked under Related calculators below.',
     ],
     faq: [
       { q: 'Why does paying the minimum take so long?', a: 'Minimum payments are usually set around 1–3% of the balance plus interest, so they shrink as the balance shrinks. That keeps payments low but can stretch repayment out over decades with interest exceeding the original balance.' },
       { q: 'Is it better to pay a fixed amount or the minimum?', a: 'A fixed amount. Keeping the payment the same as the balance falls sends more and more to principal each month, which shortens the payoff dramatically.' },
       { q: 'Why does my first payment barely reduce the balance?', a: 'Interest is charged first, on the whole balance. On $5,000 at 24% APR the first month adds $100 of interest, so a $200 payment only cuts the balance by $100. As the balance falls, less goes to interest and more to principal. Adding even $25 a month shifts more of every payment to principal from month one and takes months off the payoff. See the minimum payment trap and the debt payoff planner for the longer picture.' },
       { q: 'Does paying twice a month help?', a: 'Slightly. Because interest is based on the average daily balance, paying earlier in the cycle lowers the interest charged. The bigger effect still comes from the total amount you pay.' },
+      { q: 'How much does an extra $50 a month save on a $4,000 balance?', a: 'At 21.9% APR, paying $150 a month takes 37 months and costs $1,530.81 in interest. Paying $200 takes 26 months and costs $1,022.22. The extra $50 saves 11 months and $508.58, and the total of all payments falls from $5,530.81 to $5,022.22.' },
+      { q: 'What payment clears my card by a deadline?', a: 'Choose "Payment needed" and enter the months. For $4,000 at 21.9% over 24 months the payment is B·r ÷ (1 − (1 + r)^−n) = $207.32, which means $975.56 of interest. Over 18 months it is $262.72 a month, so a shorter deadline raises the payment but cuts the interest.' },
+      { q: 'What is the smallest payment that makes progress?', a: 'It must be more than one month of interest: balance × APR ÷ 12. On $4,000 at 21.9% that is $73.00, so a $73 payment would never reduce the balance. The calculator shows an error for any payment at or below that level.' },
     ],
   },
   related: ['debt-payoff-planner', 'minimum-payment-trap', 'loan', 'apr', 'compound-interest', 'net-worth'],
@@ -147,6 +160,10 @@ export default defineCalculator({
     { values: { mode: 'payment', balance: 1200, apr: 0, payment: null, target: 12 }, expect: { monthlyPayment: 100, totalInterest: 0 } },
     { values: { mode: 'months', balance: 1000, apr: 0, payment: 300, target: null }, expect: { months: 4, totalPaid: 1000, duration: '4 mo' } },
     { values: { mode: 'months', balance: 1000, apr: 12, payment: 600, target: null }, expect: { months: 2, totalInterest: 14.1 }, tolerance: 1e-9 },
+    // Worked example: $4,000 at 21.9%: r = 1.825%, first interest 73.00. $200/month -> 26 months, interest 1022.22; $150 -> 37 months. Checked with Python.
+    { values: { mode: 'months', balance: 4000, apr: 21.9, payment: 200, target: null }, expect: { months: 26, firstInterest: 73, firstPrincipal: 127, totalInterest: 1022.22, duration: '2 yr 2 mo' }, tolerance: 0.01 },
+    { values: { mode: 'months', balance: 4000, apr: 21.9, payment: 150, target: null }, expect: { months: 37, totalInterest: 1530.81 }, tolerance: 0.01 },
+    { values: { mode: 'payment', balance: 4000, apr: 21.9, payment: null, target: 24 }, expect: { monthlyPayment: 207.32, totalInterest: 975.56 }, tolerance: 0.01 },
     { values: { mode: 'months', balance: 5000, apr: 24, payment: 200, target: null }, expect: { firstInterest: 100, firstPrincipal: 100 }, tolerance: 1e-9 },
   ],
 });
