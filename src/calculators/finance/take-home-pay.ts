@@ -116,8 +116,13 @@ export default defineCalculator({
       `Payroll taxes are separate from income tax. Social Security takes 6.2% of wages up to the ${TAX_YEAR} wage base of ${money(SS_WAGE_BASE, 0)}, and Medicare takes 1.45% of all wages, plus an extra 0.9% on wages above $200,000 (single) or $250,000 (married filing jointly, combined).`,
       'Traditional 401(k) contributions lower your federal and most state income tax, but not Social Security or Medicare. Health insurance premiums, HSA and FSA contributions taken through a cafeteria plan lower all of them, which is why they are entered separately.',
       'State tax is modeled as one flat rate on wages after pre-tax deductions. Most states have their own brackets and deductions, so use your state\'s effective rate for a closer estimate. Credits (such as the child tax credit), itemized deductions and the newer deductions for tips, overtime or seniors are not included.',
+      'Worked example with the default inputs: $85,000 salary, single, paid every two weeks, 5% to a traditional 401(k) and 5% state tax. The 401(k) takes $4,250. Federal tax is $8,935, Social Security $5,270, Medicare $1,232.50 and state tax $4,037.50, so take-home is 85,000 − 4,250 − 8,935 − 5,270 − 1,232.50 − 4,037.50 = $61,275 a year. Divided by 26 paychecks, that is $2,356.73 each, or $5,106.25 a month.',
+      'Next step: to see what a pre-tax contribution really costs your paycheck, use the pre-tax contribution cost calculator. For a pay raise or bonus, try the bonus tax calculator, and to turn a salary into an hourly rate, use the salary to hourly calculator.',
     ],
     faq: [
+      { q: 'What do the default inputs give?', a: 'An $85,000 salary, single, biweekly, with a 5% 401(k) and 5% state tax comes to $61,275 a year, or $2,356.73 per paycheck. The total tax rate is 22.91% of gross pay once you count federal, Social Security, Medicare and state tax together.' },
+      { q: 'How much does state tax change my take-home pay?', a: 'On an $85,000 salary with a 5% 401(k), moving from a 5% state rate to 0% raises take-home from $61,275 to $65,312.50 a year, or from $2,356.73 to $2,512.02 per biweekly paycheck. The difference is the $4,037.50 of state tax. Federal tax and payroll tax stay the same.' },
+      { q: 'How does filing jointly change the estimate?', a: 'The standard deduction is larger and the brackets are wider, so federal tax falls. At $85,000 with a 5% 401(k) and 5% state tax, married filing jointly gives federal tax of $5,330 instead of $8,935 and take-home of $64,880 a year ($2,495.38 biweekly). This treats $85,000 as the only household income; a second earner would change it.' },
       { q: 'Why is my real paycheck different?', a: 'Employers withhold using IRS tables and your W-4 choices, which spread tax evenly across paychecks and may not match your final liability exactly. Benefits deductions, local taxes, and state-specific rules also change the number.' },
       { q: 'What is my marginal tax rate?', a: 'It is the federal rate on your next dollar of taxable income. Only income inside each bracket is taxed at that bracket\'s rate, so a raise never lowers your take-home pay.' },
       { q: 'Does contributing to a 401(k) reduce my paycheck by the full amount?', a: 'No. Traditional contributions are made before income tax, so the drop in take-home pay is smaller than the amount contributed. With the default inputs ($85,000, single, biweekly, 5% state tax), raising the 401(k) from 0% to 5% moves $163.46 into the plan each paycheck, but take-home pay falls only from $2,476.06 to $2,356.73, a drop of $119.33 (about 73%). The difference is federal and state tax you do not pay on that money.' },
@@ -140,6 +145,18 @@ export default defineCalculator({
       values: { salary: 250000, frequency: 'monthly', status: 'single', k401: 0, otherPretax: 0, stateRate: 0, localRate: 0 },
       expect: { socialSecurity: 11439, medicare: 4075, federal: 51304 },
       tolerance: 1e-9,
+    },
+    // No 401(k): federal 9,870, state 85,000 x 5% = 4,250; 85,000 - 9,870 - 5,270 - 1,232.50 - 4,250 = 64,377.50; / 26 = 2,476.06
+    {
+      values: { salary: 85000, frequency: 'biweekly', status: 'single', k401: 0, otherPretax: null, stateRate: 5, localRate: null },
+      expect: { federal: 9870, state: 4250, netAnnual: 64377.5, net: 2476.057692 },
+      tolerance: 1e-6,
+    },
+    // Married filing jointly, 5% 401(k), 5% state (4,037.50): federal 5,330; 85,000 - 4,250 - 5,330 - 5,270 - 1,232.50 - 4,037.50 = 64,880; / 26 = 2,495.38
+    {
+      values: { salary: 85000, frequency: 'biweekly', status: 'mfj', k401: 5, otherPretax: null, stateRate: 5, localRate: null },
+      expect: { federal: 5330, netAnnual: 64880, net: 2495.384615, marginal: 0.12 },
+      tolerance: 1e-6,
     },
   ],
 });

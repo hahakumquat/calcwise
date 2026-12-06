@@ -62,8 +62,12 @@ export default defineCalculator({
       'If you will receive $10,000 in 10 years and could earn 5% a year elsewhere, divide by 1.05 ten times over. 1.05^10 is about 1.6289, so the present value is about $6,139. Put $6,139 away at 5% and in 10 years you would have $10,000.',
       'The discount rate does the heavy lifting. Use the return you could realistically earn on a similar-risk investment, or an inflation rate if you only want to see the loss of buying power. A higher rate or a longer wait both shrink the present value. At a 0% rate the future sum is worth exactly the same today.',
       'This is a single lump sum. It does not cover a stream of payments, such as an annuity, and it ignores tax and fees. It is a tool for comparing money at different times, not a forecast.',
+      'Worked example with the default inputs: $10,000 due in 10 years at a 5% discount rate. The discount factor is 1 ÷ 1.05^10 = 0.6139, so the present value is 10,000 × 0.6139 = $6,139.13 and waiting costs $3,860.87. Doubling the wait to 20 years cuts the value to $3,768.89, and raising the rate to 8% over the original 10 years cuts it to $4,631.93.',
+      'Next step: to see the same idea run forward, use the compound interest calculator. To compare a lump sum with payments over time, try the lump sum vs payments calculator, and to see the effect of rising prices, use the inflation calculator.',
     ],
     faq: [
+      { q: 'What do the default inputs give?', a: '$10,000 in 10 years at a 5% discount rate is worth $6,139.13 today, with a discount factor of 0.6139. The $3,860.87 difference is the value lost to waiting.' },
+      { q: 'How much does a longer wait or higher rate reduce present value?', a: 'Both reduce it a lot. $10,000 at 5% is worth $6,139.13 in 10 years but only $3,768.89 in 20 years (10,000 ÷ 1.05^20). Keeping 10 years and raising the rate to 8% gives $4,631.93 (10,000 ÷ 1.08^10).' },
       { q: 'How do you calculate present value?', a: 'Divide the future amount by (1 + rate) raised to the number of years. For $1,000 in 5 years at 8%, that is 1,000 ÷ 1.08^5 = about $680.58.' },
       { q: 'What discount rate should I use?', a: 'Use the return you could earn on an alternative with similar risk, or the expected inflation rate to see buying power. The result is only as good as that assumption.' },
       { q: 'Why is present value lower than the future amount?', a: 'Because money today can earn a return. Receiving it later means giving up that growth, so the later sum is discounted.' },
@@ -88,6 +92,10 @@ export default defineCalculator({
       expect: { pv: 680.58 },
       tolerance: 1e-2,
     },
+    // 1.05^20 = 2.653298; 10000 / 2.653298 = 3768.89
+    { values: { fv: 10000, rate: 5, years: 20 }, expect: { pv: 3768.89, discount: 6231.11, factor: 0.376889 }, tolerance: 1e-3 },
+    // 1.08^10 = 2.158925; 10000 / 2.158925 = 4631.93
+    { values: { fv: 10000, rate: 8, years: 10 }, expect: { pv: 4631.93, discount: 5368.07 }, tolerance: 1e-2 },
     { values: { fv: 500, rate: 0, years: 7 }, expect: { pv: 500, discount: 0, factor: 1 }, tolerance: 1e-9 },
   ],
 });

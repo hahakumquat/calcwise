@@ -52,8 +52,12 @@ export default defineCalculator({
       'Simple interest is charged or earned only on the original principal. Unlike compound interest, the interest itself never earns more interest, so the balance grows in a straight line: the same dollar amount every year.',
       'It is used for some short-term loans, many auto loans calculated on a daily simple-interest basis, Treasury bills and certain bonds, and informal loans between people. Most savings accounts and credit cards compound instead.',
       'When time is given in days, the calculator converts it to years using an average year of 365.2425 days. Banks sometimes use a 360-day or 365-day year by convention, which can change the result by a few cents to a few dollars.',
+      'Worked example with the default inputs: $10,000 at 5% for 3 years. Interest is 10,000 × 0.05 × 3 = $1,500, so the total is $11,500. That is $500 a year, $41.67 a month and about $1.37 a day. With annual compounding the same loan would reach $11,576.25, which is $76.25 more. Over 10 years the gap grows to $1,288.95 ($15,000 simple against $16,288.95 compounded).',
+      'Next step: to see how compounding changes the picture, use the compound interest calculator. To see what a loan really costs per year, try the APR calculator, and to estimate payments on a loan, use the loan calculator.',
     ],
     faq: [
+      { q: 'What do the default inputs give?', a: '$10,000 at 5% for 3 years earns $1,500 of interest, for a total of $11,500. That is $500 a year, $41.67 a month and $1.37 a day, and doubling the money would take 20 years.' },
+      { q: 'How much interest is that for 18 months?', a: 'Convert months to years first: 18 months is 1.5 years. $10,000 at 5% then earns 10,000 × 0.05 × 1.5 = $750, for a total of $10,750. Annual compounding would give $10,759.30, only $9.30 more, because the gap between simple and compound interest is small over short periods.' },
       { q: 'How is simple interest different from compound interest?', a: 'With simple interest you only earn on the principal. With compound interest you also earn on interest already added. Over one year the two are close; over decades compound interest pulls far ahead. On $10,000 at 5% for 3 years, simple interest totals $11,500 and annual compounding $11,576.25, so compounding adds $76.25. See the compound interest calculator for other schedules.' },
       { q: 'Does a 360-day or 365-day year change the interest?', a: 'Yes, slightly. For 90 days on $10,000 at 5%, a 365-day year gives $123.29 and a 360-day year gives $125.00, a difference of $1.71. This calculator converts days at 365.2425 per year, so it shows $123.21; ask your lender which basis the loan uses.' },
       { q: 'How do I find the rate if I know the interest?', a: 'Rearrange the formula: r = I ÷ (P × t). For example, $600 of interest on $5,000 over 2 years is 600 ÷ 10,000 = 6% a year.' },
@@ -68,5 +72,9 @@ export default defineCalculator({
     // 10000 x 0.05 x 90 / 365.2425 = 123.2058
     { values: { principal: 10000, rate: 5, time: 90 * 86400 }, expect: { interest: 123.2058153 } },
     { values: { principal: 2000, rate: 6, time: 6 * MONTH_S }, expect: { interest: 60 } },
+    // 10000 x 0.05 x 1.5 = 750; compound 10000 x 1.05^1.5 = 10759.30
+    { values: { principal: 10000, rate: 5, time: 18 * MONTH_S }, expect: { interest: 750, total: 10750, compoundTotal: 10759.2983 }, tolerance: 0.001 },
+    // 10 years: simple 5,000; compound 10000 x 1.05^10 = 16,288.95, extra 1,288.95
+    { values: { principal: 10000, rate: 5, time: 10 * YEAR_S }, expect: { interest: 5000, compoundTotal: 16288.9463, compoundExtra: 1288.9463 }, tolerance: 0.001 },
   ],
 });

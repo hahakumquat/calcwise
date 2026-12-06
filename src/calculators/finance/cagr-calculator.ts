@@ -81,8 +81,12 @@ export default defineCalculator({
       'To calculate it, divide the ending value by the starting value, raise the result to the power of one over the number of years, and subtract 1. If $10,000 grows to $25,000 over 8 years, the ratio is 2.5 and the CAGR is about 12.13% a year.',
       'CAGR is not the same as the simple average. If a value doubles in 10 years, the simple average is 100% ÷ 10 = 10% a year, but the CAGR is 2^(1/10) − 1, about 7.18%. Simple averages ignore compounding, which is why they flatter positive growth.',
       'CAGR says nothing about what happened in between. An investment that fell 40% in year one and then recovered can have the same CAGR as one that rose smoothly. It also ignores deposits and withdrawals, fees and tax, so for accounts with regular contributions use a money-weighted measure instead. Past growth does not predict future returns.',
+      'Worked example with the default inputs: $10,000 grows to $25,000 over 8 years. The ratio is 2.5, total growth is 150% and the simple average is 150% ÷ 8 = 18.75% a year. The CAGR is 2.5^(1/8) − 1 = 12.14%, so a steady 12.14% a year gets you there. At that pace the value doubles about every 6.05 years, and another 8 years would take $25,000 to $62,500.',
+      'Next step: to turn a growth rate into a projection with deposits, use the compound interest calculator. To see how long a rate takes to double money, try the rule of 72 calculator, and to compare a return with inflation, use the inflation calculator.',
     ],
     faq: [
+      { q: 'What do the default inputs give?', a: '$10,000 growing to $25,000 over 8 years is a CAGR of 12.14%. Total growth is 150%, the simple average is 18.75% a year, and the doubling time at that rate is 6.05 years.' },
+      { q: 'How does the time period change the CAGR?', a: 'The same total gain means a much higher rate over a shorter time. $10,000 to $25,000 is 150% growth either way, but it is a CAGR of 12.14% over 8 years and 25.74% over 4 years (2.5^(1/4) − 1). Always state the period with a CAGR.' },
       { q: 'How do you calculate CAGR?', a: 'Divide the ending value by the starting value, raise it to 1 ÷ years, then subtract 1. For $1,000 growing to $2,000 in 10 years that is 2^(0.1) − 1, which is about 7.18% a year.' },
       { q: 'What is a good CAGR?', a: 'It depends on the asset and the risk. Compare against a benchmark over the same years and remember to adjust for inflation. This calculator does not judge the number, it only computes it.' },
       { q: 'Can CAGR be negative?', a: 'Yes. If the ending value is below the starting value the CAGR is negative. For $100 falling to $50 over 5 years it is 0.5^(0.2) − 1, about −12.94% a year.' },
@@ -115,6 +119,10 @@ export default defineCalculator({
       expect: { cagr: 0.071773, doublingYears: 10, nextPeriod: 40000 },
       tolerance: 1e-3,
     },
+    // 2.5^(1/4): sqrt(sqrt(2.5)) = sqrt(1.581139) = 1.257433 -> 25.7433%; total 150%, simple 150% / 4 = 37.5%
+    { values: { start: 10000, end: 25000, years: 4 }, expect: { cagr: 0.257433, total: 1.5, simple: 0.375, gain: 15000 }, tolerance: 1e-4 },
+    // 1.5^(1/3) = 1.144714 -> 14.4714%; doubling ln2/ln(1.144714) = 5.1285 years; next 3 years 15000 x 1.5 = 22500
+    { values: { start: 10000, end: 15000, years: 3 }, expect: { cagr: 0.144714, doublingYears: 5.1285, nextPeriod: 22500 }, tolerance: 1e-3 },
     {
       // 2^(0.1) = 1.071773 → 7.1773%; total 100%, simple 10%.
       values: { start: 1000, end: 2000, years: 10 },
