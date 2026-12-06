@@ -167,12 +167,20 @@ export default defineCalculator({
           'Refinancing or buying points changes the rate, but the balance you owe by a given year still follows the same math. The balance, equity and interest figures above update with every input so you can compare options side by side.',
         ],
       },
+      {
+        heading: 'Worked example: what 10% down adds',
+        paragraphs: [
+          'Take a $400,000 home at 6.5% over 30 years. With 20% down the loan is $320,000, the principal-and-interest payment is $2,022.62 and there is no PMI. With 10% down the loan is $360,000, the payment is $2,275.44, and at a 0.5% PMI rate the PMI adds $150.00 a month ($360,000 × 0.5% ÷ 12).',
+          'Adding the $366.67 of monthly property tax and $150.00 of insurance from the defaults, the full monthly payment is about $2,942.11, against $2,539.29 with 20% down. That is roughly $403 a month more, of which $150 is PMI that can end once your balance reaches 80% of the original value.',
+        ],
+      },
     ],
     body: [
       'A mortgage payment has two layers. The core is principal and interest (P&I): a fixed amount, set by the loan size, rate and term, that pays the loan off exactly on schedule. On top of that most lenders collect property tax and homeowners insurance through an escrow account, and some homes add HOA dues and private mortgage insurance. Lenders call the full bundle PITI — principal, interest, taxes and insurance.',
       'Property tax is entered as a yearly percentage of the home price because that is how it is usually quoted; U.S. effective rates range from about 0.3% to over 2% depending on the state and county. Check the listing or the county assessor for the real figure, since a new purchase often triggers a reassessment.',
       'Private mortgage insurance protects the lender when you put down less than 20% on a conventional loan. It typically costs 0.3%–1.5% of the loan per year. You can ask to cancel it once your balance reaches 80% of the original value, and it ends automatically at 78%. FHA loans use a different mortgage insurance premium that this calculator does not model.',
       'The total interest figure shows how much the loan really costs. On a 30-year loan it often exceeds half the amount borrowed. A 15-year term, a bigger down payment or occasional extra principal payments all shrink it.',
+      'Next step: once you have a payment you can live with, check what price fits your income in the home affordability calculator, compare buying with renting in rent vs buy, see whether paying points for a lower rate is worth it in the mortgage points calculator, or test a lower rate later in the refinance calculator. Each is linked under Related calculators below.',
     ],
     faq: [
       { q: 'How much of my income should go to the mortgage?', a: 'A common guideline is to keep the full housing payment under 28% of gross monthly income and all debt payments under 36%. Lenders may approve more, but staying under these levels leaves room for savings and surprises.' },
@@ -183,6 +191,9 @@ export default defineCalculator({
       { q: 'How much do I still owe after 7 years?', a: 'Balance after k payments is L·(1 + r)^k − P&I·((1 + r)^k − 1) ÷ r. For $320,000 at 6.5% over 30 years, 84 payments leave a balance of about $289,332, so you have paid down about $30,668 of principal and roughly $139,232 in interest. Use the "years until you sell or compare" box to change the point in time.' },
       { q: 'How is equity calculated here?', a: 'Equity is the home price minus the remaining loan balance, so it includes your down payment. It assumes the home is worth what you paid. A real sale price, selling costs and any price change will move your actual equity.' },
       { q: 'Why does my balance fall so slowly at first?', a: 'Early payments are mostly interest, because interest is charged on the full balance. In year 1 of the $320,000 example only about $3,577 of the $24,271 paid goes to principal. The share grows every year.' },
+      { q: 'How much does PMI cost?', a: 'Here PMI is the loan amount times your PMI rate, divided by 12. On a $400,000 home with 10% down ($360,000 loan) at a 0.5% rate it is $150.00 a month; with 5% down ($380,000 loan) at the same rate it is $158.33. Your real rate depends on your credit score and loan type, so use the quote on your Loan Estimate.' },
+      { q: 'How much more is the payment with 10% down instead of 20%?', a: 'On a $400,000 home at 6.5% over 30 years, principal and interest rise from $2,022.62 to $2,275.44 because the loan grows from $320,000 to $360,000. Add $150.00 of PMI at a 0.5% rate and the extra cost is about $403 a month with the default tax and insurance.' },
+      { q: 'How much interest is in the first mortgage payment?', a: 'Multiply the balance by the monthly rate. For $320,000 at 6.5%, that is $320,000 × 0.065 ÷ 12 = $1,733.33, so $289.29 of the $2,022.62 payment reduces the loan.' },
     ],
   },
   related: ['mortgage-recast', 'home-affordability', 'refinance', 'loan', 'apr', 'income-tax', 'arm-payment-reset', 'extra-mortgage-payment', 'biweekly-mortgage', 'mortgage-points', 'rent-vs-buy'],
@@ -205,6 +216,11 @@ export default defineCalculator({
     {
       values: { price: 300000, downType: 'amount', downPercent: null, downAmount: 30000, rate: 6, term: 30 * YEAR_S, taxRate: 0, insurance: 0, hoa: 100, pmiRate: 0.6 },
       expect: { pi: 1618.79, monthlyPmi: 135, monthly: 1853.79 },
+      tolerance: 0.00001,
+    },
+    {
+      values: { price: 400000, downType: 'percent', downPercent: 10, downAmount: null, rate: 6.5, term: 30 * YEAR_S, taxRate: 1.1, insurance: 1800, hoa: null, pmiRate: 0.5 },
+      expect: { loanAmount: 360000, pi: 2275.44, monthlyPmi: 150, monthly: 2942.11 },
       tolerance: 0.00001,
     },
   ],

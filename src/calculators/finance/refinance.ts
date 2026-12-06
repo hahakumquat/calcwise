@@ -99,10 +99,20 @@ export default defineCalculator({
   },
   content: {
     formula: ['Monthly savings = current P&I − new P&I', 'Break-even (months) = closing costs ÷ monthly savings', 'Lifetime change = new P&I × new n + cash costs − current P&I × remaining n', 'Same-term view: payment = new loan amortized over your remaining months; lifetime change = that payment × remaining n + cash costs − current P&I × remaining n'],
+    sections: [
+      {
+        heading: 'Worked example with the default numbers',
+        paragraphs: [
+          'You owe $250,000 at 7% with 25 years left, so your payment is $1,766.95. A new 30-year loan at 5.75% costs $1,458.93, a saving of $308.02 a month. With $5,000 of closing costs paid in cash, break-even is $5,000 ÷ $308.02 = 16.2, rounded up to 17 months.',
+          'The lifetime row tells a different story. The new loan costs $1,458.93 × 360 + $5,000 = $530,215 against $1,766.95 × 300 = $530,084 for the old one, about $131 more. If you keep the 25-year term instead, the payment is $1,572.77 and the lifetime cost falls by about $53,255. The lower rate does the saving; the longer term takes most of it back.',
+        ],
+      },
+    ],
     body: [
       'Refinancing replaces your mortgage with a new one, usually to get a lower rate, a different term, or to switch from an adjustable to a fixed rate. The new loan comes with closing costs — typically 2% to 5% of the balance — so a refinance only pays off if you keep the home long enough to recover them.',
       'The break-even point divides the closing costs by the monthly savings. If you expect to move or sell before then, the refinance loses money even though the payment is lower.',
       'Watch the lifetime cost. Resetting a loan with 25 years left into a new 30-year loan lowers the payment partly by spreading the balance over five extra years, which can raise the total interest you pay. Choosing a new term close to the time you have left gives a cleaner comparison.',
+      'Next step: before you commit, see what the full payment looks like in the mortgage calculator, check whether paying points makes sense in the mortgage points calculator, and confirm the new payment still fits your budget in the home affordability calculator. All are linked under Related calculators below.',
     ],
     faq: [
       { q: 'How much does the rate need to drop to make refinancing worthwhile?', a: 'There is no fixed rule. A drop of 0.75–1 percentage point is a common starting point, but what matters is whether the break-even point comes well before you expect to sell or pay off the loan.' },
@@ -111,6 +121,8 @@ export default defineCalculator({
       { q: 'How is the break-even point calculated here?', a: 'It is the closing costs divided by the drop in monthly principal-and-interest payment, rounded up to whole months. With the defaults ($5,000 costs, payment falling from $1,766.95 to $1,458.93, a saving of $308.02), break-even is 17 months.' },
       { q: 'Can a lower payment still cost more overall?', a: 'Yes. Moving from 25 years left to a new 30-year loan lowers the payment but adds five years of interest. In the default example the lifetime cost is about $131 more, even though you save $308 a month. The lifetime figure counts the new payments plus cash costs, minus the remaining payments on the old loan.' },
       { q: 'Why is a lower payment from a longer term not the same as a lower cost?', a: 'A longer term lowers the payment by spreading the balance over more months, which adds interest. The same-remaining-term rows remove that effect by keeping your 25 years. In the default example, the same-term payment is $1,572.77, a real saving of $194.18 a month, and the lifetime cost falls by about $53,254.60 (194.18 × 300 months − $5,000 costs). That is the gain from the lower rate alone; the 30-year reset gives up most of it.' },
+      { q: 'Does a lower rate always save money?', a: 'No. A lower rate saves money only if you keep the loan past the break-even point and do not stretch the term too far. With the default balance and 25 years kept, dropping from 7% to 6.75% cuts the payment from $1,766.95 to $1,727.28, a saving of $39.67 a month. With $5,000 of costs that takes 126 months, about 10.5 years, to pay back.' },
+      { q: 'How does rolling closing costs in change the break-even?', a: 'Rolling $5,000 into the default loan makes it $255,000 and the new 30-year payment $1,488.11, so you save $278.84 a month instead of $308.02. You pay nothing up front, but the monthly saving is smaller and you pay interest on the costs for the life of the loan.' },
     ],
   },
   related: ['mortgage', 'home-affordability', 'apr', 'loan', 'mortgage-points', 'extra-mortgage-payment', 'arm-payment-reset', 'loan-comparison', 'mortgage-term-comparison', 'mortgage-recast'],

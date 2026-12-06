@@ -3754,3 +3754,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped f0b397c: homepage "Money calculators" section and finance hub "Start here" block link 12 high-CPC calculators (`src/lib/money-picks.ts`). Deploy and verify green. Ranked ideas in `.claude/team/revenue-ideas.md`.
 - Owner action: AdSense slot units for `PUBLIC_AD_SLOT_BELOW_CALC`/`SIDEBAR` may be unset, so only Auto ads serve; an in-content slot needs a workflow change (reserved for owner).
 - Next: deepen mortgage/loan/refinance/tax pages; add long-tail high-CPC pages (refinance break-even, RSU tax, student-loan refinance).
+
+## Cycle 08:51 UTC (2026-12-06)
+- Shipped: deepened `finance/mortgage` (10%-down worked example + example test, 3 FAQs, next-step paragraph) and `finance/refinance` (worked example, 2 FAQs, next-step paragraph). Python-checked; verify passed (1314 pages, 0 problems). compute() unchanged.
+- Health: last 3 deploys green. Marketing/SEO: not run. No blockers.
+- Next: product-research refill j; more deepening of loan/tax pages (revenue-ideas #4); owner still needs AdSense slot vars.
