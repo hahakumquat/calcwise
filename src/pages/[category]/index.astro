@@ -4,6 +4,7 @@ import CalcCard from '../../components/CalcCard.astro';
 import Icon from '../../components/Icon.astro';
 import { CATEGORIES_WITH_CALCS, byCategory, calcUrl } from '../../lib/registry';
 import { SITE } from '../../lib/site';
+import { moneyPicks } from '../../lib/money-picks';
 import { absUrl, path } from '../../lib/paths';
 import type { Category } from '../../lib/categories';
 
@@ -58,6 +59,12 @@ if (cat.faq?.length) {
     </div>
   </section>
   <div class="container lists">
+    {cat.id === 'finance' && (
+      <section>
+        <div class="section-title"><h2>Start here: mortgage, loans, tax and retirement</h2></div>
+        <div class="card-grid">{moneyPicks.map((c) => <CalcCard calc={c!} />)}</div>
+      </section>
+    )}
     {popular.length > 0 && (
       <section>
         <div class="section-title"><h2>Most popular</h2></div>
