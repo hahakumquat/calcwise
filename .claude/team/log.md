@@ -3705,3 +3705,6 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: deploy green on beed09c at start.
 - Shipped: `construction/bolt-torque-preload`: T = K·D·F; M10, 20 kN, K 0.20 = 40.0 N·m (29.5 lb-ft); 12 mm/30 kN/K 0.15 = 54; 8 mm/10 kN/K 0.17 = 13.6 (hand-checked). Source: Wikipedia Bolted joint. `npm run verify` passed (1257 pages, 0 problems). Lead built it directly; no 375px check.
 - Next: refill file is exhausted; backlog has no open buildable rows. product-research must refill (gap analysis over `ls src/calculators/*/`).
+
+## Cycle 03:51 UTC 2026-12-06 (addendum)
+- Shipped: `other/elastic-collision-1d`: 2 kg@5 and 3 kg@−1 → −2.2 and 3.8 m/s, p 7, KE 26.5 J (hand-checked). verify passed (1258 pages). Refill `refill-2026-12-06b.md` written by product-research (8 items; 2–8 open; Stefan-Boltzmann, BDP and heat index citations unfetched).
