@@ -128,10 +128,23 @@ export default defineCalculator({
     ],
     sections: [
       {
+        heading: 'Worked example with the default numbers',
+        paragraphs: [
+          'A 30-year-old with $150,000 invested, $40,000 of retirement spending and a target age of 60 needs $1,000,000 (25 × spending). At 7% return and 3% inflation the real return is about 3.88%, so the Coast FIRE number today is $1,000,000 ÷ 1.0388^30 = about $318,862.',
+          'That is 47% of the way there: $150,000 left alone grows to about $470,422 by 60 in today\'s dollars. Investing $1,500 a month closes the gap in about 11 years and 8 months, so you can coast from around age 41.7, when the portfolio matches the Coast FIRE number for that age.',
+        ],
+      },
+      {
         heading: 'Coast FIRE vs Barista FIRE',
         paragraphs: [
           'Both involve working after you have built a large portfolio, but in different ways. With Coast FIRE you do not touch your investments at all — your job covers all your spending until retirement age. With Barista FIRE you start withdrawing early and work part-time to cover only the shortfall.',
           'Coast FIRE suits people who like their work but want the freedom to switch to a lower-paying, lower-stress job, take a sabbatical, or go part-time without derailing retirement.',
+        ],
+      },
+      {
+        heading: 'Next step',
+        paragraphs: [
+          'Next step: Coast FIRE only covers the goal at your retirement age. To see when you could retire fully, use the FIRE calculator or the years to financial independence calculator. If you would rather work part-time and draw on your portfolio sooner, try barista FIRE, and to see growth without the retirement framing use the compound interest calculator. Each is linked under Related calculators below.',
         ],
       },
       {
@@ -144,17 +157,22 @@ export default defineCalculator({
     faq: [
       { q: 'What does "coasting" actually mean?', a: 'You stop saving for retirement and spend everything you earn. Your existing investments stay invested and grow on their own. You still need income to cover today\'s living costs.' },
       { q: 'Why does waiting a decade raise the Coast FIRE number?', a: 'Because the money has ten fewer years to grow. With a 4% real return, a $1,000,000 goal at 60 needs $308,319 invested at 30, $456,387 at 40 and $675,564 at 50. Each decade you wait multiplies the number by about 1.48, so starting earlier is worth a lot. The results are in today\'s dollars and assume steady returns.' },
+      { q: 'How long until I can coast with the default inputs?', a: 'With $150,000 invested, $1,500 a month and a 7% return against 3% inflation, you reach the Coast FIRE number at about age 41.7, roughly 11 years and 8 months from age 30. Your portfolio is then about $498,000 in today\'s dollars, and the Coast FIRE number for that age is the same.' },
+      { q: 'What if I stop investing today?', a: 'Using the defaults, your $150,000 grows to about $470,422 by age 60 in today\'s dollars, which is 47% of the $1,000,000 target. You would be about $168,862 short of the Coast FIRE number today, so you would need to keep investing or accept a smaller retirement budget.' },
+      { q: 'Does a higher retirement spending raise the Coast FIRE number?', a: 'Yes, in proportion. At a 4% withdrawal rate each $1,000 of yearly spending adds $25,000 to the full FIRE number. With the default 30 years to grow at 3.88% real, that adds about $7,972 to the Coast FIRE number today.' },
       { q: 'What retirement age should I use?', a: 'Use the age you would like full financial independence. Traditional plans use 60–67; using an earlier age makes Coast FIRE harder to reach because there is less time to compound.' },
       { q: 'Is the Coast FIRE number in today\'s dollars?', a: 'Yes. The calculator uses your real return (return minus inflation), so every figure is in today\'s purchasing power.' },
       { q: 'Should I count retirement accounts I cannot touch until 59½?', a: 'Yes — Coast FIRE is about reaching your goal by a traditional retirement age, when those accounts are available without penalty.' },
     ],
     sources: [SOURCES.bengen, SOURCES.trinity],
   },
-  related: ['fire-calculator', 'barista-fire', 'fire-number', 'compound-interest', 'retirement'],
+  related: ['fire-calculator', 'barista-fire', 'fire-number', 'years-to-fi', 'compound-interest', 'retirement'],
   examples: [
     { values: { age: 30, retireAge: 60, portfolio: 0, spending: 40000, monthly: null, returnRate: 3, inflation: 3, swr: 4 }, expect: { coastNumber: 1000000, fiNumber: 1000000 }, tolerance: 0.01 },
     { values: { age: 30, retireAge: 31, portfolio: 1000000, spending: 40000, monthly: null, returnRate: 3, inflation: 3, swr: 4 }, expect: { coastAge: 30, gap: 0, status: 'You have reached Coast FIRE' }, tolerance: 0.01 },
     // real return (1.0712 / 1.03 - 1) = 4%; FI = 40,000 / 0.04 = 1,000,000; 1.04^30 = 3.243398, 1.04^20 = 2.191123, 1.04^10 = 1.480244
     { values: { age: 30, retireAge: 60, portfolio: 0, spending: 40000, monthly: null, returnRate: 7.12, inflation: 3, swr: 4 }, expect: { coastAt30: '$308,319', coastAt40: '$456,387', coastAt50: '$675,564' } },
+    // Defaults: real return 1.07/1.03-1 = 3.8835%; FI = 40,000 / 0.04 = 1,000,000; 1,000,000 / 1.038835^30 = 318,862.47; 150,000 x 1.038835^30 = 470,422.24; coast age 41.6667 (month 140). Python-checked.
+    { values: { age: 30, retireAge: 60, portfolio: 150000, spending: 40000, monthly: 1500, returnRate: 7, inflation: 3, swr: 4 }, expect: { coastNumber: 318862.47, fiNumber: 1000000, gap: 168862.47, projected: 470422.24, coastAge: 41.6667, status: '47% of the way there' }, tolerance: 0.01 },
   ],
 });

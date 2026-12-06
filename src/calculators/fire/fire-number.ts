@@ -81,10 +81,23 @@ export default defineCalculator({
     ],
     sections: [
       {
+        heading: 'Worked example with the default numbers',
+        paragraphs: [
+          'Take $60,000 of yearly spending, a 4% withdrawal rate and no guaranteed income. The FIRE number is $60,000 ÷ 0.04 = $1,500,000, which is 25 × spending. That portfolio pays $5,000 a month at the start.',
+          'The same spending gives $1,125,000 for Lean FIRE (75% of spending) and $2,250,000 for Fat FIRE (150%). If $20,000 of that spending were covered by a pension or rental income, only $40,000 would come from investments and the target would fall to $1,000,000.',
+        ],
+      },
+      {
         heading: 'Where the 4% rule comes from',
         paragraphs: [
           'In 1994 the financial planner William Bengen tested withdrawal strategies against US market history and found that starting at about 4% of a stock-and-bond portfolio, then raising the amount with inflation, never ran out of money within 30 years. The 1998 "Trinity study" reached a similar conclusion.',
           'Early retirees face longer horizons. Over 40–60 years, a 4% rate has failed in some historical periods, so many FIRE planners use 3.25–3.75% or keep the flexibility to trim spending after a market crash.',
+        ],
+      },
+      {
+        heading: 'Next step',
+        paragraphs: [
+          'Next step: once you have a target, the FIRE calculator turns your income, savings and returns into a retirement date, and the years to financial independence calculator does the same from your savings rate. To test the withdrawal rate itself, try the safe withdrawal rate calculator, or compare budgets in lean FIRE and fat FIRE. Each is linked under Related calculators below.',
         ],
       },
       {
@@ -99,6 +112,9 @@ export default defineCalculator({
       { q: 'What do lean, regular and fat FIRE mean?', a: 'They describe how much you plan to spend in retirement. Lean FIRE is a frugal budget, regular is your current lifestyle, and fat FIRE leaves room for travel and extras. There is no official cutoff; here lean is 75% and fat is 150% of your spending, as an illustration. On $60,000 at 4%, that is $1,125,000 lean, $1,500,000 regular and $2,250,000 fat.' },
       { q: 'What is the 25x rule?', a: 'It is the 4% rule turned around: 1 ÷ 4% = 25, so you need 25 times your yearly spending. At 3.5% the multiple is about 28.6, and at 3% it is about 33.3.' },
       { q: 'Should I include Social Security?', a: 'Only if you will retire close to when you can claim it. Early retirees usually have a gap of 20+ years before benefits start, so they leave it out of the FIRE number and treat it as a later safety margin.' },
+      { q: 'How much does a lower withdrawal rate add?', a: 'On $60,000 of spending, 4% gives $1,500,000 and 3.5% gives about $1,714,286, so dropping half a point adds roughly $214,000. At 3% the number is $2,000,000. The bar chart shows each rate side by side.' },
+      { q: 'How much does each $1,000 of spending cost me in FIRE number?', a: 'At a 4% withdrawal rate, every $1,000 of yearly spending adds $25,000 to your FIRE number. Cutting $5,000 a year from $60,000 spending lowers the target from $1,500,000 to $1,375,000.' },
+      { q: 'What do I do once I know my number?', a: 'Compare it with what you have invested, then work out how long the gap takes to close. The FIRE calculator and the years to financial independence calculator turn your savings and returns into a date.' },
       { q: 'Does my FIRE number include taxes?', a: 'Only if your spending figure does. Withdrawals from traditional 401(k)s and IRAs are taxed as income, so add your expected tax to your spending, or use the Fat FIRE calculator, which grosses spending up by a tax rate.' },
     ],
     sources: [SOURCES.bengen, SOURCES.trinity, SOURCES.ern],
@@ -111,5 +127,7 @@ export default defineCalculator({
     { values: { spending: 60000, swr: 4, income: null, portfolio: null }, expect: { leanNumber: 1125000, fatNumber: 2250000 } },
     // with 20,000 income: lean (45,000 - 20,000) / 0.04 = 625,000; fat (90,000 - 20,000) / 0.04 = 1,750,000
     { values: { spending: 60000, swr: 4, income: 20000, portfolio: null }, expect: { leanNumber: 625000, fatNumber: 1750000 } },
+    // 3.5% rate, 12,000 income: gap 48,000 / 0.035 = 1,371,428.57; multiple 100 / 3.5 = 28.5714; 300,000 / 1,371,428.57 = 0.21875; monthly 48,000 / 12 = 4,000
+    { values: { spending: 60000, swr: 3.5, income: 12000, portfolio: 300000 }, expect: { fireNumber: 1371428.57, multiple: 28.5714, progress: 0.21875, remaining: 1071428.57, monthly: 4000, leanNumber: 942857.14, fatNumber: 2228571.43 }, tolerance: 0.01 },
   ],
 });
