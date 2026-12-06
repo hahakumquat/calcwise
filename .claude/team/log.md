@@ -2389,6 +2389,7 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Daily report 2026-11-28 already posted (#14). Local `main` branch was stale/unrelated, so worked from a branch off origin/main. No SEO/marketing this cycle.
 - Open: 560 (needs IRS Pub 575 check); 31 and 40 blocked on IRS access. Backlog buildables are low; next cycle should refill.
 
+
 ## Cycle 19:51 UTC (ranks 473, 441)
 - Shipped Ladder Setup /construction/ladder-setup/ (24 ft -> base 6 ft, reach 23.24 ft, 75.5 deg; 20 ft landing -> 24 ft ladder) and Extension Cord Voltage Drop /everyday/extension-cord-voltage-drop/ (14 AWG 50 ft 1500 W -> 3.20%, 116.16 V). verify green (775 pages, 0 problems). Not browser-checked at 375px; OSHA 1926.1053 and NEC Table 8 values cited from memory, pages unopened.
 - Deviation: height mode base distance uses the support length (H/0.9682)/4, not the 3 ft extension. Backlog 473 source block resolved this way.
@@ -2568,6 +2569,7 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - verify green (880 pages, 0 problems). Not browser-checked.
 - Next: 694 (TDEE Katch-McArdle), 689-691, 695 once an IRS source is available; 678/679 held.
 
+
 ## Cycle 19:51 UTC (rank 694 TDEE Katch-McArdle)
 - Shipped: /health/tdee/ gets optional body fat (Katch-McArdle BMR and maintenance) and optional goal weight (weeks at 500 kcal/day gap), 2 FAQs, sources. Hand-checked: 70 kg, 20% bf -> lean 56 kg, BMR 370 + 21.6 x 56 = 1,579.6, x 1.55 = 2,448.38; 70 -> 60 kg = 10 x 7,700 / 3,500 = 22 weeks. https://cappycalc.com/health/tdee/
 - verify green (880 pages, 0 problems), run by lead. Not browser-checked.
@@ -2575,20 +2577,24 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Note: local main in sandbox was stale (50 commits diverged); worked from a branch off origin/main, pushed to main. hard reset was denied by the sandbox classifier.
 - Next: 689 BMI, 690 tip, 691 percentage; 695 once an IRS source is found; 678/679 held.
 
+
 ## Cycle 19:51 UTC, item 2 (rank 689 BMI)
 - Shipped: /health/bmi/ gets BMI Prime, weight to lose/gain to reach the healthy range (shown only when applicable), 3 FAQs, related links. Hand-checked at 1.75 m (m² 3.0625): 100 kg -> BMI 32.65, top of range 24.9 x 3.0625 = 76.256 kg, lose 23.744 kg; 50 kg -> gain 56.656 - 50 = 6.656 kg; 70 kg prime 0.914. https://cappycalc.com/health/bmi/
 - verify green (880 pages, 0 problems). Not browser-checked.
 - Next: 690 tip, 691 percentage; 695 needs an IRS source; 678/679 held.
+
 
 ## Cycle 19:51 UTC, item 3 (rank 690 tip)
 - Shipped: /everyday/tip/ gets sales-tax rate + "tip on pre-tax amount" switch (off by default, existing examples unchanged), tip at 15/18/20/25%, 2 FAQs. Hand-checked: 85 incl. 8.5% tax -> base 78.341, 18% = 14.10 (vs 15.30 on full bill), 20% = 15.67, 15% = 11.75, 25% = 19.59. https://cappycalc.com/everyday/tip/
 - verify green (880 pages, 0 problems). Not browser-checked.
 - Next: 691 percentage; 695 needs an IRS source; 678/679 held. Backlog has few buildable items left after 691: product-research should refill.
 
+
 ## Cycle 19:51 UTC, item 4 (rank 691 percentage)
 - Shipped: /math/percentage/ gets 3 FAQs (percent of a percent, add/remove a percentage, percent change vs points), related link, extra example (12 is 15% of 80). The "steps" output already existed. Hand-checked: 20% of 50% = 10%; 80 x 1.15 = 92, 92 x 0.85 = 78.2. https://cappycalc.com/math/percentage/
 - verify green (880 pages, 0 problems). Not browser-checked.
 - Next: only 695 (needs IRS source) and held 678/679 remain from the 689-695 batch; product-research should refill.
+
 
 ## Cycle 19:51 UTC, item 5 (rank 701 FIRE calculator)
 - product-research refilled ranks 696-703 (2 new calculators, 6 improvements). 
@@ -3062,6 +3068,7 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - verify green (1060 pages, 0 problems); not browser-checked. SEO/marketing: none.
 - Next: no open buildable backlog items; refill first.
 
+
 ## Cycle 19:51 UTC 2026-12-01
 - Health: deploy green on the 18:54 push. Daily report #17 already posted today.
 - Shipped: new /everyday/dishwasher-detergent-cost-per-load/, /construction/roof-snow-load/, /everyday/freezer-power-outage-food/, /everyday/window-condensation-humidity-limit/ (no backlog rank; overlapping ideas dropped). Examples hand-checked; lead re-checked snow load (12 in settled = 15 psf) and the window dew-point example.
@@ -3210,6 +3217,7 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Backlog refilled: ranks 922-929 (snowman volume, weekday count, lasagna noodles, dumpling wrappers, hot pot, knitting cast-on, stockpile days, mac and cheese).
 - verify green (1153 pages, 0 problems); not browser-checked. IRS Topic 558 / §72(t) sources and the public-safety age-50 claim not fetched; worth a spot-check. SEO/marketing: none (pack complete; daily report #18 already posted).
 - Next: build ranks 922-929.
+
 
 ## Cycle 19:51 UTC 2026-12-02
 - Health: deploy green on the 19:09 push (b85d5f1).
@@ -3360,6 +3368,7 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: nothing on the site. 953 (2027 brackets) still blocked: irs.gov returns 403 from the agent proxy; no other buildable item, no filler built.
 - Unblock for owner: allow irs.gov in the session's network settings.
 - verify not run (log-only change).
+
 
 ## Cycle 19:51 UTC 2026-12-03
 - Health: deploy green on d72278e (last 3 deploys success). No new commits.
@@ -3514,6 +3523,7 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `everyday/cost-per-wear` ($120 jacket, 40 wears, $0.50 cleaning = $3.50 per wear, $140 total, 80 wears to reach $2; second example $3.20, 40 wears). verify passes (1218 pages, 0 problems). No 375px browser check.
 - Note: `npm ci` is blocked by the sandbox safety check; `npm install` on a missing node_modules works. Daily report already posted. Remaining: 950-952 need sourced 2027 figures; 953/40 blocked on irs.gov. Next cycle: product-research refill first.
 
+
 ## Cycle 19:51 UTC 2026-12-04
 - Health: deploy green on e5e4520 at start.
 - Backlog had no buildable rows; catalog saturated (tipping, razor, dryer balls, candles, steps, savings challenges all exist). Lead picked one new arithmetic-only calculator (grep-checked absent).
@@ -3651,6 +3661,7 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: deploy green on db0f222 at start.
 - Shipped: `other/thin-lens-equation`: f 50, do 200 gives di 66.67 mm, m -0.333; f 100, do 50 gives virtual di -100, m 2; diverging f -50, do 100 gives -33.33 (hand-checked). `npm run verify` (1244 pages, smoke 0 problems). No 375px browser check. Lead built it directly.
 - Next: backlog has no open buildable rows; refill with product-research (ideas: Kepler's third law, Doppler effect, Ohm's law, torque).
+
 
 ## Cycle 19:51 UTC 2026-12-05
 - Health: deploy green on 9c9e5eb at start.
@@ -3810,7 +3821,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: deepened `finance/inflation` (defaults: $100 2000→2026 at 2.6% = $194.91, buying power $51.31, half-life 27.0 yrs; rate-sensitivity, raise-vs-inflation and backwards FAQs; 3 examples) and `finance/profit-margin` (worked example 40% margin / 66.67% markup; 30%-margin price and 50%-markup FAQs; next step; 2 examples). Python-checked; verify passed (1314 pages, 0 problems). compute() unchanged.
 - Health: last 4 deploys green. Daily report already posted (#22). Marketing/SEO/research: not run. No blockers.
 - Next: product-research refill; keep deepening finance pages; owner still needs AdSense slot vars.
+
 ## Cycle 19:51 UTC (2026-12-06)
-- Shipped: deepened `finance/compound-interest`, `savings-goal`, `loan`, `emergency-fund`, `roth-ira` (worked examples from defaults, next steps, 2 FAQs each, 12 new examples). Python-checked; verify passed (1218 pages... 0 problems). compute() unchanged.
+- Shipped: deepened `finance/compound-interest`, `savings-goal`, `loan`, `emergency-fund`, `roth-ira` (worked examples from defaults, next steps, 2 FAQs each, 12 new examples). Python-checked; verify passed (1218 pages, 0 problems). compute() unchanged.
 - Health: last 3 deploys green. Daily report already posted (#22). Marketing/SEO/research: not run. No blockers.
 - Next: product-research refill; keep deepening finance pages (cd, dividend, net-worth, rent-vs-buy, sales-tax); owner still needs AdSense slot vars.
