@@ -3686,3 +3686,5 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Also shipped (same cycle): `other/dynamic-pressure`: q = ½ρv²; air 30 m/s = 551.25 Pa, water 5 m/s = 12,477.5 Pa (hand-checked). verify passed (1251 pages, 0 problems).
 - Also shipped: `other/tank-drain-torricelli`: v = √(2gh), Q = Cd·A·v; 2 m head, 10 mm hole, Cd 0.61 = 6.263 m/s, 18.00 L/min, 222.2 min to drain 1 m² tank (python hand-checked). verify passed (1252 pages).
 - Marketing: 2026-12-06 pack (brief, 12 PNGs, posting guide) pushed to `marketing` (77d596e), render workflow green. Theme: FIRE sunday scaries.
+- Also shipped: `other/terminal-velocity`: v = √(2mg/(ρ·Cd·A)), ρ 1.225; 80 kg, Cd 1, 0.7 m² = 42.78 m/s (154 km/h); baseball 0.145 kg = 33.89 m/s (python hand-checked). verify passed (1253 pages). Deploys of 465d581 and 8b00364 green.
+- Next: refill file items bernoulli-equation, pipe-pressure-drop (thermal-expansion and bolt-torque need cited sources).
