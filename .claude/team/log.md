@@ -3800,3 +3800,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: deepened `finance/extra-mortgage-payment` (4% vs 6% rate paragraph, $100/$500 FAQ, one-extra-payment-a-year FAQ, 2 new examples). Python-checked; verify passed (1314 pages, 0 problems). compute() unchanged.
 - Health: last 3 deploys green. Daily report already posted (#22). Marketing/SEO/research: not run. No blockers.
 - Next: product-research refill; deepen apr, inflation, profit-margin, break-even; owner still needs AdSense slot vars.
+
+## Cycle 17:51 UTC (2026-12-06)
+- Shipped: deepened `finance/apr` (worked example: 8.286% APR, $4,361.44 finance charge; financed-fees and term FAQs; 2 examples) and `finance/break-even` (worked example: 3,334 units, $83,333 revenue; $10k-target, $30-price and below-break-even FAQs; 2 examples). Python-checked; verify passed (1314 pages, 0 problems). compute() unchanged.
+- Health: last 3 deploys green. Daily report already posted (#22). Marketing/SEO/research: not run. No blockers.
+- Next: product-research refill; deepen inflation, profit-margin; owner still needs AdSense slot vars.
