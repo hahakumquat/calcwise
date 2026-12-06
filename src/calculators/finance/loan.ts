@@ -92,10 +92,14 @@ export default defineCalculator({
       'Most consumer loans — car loans, personal loans and mortgages — are amortizing: every monthly payment is the same, but early payments are mostly interest and later ones are mostly principal.',
       'Shortening the term raises the monthly payment but can cut total interest dramatically, because you owe interest on a smaller balance for less time.',
       'Short versus long terms: on $20,000 at 8%, a 60-month loan costs about $405.53 a month and $4,331.67 in interest. Stretching it to 84 months lowers the payment but adds interest, because the balance stays high for longer. Use the extra-per-month box to see how much a small top-up saves: $100 more a month on the 60-month loan clears it in 47 payments and saves roughly $1,036 in interest. The saving is approximate, to within about one payment, because the last payment is smaller.',
+      'Worked example with the default inputs: $25,000 at 7.5% for 5 years. The monthly rate is 0.075 ÷ 12 = 0.625% and n = 60, so the payment is $500.95. In the first month, interest is $25,000 × 0.625% = $156.25 and only $344.70 reduces the balance. After 12 payments you still owe $20,718.42, having repaid $4,281.58 of principal. Over the whole loan you pay $30,056.92, of which $5,056.92 is interest.',
+      'Next step: to see which of two offers costs less, use the loan comparison calculator. To check an offer\'s true cost with fees included, use the APR calculator, and to find what loan a given payment buys, use the loan amount from payment calculator.',
     ],
     faq: [
       { q: 'Why is so much of my early payment interest?', a: 'Interest is charged on the outstanding balance, which is largest at the start. As the balance shrinks, the interest part of each payment shrinks and more goes to principal.' },
       { q: 'What does interest share and cost per $1 mean?', a: 'Interest share is the part of everything you pay that is interest, and cost per $1 is total paid ÷ amount borrowed. A $25,000 loan at 7.5% over 5 years costs $30,056.92 in total, so 16.82% of it is interest and every $1 borrowed costs about $1.20. Both come from the plain schedule, without extra payments.' },
+      { q: 'What do the default inputs give?', a: 'A $25,000 loan at 7.5% over 5 years has a payment of $500.95 a month. The first payment is $156.25 interest and $344.70 principal, and after one year you still owe $20,718.42.' },
+      { q: 'How much does a shorter term save on $25,000 at 7.5%?', a: 'A 36-month loan costs $777.66 a month and $2,995.60 in interest. The 60-month loan costs $500.95 a month and $5,056.92 in interest. Shortening the term by two years raises the payment by $276.71 but saves $2,061.32 in interest.' },
       { q: 'Does this include fees or insurance?', a: 'No. Origination fees, insurance and taxes are extra. Compare loans using the APR, which folds required fees into the rate.' },
       { q: 'What is the difference between the interest rate and the APR?', a: 'The interest rate is the yearly cost of borrowing the money, and it is the number this calculator uses. The APR adds required fees to that rate, so it is usually a little higher. Compare offers by APR, then enter the plain rate here to see the payment. The APR calculator can work the APR out for you.' },
       { q: 'Should I pay extra on a loan?', a: 'Usually it saves interest, as long as the loan has no prepayment penalty and you are not carrying higher-rate debt. On $20,000 at 8% over 60 months, adding $100 a month finishes the loan in 47 payments (13 fewer) and saves about $1,036 in interest. Check how your lender applies extra money, and see the Rule of 78 payoff calculator if your loan uses that method.' },
@@ -112,6 +116,10 @@ export default defineCalculator({
     // Extra 100: M' = 505.5279, n' = 46.0809 (47 payments), interest = M'*n' - P = 3,295.18,
     // saved = 4,331.67 - 3,295.18 = 1,036.49; months saved = 60 - 47 = 13 (checked with a month-by-month loop: 47 payments, 1,036.37 saved with the smaller last payment).
     { values: { principal: 20000, rate: 8, term: 60 * 2629746, extra: 100 }, expect: { payment: 405.5278857682771, payoffMonths: 47, interestSaved: 1036.4943268115821, monthsSaved: 13 } },
+    // 25,000 at 7.5% over 36 months: r = 0.00625; 25,000 x r / (1 - 1.00625^-36) = 777.66; interest 777.6555 x 36 - 25,000 = 2,995.60
+    { values: { principal: 25000, rate: 7.5, term: 36 * 2629746 }, expect: { payment: 777.66, interest: 2995.6 }, tolerance: 0.01 },
+    // Defaults plus 100 extra: M' = 600.9487; n' = -ln(1 - 0.00625 x 25,000 / 600.9487) / ln(1.00625) = 48.328 -> 49 payments; saved = 5,056.92 - (600.9487 x 48.3284 - 25,000) = 1,014.02; months saved 60 - 49 = 11
+    { values: { principal: 25000, rate: 7.5, term: 60 * 2629746, extra: 100 }, expect: { payoffMonths: 49, interestSaved: 1014.02, monthsSaved: 11 }, tolerance: 0.01 },
     { values: { principal: 10000, rate: 6, term: 60 * 2629746, extra: 0 }, expect: { payoffMonths: 60, interestSaved: 0, monthsSaved: 0 } },
   ],
 });

@@ -91,12 +91,16 @@ export default defineCalculator({
     body: [
       'Working backwards from a goal turns a vague plan — "save for a down payment" — into a concrete monthly number. The calculator first grows what you already have to the target date, then works out the level monthly deposit that covers the rest, assuming deposits at the end of each month and monthly compounding.',
       'For goals under about three years, the interest rate barely matters, so treat the result as roughly goal ÷ months. For longer goals, a higher-yield account or investing can noticeably cut the monthly amount, though investments can also lose value right when you need the money.',
+      'Worked example with the default inputs: a $50,000 goal, $5,000 already saved, 4% a year and 5 years (60 months). The monthly rate is 0.04 ÷ 12 = 0.3333%, so the $5,000 grows to $6,104.98. That leaves $43,895.02 to come from deposits, and the level deposit that does it is $662.08 a month. You deposit $5,000 + $662.08 × 60 = $44,724.61 in all, and interest covers the other $5,275.39. Without interest the same plan would need $750 a month.',
       'Automating the deposit on payday is the most reliable way to stick to the plan. If the monthly figure is too high, extend the deadline or lower the goal and see how the numbers change.',
+      'Next step: if the goal is a cushion for emergencies, use the emergency fund calculator to pick a target. To see how interest compounds on the balance, use the compound interest calculator, and to turn a small weekly habit into a total, try the savings challenge.',
     ],
     faq: [
       { q: 'Where should I keep money for a short-term goal?', a: 'For goals within a few years, high-yield savings accounts, money market accounts, CDs or Treasury bills keep the money safe and earn interest. Stocks are better suited to goals at least five years away.' },
       { q: 'What if I can only save weekly or every two weeks?', a: 'Multiply the monthly figure by 12 and divide by 52 for weekly or by 26 for every two weeks. The result is close enough for planning.' },
       { q: 'What interest rate should I assume for time to goal?', a: 'Use the rate your account actually pays, about 4% for a high-yield savings account at the time of writing, or 0% to be cautious. With a $50,000 goal, $5,000 saved and $500 a month, 4% takes about 76.6 months (6.4 years) while 0% takes 90 months, so the rate matters more the longer the goal.' },
+      { q: 'How much do I need each month for $20,000 in 3 years?', a: 'Starting from nothing at 4% a year, you need $523.81 a month for 36 months. You deposit $18,857.27 and interest covers the remaining $1,142.73. Over a period this short the rate changes the answer little: with no interest it would be $555.56.' },
+      { q: 'How much faster do I get there if I raise the deposit?', a: 'In time to goal mode with the $50,000 goal, $5,000 saved and 4% a year, $500 a month takes 76.6 months, $800 takes 50.7 months and $1,000 takes 41.4 months. Raising the deposit by $300 saves about 26 months.' },
       { q: 'What does time to goal mode do with a part-month?', a: 'It shows the exact fractional figure, 76.6 months in the example, but deposits are made in whole months, so you actually reach the goal with the 77th deposit. If your deposit is zero or your savings already meet the goal, the calculator says so instead of giving a time. To build the habit first, try the savings challenge, and keep an emergency fund separate from this goal.' },
     ],
   },
@@ -108,5 +112,12 @@ export default defineCalculator({
     { values: { mode: 'time', goal: 12000, current: null, rate: 0, deposit: 500 }, expect: { monthsToGoal: 24, timeInterest: 0 } },
     { values: { goal: 12000, current: null, rate: 0, time: 2 * YEAR_S }, expect: { monthly: 500, interest: 0 } },
     { values: { goal: 50000, current: 5000, rate: 4, time: 5 * YEAR_S }, expect: { monthly: 662.0768 }, tolerance: 0.00001 },
+    // 20,000 over 36 months at 4%: g = 1 + 0.04/12; g^36 = 1.127328; 20,000 x (g - 1) / (g^36 - 1) = 523.8130; deposits 523.8130 x 36 = 18,857.27; interest 1,142.73
+    { values: { goal: 20000, current: null, rate: 4, time: 3 * YEAR_S }, expect: { monthly: 523.813, totalDeposits: 18857.2692, interest: 1142.7308 }, tolerance: 0.00001 },
+    // Defaults, deposit mode: 5,000 x (1.0033333)^60 = 6,104.98; shortfall 43,895.02; deposit 662.0768 x 60 = 39,724.61; total 44,724.61; interest 5,275.39
+    { values: { goal: 50000, current: 5000, rate: 4, time: 5 * YEAR_S }, expect: { monthly: 662.0768, totalDeposits: 44724.6095, interest: 5275.3905 }, tolerance: 0.00001 },
+    // d/r = 800 / 0.0033333 = 240,000; n = ln(290,000 / 245,000) / ln(1.0033333) = 50.671; with 1,000: 41.355
+    { values: { mode: 'time', goal: 50000, current: 5000, rate: 4, deposit: 800 }, expect: { monthsToGoal: 50.6711 }, tolerance: 0.00001 },
+    { values: { mode: 'time', goal: 50000, current: 5000, rate: 4, deposit: 1000 }, expect: { monthsToGoal: 41.3552 }, tolerance: 0.00001 },
   ],
 });

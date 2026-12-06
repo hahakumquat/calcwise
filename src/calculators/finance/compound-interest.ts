@@ -89,7 +89,9 @@ export default defineCalculator({
     body: [
       'Compound interest means you earn interest on your earlier interest, not just on the money you put in. In the early years the effect is small, but it accelerates: at 7% a year, money roughly doubles every ten years, so the second decade adds twice as much as the first.',
       'Compounding frequency is how often interest is credited. More frequent compounding gives a slightly higher effective annual rate (APY) — 5% compounded monthly is 5.116% a year — but the difference between monthly and daily is tiny. Time and the rate itself matter far more.',
+      'Worked example with the default inputs: $10,000 up front, $200 a month, 7% compounded monthly for 10 years. The monthly growth factor is 1 + 0.07/12, and over 120 months it compounds to 2.009661. The starting $10,000 grows to $20,096.61, the 120 deposits grow to $34,616.96, and the future value is $54,713.58. You deposited $34,000, so $20,713.58 (37.9% of the balance) is interest. The effective annual rate is 7.229%. With 3% inflation, $54,713.58 is worth $40,712.04 in today\'s dollars.',
       'Regular contributions are often the biggest driver for savers. This calculator assumes each monthly deposit is made at the end of the month and grows at the same rate as the balance. Real investment returns vary year to year; use a conservative rate for planning.',
+      'Next step: to compare accounts, use the APY calculator. To work out the deposit needed for a fixed target, use the savings goal calculator, and to see what a delay costs, use the cost of waiting calculator.',
     ],
     faq: [
       { q: 'Why does the real return matter more than the nominal one?', a: 'Because prices rise too. $10,000 at 7% for 20 years grows to $38,696.84, but with 3% inflation that is only about $21,425 in today\'s dollars (38,696.84 ÷ 1.03^20). Enter an inflation rate above to see the value in today\'s dollars. For the growth rate after inflation, see the real rate of return calculator.' },
@@ -99,6 +101,8 @@ export default defineCalculator({
       { q: 'Does this account for taxes or inflation?', a: 'Taxes, no: interest in a regular account is usually taxable each year. Inflation, yes, if you enter an inflation rate: the calculator then also shows the value in today\'s dollars. With the default of 0% it shows nominal values only.' },
       { q: 'Does daily compounding beat monthly compounding by much?', a: 'Not by much. $10,000 at 5% for 10 years grows to $16,470.09 compounded monthly and $16,486.65 compounded daily, a difference of about $16.55 over a decade. The rate and the number of years matter far more than the compounding frequency.' },
       { q: 'How much does starting 10 years earlier help?', a: 'A lot, because the last years of growth are the biggest. Saving $200 a month at 7% compounded monthly reaches about $104,185 after 20 years but about $243,994 after 30 years. The extra 10 years add roughly $139,809 while you only deposit another $24,000.' },
+      { q: 'What do the default inputs produce?', a: '$10,000 plus $200 a month at 7% compounded monthly for 10 years gives $54,713.58. Of that, $34,000 is money you deposited and $20,713.58 is interest, or 37.9% of the balance.' },
+      { q: 'How much do monthly deposits add to a savings pot that starts at zero?', a: 'Starting from nothing and depositing $300 a month at 6% compounded monthly, you reach $207,898.19 after 25 years. You deposit $90,000 of it, so $117,898.19 comes from interest.' },
       { q: 'What if I deposit at the start of each month instead?', a: 'This calculator assumes deposits at the end of each month. Depositing at the start gives every deposit one extra month of growth, which multiplies the contribution part of the result by the monthly growth factor (about 1.0058 at 7%). For $200 a month over 30 years that is roughly $1,400 more, so the difference is small.' },
     ],
   },
@@ -110,5 +114,10 @@ export default defineCalculator({
     // 10,000 at 7% annual for 20y: 1.07^20 = 3.8696844 -> FV 38,696.84; real = /1.03^20 (1.8061112) = 21,425.4; interest share = 28,696.84/38,696.84 = 0.74158
     { values: { principal: 10000, contribution: null, rate: 7, frequency: '1', inflation: 3, time: 20 * YEAR_S }, expect: { futureValue: 38696.84, realValue: 21425.4, interestShare: 0.74158 }, tolerance: 0.0001 },
     { values: { principal: 10000, contribution: null, rate: 7, frequency: '1', time: 20 * YEAR_S }, expect: { futureValue: 38696.84, realValue: 38696.84 }, tolerance: 0.0001 },
+    // Defaults: g = 1 + 0.07/12; g^120 = 2.009661; 10,000 x 2.009661 = 20,096.61; 200 x (2.009661 - 1) / (g - 1) = 34,616.96; FV 54,713.58
+    // deposits 10,000 + 200 x 120 = 34,000; interest 20,713.58; share 20,713.58 / 54,713.58 = 0.378582; APY = g^12 - 1 = 0.072290; real = 54,713.58 / 1.03^10 = 40,712.04
+    { values: { principal: 10000, contribution: 200, rate: 7, frequency: '12', inflation: 3, time: 10 * YEAR_S }, expect: { futureValue: 54713.5753, totalContributions: 34000, totalInterest: 20713.5753, interestShare: 0.378582, effectiveRate: 0.0722901, realValue: 40712.0384 }, tolerance: 0.00001 },
+    // 300 a month at 6% monthly: g = 1.005, g^300 = 4.464970; 300 x (4.464970 - 1) / 0.005 = 207,898.19; deposits 300 x 300 = 90,000
+    { values: { principal: 0, contribution: 300, rate: 6, frequency: '12', time: 25 * YEAR_S }, expect: { futureValue: 207898.1887, totalContributions: 90000, totalInterest: 117898.1887 }, tolerance: 0.00001 },
   ],
 });

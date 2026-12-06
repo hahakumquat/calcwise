@@ -129,7 +129,9 @@ export default defineCalculator({
     body: [
       'A Roth IRA is funded with money you have already paid income tax on. In return, the growth is tax-free and qualified withdrawals in retirement are tax-free too. This calculator projects the balance at your retirement age and first checks that the amount you plan to contribute is allowed.',
       `The ${TAX_YEAR} limit for all your IRAs combined is ${money(IRA_LIMIT, 0)}, or ${money(IRA_LIMIT + IRA_CATCHUP, 0)} if you are 50 or older. You also need earned income at least as large as your contribution, which this calculator does not check. If your income is high, the Roth limit shrinks and eventually reaches zero.`,
+      'Worked example with the default inputs: age 30, retiring at 65, $10,000 saved, $7,500 a year, 7% and MAGI of $100,000. Income is below the $153,000 phase-out start, so the full $7,500 is allowed. After 35 years, 1.07^35 = 10.6766, so the $10,000 grows to $106,765.81 and the contributions to $1,036,776.59, which add up to $1,143,542.40. You put in $262,500 and $871,042.40 is tax-free growth.',
       'Convention used: one contribution at the end of every year until your retirement age, with the return compounding annually. We use this year\'s allowed amount for every year, with no future limit increases and no change in your income. Fees, taxes on withdrawals before age 59 and a half and inflation are ignored, so the result is in future dollars.',
+      'Next step: to decide between a Roth and a traditional account, use the Roth vs traditional calculator. If you also have a workplace plan, the 401(k) max-out calculator shows what filling it adds, and the retirement calculator checks whether the total is enough.',
     ],
     sections: [
       {
@@ -153,6 +155,8 @@ export default defineCalculator({
       { q: 'What happens if I plan to contribute more than I am allowed?', a: 'The calculator caps your plan at the allowed amount and says so in the note. For example, a single filer aged 30 with MAGI of $154,321 can contribute $6,840, so a planned $10,000 is cut to $6,840.' },
       { q: 'How is the reduced limit worked out?', a: 'You subtract limit x (MAGI - lower) / (upper - lower) from the limit, round up to the next $10, and use at least $200. A single filer aged 30 with MAGI of $160,500 is halfway through the range, so the $7,500 limit drops to $3,750.' },
       { q: 'Does the 50+ catch-up apply automatically?', a: `Yes. If your age is 50 or more, ${money(IRA_CATCHUP, 0)} is added to the ${money(IRA_LIMIT, 0)} base limit. The phase-out then applies to the larger ${money(IRA_LIMIT + IRA_CATCHUP, 0)} figure. For example, a married couple filing jointly at age 55 with MAGI of $247,000 gets $4,300.` },
+      { q: 'How much would a 50-year-old who starts from zero have at 65?', a: 'A single filer aged 50 with MAGI of $100,000 can contribute $7,500 plus the $1,100 catch-up, or $8,600 a year. At 7% for 15 years that grows to $216,109.59. You put in $129,000 and $87,109.59 is tax-free growth.' },
+      { q: 'What if I start at 30 with nothing saved?', a: 'Contributing $7,500 a year at 7% until 65 gives $1,036,776.59. You put in $262,500 and $774,276.59 is growth. Compared with the defaults, the missing $10,000 head start is worth $106,765.81 by 65.' },
       { q: 'Are Roth IRA withdrawals really tax-free?', a: 'Qualified withdrawals are: generally after age 59 and a half and once the account has been open five years. You can also take out your own contributions at any time without tax. Rules for earnings are in IRS Publication 590-B.' },
       { q: 'What does waiting five more years cost?', a: 'It removes five years of contributions and growth. With the defaults (30 to 65, $10,000 saved, $7,500 a year, 7%), 35 years gives $1,143,542.40 and 30 years gives $784,578.45, so waiting costs $358,963.95. With nothing saved, $5,000 a year and 6%, 20 years gives $183,927.96 versus $116,379.85 for 15 years, a cost of $67,548.11. It is an illustration with a constant return, not a forecast.' },
     ],
@@ -183,6 +187,18 @@ export default defineCalculator({
     {
       values: { age: 30, retireAge: 40, balance: 20000, contribution: 10000, ret: 0, status: 'single', magi: 154321 },
       expect: { allowed: 6840, balanceAtRetirement: 88400, totalContributed: 68400, taxFreeGrowth: 0 },
+    },
+    // age 50: base 7500 + 1100 = 8600, MAGI below phase-out. 8600 x (1.07^15 - 1)/0.07 = 8600 x 25.12902 = 216,109.59; contributed 129,000
+    {
+      values: { age: 50, retireAge: 65, balance: 0, contribution: 10000, ret: 7, status: 'single', magi: 100000 },
+      expect: { allowed: 8600, balanceAtRetirement: 216109.59, totalContributed: 129000, taxFreeGrowth: 87109.59, years: 15 },
+      tolerance: 0.01,
+    },
+    // 0 start, 7500 a year, 7%, 35 years: 7500 x (10.676581 - 1)/0.07 = 1,036,776.59; contributed 262,500; growth 774,276.59
+    {
+      values: { age: 30, retireAge: 65, balance: 0, contribution: 7500, ret: 7, status: 'single', magi: 100000 },
+      expect: { balanceAtRetirement: 1036776.59, taxFreeGrowth: 774276.59 },
+      tolerance: 0.01,
     },
     // single MAGI 167950: reduction 7500 x 14950/15000 = 7475; 25 -> minimum $200
     {

@@ -147,7 +147,9 @@ export default defineCalculator({
     body: [
       'An emergency fund is cash set aside for the things you cannot plan for: a job loss, a medical bill, a car repair, an urgent trip home. It keeps one bad month from turning into credit card debt. The standard advice is to hold enough to cover three to six months of essential expenses.',
       'Base the target on essentials only, not your whole budget. Add up rent or mortgage, groceries, utilities, insurance, transport and minimum debt payments. That number, multiplied by the months of cover you choose, is your target. The calculator then shows how many months of cover you have today and how long it takes to close the gap.',
+      'Worked example with the default inputs: $3,000 of essential expenses and a 6-month goal give a target of $18,000. Your $6,000 covers 2.0 months, so $12,000 is still to save. Saving $500 a month at 4% APY, the balance reaches $12,355.68 after 12 months, $17,849.44 after 22 months and $18,408.94 after 23 months, so you are done in 23 months. With no interest it takes 24.',
       'If you enter an APY, the calculator assumes monthly compounding and a deposit at the end of every month. The result is rounded up to whole months, so it is the first month your balance is at or above the target. Interest rates move, so treat the date as a guide, not a promise.',
+      'Next step: once the fund is full, point the same monthly amount at the next goal with the savings goal calculator. Keep the fund in the best rate you can find, and compare accounts with the savings account switch calculator. If debt payments are part of your essentials, the credit card payoff calculator shows how long they will last.',
     ],
     sections: [
       {
@@ -178,6 +180,8 @@ export default defineCalculator({
       { q: 'How much does a 4% savings account speed that up?', a: 'With the same $6,000 start and $500 a month, a 4% APY compounded monthly reaches $18,000 in 23 months instead of 24. After 22 months you have $17,849.44, and after 23 months $18,408.94.' },
       { q: 'What if I already have more than my target?', a: 'The result shows a shortfall of $0, 0 months to go, and a Fully funded badge. For example, $7,000 saved against $2,000 of monthly essentials covers 3.5 months, which is above a 3-month target of $6,000.' },
       { q: 'What if I cannot save anything each month?', a: 'With $500 saved against $3,000 of expenses, a $0 monthly amount and a 0% APY, there is no way to reach the target, so the months to go and ready by date show a dash. The badge says you have 0.2 months of cover. Even $25 a month starts the habit.' },
+      { q: 'How long does a 12-month fund take for $3,000 of expenses?', a: 'The target is $36,000. Starting from $6,000 and saving $500 a month at 4% APY, you need $30,000 more and reach it in 53 months, about 4.4 years. Aiming for 6 months instead takes 23 months, so a bigger cushion costs a lot of time.' },
+      { q: 'How long does a 3-month fund take on $2,500 of expenses?', a: 'The target is $7,500. Starting from nothing and saving $400 a month at 4% APY, you get there in 19 months. Without interest it is 7,500 ÷ 400 = 18.75, which rounds up to 19 as well.' },
       { q: 'Should a single-income household or variable income save more than 6 months?', a: 'Many planners suggest leaning toward 9 months if one paycheck supports the household, or if your income swings from month to month, because a gap would hit harder. Dual stable incomes often get by on 3 months. Six months is a rule of thumb, not a rule: use the side-by-side targets above and pick the one that lets you sleep.' },
     ],
     sources: [
@@ -213,6 +217,16 @@ export default defineCalculator({
       values: { expenses: 3000, months: '6', current: 500, monthly: 0, apy: 0 },
       expect: { target: 18000, shortfall: 17500, coverNow: 0.1667 },
       tolerance: 1e-3,
+    },
+    {
+      // target 3,000 × 12 = 36,000; i = 0.0033333; T·i + P = 620, S·i + P = 520: n = ln(1.192308) ÷ ln(1.0033333) = 0.175960 ÷ 0.0033278 = 52.86 -> 53.
+      values: { expenses: 3000, months: '12', current: 6000, monthly: 500, apy: 4 },
+      expect: { target: 36000, shortfall: 30000, coverNow: 2, monthsToGo: 53 },
+    },
+    {
+      // target 2,500 × 3 = 7,500; T·i + P = 425, S·i + P = 400: n = ln(1.0625) ÷ ln(1.0033333) = 0.060625 ÷ 0.0033278 = 18.22 -> 19.
+      values: { expenses: 2500, months: '3', current: 0, monthly: 400, apy: 4 },
+      expect: { target: 7500, shortfall: 7500, coverNow: 0, monthsToGo: 19 },
     },
   ],
 });
