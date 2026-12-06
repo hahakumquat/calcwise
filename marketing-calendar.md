@@ -24,5 +24,6 @@ Lives on the `marketing` branch because `main` is off limits to the marketing cy
 | Wed 12-02 | Cozy and broke: blanket vs heater, thermostat setback, christmas lights, holiday tips | /everyday/electric-blanket-cost/ | heating bills and holiday spending (brief written) |
 | Thu 12-03 | Home vs out and one big rule: cord cutting, tea, smoothie, driveway salt, rule of 55 (all shipped 12-02) | /finance/cord-cutting-savings/ | audit the small bills before year end (brief written); HSA/FSA and QCD slip to 12-07 or later |
 | Fri 12-04 | Bonus tax round 2 (different salary) | /finance/bonus-tax/ | holiday bonuses |
-| Mon 12-07 | FIRE new-year setup teaser | /fire/ calculators | resolutions lead-in |
+| Sun 12-06 | FIRE edition: savings rate, FIRE number, coast FIRE (pulled forward from 12-07) | /fire/years-to-fi/, /fire/fire-number/, /fire/coast-fire/ | weekend money reset (brief written) |
+| Mon 12-07 | HSA/FSA or QCD (slipped from 12-02); FIRE round 2 (spending-cut, one-more-year) if skipped | /finance/hsa-fsa-savings/ | year-end use-it-or-lose-it |
 | Wed 12-09 | Self-employment quarterly set-aside | /finance/self-employment-tax/ | |
