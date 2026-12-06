@@ -3774,3 +3774,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: deepened `finance/retirement` (worked example with defaults: $1,958,869 at 65, $78,355/yr; extra FAQ on match; new example). Python-checked year by year; verify passed (1314 pages, 0 problems). `finance/loan` already had worked examples, left as is.
 - Health: not re-checked beyond verify. Marketing/SEO/research: not run (single-slice cycle). No blockers.
 - Next: deepen take-home-pay, fire-calculator; product-research refill; owner still needs AdSense slot vars.
+
+## Cycle 12:51 UTC (2026-12-06)
+- Shipped: deepened `fire/fire-calculator` (worked example with defaults: $1.5M target, FI near age 46, $2,404,493 in future dollars; new example). Python-checked; verify passed (1314 pages, 0 problems). `finance/take-home-pay` already had worked FAQs, left as is.
+- Health: not re-checked beyond verify. Marketing/SEO/research: not run (single-slice cycle). No blockers.
+- Next: product-research refill; deepen other FIRE pages (fire-number, coast-fire); owner still needs AdSense slot vars.

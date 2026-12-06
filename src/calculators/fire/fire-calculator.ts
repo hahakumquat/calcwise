@@ -99,6 +99,13 @@ export default defineCalculator({
     ],
     sections: [
       {
+        heading: 'Worked example with the default numbers',
+        paragraphs: [
+          'A 30-year-old with $100,000 invested, $120,000 take-home income and $60,000 of yearly spending saves $60,000 a year, a 50% savings rate. At 7% return and 3% inflation the real return is about 3.88%, and a 4% withdrawal rate on $60,000 of spending gives a FIRE number of $1,500,000 (25 × spending).',
+          'Growing $100,000 plus $60,000 a year at 3.88% real takes about 16 years, so financial independence arrives near age 46. In the dollars of that year the same target is about $2,404,493, which buys the same lifestyle. Cutting retirement spending to $50,000 lowers the target to $1,250,000 and brings the date forward.',
+        ],
+      },
+      {
         heading: 'How to retire early: the three levers',
         paragraphs: [
           'Your savings rate does most of the work. Going from saving 20% to 50% of take-home pay can cut decades off your working life, because it both increases what you invest and shrinks the FIRE number you need.',
@@ -124,6 +131,8 @@ export default defineCalculator({
   },
   related: ['fire-number', 'years-to-fi', 'coast-fire', 'safe-withdrawal-rate', 'spending-cut-fi-impact', 'rsu-fire', 'retirement'],
   examples: [
+    // Defaults: real return 1.07/1.03-1, monthly compounding, $60k saved a year. Python-checked.
+    { values: { age: 30, portfolio: 100000, income: 120000, spendNow: 60000, spendRetired: null, returnRate: 7, inflation: 3, swr: 4, raise: null }, expect: { fiAge: 45.9639, fiNumber: 1500000, savingsRate: 0.5, annualSavings: 60000, nominalFi: 2404492.93 }, tolerance: 0.01 },
     { values: { age: 30, portfolio: 0, income: 100000, spendNow: 50000, spendRetired: null, returnRate: 3, inflation: 3, swr: 4, raise: null }, expect: { fiAge: 55, fiNumber: 1250000, fiNumber3: 1666666.6667, fiNumber35: 1428571.4286, fiNumber4: 1250000, savingsRate: 0.5 }, tolerance: 0.01 },
     { values: { age: 40, portfolio: 2000000, income: 100000, spendNow: 50000, spendRetired: null, returnRate: 7, inflation: 3, swr: 4, raise: null }, expect: { fiAge: 40, timeToFi: 'You are already there' } },
   ],
