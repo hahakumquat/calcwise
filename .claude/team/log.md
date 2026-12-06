@@ -3683,3 +3683,4 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `other/pipe-flow-rate`: Q = A·v; 50 mm at 2 m/s = 3.927 L/s, 14.14 m³/h, 62.24 gpm; 100 mm at 1.5 m/s = 11.78 L/s (python hand-checked). `npm run verify` passed (1250 pages, 0 problems). No 375px browser check.
 - Backlog: product-research wrote 8 ideas in `.claude/team/refill-2026-12-06.md` (dynamic-pressure, bernoulli-equation, pipe-pressure-drop, tank-drain-torricelli, terminal-velocity, ...). Marketing agent started on the 2026-12-06 brief on the `marketing` branch.
 - Next: build from refill-2026-12-06.md.
+- Also shipped (same cycle): `other/dynamic-pressure`: q = ½ρv²; air 30 m/s = 551.25 Pa, water 5 m/s = 12,477.5 Pa (hand-checked). verify passed (1251 pages, 0 problems).
