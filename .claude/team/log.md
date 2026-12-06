@@ -3749,3 +3749,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped (commit 1acd181): `other/capacitor-energy` (470 µF, 25 V → 0.146875 J), `other/sound-level-distance` (90 dB at 2 m → 83.98 dB at 4 m), `other/gear-ratio-rpm-torque` (12/36 teeth, 1800 rpm, 10 N·m → 600 rpm, 30 N·m), `other/ph-hydrogen-ion-concentration` (pH 3.5 → pOH 10.5). Python hand-checked; verify passed (1314 pages). Deploy and verify job green.
 - Skipped as already built: doppler shift, reynolds number, bolt circle, pace splits. Health: no live break. Marketing/SEO: not run. No blockers.
 - Next cycle: product-research refill j (backlog has no open buildable rows; wilks-score held).
+
+## Revenue focus (2026-12-06, owner request)
+- Shipped f0b397c: homepage "Money calculators" section and finance hub "Start here" block link 12 high-CPC calculators (`src/lib/money-picks.ts`). Deploy and verify green. Ranked ideas in `.claude/team/revenue-ideas.md`.
+- Owner action: AdSense slot units for `PUBLIC_AD_SLOT_BELOW_CALC`/`SIDEBAR` may be unset, so only Auto ads serve; an in-content slot needs a workflow change (reserved for owner).
+- Next: deepen mortgage/loan/refinance/tax pages; add long-tail high-CPC pages (refinance break-even, RSU tax, student-loan refinance).
