@@ -3876,3 +3876,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: refill M (`refill-2026-12-07e.md`) and all 6 built: `finance/information-ratio`, `finance/annualized-volatility`, `finance/profitability-index`, `math/ellipse-calculator` (Ramanujan perimeter, labelled approximate), `math/capsule-volume`, `statistics/pert-estimate`. Examples re-checked in python. Verify passed (1347 pages, 0 problems).
 - Health: last deploys green. Marketing/SEO: not run (daily report is after 14:00). No 375px browser pass.
 - Next: refill list N; visual check of new pages; owner still needs AdSense slot vars.
+
+## Cycle 06:51 UTC (2026-12-07)
+- Shipped: refill N (`refill-2026-12-07f.md`), all 6 built: `math/trapezoid-area`, `math/rhombus-calculator`, `math/annulus-area`, `finance/margin-of-safety-investing`, `finance/peg-ratio-calculator`, `finance/earnings-yield-calculator`. Examples re-checked in python. Verify passed (1353 pages, 0 problems). Started from detached HEAD; reset to origin/main.
+- Health: last deploys green at start; this push's deploy not yet checked. Marketing/SEO/research: not run (daily report is after 14:00). No 375px browser pass.
+- Next: refill list O; visual check of new pages; owner still needs AdSense slot vars.
