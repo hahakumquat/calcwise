@@ -3886,3 +3886,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: refill O (`refill-2026-12-07g.md`): `math/parallelogram-area`, `math/kite-area`, `math/square-pyramid-volume`, `math/triangular-prism-volume`, `finance/days-sales-outstanding`, `finance/roic-calculator`; refill P (`refill-2026-12-07h.md`): `math/regular-tetrahedron`, `math/regular-octahedron`, `math/hollow-cylinder-volume`, `finance/equity-multiplier`, `finance/cash-ratio-calculator`, `finance/debt-ratio-calculator`. Examples checked in python/by hand. Verify passed both times (1365 pages, 0 problems); refill O deploy green, refill P deploy in progress at log time.
 - Health: last deploys green at start. Marketing/SEO/research: not run (daily report is after 14:00). No 375px browser pass.
 - Next: refill list Q; visual check of new pages; owner still needs AdSense slot vars.
+
+## Cycle 08:51 UTC (2026-12-07)
+- Shipped: `math/cube-calculator`, `math/cuboid-diagonal`, `math/regular-hexagon` (examples re-checked in python). Verify passed (1368 pages, 0 problems).
+- Health: last 3 deploys green at start. Marketing/SEO/research: not run (daily report is after 14:00). No 375px browser pass. Note: many near-identical thin geometry/ratio pages now; consider deepening existing pages over adding more.
+- Next: deepen thin pages or refill list Q; owner still needs AdSense slot vars.
