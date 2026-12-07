@@ -55,6 +55,9 @@ export default defineCalculator({
     faq: [
       { q: 'How many bags of mulch are in a cubic yard?', a: '13.5 two-cubic-foot bags, or 9 three-cubic-foot bags, since a cubic yard is 27 ft³.' },
       { q: 'How do I measure an irregular bed?', a: 'Approximate it with rectangles and circles, or walk it with a measuring wheel. Being within 10% is fine for mulch.' },
+      { q: 'How much area does one cubic yard of mulch cover?', a: 'A cubic yard is 27 ft³, so at 3 inches deep (0.25 ft) it covers 27 ÷ 0.25 = 108 ft². At 2 inches it covers 162 ft², and at 4 inches it covers 81 ft².' },
+      { q: 'How much mulch does a 10 ft by 12 ft bed need at 2 inches deep?', a: 'The area is 120 ft² and the depth is 2 ÷ 12 = 0.1667 ft, so the volume is 20 ft³, or 0.74 yd³. That is 10 bags of 2 ft³.' },
+      { q: 'How much mulch does a round bed with a 4 ft radius need at 3 inches deep?', a: 'The area is π × 4² = 50.27 ft². At 0.25 ft deep the volume is 12.57 ft³ (0.47 yd³), which is 6.28 two-cubic-foot bags, so buy 7.' },
     ],
   },
   related: ['gravel', 'square-footage', 'concrete'],

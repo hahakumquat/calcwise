@@ -67,6 +67,9 @@ export default defineCalculator({
     faq: [
       { q: 'How many tons are in a cubic yard of gravel?', a: 'Usually 1.3–1.5 US tons, depending on the stone size and moisture. 1.4 is a good planning number.' },
       { q: 'What is the difference between a ton and a tonne?', a: 'A US (short) ton is 2,000 lb (907 kg); a metric tonne is 1,000 kg (2,205 lb). Switch the output unit to match your supplier.' },
+      { q: 'How much gravel does a 200 ft² driveway section need at 4 inches deep?', a: 'The volume is 200 × (4 ÷ 12) = 66.7 ft³, or 2.47 yd³. At 105 lb/ft³ that weighs 7,000 lb, which is 3.5 US tons.' },
+      { q: 'How many square feet does one ton of gravel cover?', a: 'One US ton is 2,000 lb, or about 19.05 ft³ at 105 lb/ft³. That covers 76 ft² at 3 inches deep and 114 ft² at 2 inches deep.' },
+      { q: 'How much extra should I order for a compacted base?', a: 'Compaction cuts depth by about 10%, so order about 10% more. The 3.5 tons in the 4-inch example becomes 3.5 × 1.1 = 3.85 tons.' },
     ],
   },
   related: ['concrete', 'mulch', 'square-footage', 'weight-converter'],
