@@ -67,6 +67,9 @@ export default defineCalculator({
       { q: 'How many 12 × 12 tiles do I need for 100 square feet?', a: 'With no joint and no waste it is exactly 100. A 1/8 inch joint makes it about 98 tiles, and a 10% waste allowance brings it to 108.' },
       { q: 'Does the grout joint really matter?', a: 'Slightly. On small tiles with wide joints it can cut the count by several percent, so it is worth entering.' },
       { q: 'Does this work for walls?', a: 'Yes. Enter the wall height and width as the room length and width, and subtract large openings by tiling the wall in sections.' },
+      { q: 'How many 18 × 18 inch tiles for a 12 × 12 foot room?', a: 'The room is 144 square feet and each tile covers 2.25 square feet, so 144 ÷ 2.25 = 64 tiles with no joint. Adding 10% gives 70.4, which rounds up to 71.' },
+      { q: 'How many 12 × 24 inch tiles for an 8 × 10 foot bathroom with 15% waste?', a: 'The floor is 80 square feet, or 11,520 square inches. With a 1/8 inch joint each tile takes 12.125 × 24.125 = 292.5 square inches, so you need 39.4 tiles. Plus 15% is 45.3, which rounds up to 46. In boxes of 8 that is 6 boxes.' },
+      { q: 'Why round up instead of to the nearest tile?', a: 'You cannot buy part of a tile, and coming up short means a second purchase that may not match the first lot. Rounding up costs at most one tile.' },
     ],
   },
   related: ['flooring', 'square-footage', 'paint'],
@@ -75,5 +78,9 @@ export default defineCalculator({
     { values: { length: 3.048, width: 3.6576, tileLen: 0.3048, tileWid: 0.3048, joint: 0.003175, waste: 10, perBox: 10 }, expect: { tiles: 130, boxes: 13, raw: 117.5386, area: 11.148 }, tolerance: 1e-3 },
     // 100 ft² of 12 in tile, no joint, no waste: exactly 100
     { values: { length: 3.048, width: 3.048, tileLen: 0.3048, tileWid: 0.3048, joint: 0, waste: 0, perBox: null }, expect: { tiles: 100 }, tolerance: 1e-6 },
+    // 144 ft² / 2.25 ft² = 64; x 1.10 = 70.4 -> 71
+    { values: { length: 3.6576, width: 3.6576, tileLen: 0.4572, tileWid: 0.4572, joint: 0, waste: 10, perBox: null }, expect: { tiles: 71, raw: 64 }, tolerance: 1e-6 },
+    // 11520 in² / (12.125 x 24.125) = 39.38; x 1.15 = 45.29 -> 46 tiles -> 6 boxes of 8
+    { values: { length: 2.4384, width: 3.048, tileLen: 0.3048, tileWid: 0.6096, joint: 0.003175, waste: 15, perBox: 8 }, expect: { tiles: 46, boxes: 6 }, tolerance: 1e-6 },
   ],
 });
