@@ -66,6 +66,9 @@ export default defineCalculator({
       { q: 'How much weatherstripping for a door?', a: 'A 36 x 80 inch door needs (36 + 2 × 80) ÷ 12 = 16.33 feet for two sides and the top, before waste.' },
       { q: 'How much for a window?', a: 'A 36 x 48 inch window needs 2 × (36 + 48) ÷ 12 = 14 feet for all four sides.' },
       { q: 'How many rolls for 2 doors and 8 windows?', a: 'That is 144.67 feet, or 159.13 feet with 10 percent waste. With 17 foot rolls you need 10.' },
+      { q: 'How much for a 72 inch sliding patio door?', a: 'The same two sides and top rule gives (72 + 2 × 80) ÷ 12 = 19.33 feet. With 10 percent waste that is 21.27 feet, so two 17 foot rolls.' },
+      { q: 'How many rolls for one 36 × 80 door and three 30 × 40 inch windows with 15 percent waste?', a: 'The door is 16.33 feet and each window is 2 × (30 + 40) ÷ 12 = 11.67 feet, so 35 feet for three. That totals 51.33 feet, or 59.03 feet with waste. 59.03 ÷ 17 = 3.47, which rounds up to 4 rolls.' },
+      { q: 'Why is there no bottom edge on a door?', a: 'The threshold side is normally sealed with a door sweep or threshold seal instead, which is sold separately and is not counted here.' },
     ],
   },
   related: ['draft-sealing-payback', 'caulk-tubes-needed', 'window-insulation-film'],
@@ -74,5 +77,9 @@ export default defineCalculator({
     { values: { doors: 2, doorW: 36, doorH: 80, windows: 8, winW: 36, winH: 48, roll: 17, waste: 10 }, expect: { doorFt: 32.6667, winFt: 112, total: 159.1333, rolls: 10 }, tolerance: 0.001 },
     // one 30 x 80 door: 190 / 12 = 15.8333; no windows; no waste; 1 roll
     { values: { doors: 1, doorW: 30, doorH: 80, windows: 0, winW: 36, winH: 48, roll: 17, waste: 0 }, expect: { total: 15.8333, rolls: 1 }, tolerance: 0.001 },
+    // 72 x 80 patio door: 232 / 12 = 19.3333; x 1.1 = 21.2667; /17 = 1.25 -> 2 rolls
+    { values: { doors: 1, doorW: 72, doorH: 80, windows: 0, winW: 36, winH: 48, roll: 17, waste: 10 }, expect: { total: 21.2667, rolls: 2 }, tolerance: 0.001 },
+    // door (36 + 160) / 12 = 16.3333; windows 3 x 2 x 70 / 12 = 35; sum 51.3333; x 1.15 = 59.0333; /17 = 3.47 -> 4
+    { values: { doors: 1, doorW: 36, doorH: 80, windows: 3, winW: 30, winH: 40, roll: 17, waste: 15 }, expect: { doorFt: 16.3333, winFt: 35, total: 59.0333, rolls: 4 }, tolerance: 0.001 },
   ],
 });

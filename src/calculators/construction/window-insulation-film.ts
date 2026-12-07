@@ -69,6 +69,9 @@ export default defineCalculator({
     faq: [
       { q: 'How many kits for 6 windows?', a: 'Six windows of 36 × 60 in total 90 sq ft. With 10% waste it is 99 sq ft, so two 84 sq ft kits.' },
       { q: 'How much waste should I allow?', a: '10% is a common allowance for trimming. Use more if your windows are oddly shaped.' },
+      { q: 'How much film for three 30 × 48 inch windows with a 42 sq ft kit?', a: 'Each window is 30 × 48 ÷ 144 = 10 sq ft, so 30 sq ft in all. With 10% waste it is 33 sq ft, which fits in one kit with 9 sq ft left over.' },
+      { q: 'How many kits for ten 36 × 60 inch windows with 15% waste?', a: 'The windows total 150 sq ft, or 172.5 sq ft with waste. 172.5 ÷ 84 = 2.05, which rounds up to 3 kits. At $24 a kit that is $72, with 79.5 sq ft spare.' },
+      { q: 'Why does a kit that just falls short mean buying another?', a: 'Kits are sold whole, so 2.05 kits of need still means 3 kits. If you are only slightly over, trimming the waste allowance or skipping one small window can save a kit.' },
       { q: 'Does the film cover the whole frame?', a: 'Measure the frame or the area where the tape sticks, since the film must overlap past the glass.' },
     ],
   },
@@ -78,5 +81,9 @@ export default defineCalculator({
     { values: { count: 6, w: 36, h: 60, waste: 10, kitSqFt: 84, price: 24 }, expect: { area: 90, kits: 2, spare: 69, cost: 48 }, tolerance: 1e-9 },
     // 4*24*48/144 = 32; no waste; 32/40 -> 1 kit; spare 8; cost 15
     { values: { count: 4, w: 24, h: 48, waste: 0, kitSqFt: 40, price: 15 }, expect: { area: 32, kits: 1, spare: 8, cost: 15 }, tolerance: 1e-9 },
+    // 3*30*48/144 = 30; x 1.1 = 33; 33/42 -> 1 kit; spare 42 - 33 = 9; cost 24
+    { values: { count: 3, w: 30, h: 48, waste: 10, kitSqFt: 42, price: 24 }, expect: { area: 30, kits: 1, spare: 9, cost: 24 }, tolerance: 1e-9 },
+    // 10*36*60/144 = 150; x 1.15 = 172.5; /84 = 2.05 -> 3 kits; spare 252 - 172.5 = 79.5; cost 72
+    { values: { count: 10, w: 36, h: 60, waste: 15, kitSqFt: 84, price: 24 }, expect: { area: 150, kits: 3, spare: 79.5, cost: 72 }, tolerance: 1e-9 },
   ],
 });
