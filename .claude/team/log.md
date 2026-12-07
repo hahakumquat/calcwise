@@ -3856,3 +3856,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new `statistics/gamblers-ruin`, `other/mixing-temperature`, `sports/acute-chronic-workload-ratio`, `finance/operating-leverage`, `developer/pagination-offset-limit` (refill I 4-8; spec values re-checked in python). Verify passed (1323 pages, 0 problems).
 - Health: last 3 deploys green. Marketing/SEO/research: not run. Not checked in a browser (no 375px visual pass).
 - Next: refill list J (refill I exhausted); visual check of new pages; owner still needs AdSense slot vars.
+
+## Cycle 02:51 UTC (2026-12-07)
+- Shipped: refill J written (`refill-2026-12-07b.md`) and all 6 built: `finance/jensens-alpha`, `finance/safety-stock-reorder-point`, `statistics/bonferroni-correction`, `sports/training-impulse-trimp`, `developer/hash-collision-probability`, `math/cone-frustum`. Verify passed (1329 pages, 0 problems).
+- Health: last 3 deploys green. Marketing/SEO/research: not run (daily report is after 14:00). Not checked in a browser (no 375px visual pass).
+- Next: refill list K; visual check of new pages; owner still needs AdSense slot vars.
