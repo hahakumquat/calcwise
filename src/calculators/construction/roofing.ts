@@ -66,6 +66,10 @@ export default defineCalculator({
     faq: [
       { q: 'How do I find my roof pitch?', a: 'Hold a level horizontally against the rafter or roof surface, measure 12 inches along it, and measure straight up to the roof. That rise in inches is the pitch (x/12).' },
       { q: 'Does the gable shape matter?', a: 'Not for area. Gable and hip roofs with the same footprint and the same pitch on every plane have the same surface area; hips just create more waste.' },
+      { q: 'How many bundles does a 40 × 30 ft roof at 6/12 need?', a: 'Footprint 1,200 ft² × 1.118 = 1,341.6 ft². With 10% waste that is 1,475.8 ft², or 14.76 squares. At 3 bundles per square you need 45 bundles (44.3 rounded up).' },
+      { q: 'How much bigger is a 12/12 roof than its footprint?', a: 'The multiplier is √(1 + 1²) = 1.4142, so a 1,200 ft² footprint becomes 1,697 ft² of roof. A 12/12 roof is a 45° slope.' },
+      { q: 'What is the multiplier for a 4/12 roof?', a: '√(1 + (4 ÷ 12)²) = 1.0541, about 5.4% more than the footprint. The roof angle is 18.4°.' },
+      { q: 'How many square feet is a roofing square?', a: 'One square is 100 ft². A roof of 1,500 ft² is 15 squares before waste.' },
     ],
   },
   related: ['square-footage', 'drywall', 'board-feet'],
@@ -73,5 +77,9 @@ export default defineCalculator({
     // 40 × 30 = 1200 ft² × √1.25 = 1341.64 ft² = 124.6426 m²; 13.416 squares → 41 bundles
     { values: { length: 12.192, width: 9.144, pitch: 6, waste: 0, bundlesPerSquare: 3 }, expect: { roofArea: 1200 * Math.sqrt(1.25) * 0.09290304, squares: 13.416407865, bundles: 41, angle: 26.565051177 }, tolerance: 1e-8 },
     { values: { length: 12.192, width: 9.144, pitch: 6, waste: 10, bundlesPerSquare: 3 }, expect: { squares: 14.758048651, bundles: 45 }, tolerance: 1e-8 },
+    // 1200 ft² × √2 = 1697.056 ft² = 16.97056 squares → 50.91 → 51 bundles; angle 45°
+    { values: { length: 12.192, width: 9.144, pitch: 12, waste: 0, bundlesPerSquare: 3 }, expect: { squares: 16.970562748, bundles: 51, angle: 45 }, tolerance: 1e-8 },
+    // 4/12: factor √(1+1/9) = 1.054092553; angle 18.434948823°
+    { values: { length: 12.192, width: 9.144, pitch: 4, waste: 0, bundlesPerSquare: 3 }, expect: { factor: 1.054092553, angle: 18.434948823 }, tolerance: 1e-8 },
   ],
 });

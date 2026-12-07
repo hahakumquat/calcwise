@@ -55,11 +55,19 @@ export default defineCalculator({
     faq: [
       { q: 'How many board feet are in a 2×4×8?', a: '2 × 4 × 8 ÷ 12 = 5.33 board feet.' },
       { q: 'Is a board foot the same as a linear foot?', a: 'No. A linear foot is just length, regardless of the board’s width and thickness. Trim and mouldings are sold by the linear foot; hardwood stock by the board foot.' },
+      { q: 'How many board feet are in an 8/4 board that is 6 inches wide and 10 feet long?', a: '8/4 means 2 inches thick, so 2 × 6 × 10 ÷ 12 = 10 board feet.' },
+      { q: 'How many board feet are in five 1×6 boards that are 8 feet long?', a: 'Each board is 1 × 6 × 8 ÷ 12 = 4 board feet, so five boards are 20 board feet. Add 25% for waste and you would buy about 25 board feet.' },
+      { q: 'How much is a board foot in cubic feet?', a: 'One board foot is 144 in³, which is 1/12 of a cubic foot (0.0833 ft³). So 100 board feet is about 8.33 ft³.' },
+      { q: 'What does 100 board feet cost at $9 per board foot?', a: '100 × $9 = $900. Enter the quantity and price per board foot and the calculator multiplies them for you.' },
     ],
   },
   related: ['roofing', 'drywall', 'volume-converter', 'feet-inches-calculator'],
   examples: [
     { values: { thickness: 0.0508, width: 0.1524, length: 2.4384, qty: 1, price: 5 }, expect: { bf: 8, cost: 40, volume: (8 / 12) * 0.028316846592 } },
     { values: { thickness: 0.0254, width: 0.2032, length: 3.048, qty: 3, price: null }, expect: { bf: 20 } },
+    // 1 × 6 × 8 ft ÷ 12 = 4 BF each; 5 boards = 20 BF
+    { values: { thickness: 0.0254, width: 0.1524, length: 2.4384, qty: 5, price: null }, expect: { bf: 20 } },
+    // 8/4 (2 in) × 6 in × 10 ft ÷ 12 = 10 BF; × $9 = $90
+    { values: { thickness: 0.0508, width: 0.1524, length: 3.048, qty: 1, price: 9 }, expect: { bf: 10, cost: 90 } },
   ],
 });
