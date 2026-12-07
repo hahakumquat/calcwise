@@ -3866,3 +3866,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: refill K (`refill-2026-12-07c.md`) and all 6 built: `finance/sortino-ratio`, `math/torus-calculator`, `math/spherical-cap`, `other/bounce-height-restitution`, `health/body-adiposity-index`, `statistics/herfindahl-hirschman-index`. Torus and Sortino examples re-checked in python. Verify passed (1335 pages, 0 problems).
 - Health: last 3 deploys green. Marketing/SEO/research: not run (daily report is after 14:00). No 375px browser pass.
 - Next: refill list L; visual check of new pages; owner still needs AdSense slot vars.
+
+## Cycle 04:51 UTC (2026-12-07)
+- Shipped: refill L (`refill-2026-12-07d.md`) and all 6 built: `finance/calmar-ratio`, `health/relative-fat-mass`, `statistics/cronbach-alpha`, `math/ellipsoid-calculator` (Thomsen surface area, labelled approximate), `other/hagen-poiseuille-flow`, `construction/rlc-series-impedance`. Ellipsoid and Poiseuille values re-checked in python. Verify passed (1341 pages, 0 problems); deploy green.
+- Health: deploy green. Marketing/SEO: not run (daily report is after 14:00). No 375px browser pass.
+- Next: refill list M; visual check of new pages; owner still needs AdSense slot vars.
