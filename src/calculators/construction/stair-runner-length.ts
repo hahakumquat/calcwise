@@ -79,6 +79,9 @@ export default defineCalculator({
       { q: 'Why is there one fewer tread than risers?', a: 'The top riser meets the upper floor, so there is no tread above it on the staircase. 13 risers means 12 treads.' },
       { q: 'How much spare length should I add?', a: 'The default is 6 in, a rule of thumb for folding under and trimming. It is an editable input. Set it to 0 to see the bare stair length.' },
       { q: 'Does this cover landings or winders?', a: 'No. It covers a straight flight. Add the landing depth and extra for turns separately, and check pattern matching with the maker.' },
+      { q: 'How much runner for 15 risers with an 11 in tread?', a: 'With a 7.25 in riser and 6 in spare, 14 × 11 + 15 × 7.25 = 154 + 108.75 = 262.75 in, plus 6 in makes 268.75 in, or 22.396 ft. Buy 23 ft.' },
+      { q: 'What is the bare stair length with no spare?', a: 'For 13 risers, a 10 in tread and a 7.5 in riser, 12 × 10 + 13 × 7.5 = 217.5 in, or 18.125 ft. Buying 19 ft leaves 10.5 in over (19 × 12 = 228 in).' },
+      { q: 'Why does the 14 riser stair come out at 21 ft to buy?', a: 'With a 10 in tread, a 7.5 in riser and 6 in spare, 13 × 10 + 14 × 7.5 = 235 in, plus 6 in makes 241 in, or 20.083 ft. That is just over 20 ft, so rounding up gives 21 ft.' },
     ],
     sources: [{ label: 'Straight-flight arithmetic (treads × tread depth + risers × riser height + spare); spare length is a rule of thumb you can edit' }],
   },
@@ -90,5 +93,11 @@ export default defineCalculator({
     { values: { risers: 2, tread: 9, riser: 8, spare: 0 }, expect: { inches: 25, buy: 3, treads: 1 } },
     // exact foot: 11 risers, 10 treads x 10 = 100; 11 x 8 = 88; 188 + 4 = 192 in = 16 ft exactly
     { values: { risers: 11, tread: 10, riser: 8, spare: 4 }, expect: { inches: 192, feet: 16, buy: 16 } },
+    // 14 x 11 = 154; 15 x 7.25 = 108.75; 262.75 + 6 = 268.75 in; /12 = 22.396 ft; buy 23
+    { values: { risers: 15, tread: 11, riser: 7.25, spare: 6 }, expect: { inches: 268.75, buy: 23, treads: 14 } },
+    // no spare: 217.5 in = 18.125 ft; buy 19
+    { values: { risers: 13, tread: 10, riser: 7.5, spare: 0 }, expect: { inches: 217.5, feet: 18.125, buy: 19 } },
+    // 13 x 10 = 130; 14 x 7.5 = 105; 235 + 6 = 241 in; /12 = 20.0833 ft; buy 21
+    { values: { risers: 14, tread: 10, riser: 7.5, spare: 6 }, expect: { inches: 241, buy: 21, treads: 13 } },
   ],
 });

@@ -3947,3 +3947,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: deepened fence-post-concrete and fence-calculator FAQs (5 hand-checked answers, 5 new examples). Verify passed (1368 pages, 0 problems).
 - Health: last 5 deploys green at start. Daily report already posted (#23). Marketing/SEO/research: not run. No 375px browser pass.
 - Next: deepen stairs and other thin pages; owner still needs AdSense slot vars.
+
+## Cycle 20:51 UTC (2026-12-07)
+- Shipped: deepened stair-calculator and stair-runner-length FAQs (6 hand-checked answers, 6 new examples). Verify passed (1368 pages, 0 problems).
+- Health: last 4 deploys green at start. Daily report already posted (#23). Marketing/SEO/research: not run. No 375px browser pass.
+- Next: deepen other thin pages; owner still needs AdSense slot vars.
