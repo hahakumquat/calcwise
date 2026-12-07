@@ -42,6 +42,10 @@ export default defineCalculator({
     faq: [
       { q: 'How many cups are in a liter?', a: 'About 4.23 US cups. Recipes often round this to 4 cups, which is 946 mL (a US quart).' },
       { q: 'Are kitchen measuring cups US cups?', a: 'In the US, yes (236.6 mL), although nutrition labels use a rounded 240 mL. Australia, Canada and the UK commonly use a 250 mL metric cup.' },
+      { q: 'How many liters are in a US gallon?', a: '3.785 L (exactly 3.785411784 L). A UK imperial gallon is 4.546 L, about 20% larger.' },
+      { q: 'How many teaspoons are in a tablespoon?', a: 'Three. A US tablespoon is 14.79 mL and a teaspoon is 4.93 mL; 2 tablespoons make one US fluid ounce (29.57 mL).' },
+      { q: 'How many gallons are in a cubic meter?', a: 'About 264.17 US gallons, since a cubic meter is 1,000 liters and 1,000 ÷ 3.785 = 264.17.' },
+      { q: 'How many liters are in a cubic yard?', a: 'About 764.55 L: a cubic yard is 27 cubic feet and each cubic foot is 28.317 L.' },
     ],
   },
   related: ['length-converter', 'weight-converter', 'area-converter', 'concrete'],

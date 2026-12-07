@@ -38,6 +38,9 @@ export default defineCalculator({
     faq: [
       { q: 'Is a gigabyte 1,000 or 1,024 megabytes?', a: 'By the SI definition, 1,000 MB. The 1,024-based unit is properly called a gibibyte (GiB), equal to 1,024 MiB.' },
       { q: 'Why does my new hard drive show less space than advertised?', a: 'The drive is measured in decimal TB, but the operating system reports binary units. 1 TB = 10¹² bytes ≈ 0.909 TiB, displayed as “931 GB”.' },
+      { q: 'How many bytes are in a gibibyte?', a: '1,073,741,824 (1,024³ or 2³⁰), compared with 1,000,000,000 bytes in a decimal gigabyte.' },
+      { q: 'How many megabytes per second is 100 Mbps?', a: '12.5 MB/s. Network speeds are in megabits (8 bits to a byte), so divide by 8: 100 ÷ 8 = 12.5.' },
+      { q: 'How many GiB is a 1 TB drive?', a: 'About 931.3 GiB (10¹² ÷ 2³⁰ = 931.32), which Windows shows as “931 GB”.' },
     ],
   },
   related: ['time-converter', 'length-converter'],

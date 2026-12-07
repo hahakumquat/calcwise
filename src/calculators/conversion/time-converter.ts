@@ -48,6 +48,10 @@ export default defineCalculator({
     faq: [
       { q: 'How many seconds are in a day?', a: '86,400 (24 × 60 × 60), ignoring the occasional leap second.' },
       { q: 'How many hours are in a year?', a: '8,760 in a 365-day year and 8,784 in a leap year. The average Gregorian year is 8,765.82 hours.' },
+      { q: 'How many seconds are in a week?', a: '604,800 (7 × 86,400).' },
+      { q: 'How long is a million seconds?', a: 'About 11.57 days (1,000,000 ÷ 86,400 = 11.574), roughly 11 days, 13 hours, 46 minutes and 40 seconds.' },
+      { q: 'How many days are in an average month?', a: '30.44 days (365.2425 ÷ 12). That is why the converter treats a month as 2,629,746 seconds; real calendar months run 28 to 31 days.' },
+      { q: 'How many seconds are in a year?', a: '31,556,952 for the average Gregorian year of 365.2425 days, or 31,536,000 for a plain 365-day year.' },
     ],
   },
   related: ['date-difference', 'time-duration', 'speed-converter'],

@@ -3906,3 +3906,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: deepened thin converter pages (pressure, speed, area, energy) with 3-4 extra hand-checked FAQ answers each (14 total). Verify passed (1368 pages, 0 problems). No new thin calculators, per last cycle's note.
 - Health: last 4 deploys green at start. Marketing/SEO/research: not run (daily report is after 14:00). No 375px browser pass.
 - Next: deepen more thin pages (time/weight/volume/data-storage converters, kinetic-energy, test-grade); owner still needs AdSense slot vars.
+
+## Cycle 12:51 UTC (2026-12-07)
+- Shipped: deepened weight, time, volume and data-storage converter FAQs (15 new hand-checked answers, re-run in python). Verify passed (1368 pages, 0 problems).
+- Health: last 3 deploys green at start. Marketing/SEO/research: not run (daily report is after 14:00). No 375px browser pass.
+- Next: deepen kinetic-energy, test-grade and other thin pages; owner still needs AdSense slot vars.
