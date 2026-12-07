@@ -35,6 +35,9 @@ export default defineCalculator({
     faq: [
       { q: 'How many kJ are in a calorie?', a: 'One food Calorie (kcal) is 4.184 kJ. One small calorie is 4.184 J.' },
       { q: 'How much energy is 1 kWh?', a: '3.6 million joules — enough to run a 100 W bulb for 10 hours, or about 860 food Calories.' },
+      { q: 'How many kJ are in 2,000 food Calories?', a: 'About 8,368 kJ (2,000 × 4.184).' },
+      { q: 'How many BTU are in a kilowatt-hour?', a: 'About 3,412 BTU (3,600,000 J ÷ 1,055.056 J).' },
+      { q: 'How many joules are in a BTU?', a: 'About 1,055 J (the international table BTU, 1,055.056 J).' },
     ],
   },
   related: ['electricity-cost', 'temperature-converter', 'pressure-converter'],

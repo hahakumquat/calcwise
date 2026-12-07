@@ -37,6 +37,10 @@ export default defineCalculator({
     faq: [
       { q: 'How many square feet are in a square meter?', a: 'About 10.764 ft².' },
       { q: 'How big is an acre?', a: 'Roughly 209 ft × 209 ft, or about three-quarters of an American football field without the end zones.' },
+      { q: 'How many square meters are in an acre?', a: 'About 4,046.86 m² (43,560 ft² × 0.09290304).' },
+      { q: 'How many acres are in a hectare?', a: 'About 2.471 acres. One acre is about 0.4047 hectares.' },
+      { q: 'How many acres are in a square mile?', a: 'Exactly 640 acres, or about 2.59 km².' },
+      { q: 'What is 1,000 square feet in square meters?', a: 'About 92.9 m² (1,000 × 0.09290304).' },
     ],
   },
   related: ['square-footage', 'length-converter', 'volume-converter'],

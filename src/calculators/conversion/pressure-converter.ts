@@ -34,6 +34,10 @@ export default defineCalculator({
     faq: [
       { q: 'What is 2.5 bar in psi?', a: 'About 36.3 psi.' },
       { q: 'What is the difference between psi and psig?', a: 'psig is gauge pressure (relative to the air around you) and psia is absolute pressure (relative to a vacuum). psia = psig + about 14.7 at sea level. The conversion factors are the same for both.' },
+      { q: 'What is 35 psi in bar?', a: 'About 2.41 bar (35 × 0.0689476).' },
+      { q: 'What is 220 kPa in psi?', a: 'About 31.9 psi (220 ÷ 6.894757).' },
+      { q: 'What is 120 mmHg in kPa?', a: 'About 16.0 kPa (120 × 0.133322). A reading of 120/80 mmHg is 16.0/10.7 kPa.' },
+      { q: 'How many psi are in one atmosphere?', a: 'About 14.696 psi, since 1 atm is exactly 101,325 Pa.' },
     ],
   },
   related: ['energy-converter', 'temperature-converter'],

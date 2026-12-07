@@ -43,6 +43,9 @@ export default defineCalculator({
     faq: [
       { q: 'What is 100 km/h in mph?', a: 'About 62.1 mph.' },
       { q: 'How fast is the speed of sound?', a: 'About 343 m/s (1,235 km/h or 767 mph) in dry air at 20 °C. It varies with temperature.' },
+      { q: 'How fast is 1 knot?', a: 'Exactly 1.852 km/h, or about 1.151 mph, because a nautical mile is 1,852 m.' },
+      { q: 'What is 30 m/s in km/h?', a: '108 km/h (30 × 3.6), or about 67.1 mph.' },
+      { q: 'What is 10 knots in mph?', a: 'About 11.5 mph (10 × 1.15078).' },
     ],
   },
   related: ['length-converter', 'time-converter', 'gas-cost'],
