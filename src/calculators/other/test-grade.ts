@@ -46,6 +46,9 @@ export default defineCalculator({
     faq: [
       { q: 'Does partial credit work?', a: 'Yes. Decimals are allowed, so 2.5 points lost on a 50-point quiz gives 95%.' },
       { q: 'What percentage is a B?', a: 'On the scale used here, 83–86.9% is a B, with B+ starting at 87% and B− at 80%.' },
+      { q: 'How many can I get wrong on a 50-question test and still earn an A?', a: 'An A starts at 93%, so you can miss at most 3 questions: 47 ÷ 50 = 94%. Missing 4 gives 46 ÷ 50 = 92%, which is an A−.' },
+      { q: 'What is 26 out of 30 as a grade?', a: '26 ÷ 30 = 86.67%, which is a B on this scale. It is just under the 87% cut for a B+, so one more correct answer (27 ÷ 30 = 90%) would jump it to an A−.' },
+      { q: 'How many wrong answers still pass on a 25-question test?', a: 'A passing D− starts at 60%. 10 wrong leaves 15 ÷ 25 = 60%, which still passes; 11 wrong leaves 14 ÷ 25 = 56%, which is an F.' },
     ],
   },
   related: ['final-grade', 'weighted-grade', 'gpa', 'percentage'],
@@ -53,5 +56,9 @@ export default defineCalculator({
     { values: { total: 40, wrong: 6 }, expect: { score: 0.85, letter: 'B', correct: 34, perQuestion: 0.025 } },
     { values: { total: 25, wrong: 1 }, expect: { score: 0.96, letter: 'A' } },
     { values: { total: 20, wrong: 9 }, expect: { score: 0.55, letter: 'F' } },
+    { values: { total: 50, wrong: 3 }, expect: { score: 0.94, letter: 'A' } },
+    { values: { total: 50, wrong: 4 }, expect: { score: 0.92, letter: 'A-' } },
+    { values: { total: 30, wrong: 4 }, expect: { letter: 'B' } },
+    { values: { total: 25, wrong: 10 }, expect: { score: 0.6, letter: 'D-' } },
   ],
 });
