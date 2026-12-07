@@ -65,11 +65,20 @@ export default defineCalculator({
       { q: 'How many sheets of plywood for 12 pieces of 24 by 36 inches?', a: '3 sheets, by both area (2.59 rounded up) and layout (4 pieces per sheet).' },
       { q: 'Why show two counts?', a: 'Area can undercount when pieces do not tile a sheet neatly. Layout catches that, so use the larger.' },
       { q: 'Does it include kerf?', a: 'No. Saw kerf and grain direction are ignored, so keep some waste.' },
+      { q: 'When does layout need more sheets than area?', a: 'When pieces waste part of each sheet. Ten pieces of 30 × 40 inches with 15% waste is 13,800 square inches, or 2.99 sheets, so 3 by area. But only 1 piece fits across and 2 along, so 2 per sheet and 10 ÷ 2 = 5 sheets by layout. Buy 5.' },
+      { q: 'How many sheets for 20 pieces of 16 by 48 inches with 10% waste?', a: '4 sheets. Area is 20 × 16 × 48 = 15,360 square inches, times 1.10 is 16,896, divided by 4,608 is 3.67 so 4. Three pieces fit across and two along, so 6 per sheet and 20 ÷ 6 = 3.33, also 4.' },
+      { q: 'Can I set waste to 0%?', a: 'Yes. Eight pieces of 24 × 48 inches with 0% waste is 9,216 square inches, exactly 2 sheets by area. Four fit per sheet, so 2 by layout too. In practice mistakes happen, so a spare piece is cheap insurance.' },
     ],
   },
   related: ['drywall', 'baluster-spacing', 'gutter-length-needed', 'sandbox-sand-needed'],
   examples: [
     // 12x24x36=10368; x1.15=11923.2; /4608=2.59 ->3; layout 2x2=4 -> 3
     { values: { pieces: 12, w: 24, l: 36, sw: 48, sl: 96, waste: 15 }, expect: { byArea: 3, perSheet: 4, byLayout: 3, sheets: 3 } },
+    // 10x30x40=12000; x1.15=13800; /4608=2.99 ->3; layout 1x2=2 -> 5
+    { values: { pieces: 10, w: 30, l: 40, sw: 48, sl: 96, waste: 15 }, expect: { byArea: 3, perSheet: 2, byLayout: 5, sheets: 5 } },
+    // 20x16x48=15360; x1.1=16896; /4608=3.67 ->4; layout 3x2=6 -> 4
+    { values: { pieces: 20, w: 16, l: 48, sw: 48, sl: 96, waste: 10 }, expect: { byArea: 4, perSheet: 6, byLayout: 4, sheets: 4 } },
+    // 8x24x48=9216; /4608=2; layout 2x2=4 -> 2
+    { values: { pieces: 8, w: 24, l: 48, sw: 48, sl: 96, waste: 0 }, expect: { byArea: 2, perSheet: 4, byLayout: 2, sheets: 2 } },
   ],
 });

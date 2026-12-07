@@ -61,6 +61,9 @@ export default defineCalculator({
       { q: 'How much gutter do I need?', a: 'Add the lengths of every eave run. Runs of 40 and 30 feet are 70 feet, or 73.5 feet with a 5 percent allowance.' },
       { q: 'How many 10 foot sections is that?', a: '73.5 ÷ 10 = 7.35, which rounds up to 8 sections.' },
       { q: 'How many hangers?', a: 'At 2 foot spacing, ceil(73.5 ÷ 2) = 37, plus one extra per run (2) makes 39.' },
+      { q: 'What if I buy 12 foot sections instead?', a: '73.5 ÷ 12 = 6.125, which rounds up to 7 sections. Longer sections mean fewer seams, but they are harder to carry and straighten on a ladder.' },
+      { q: 'How much for runs of 50, 20 and 15 feet with 10% waste and 3 foot hanger spacing?', a: 'The runs total 85 feet, or 93.5 feet with waste. That is 93.5 ÷ 10 = 9.35, so 10 sections. Hangers are ceil(93.5 ÷ 3) = 32 plus 3 for the runs, so 35.' },
+      { q: 'Why add one hanger per run?', a: 'Each run needs a hanger at both ends, so the division alone undercounts. A single 60 foot run with no waste and 2 foot spacing is 30 + 1 = 31 hangers, and exactly 6 sections.' },
     ],
   },
   related: ['gutter-downspout-count', 'rainwater-harvest', 'roofing', 'sandbags-needed'],
@@ -69,5 +72,9 @@ export default defineCalculator({
     { values: { runs: [40, 30], section: 10, spacing: 2, waste: 5 }, expect: { total: 73.5, sections: 8, hangers: 39 }, tolerance: 1e-9 },
     // 25 ft, no waste: 3 sections (2.5 up); ceil(25 / 3) = 9 + 1 = 10
     { values: { runs: [25], section: 10, spacing: 3, waste: 0 }, expect: { total: 25, sections: 3, hangers: 10 }, tolerance: 1e-9 },
+    // 50+20+15 = 85; x 1.10 = 93.5; /10 = 9.35 -> 10; ceil(93.5 / 3) = 32 + 3 = 35
+    { values: { runs: [50, 20, 15], section: 10, spacing: 3, waste: 10 }, expect: { total: 93.5, sections: 10, hangers: 35 }, tolerance: 1e-9 },
+    // 60 ft, no waste: 6 sections exactly; 30 + 1 = 31
+    { values: { runs: [60], section: 10, spacing: 2, waste: 0 }, expect: { total: 60, sections: 6, hangers: 31 }, tolerance: 1e-9 },
   ],
 });
