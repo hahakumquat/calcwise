@@ -93,7 +93,7 @@ export default defineCalculator({
       { label: 'IRS Publication 590-A: Contributions to IRAs', url: 'https://www.irs.gov/publications/p590a' },
     ],
   },
-  related: ['roth-vs-traditional', 'roth-ira', 'rmd-calculator'],
+  related: ['roth-vs-traditional', 'roth-ira', 'required-minimum-distribution'],
   examples: [
     // growth 1.06^20 = 3.2071354720; tax 4400; fv 64142.709440; avoided 15394.250266; grown 14111.396077; net 1282.854189
     { values: { amount: 20000, rateNow: 22, years: 20, ret: 6, rateLater: 24 }, expect: { taxNow: 4400, futureValue: 64142.70944, taxAvoided: 15394.250266, net: 1282.854189 }, tolerance: 1e-3 },

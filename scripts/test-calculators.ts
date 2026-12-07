@@ -115,5 +115,11 @@ for (const file of files) {
   passed++;
 }
 
+// every `related` slug must point at a real calculator
+for (const file of files) {
+  const c: Calculator = (await import(pathToFileURL(file).href)).default;
+  for (const r of c?.related ?? []) if (!slugs.has(r)) fail(file, `related slug "${r}" does not exist`);
+}
+
 console.log(`\n${passed} calculators checked, ${failures} problem(s).`);
 process.exit(failures ? 1 : 0);
