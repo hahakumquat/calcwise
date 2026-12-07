@@ -3851,3 +3851,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new `finance/price-to-rent-ratio` (bands 15/20 as rule of thumb), `math/shoelace-polygon-area`, `math/circle-from-three-points`. Verify passed (1318 pages, 0 problems). Refill I written (`refill-2026-12-07.md`, 8 items; 1-3 shipped).
 - Health: last 3 deploys green. Marketing/SEO: not run (daily report is for after 14:00). Not checked in a browser (no 375px visual pass).
 - Next: build refill I items 4-8 (gamblers-ruin, mixing-temperature, acute-chronic-workload-ratio, operating-leverage, pagination-offset-limit); visual check of new pages; owner still needs AdSense slot vars.
+
+## Cycle 01:51 UTC (2026-12-07)
+- Shipped: new `statistics/gamblers-ruin`, `other/mixing-temperature`, `sports/acute-chronic-workload-ratio`, `finance/operating-leverage`, `developer/pagination-offset-limit` (refill I 4-8; spec values re-checked in python). Verify passed (1323 pages, 0 problems).
+- Health: last 3 deploys green. Marketing/SEO/research: not run. Not checked in a browser (no 375px visual pass).
+- Next: refill list J (refill I exhausted); visual check of new pages; owner still needs AdSense slot vars.
