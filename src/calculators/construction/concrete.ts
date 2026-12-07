@@ -95,6 +95,9 @@ export default defineCalculator({
       { q: 'How thick should a concrete slab be?', a: 'Four inches is standard for patios, walkways and shed floors. Driveways and garage floors carrying cars are usually 4–6 inches, and heavier loads need an engineer’s spec.' },
       { q: 'How many 80 lb bags make a cubic yard?', a: 'About 45, because a cubic yard is 27 ft³ and each bag yields about 0.6 ft³.' },
       { q: 'What about a footing?', a: 'A continuous footing is just a long, narrow slab: enter its length, width and depth. For round post holes or Sonotubes, use the column option.' },
+      { q: 'How much concrete is a 10 × 10 ft patio with 10% extra?', a: 'A 10 × 10 ft slab 4 inches thick is 33.3 ft³. Adding 10% makes 36.7 ft³, about 1.36 yd³, which is 62 bags of 80 lb mix at 0.60 ft³ each.' },
+      { q: 'How much concrete does a 12 in post hole 4 ft deep need?', a: 'π × (0.5 ft)² × 4 ft = 3.14 ft³. With 10% waste that is 3.46 ft³, so 6 bags of 80 lb mix, or 12 bags of 40 lb mix.' },
+      { q: 'How much concrete is a 20 ft footing 16 in wide and 8 in deep?', a: '20 × 1.333 × 0.667 = 17.8 ft³, or 0.66 yd³, with no waste added. That is 30 bags of 80 lb mix, so bags are workable at this size.' },
     ],
   },
   related: ['gravel', 'square-footage', 'volume-converter', 'mulch'],
@@ -103,5 +106,9 @@ export default defineCalculator({
     { values: { shape: 'slab', length: 3.048, width: 3.048, depth: 0.1016, diameter: null, colHeight: null, qty: 1, waste: 0 }, expect: { volume: 0.9438948775, bags80: 56, bags60: 75, bags40: 112 }, tolerance: 1e-8 },
     // 12 in diameter × 10 ft column = 7.854 ft³ → 14 × 80 lb bags
     { values: { shape: 'column', length: null, width: null, depth: null, diameter: 0.3048, colHeight: 3.048, qty: 1, waste: 0 }, expect: { bags80: 14, bags40: 27 } },
+    // 20 ft × 16 in × 8 in footing = 17.778 ft³ = 0.6584 yd³ → 30 × 80 lb bags
+    { values: { shape: 'footing', length: 6.096, width: 0.4064, depth: 0.2032, diameter: null, colHeight: null, qty: 1, waste: 0 }, expect: { bags80: 30, bags60: 40 } },
+    // 12 in × 4 ft hole, +10% = 3.456 ft³ → 6 × 80 lb, 12 × 40 lb
+    { values: { shape: 'column', length: null, width: null, depth: null, diameter: 0.3048, colHeight: 1.2192, qty: 1, waste: 10 }, expect: { bags80: 6, bags40: 12 } },
   ],
 });
