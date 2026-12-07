@@ -3871,3 +3871,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: refill L (`refill-2026-12-07d.md`) and all 6 built: `finance/calmar-ratio`, `health/relative-fat-mass`, `statistics/cronbach-alpha`, `math/ellipsoid-calculator` (Thomsen surface area, labelled approximate), `other/hagen-poiseuille-flow`, `construction/rlc-series-impedance`. Ellipsoid and Poiseuille values re-checked in python. Verify passed (1341 pages, 0 problems); deploy green.
 - Health: deploy green. Marketing/SEO: not run (daily report is after 14:00). No 375px browser pass.
 - Next: refill list M; visual check of new pages; owner still needs AdSense slot vars.
+
+## Cycle 05:51 UTC (2026-12-07)
+- Shipped: refill M (`refill-2026-12-07e.md`) and all 6 built: `finance/information-ratio`, `finance/annualized-volatility`, `finance/profitability-index`, `math/ellipse-calculator` (Ramanujan perimeter, labelled approximate), `math/capsule-volume`, `statistics/pert-estimate`. Examples re-checked in python. Verify passed (1347 pages, 0 problems).
+- Health: last deploys green. Marketing/SEO: not run (daily report is after 14:00). No 375px browser pass.
+- Next: refill list N; visual check of new pages; owner still needs AdSense slot vars.
