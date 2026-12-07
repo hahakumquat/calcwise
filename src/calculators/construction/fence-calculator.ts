@@ -57,6 +57,8 @@ export default defineCalculator({
       { q: 'How many posts do I need for 100 feet of fence with 8 foot sections?', a: '14 posts for an open run: 100 ÷ 8 = 12.5, rounded up to 13 sections, plus one. A closed loop of the same length needs 13.' },
       { q: 'Why is there one more post than sections?', a: 'Each section needs a post at both ends, and neighbouring sections share one. 13 sections have 12 shared posts plus 2 end posts, which is 14.' },
       { q: 'Does it include gates and corners?', a: 'No. A gate replaces a section and usually needs sturdier posts, and corners may need extra bracing. Add them to your own list.' },
+      { q: 'How many posts and sections for a 120 foot closed pen with 6 foot panels?', a: '120 ÷ 6 = 20 sections exactly. A closed loop has as many posts as sections, so 20 posts. At $60 a section and $15 a post, that is 20 × 60 + 20 × 15 = $1,500.' },
+      { q: 'How much does a 50 foot open fence with 8 foot sections need?', a: '50 ÷ 8 = 6.25, rounded up to 7 sections, plus one post, so 8 posts. The sections cover 56 ft, 6 ft more than the line. At $60 and $15 that is 7 × 60 + 8 × 15 = $540.' },
       { q: 'What if the last section is shorter?', a: 'The count still rounds up. You buy a full panel and cut it, or use a custom narrow section, which may cost less than the full price.' },
     ],
   },
@@ -67,5 +69,9 @@ export default defineCalculator({
     { values: { length: 30.48, width: 2.4384, loop: 'on', sectionPrice: 60, postPrice: 15 }, expect: { sections: 13, posts: 13, cost: 975 }, tolerance: 1e-6 },
     // exact fit: 96 ft / 8 ft = 12 sections, 13 posts, no price
     { values: { length: 29.2608, width: 2.4384, loop: 'off', sectionPrice: null, postPrice: null }, expect: { sections: 12, posts: 13 }, tolerance: 1e-6 },
+    // 50 ft = 15.24 m, 8 ft: 6.25 -> 7 sections, 8 posts, 7*60+8*15 = 540, coverage 56 ft
+    { values: { length: 15.24, width: 2.4384, loop: 'off', sectionPrice: 60, postPrice: 15 }, expect: { sections: 7, posts: 8, cost: 540, coverage: 7 * 2.4384 }, tolerance: 1e-6 },
+    // 120 ft = 36.576 m, 6 ft = 1.8288 m: 20 sections, closed loop 20 posts, 20*60+20*15 = 1500
+    { values: { length: 36.576, width: 1.8288, loop: 'on', sectionPrice: 60, postPrice: 15 }, expect: { sections: 20, posts: 20, cost: 1500 }, tolerance: 1e-6 },
   ],
 });
