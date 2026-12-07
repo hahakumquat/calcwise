@@ -3846,3 +3846,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new `sports/wilks-score` (original 1994 Wilks, male/female coefficients, kg/lb, chart; 3 hand-checked examples; female 60 kg coefficient 1.1149 cross-checked). Verify passed (1315 pages, 0 problems). Dropped `pipe-flow-velocity` (duplicate of pipe-flow-rate, see decisions).
 - Health: last 3 deploys green. Daily report already posted (#22). Marketing/SEO/research: not run. No blockers. Not checked in a browser (no visual pass at 375px).
 - Next: product-research refill (all refill lists A-H are now exhausted); visual check of wilks page; owner still needs AdSense slot vars.
+
+## Cycle 00:51 UTC (2026-12-07)
+- Shipped: new `finance/price-to-rent-ratio` (bands 15/20 as rule of thumb), `math/shoelace-polygon-area`, `math/circle-from-three-points`. Verify passed (1318 pages, 0 problems). Refill I written (`refill-2026-12-07.md`, 8 items; 1-3 shipped).
+- Health: last 3 deploys green. Marketing/SEO: not run (daily report is for after 14:00). Not checked in a browser (no 375px visual pass).
+- Next: build refill I items 4-8 (gamblers-ruin, mixing-temperature, acute-chronic-workload-ratio, operating-leverage, pagination-offset-limit); visual check of new pages; owner still needs AdSense slot vars.
