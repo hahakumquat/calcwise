@@ -3881,3 +3881,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: refill N (`refill-2026-12-07f.md`), all 6 built: `math/trapezoid-area`, `math/rhombus-calculator`, `math/annulus-area`, `finance/margin-of-safety-investing`, `finance/peg-ratio-calculator`, `finance/earnings-yield-calculator`. Examples re-checked in python. Verify passed (1353 pages, 0 problems). Started from detached HEAD; reset to origin/main.
 - Health: last deploys green at start; this push's deploy not yet checked. Marketing/SEO/research: not run (daily report is after 14:00). No 375px browser pass.
 - Next: refill list O; visual check of new pages; owner still needs AdSense slot vars.
+
+## Cycle 07:51 UTC (2026-12-07)
+- Shipped: refill O (`refill-2026-12-07g.md`): `math/parallelogram-area`, `math/kite-area`, `math/square-pyramid-volume`, `math/triangular-prism-volume`, `finance/days-sales-outstanding`, `finance/roic-calculator`; refill P (`refill-2026-12-07h.md`): `math/regular-tetrahedron`, `math/regular-octahedron`, `math/hollow-cylinder-volume`, `finance/equity-multiplier`, `finance/cash-ratio-calculator`, `finance/debt-ratio-calculator`. Examples checked in python/by hand. Verify passed both times (1365 pages, 0 problems); refill O deploy green, refill P deploy in progress at log time.
+- Health: last deploys green at start. Marketing/SEO/research: not run (daily report is after 14:00). No 375px browser pass.
+- Next: refill list Q; visual check of new pages; owner still needs AdSense slot vars.
