@@ -64,7 +64,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['bill-splitter', 'unit-price'],
+  related: ['bill-splitter', 'unit-price', 'rowing-split'],
   examples: [
     // 2*22*1.5 = 66; 66/8 = 8.25; 8.25/1.5 = 5.5; 8/2 = 4
     { values: { courts: 2, price: 22, hours: 1.5, players: 8, other: 0 }, expect: { total: 66, perPlayer: 8.25, perPlayerHour: 5.5, playersPerCourt: 4 }, tolerance: 1e-9 },

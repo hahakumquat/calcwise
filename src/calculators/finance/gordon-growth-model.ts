@@ -73,7 +73,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['yield-on-cost', 'dividend-payout-ratio-calculator'],
+  related: ['yield-on-cost', 'dividend-payout-ratio-calculator', 'medical-expense-floor'],
   examples: [
     // D1 = 2*1.03 = 2.06; value = 2.06/0.05 = 41.20; implied = 2.06/50 + 0.03 = 0.0712; gap = 41.2/50 - 1 = -0.176
     { values: { d0: 2, g: 3, r: 8, price: 50 }, expect: { value: 41.2, d1: 2.06, implied: 0.0712, gap: -0.176 }, tolerance: 0.0001 },

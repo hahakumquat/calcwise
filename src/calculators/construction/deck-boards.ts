@@ -80,7 +80,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'Standard layout arithmetic (rows = width ÷ (board width + gap), rounded up); actual board widths vary by product, so check the label' }],
   },
-  related: ['flooring', 'square-footage'],
+  related: ['flooring', 'square-footage', 'countertop-area'],
   examples: [
     // 12x10 ft: 120 in / 5.625 = 21.33 -> 22 rows; 12/12 = 1 per row; 22 x 1.1 = 24.2 -> 25
     { values: { length: 12, width: 10, boardWidth: 5.5, gap: 0.125, boardLength: 12, waste: 10 }, expect: { boards: 25, rows: 22, perRow: 1, beforeWaste: 22 } },

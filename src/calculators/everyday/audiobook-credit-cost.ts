@@ -60,7 +60,7 @@ export default defineCalculator({
       { q: 'Do credits roll over?', a: 'That depends on the service. Enter only the books you actually end up with.' },
     ],
   },
-  related: ['library-vs-buying-books', 'subscription-cost', 'book-reading-time'],
+  related: ['library-vs-buying-books', 'subscription-cost', 'book-reading-time', 'phone-charging-cost'],
   examples: [
     // 14.95*12=179.4; /9=19.9333; unused 3; 9*20=180-179.4=0.6
     { values: { fee: 14.95, credits: 1, used: 9, single: 20 }, expect: { yearCost: 179.4, perBook: 179.4 / 9, unused: 3, diff: 0.6 }, tolerance: 1e-6 },

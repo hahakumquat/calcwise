@@ -89,7 +89,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['mortgage', 'rent-vs-buy', 'mortgage-interest-year'],
+  related: ['mortgage', 'rent-vs-buy', 'mortgage-interest-year', 'prepay-property-tax'],
   examples: [
     // reduction 30000; saving 540; net 540*3-150=1470; expected 0.5*1620-150=660
     { values: { assessed: 400000, evidence: 370000, ratio: 100, rate: 1.8, cost: 150, years: 3, chance: 50 }, expect: { reduction: 30000, saving: 540, net: 1470, expected: 660 }, tolerance: 0.01 },

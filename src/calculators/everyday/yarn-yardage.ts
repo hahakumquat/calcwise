@@ -88,7 +88,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['curtain-fabric', 'wrapping-paper', 'ribbon-length'],
+  related: ['curtain-fabric', 'wrapping-paper', 'ribbon-length', 'quilt-backing-yardage'],
   examples: [
     // 4x4 = 16 in²; 8x60 = 480 in²; ratio 30; 8*30 = 240 yd; *1.10 = 264 yd; 264/110 = 2.4 -> 3
     { values: { unit: 'in', sw: 4, sh: 4, sy: 8, pw: 8, pl: 60, extra: 10, skein: 110 }, expect: { ratio: 30, need: 240, withExtra: 264, skeins: 3 }, tolerance: 1e-6 },

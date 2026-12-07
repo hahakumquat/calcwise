@@ -123,7 +123,7 @@ export default defineCalculator({
       { q: 'What are the semi-axes of an ellipse?', a: 'They are half the longest width and half the shortest width, measured from the centre. For a circle both semi-axes equal the radius, and the formula πab becomes πr².' },
     ],
   },
-  related: ['circle', 'volume', 'triangle', 'pythagorean-theorem'],
+  related: ['circle', 'volume', 'triangle', 'pythagorean-theorem', 'parallelogram-area'],
   examples: [
     { values: { shape: 'rectangle', length: 8, width: 5 }, expect: { area: 40, perimeter: 26 } },
     { values: { shape: 'triangle', base: 6, height: 4 }, expect: { area: 12 } },

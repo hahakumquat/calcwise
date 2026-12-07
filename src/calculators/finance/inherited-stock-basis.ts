@@ -94,7 +94,7 @@ export default defineCalculator({
       { label: 'IRS Topic 703: Basis of assets', url: 'https://www.irs.gov/taxtopics/tc703' },
     ],
   },
-  related: ['average-cost-basis', 'gains-harvest-headroom', 'capital-gains-tax', 'donate-stock-vs-cash'],
+  related: ['average-cost-basis', 'gains-harvest-headroom', 'capital-gains-tax', 'donate-stock-vs-cash', 'gifted-stock-basis'],
   examples: [
     {
       // Step-up gain (85-80)×100 = 500, tax 15% = 75; carryover gain (85-20)×100 = 6,500, tax 975; avoided 900.

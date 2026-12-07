@@ -93,7 +93,7 @@ export default defineCalculator({
       { label: '3GPP TS 23.040, Technical realization of the Short Message Service (SMS), including concatenated short messages and the GSM 7-bit default alphabet.', url: 'https://www.3gpp.org/ftp/Specs/archive/23_series/23.040/' },
     ],
   },
-  related: ['character-counter', 'word-counter'],
+  related: ['character-counter', 'word-counter', 'number-to-words'],
   examples: [
     { values: { chars: 160, encoding: 'gsm', ext: 0, recipients: 1, price: null }, expect: { segments: 1, perSegment: 160, left: 0, total: 1 } },
     // 161 > 160 so split: ceil(161/153) = 2, capacity 2*153 = 306, left 306-161 = 145

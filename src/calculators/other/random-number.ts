@@ -103,7 +103,7 @@ export default defineCalculator({
       { q: 'Are the numbers truly random?', a: 'They come from the operating system’s cryptographically secure generator, which is unpredictable for all practical purposes, though not suitable for regulated lotteries that require certified hardware.' },
     ],
   },
-  related: ['test-grade', 'percentage'],
+  related: ['test-grade', 'percentage', 'ph-hydrogen-ion-concentration'],
   examples: [
     { values: { min: 1, max: 10, count: 5, unique: 'on', sorted: 'on' }, expect: { n: 5, rangeSize: 10 } },
     { values: { min: 7, max: 7, count: 3, unique: 'off', sorted: 'off' }, expect: { result: '7, 7, 7', n: 3 } },

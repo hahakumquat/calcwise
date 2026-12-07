@@ -64,7 +64,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['dry-pasta-portions', 'cooked-meat-yield'],
+  related: ['dry-pasta-portions', 'cooked-meat-yield', 'pancake-batter-scale'],
   examples: [
     // 2*1.5 = 3; 2*3 = 6; 6/0.75 = 8
     { values: { rice: 2, ratio: 1.5, yield: 3, serving: 0.75 }, expect: { water: 3, cooked: 6, servings: 8 }, tolerance: 1e-9 },

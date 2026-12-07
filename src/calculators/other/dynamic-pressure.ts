@@ -71,7 +71,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'Wikipedia, Dynamic pressure', url: 'https://en.wikipedia.org/wiki/Dynamic_pressure' }],
   },
-  related: ['mach-number', 'reynolds-number', 'pipe-flow-rate'],
+  related: ['mach-number', 'reynolds-number', 'pipe-flow-rate', 'hydrostatic-pressure-depth'],
   examples: [
     // 0.5*1.225*900 = 551.25
     { values: { fluid: 'air', v: 30 }, expect: { q: 551.25, kpa: 0.55125, kmh: 108 }, tolerance: 1e-3 },

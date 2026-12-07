@@ -74,7 +74,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['party-food-quantity', 'party-seating'],
+  related: ['party-food-quantity', 'party-seating', 'party-disposables-needed'],
   examples: [
     // 300 min; 300/3.5=85.71 -> 86; 330/3.5=94.29 -> 95; 95*3.5/60=5.5417
     { values: { hours: 5, song: 3.5, buffer: 10 }, expect: { minutes: 300, songs: 86, songsBuffer: 95, playlistHours: 5.541666666666667 }, tolerance: 1e-6 },

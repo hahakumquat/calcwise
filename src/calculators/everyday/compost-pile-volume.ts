@@ -66,7 +66,7 @@ export default defineCalculator({
       { label: 'U.S. EPA: Composting at home', url: 'https://www.epa.gov/recycle/composting-home' },
     ],
   },
-  related: ['raised-bed-soil', 'mulch', 'gravel'],
+  related: ['raised-bed-soil', 'mulch', 'gravel', 'snowman-snow-volume'],
   examples: [
     // 4*4*3 = 48; /27 = 1.777778; *0.5 = 24; /27 = 0.888889
     { values: { length: 4, width: 4, height: 3, shrink: 50 }, expect: { cuft: 48, cuyd: 1.777778, finCuft: 24, finCuyd: 0.888889 }, tolerance: 1e-4 },

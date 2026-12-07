@@ -96,7 +96,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['party-food-quantity', 'coffee-ratio', 'cooking-converter'],
+  related: ['party-food-quantity', 'coffee-ratio', 'cooking-converter', 'mac-and-cheese-crowd'],
   examples: [
     // 20 x 1.5 x 8 = 240; x 1.1 = 264 fl oz; / 128 = 2.0625 gal; 264 / 8 = 33 cups; 33 x 2 = 66 tbsp / 16 = 4.125 cups; 6 x 32 x 0.8 = 153.6; 264 / 153.6 = 1.72 -> 2
     { values: { guests: 20, cups: 1.5, cupSize: 8, buffer: 10, mix: 2, cooker: 6, fill: 80 }, expect: { totalOz: 264, gallons: 2.0625, cupsServed: 33, mixCups: 4.125, cookers: 2 }, tolerance: 1e-9 },

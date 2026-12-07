@@ -88,7 +88,7 @@ export default defineCalculator({
       { label: 'NIST/SEMATECH e-Handbook of Statistical Methods: Cauchy distribution', url: 'https://www.itl.nist.gov/div898/handbook/eda/section3/eda3663.htm' },
     ],
   },
-  related: ['students-t-distribution', 'normal-distribution', 'logistic-distribution', 'uniform-distribution'],
+  related: ['students-t-distribution', 'normal-distribution', 'logistic-distribution', 'uniform-distribution', 'laplace-distribution'],
   examples: [
     // x0 0, g 1, x 1: cdf .5+atan(1)/pi=.75; right .25; pdf 1/(2pi)=.15915494; quartiles -1, 1
     { values: { x0: 0, gamma: 1, x: 1 }, expect: { cdf: 0.75, right: 0.25, pdf: 0.15915494, q1: -1, q3: 1 }, tolerance: 1e-6 },

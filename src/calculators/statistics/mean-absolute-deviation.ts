@@ -69,7 +69,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['standard-deviation', 'mean-median-mode', 'coefficient-of-variation'],
+  related: ['standard-deviation', 'mean-median-mode', 'coefficient-of-variation', 'frequency-table-mean'],
   examples: [
     // mean 5; devs 3,1,1,3 -> 8/4 = 2; median 5; devs 3,1,1,3 -> median (1+3)/2 = 2
     { values: { data: [2, 4, 6, 8] }, expect: { mad: 2, mean: 5, median: 5, medad: 2, n: 4 }, tolerance: 1e-9 },

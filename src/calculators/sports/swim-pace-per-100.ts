@@ -77,7 +77,7 @@ export default defineCalculator({
       { label: 'Wikipedia: Swimming (sport)', url: 'https://en.wikipedia.org/wiki/Swimming_(sport)' },
     ],
   },
-  related: ['pace', 'race-time-predictor', 'heart-rate-zones'],
+  related: ['pace', 'race-time-predictor', 'heart-rate-zones', 'swim-laps-for-distance'],
   examples: [
     // 1710 s / 15 = 114 s = 1:54; 1500/50 = 30 lengths; 1710/30 = 57 s
     { values: { unit: 'm', distance: 1500, pool: 50, minutes: 28, seconds: 30 }, expect: { pace: '1:54 /100m', perLength: '0:57 /length', lengths: 30 }, tolerance: 1e-5 },

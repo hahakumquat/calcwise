@@ -135,7 +135,7 @@ export default defineCalculator({
       { label: 'IRC section 72(t), Cornell Legal Information Institute', url: 'https://www.law.cornell.edu/uscode/text/26/72' },
     ],
   },
-  related: ['early-retirement-bridge', 'early-withdrawal-penalty', 'sepp-72t-payment', 'roth-conversion-ladder'],
+  related: ['early-retirement-bridge', 'early-withdrawal-penalty', 'sepp-72t-payment', 'roth-conversion-ladder', 'flip-70-rule'],
   examples: [
     // years 59.5-55=4.5; needed 4.5*40000=180000; penalty 18000; flat 600000/40000=15; r=0 so growth=15
     { values: { age: 55, turns: 'off', safety: 'off', plan: 'current', balance: 600000, spending: 40000, ret: 0 }, expect: { avoided: 18000, years: 4.5, needed: 180000, penaltyIfNot: 18000, lastsFlat: 15, status: 'Qualifies', lastsGrowth: '15.0 years' } },

@@ -73,7 +73,7 @@ export default defineCalculator({
       { q: 'How long will steaming take?', a: '48 tamales in a 36-tamale steamer is 2 batches. At 60 minutes a batch that is 120 minutes in total.' },
     ],
   },
-  related: ['party-food-quantity', 'holiday-sides-portions'],
+  related: ['party-food-quantity', 'holiday-sides-portions', 'overnight-oats-batch'],
   examples: [
     // 12x4=48; 48x3/16=9; 48x1.5/16=4.5; ceil(52.8)=53; ceil(48/36)=2; 2x60=120
     { values: { guests: 12, each: 4, doughOz: 3, fillOz: 1.5, spare: 10, batchSize: 36, steamMin: 60 }, expect: { tamales: 48, dozens: 4, doughLb: 9, fillLb: 4.5, husks: 53, batches: 2, steamTotal: 120 }, tolerance: 1e-9 },

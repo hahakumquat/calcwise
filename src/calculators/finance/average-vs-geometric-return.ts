@@ -103,7 +103,7 @@ export default defineCalculator({
       { label: 'Investor.gov (SEC): compound interest and investing basics', url: 'https://www.investor.gov/introduction-investing' },
     ],
   },
-  related: ['cagr-calculator', 'geometric-harmonic-mean', 'loss-recovery', 'investment'],
+  related: ['cagr-calculator', 'geometric-harmonic-mean', 'loss-recovery', 'investment', 'year-in-review-return'],
   examples: [
     // avg = 1/5 = 0.01; factor = 1.2*0.9*1.15*1.05*0.75 = 0.978075; geo = 0.978075^0.2 - 1 = -0.004424; end = 9780.75; implied = 10000*1.01^5 = 10510.10
     { values: { r1: 20, r2: -10, r3: 15, r4: 5, r5: -25, start: 10000 }, expect: { avg: 0.01, geo: -0.004424, gap: 1.4424, end: 9780.75, implied: 10510.10 }, tolerance: 0.001 },

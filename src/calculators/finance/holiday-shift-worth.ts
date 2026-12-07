@@ -88,7 +88,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['overtime-pay', 'hours-of-work-cost', 'real-hourly-wage'],
+  related: ['overtime-pay', 'hours-of-work-cost', 'real-hourly-wage', 'shift-differential'],
   examples: [
     // gross 8*20*1.5 = 240; after tax 204; net 164; /8 = 20.5; regular 20*.85 = 17
     { values: { hours: 8, rate: 20, mult: 1.5, tax: 15, costs: 40 }, expect: { gross: 240, afterTax: 204, net: 164, netHour: 20.5, regHour: 17 }, tolerance: 1e-9 },

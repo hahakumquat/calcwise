@@ -55,7 +55,7 @@ export default defineCalculator({
       { q: 'Are venue fees included?', a: 'Put a venue or entertainer fee in the entertainment or venue field.' },
     ],
   },
-  related: ['wedding-guest-cost', 'date-night-budget', 'group-gift-split'],
+  related: ['wedding-guest-cost', 'date-night-budget', 'group-gift-split', 'move-in-cost'],
   examples: [
     // food 12*6.5=78; drinks 24; bags 60; total 78+24+60+45+150=357; per guest 29.75
     { values: { guests: 12, food: 6.5, drinks: 2, cake: 45, fun: 150, bag: 5 }, expect: { total: 357, perGuest: 29.75 }, tolerance: 1e-6 },

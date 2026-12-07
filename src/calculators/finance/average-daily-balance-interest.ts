@@ -115,7 +115,7 @@ export default defineCalculator({
       { label: 'CFPB: Credit card tools and guidance', url: 'https://www.consumerfinance.gov/consumer-tools/credit-cards/' },
     ],
   },
-  related: ['credit-card-payoff', 'late-payment-cost', 'minimum-payment-trap'],
+  related: ['credit-card-payoff', 'late-payment-cost', 'minimum-payment-trap', 'interest-free-days', 'weighted-average-interest-rate'],
   examples: [
     // sum = 1000*10 + 1500*20 = 40000; ADB = 40000/30 = 1333.3333; interest = 40000*.24/365 = 26.3014; rate = .24*30/365 = .019726
     { values: { apr: 24, cycle: 30, b1: 1000, d1: 10, b2: 1500, d2: 20 }, expect: { adb: 1333.33, interest: 26.3, rate: 0.019726 }, tolerance: 0.001 },

@@ -74,7 +74,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['factorial-calculator', 'prime-factorization'],
+  related: ['factorial-calculator', 'prime-factorization', 'integer-partitions'],
   examples: [
     // F10 = 55; sum = F12 - 1 = 143; 55/34 = 1.6176471
     { values: { n: 10 }, expect: { fn: '55', sum: '143', ratio: 1.6176471 }, tolerance: 0.0001 },

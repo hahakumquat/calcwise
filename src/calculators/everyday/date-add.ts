@@ -76,7 +76,7 @@ export default defineCalculator({
       { q: 'Why not just treat a month as 30 days?', a: 'Because calendar months range from 28 to 31 days. Use the Days box with 30 if your rule really means 30 days rather than one month.' },
     ],
   },
-  related: ['date-difference', 'age', 'time-duration'],
+  related: ['date-difference', 'age', 'time-duration', 'last-ship-date'],
   examples: [
     { values: { start: '2024-01-31', op: 'add', years: 0, months: 1, weeks: 0, days: 0 }, expect: { iso: '2024-02-29', result: 'Thu, February 29, 2024', span: 29 } },
     { values: { start: '2026-03-01', op: 'sub', years: 0, months: 0, weeks: 1, days: 3 }, expect: { iso: '2026-02-19', span: 10 } },

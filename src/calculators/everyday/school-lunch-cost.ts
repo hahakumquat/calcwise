@@ -75,7 +75,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['recipe-cost', 'meal-kit-vs-groceries'],
+  related: ['recipe-cost', 'meal-kit-vs-groceries', 'hotel-vs-rental-true-cost'],
   examples: [
     // buy = 4.25*180 = 765.00; pack = 2.10*180 = 378.00; saving = 387.00; per lunch = 2.15
     { values: { buy: 4.25, pack: 2.1, days: 180, kids: 1 }, expect: { buyTotal: 765, packTotal: 378, saving: 387, perLunch: 2.15 }, tolerance: 1e-9 },

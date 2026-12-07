@@ -74,7 +74,7 @@ export default defineCalculator({
       { q: 'Can I predict a shorter race from a longer one?', a: 'Yes. The formula works both ways, so a half-marathon result can estimate your 5K or 10K potential.' },
     ],
   },
-  related: ['pace', 'heart-rate-zones', 'calories-burned', 'one-rep-max'],
+  related: ['pace', 'heart-rate-zones', 'calories-burned', 'one-rep-max', 'triathlon-time'],
   examples: [
     { values: { knownDistance: 10000, hours: 0, minutes: 50, seconds: 0, targetDistance: 20000, exponent: 1.06 }, expect: { predictedSeconds: 6255, predicted: '1:44:15' } },
     { values: { knownDistance: 5000, hours: 0, minutes: 25, seconds: 0, targetDistance: 10000, exponent: 1 }, expect: { predicted: '50:00', pacePerKm: '5:00 /km' } },

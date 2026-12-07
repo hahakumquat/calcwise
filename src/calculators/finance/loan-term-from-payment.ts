@@ -108,7 +108,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['loan', 'loan-rate-from-payment'],
+  related: ['loan', 'loan-rate-from-payment', 'balloon-loan', 'long-term-gain-wait'],
   examples: [
     // i = 0.07/12; n = -ln(1 - 20000*i/450)/ln(1+i) = 51.5964 -> 52; last 268.70; total 450*51 + 268.70 = 23218.70; interest 3218.70
     { values: { balance: 20000, rate: 7, payment: 450 }, expect: { payments: 52, length: '4 years 4 months', last: 268.6987, total: 23218.6987, interest: 3218.6987 }, tolerance: 0.01 },

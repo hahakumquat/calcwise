@@ -118,7 +118,7 @@ export default defineCalculator({
       { q: 'Is body fat a better measure than BMI?', a: 'For individuals, often yes — it separates fat from muscle, which BMI cannot. But both are screening tools; neither diagnoses a health problem on its own.' },
     ],
   },
-  related: ['bmi', 'waist-to-height-ratio', 'ideal-weight', 'tdee', 'bmr'],
+  related: ['bmi', 'waist-to-height-ratio', 'ideal-weight', 'tdee', 'bmr', 'body-fat-goal-weight'],
   examples: [
     {
       values: { sex: 'male', weight: 80, height: 1.75, neck: 0.38, waist: 0.85, hip: null },

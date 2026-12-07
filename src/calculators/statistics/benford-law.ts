@@ -78,7 +78,7 @@ export default defineCalculator({
       { label: 'Wolfram MathWorld: Benford’s Law', url: 'https://mathworld.wolfram.com/BenfordsLaw.html' },
     ],
   },
-  related: ['chi-square-test', 'coefficient-of-variation', 'bayes-theorem'],
+  related: ['chi-square-test', 'coefficient-of-variation', 'bayes-theorem', 'cronbach-alpha'],
   examples: [
     // counts 1:6 2:4 3:2 4:2 5:2 6:2 8:2 of 20; chi 3.6103, MAD 0.02883
     { values: { data: [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144, 524288] }, expect: { count: 20, ones: 30, chi: 3.6102977, mad: 0.02882626, verdict: 'Consistent with Benford’s law' } },

@@ -81,7 +81,7 @@ export default defineCalculator({
       { label: 'Fractional sodium excretion (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Fractional_sodium_excretion' },
     ],
   },
-  related: ['egfr-ckd-epi', 'free-water-deficit', 'serum-osmolality'],
+  related: ['egfr-ckd-epi', 'free-water-deficit', 'serum-osmolality', 'label-sodium-sugar-total'],
   examples: [
     // 20*2 / (140*80) * 100 = 40/11200*100 = 0.357142857
     { values: { una: 20, pna: 140, ucr: 80, pcr: 2 }, expect: { fena: 0.357142857 }, tolerance: 1e-6 },

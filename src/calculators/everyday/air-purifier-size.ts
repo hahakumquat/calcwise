@@ -60,7 +60,7 @@ export default defineCalculator({
       { label: 'U.S. EPA: Guide to air cleaners in the home', url: 'https://www.epa.gov/indoor-air-quality-iaq/guide-air-cleaners-home' },
     ],
   },
-  related: ['room-lumens-needed', 'humidifier-runtime', 'furnace-filter-cost'],
+  related: ['room-lumens-needed', 'humidifier-runtime', 'furnace-filter-cost', 'rug-size-guide'],
   examples: [
     // 300*8 = 2400; *4.8 = 11520; /60 = 192
     { values: { area: 300, height: 8, ach: 4.8 }, expect: { volume: 2400, cadr: 192 }, tolerance: 1e-9 },

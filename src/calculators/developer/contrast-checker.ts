@@ -85,7 +85,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'W3C: Web Content Accessibility Guidelines 2.1, contrast (minimum) and relative luminance', url: 'https://www.w3.org/TR/WCAG21/' }],
   },
-  related: ['color-converter', 'px-to-rem'],
+  related: ['color-converter', 'px-to-rem', 'css-clamp-fluid-type'],
   examples: [
     { values: { fg: '#000000', bg: '#FFFFFF' }, expect: { ratio: 21, aaNormal: 'Pass (needs 4.5:1)', aaaNormal: 'Pass (needs 7:1)' }, tolerance: 0.001 },
     // L(#767676)=0.18116; 1.05 / 0.23116 = 4.5423

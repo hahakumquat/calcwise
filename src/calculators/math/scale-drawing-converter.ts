@@ -73,7 +73,7 @@ export default defineCalculator({
       { q: 'How do I convert area at 1:50?', a: 'Multiply by 50 squared, 2,500. So 12 cm² on the drawing is 30,000 cm², or 3 m².' },
     ],
   },
-  related: ['ratio'],
+  related: ['ratio', 'centripetal-force', 'gray-code-converter', 'ppm-converter'],
   examples: [
     // 84 mm x 50 = 4200 mm; 12 cm2 x 2500 = 30000 cm2 = 3 m2
     { values: { scale: 50, mode: 'toReal', value: 84, unit: 'mm', area: 12 }, expect: { resultMm: 4200, resultM: 4.2, areaM2: 3 }, tolerance: 1e-9 },

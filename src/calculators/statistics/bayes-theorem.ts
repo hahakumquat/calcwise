@@ -84,7 +84,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['probability', 'expected-value', 'ab-test'],
+  related: ['probability', 'expected-value', 'ab-test', 'cosine-similarity'],
   examples: [
     // p=.01,s=.9,f=.09: pos 0.009/(0.009+0.0891)=0.009/0.0981=0.0917431; neg 0.001/(0.001+0.9009)=0.001/0.9019=0.0011088; TP 90; FP 891
     { values: { prior: 1, sens: 90, fpr: 9 }, expect: { posterior: 0.0917431, negPosterior: 0.0011088, truePos: 90, falsePos: 891 }, tolerance: 0.0001 },

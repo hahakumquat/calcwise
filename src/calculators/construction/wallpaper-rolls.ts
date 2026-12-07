@@ -92,7 +92,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['paint', 'drywall'],
+  related: ['paint', 'drywall', 'sod-rolls-needed'],
   examples: [
     // 12x10: perimeter 44 ft = 528 in; 528/20.5 = 25.76 -> 26 strips; drop 96 in; 396/96 = 4.125 -> 4; 26/4 = 6.5 -> 7 rolls
     { values: { length: 12, width: 10, height: 8, rollWidth: 20.5, rollLength: 33, repeat: 0, openings: 0, waste: 0 }, expect: { rolls: 7, strips: 26, dropsPerRoll: 4 } },

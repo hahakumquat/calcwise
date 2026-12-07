@@ -81,7 +81,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['net-to-gross', 'cost-of-living-salary', 'moving-cost'],
+  related: ['net-to-gross', 'cost-of-living-salary', 'moving-cost', 'commuter-benefit-tax-savings'],
   examples: [
     // 120000*0.06=7200; 300*12=3600; net 3600; /12=300; 4000/300=13.333
     { values: { income: 120000, oldRate: 6, newRate: 0, rentChange: 300, moveCost: 4000 }, expect: { net: 3600, taxSaved: 7200, housing: 3600, perMonth: 300, payback: 13.3333 }, tolerance: 0.01 },

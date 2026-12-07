@@ -106,7 +106,7 @@ export default defineCalculator({
       { q: 'What does a negative premium mean?', a: 'It means the calendar costs less than buying the same items loose, based on the retail value you entered.' },
     ],
   },
-  related: ['cost-per-use', 'holiday-spending-total'],
+  related: ['cost-per-use', 'holiday-spending-total', 'altman-z-score', 'layaway-cost'],
   examples: [
     // per day 30 ÷ 24 = 1.25; per item 30 ÷ 24 = 1.25; value 24 × 0.75 = 18; premium 30 − 18 = 12; 12 ÷ 18 = 0.6667.
     { values: { price: 30, days: 24, items: 1, retail: 0.75 }, expect: { perDay: 1.25, perItem: 1.25, value: 18, premium: 12, premiumPct: 12 / 18 }, tolerance: 1e-9 },

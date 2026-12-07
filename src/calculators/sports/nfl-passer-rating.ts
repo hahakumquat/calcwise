@@ -87,7 +87,7 @@ export default defineCalculator({
       { label: 'NFL.com: official passer rating explainer', url: 'https://www.nfl.com/stats/categories/passing/' },
     ],
   },
-  related: ['baseball-stats', 'shooting-efficiency'],
+  related: ['baseball-stats', 'shooting-efficiency', 'wilks-score'],
   examples: [
     // a=(25/40-.3)*5=1.625; b=(300/40-3)*.25=1.125; c=3/40*20=1.5; d=2.375-25/40=1.75; sum 6.0 -> 100.0
     { values: { comp: 25, att: 40, yds: 300, td: 3, int: 1 }, expect: { rating: 100, a: 1.625, b: 1.125, c: 1.5, d: 1.75 }, tolerance: 1e-9 },

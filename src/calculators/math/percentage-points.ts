@@ -81,7 +81,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['percentage-change', 'percent-difference'],
+  related: ['percentage-change', 'percent-difference', 'circle-from-three-points'],
   examples: [
     // 7.0 - 6.5 = 0.5 points; 0.5 / 6.5 = 0.076923...
     { values: { old: 6.5, new: 7 }, expect: { points: 0.5, relative: 0.5 / 6.5 }, tolerance: 1e-9 },

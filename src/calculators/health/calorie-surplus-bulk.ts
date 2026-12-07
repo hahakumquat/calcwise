@@ -81,7 +81,7 @@ export default defineCalculator({
       { label: 'NIH Body Weight Planner', url: 'https://www.niddk.nih.gov/bwp' },
     ],
   },
-  related: ['tdee', 'weight-change-rate', 'weekly-calorie-budget'],
+  related: ['tdee', 'weight-change-rate', 'weekly-calorie-budget', 'meal-calorie-split'],
   examples: [
     // intake 2900; weekly 300*7/3500 = 0.6; total 7.2
     { values: { maintenance: 2600, surplus: 300, kcalPerLb: 3500, weeks: 12 }, expect: { intake: 2900, weekly: 0.6, total: 7.2 } },

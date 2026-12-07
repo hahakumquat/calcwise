@@ -67,7 +67,7 @@ export default defineCalculator({
       { q: 'What is not counted?', a: 'Your time, mistakes such as swirl marks, and jobs where a professional is the safer choice, such as paint correction or ceramic coating.' },
     ],
   },
-  related: ['car-wash-membership-break-even', 'oil-change-cost-per-mile', 'pet-grooming-diy-vs-salon'],
+  related: ['car-wash-membership-break-even', 'oil-change-cost-per-mile', 'pet-grooming-diy-vs-salon', 'haircut-diy-vs-barber'],
   examples: [
     // perDetail 230; pro 460; diy 30; saving 430; first 280; perSaving 215; 150/215=0.70 -> 1
     { values: { proPrice: 200, tip: 15, details: 2, kit: 150, supplies: 15 }, expect: { saving: 430, proYear: 460, diyYear: 30, firstYear: 280, payDetails: 1 }, tolerance: 1e-6 },

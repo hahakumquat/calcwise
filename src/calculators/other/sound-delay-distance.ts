@@ -74,7 +74,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['speed-converter', 'frequency-wavelength', 'stopping-distance'],
+  related: ['speed-converter', 'frequency-wavelength', 'stopping-distance', 'sound-level-distance'],
   examples: [
     // v = 331.3 + 0.606*20 = 343.42; d = 1717.1 m; mi = 1717.1/1609.344 = 1.066956; ft = 1717.1/0.3048 = 5633.530; spm = 1609.344/343.42 = 4.6862
     { values: { sec: 5, unit: 'C', temp: 20 }, expect: { m: 1717.1, mi: 1.066956, ft: 5633.530, v: 343.42, spm: 4.6862 }, tolerance: 0.001 },

@@ -118,7 +118,7 @@ export default defineCalculator({
       { label: 'Inequality of arithmetic and geometric means (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Inequality_of_arithmetic_and_geometric_means' },
     ],
   },
-  related: ['mean-median-mode', 'weighted-mean', 'average-speed-two-legs', 'cagr-calculator', 'loss-recovery'],
+  related: ['mean-median-mode', 'weighted-mean', 'average-speed-two-legs', 'cagr-calculator', 'loss-recovery', 'geometric-series'],
   examples: [
     // Factors 1.1 x 0.8 x 1.3 = 1.144; cube root = 1.045864 -> 4.5864%; simple (10-20+30)/3 = 6.6667%; total 14.4%
     { values: { mode: 'returns', data: [10, -20, 30] }, expect: { gReturn: 0.0458643, aReturn: 0.0666667, total: 0.144, factor: 1.0458643, count: 3 }, tolerance: 1e-5 },

@@ -77,7 +77,7 @@ export default defineCalculator({
       { label: 'IRS: Tax Withholding Estimator', url: 'https://www.irs.gov/individuals/tax-withholding-estimator' },
     ],
   },
-  related: ['bracket-headroom', 'standard-vs-itemized', 'bonus-tax'],
+  related: ['bracket-headroom', 'standard-vs-itemized', 'bonus-tax', 'tax-set-aside'],
   examples: [
     // 2400, 2200, gap 200, tv 2400*.045 = 108, adv 308
     { values: { amount: 10000, thisRate: 24, nextRate: 22, delay: 12, savings: 4.5 }, expect: { advantage: 308, taxNow: 2400, taxLater: 2200, rateGap: 200, timeValue: 108 }, tolerance: 0.01 },

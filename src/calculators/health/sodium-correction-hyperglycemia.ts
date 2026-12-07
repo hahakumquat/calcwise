@@ -73,7 +73,7 @@ export default defineCalculator({
       { label: 'Hyponatremia (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Hyponatremia' },
     ],
   },
-  related: ['serum-osmolality', 'blood-glucose-converter', 'anion-gap'],
+  related: ['serum-osmolality', 'blood-glucose-converter', 'anion-gap', 'fractional-excretion-sodium', 'qtc-correction'],
   examples: [
     // excess=(600-100)/100=5; Katz=130+8=138; Hillier=130+12=142
     { values: { na: 130, glucose: 600 }, expect: { katz: 138, hillier: 142, mgdl: 600 }, tolerance: 1e-9 },

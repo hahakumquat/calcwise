@@ -78,7 +78,7 @@ export default defineCalculator({
       { q: 'What is margin of safety?', a: 'It is how far sales can fall below your expectation before you stop making a profit: (expected units − break-even units) ÷ expected units. With $50,000 fixed costs, a $15 contribution and 5,000 expected units, break-even is 3,333.33 units, so the margin of safety is 33.33% and profit is $25,000. A negative value means expected sales are already below break-even.' },
     ],
   },
-  related: ['profit-margin', 'markup', 'roi'],
+  related: ['profit-margin', 'markup', 'roi', 'trade-cost-break-even'],
   examples: [
     { values: { fixed: 50000, price: 25, variable: 10, target: null }, expect: { units: 3334, exactUnits: 3333.3333333, revenue: 83333.333333 } },
     { values: { fixed: 1000, price: 20, variable: 10, target: 500 }, expect: { units: 150, revenue: 3000 } },

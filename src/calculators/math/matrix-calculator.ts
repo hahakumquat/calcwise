@@ -96,7 +96,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['system-of-equations', 'linear-equation'],
+  related: ['system-of-equations', 'linear-equation', 'mobius-function'],
   examples: [
     // 4*6 - 7*2 = 10; inverse = 1/10 [[6,-7],[-2,4]]
     { values: { size: '2', a: 4, b: 7, d: 2, e: 6 }, expect: { det: 10, inverse: '0.6   -0.7\n-0.2   0.4' } },

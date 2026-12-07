@@ -72,7 +72,7 @@ export default defineCalculator({
       { q: 'Why add spare wrappers?', a: 'Wrappers tear and the first few folds are often practice. 10% is a cushion, and you can set it to 0.' },
     ],
   },
-  related: ['party-food-quantity', 'tamale-batch', 'latke-potatoes-needed'],
+  related: ['party-food-quantity', 'tamale-batch', 'latke-potatoes-needed', 'lasagna-noodle-count'],
   examples: [
     // 8x12=96; ceil(96x1.1=105.6)=106; ceil(106/50)=3; 96x15=1440
     { values: { guests: 8, each: 12, fill: 15, spare: 10, perPack: 50 }, expect: { dumplings: 96, wrappers: 106, packs: 3, fillingG: 1440 } },

@@ -82,7 +82,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['diaper-cost', 'unit-price'],
+  related: ['diaper-cost', 'unit-price', 'backyard-chicken-feed-cost', 'sauna-session-cost'],
   examples: [
     // perOz = 32/90 = 0.355556; perDay = 0.355556*24 = 8.533333; perMonth = 8.533333*30.4167 = 259.5558; perYear = 8.533333*365 = 3114.6667
     { values: { price: 32, ounces: 90, ozDay: 24, days: 30.4167, discount: 0 }, expect: { perOz: 0.3556, perDay: 8.5333, perMonth: 259.5558, perYear: 3114.6667 }, tolerance: 0.001 },

@@ -87,7 +87,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['fsa-spend-down', 'subscription-cost', 'unit-price'],
+  related: ['fsa-spend-down', 'subscription-cost', 'unit-price', 'music-listening-year'],
   examples: [
     // 300*2=600; ceil(600/90)=7; 7*40=280; ceil(24/6)=4; 4*30=120; ceil(12/2)=6; 6*10=60; 180; 280-180=100; 280/300; 180/300
     { values: { days: 300, dailyPrice: 40, dailyCount: 90, monthlyPrice: 30, monthlyCount: 6, bottle: 10, bottleMonths: 2 }, expect: { dailyCost: 280, monthlyCost: 180, difference: 100, dailyPerDay: 0.9333333333333333, monthlyPerDay: 0.6 }, tolerance: 1e-6 },

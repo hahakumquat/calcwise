@@ -95,7 +95,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['ohms-law', 'frequency-wavelength', 'kinetic-energy'],
+  related: ['ohms-law', 'frequency-wavelength', 'kinetic-energy', 'hookes-law-spring'],
   examples: [
     // 8.9875517923e9 * 1e-12 / 0.01 = 0.89875518 N repulsive
     { values: { qUnit: 'uc', q1: 1, q2: 1, dUnit: 'm', r: 0.1 }, expect: { force: 0.898755, signed: 0.898755, nature: 'Repulsive' }, tolerance: 0.000001 },

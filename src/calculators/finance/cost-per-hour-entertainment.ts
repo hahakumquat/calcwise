@@ -86,7 +86,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['subscription-cost', 'cost-per-use', 'annual-vs-monthly-plan'],
+  related: ['subscription-cost', 'cost-per-use', 'annual-vs-monthly-plan', 'birthday-party-cost-per-kid'],
   examples: [
     // 17.99/20=0.8995; 11.99/4=2.9975; 9.99/.5=19.98; total 39.97; saving 9.99*12=119.88
     { values: { price1: 17.99, hours1: 20, price2: 11.99, hours2: 4, price3: 9.99, hours3: 0.5, price4: 0, hours4: 0, price5: 0, hours5: 0, price6: 0, hours6: 0 }, expect: { saving: 119.88, total: 39.97, worst: 19.98, best: 0.8995 }, tolerance: 0.01 },

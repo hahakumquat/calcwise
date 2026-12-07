@@ -85,7 +85,7 @@ export default defineCalculator({
       { label: 'Federal Student Aid: Cost of attendance', url: 'https://studentaid.gov/complete-aid-process/how-calculated' },
     ],
   },
-  related: ['credits-to-graduate', 'degree-payback', 'student-loan-payoff', 'aotc-credit'],
+  related: ['credits-to-graduate', 'degree-payback', 'student-loan-payoff', 'aotc-credit', 'price-elasticity-of-demand'],
   examples: [
     // cost 44000; net 26000; total 104000; covered 18000/44000 = 40.909...%
     { values: { tuition: 28000, room: 14000, books: 2000, grants: 18000, years: 4 }, expect: { cost: 44000, net: 26000, total: 104000 } },

@@ -83,7 +83,7 @@ export default defineCalculator({
       { q: 'Is a 25% holiday premium standard?', a: 'No. It is a common norm, but it varies. Ask your sitter and change the field.' },
     ],
   },
-  related: ['holiday-tipping-budget', 'date-night-budget', 'tip'],
+  related: ['holiday-tipping-budget', 'date-night-budget', 'tip', 'school-lunch-cost'],
   examples: [
     // hourly 20 + 2x3 = 26; base 26x6 = 156; premium 156 x .25 = 39; total 195; +10 = 205.
     { values: { rate: 20, hours: 6, children: 3, extraFee: 3, premium: 25, extra: 10 }, expect: { hourly: 26, base: 156, premiumAmt: 39, total: 205 } },

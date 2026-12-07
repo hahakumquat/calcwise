@@ -68,7 +68,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['real-hourly-wage', 'salary-to-hourly'],
+  related: ['real-hourly-wage', 'salary-to-hourly', 'gift-shipping-cost-total'],
   examples: [
     // per minute 8*60/60 = 8; per meeting 8*60 = 480; year 480*50 = 24000; hours 8*1*50 = 400
     { values: { people: 8, rate: 60, minutes: 60, times: 50 }, expect: { perMeeting: 480, perYear: 24000, perMinute: 8, hoursYear: 400 }, tolerance: 0.001 },

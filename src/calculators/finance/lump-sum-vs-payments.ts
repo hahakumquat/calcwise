@@ -118,7 +118,7 @@ export default defineCalculator({
       { q: 'Does this include tax or inflation?', a: 'No. Enter the lump sum and payments after the tax you expect on each. Inflation is not modelled, so fixed payments will buy less over time than the result suggests.' },
     ],
   },
-  related: ['compound-interest', 'investment', 'retirement', 'inflation', 'simple-interest'],
+  related: ['compound-interest', 'investment', 'retirement', 'inflation', 'simple-interest', 'lump-sum-vs-dca'],
   examples: [
     // 0% return: PV = 1000 × 120 = 120000; diff +20000; total 120000.
     { values: { lump: 100000, pmt: 1000, years: 10, rate: 0 }, expect: { pv: 120000, diff: 20000, total: 120000 }, tolerance: 1e-9 },

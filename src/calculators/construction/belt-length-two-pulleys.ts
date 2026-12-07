@@ -66,7 +66,7 @@ export default defineCalculator({
       { label: 'Shigley, J. E., Mischke, C. R. Mechanical Engineering Design, flexible mechanical elements (belt length formula)' },
     ],
   },
-  related: ['lever-pulley-mechanical-advantage', 'bike-chain-length'],
+  related: ['lever-pulley-mechanical-advantage', 'bike-chain-length', 'beam-deflection'],
   examples: [
     // 80 + 21.99115 + 0.225 = 102.21615 in = 2.596 m ; inputs in metres: 10 in = 0.254 m
     { values: { big: 0.254, small: 0.1016, c: 1.016 }, expect: { len: 2.59629017, wrap: 171.397555 }, tolerance: 1e-5 },

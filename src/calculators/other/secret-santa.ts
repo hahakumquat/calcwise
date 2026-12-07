@@ -160,7 +160,7 @@ export default defineCalculator({
       { q: 'How many people can I add?', a: 'From 2 to 30 different names. Names are compared ignoring capital letters, so two people called “sam” and “Sam” need different names.' },
     ],
   },
-  related: ['gift-budget', 'random-number', 'bill-splitter'],
+  related: ['gift-budget', 'random-number', 'bill-splitter', 'santa-sleigh-speed'],
   examples: [
     // 2 people: the only derangement is A->B, B->A.
     { values: { names: 'A, B', exclusions: '' }, expect: { result: 'A → B\nB → A', n: 2, rules: 0 } },

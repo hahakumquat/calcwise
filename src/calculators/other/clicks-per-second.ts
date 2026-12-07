@@ -54,7 +54,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['typing-speed'],
+  related: ['typing-speed', 'bolt-pattern-pcd', 'crop-factor-equivalent', 'flashcards-per-day'],
   examples: [
     // 84/10 = 8.4; 8.4*60 = 504; 10*5 = 50
     { values: { clicks: 84, secs: 10, target: 10 }, expect: { cps: 8.4, perMin: 504, needed: 50 }, tolerance: 1e-9 },

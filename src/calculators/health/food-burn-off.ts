@@ -90,7 +90,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'Compendium of Physical Activities', url: 'https://pacompendium.com/' }],
   },
-  related: ['calories-burned', 'steps-to-distance', 'tdee', 'bmr'],
+  related: ['calories-burned', 'steps-to-distance', 'tdee', 'bmr', 'parkland-burn-formula'],
   examples: [
     // 4.3 × 3.5 × 70 / 200 = 5.2675 kcal/min; 250 / 5.2675 = 47.4608 min
     { values: { food: 'custom', kcal: 250, weight: 70, activity: 'walk' }, expect: { minutes: 47.46082, perMin: 5.2675 }, tolerance: 1e-3 },

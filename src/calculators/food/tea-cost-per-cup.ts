@@ -60,7 +60,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['coffee-cost-per-cup', 'latte-factor'],
+  related: ['coffee-cost-per-cup', 'latte-factor', 'fudge-pieces-per-pan'],
   examples: [
     // 4.8/40 = 0.12 +0.05 = 0.17; *2*365 = 124.10; shop 3.5*730 = 2555; saving 2430.90
     { values: { boxPrice: 4.8, bagsPerBox: 40, bagsPerCup: 1, extras: 0.05, cupsPerDay: 2, shopPrice: 3.5 }, expect: { perCup: 0.17, perYear: 124.1, shopYear: 2555, saving: 2430.9 }, tolerance: 1e-9 },

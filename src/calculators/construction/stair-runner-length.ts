@@ -82,7 +82,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'Straight-flight arithmetic (treads × tread depth + risers × riser height + spare); spare length is a rule of thumb you can edit' }],
   },
-  related: ['stair-calculator', 'square-footage'],
+  related: ['stair-calculator', 'square-footage', 'weatherstrip-length'],
   examples: [
     // 12 x 10 = 120; 13 x 7.5 = 97.5; 217.5 + 6 = 223.5 in; 223.5 / 12 = 18.625 ft; buy 19
     { values: { risers: 13, tread: 10, riser: 7.5, spare: 6 }, expect: { inches: 223.5, feet: 18.625, buy: 19, treads: 12 } },

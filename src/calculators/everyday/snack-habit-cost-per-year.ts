@@ -60,7 +60,7 @@ export default defineCalculator({
       { q: 'Does it count the time to pack snacks?', a: 'No. It only compares what you pay for the snacks.' },
     ],
   },
-  related: ['latte-factor', 'coffee-cost-per-cup', 'subscription-cost'],
+  related: ['latte-factor', 'coffee-cost-per-cup', 'subscription-cost', 'supplement-cost-per-year'],
   examples: [
     // 2*5*48=480; 480*2.25=1080; 480*0.6=288; saving 792; month 66
     { values: { snacks: 2, price: 2.25, days: 5, weeks: 48, home: 0.6 }, expect: { perYear: 1080, homeYear: 288, saving: 792, savingMonth: 66 }, tolerance: 1e-6 },

@@ -88,7 +88,7 @@ export default defineCalculator({
       { label: 'Wikipedia: Rowing machine', url: 'https://en.wikipedia.org/wiki/Rowing_machine' },
     ],
   },
-  related: ['pace', 'swim-pace-per-100', 'race-time-predictor'],
+  related: ['pace', 'swim-pace-per-100', 'race-time-predictor', 'pickleball-court-fee-split'],
   examples: [
     // 480 s / (2000/500 = 4) = 120 s = 2:00.0; 2000/480 = 4.16667 m/s; target 120 x 4 = 480 s = 8:00
     { values: { distance: 2000, minutes: 8, seconds: 0, target: 120 }, expect: { split: '2:00.0 /500m', pace: 120, speed: 2000 / 480, targetTime: '8:00' }, tolerance: 1e-5 },

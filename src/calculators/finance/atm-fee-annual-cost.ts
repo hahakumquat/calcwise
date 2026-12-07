@@ -67,7 +67,7 @@ export default defineCalculator({
       { q: 'How much do I save by withdrawing once a month?', a: 'One $5.50 fee a month costs $66.00 a year, so you save $198.00 compared with four withdrawals a month.' },
     ],
   },
-  related: ['foreign-transaction-fee', 'travel-cash-needed'],
+  related: ['foreign-transaction-fee', 'travel-cash-needed', 'advent-calendar-cost', 'bank-account-fee-audit'],
   examples: [
     // fee 5.50; 4 x 12 x 5.50 = 264; 5.5/60 = 0.091667; cash 240; one = 66; save 198
     { values: { withdrawals: 4, operatorFee: 3, bankFee: 2.5, average: 60 }, expect: { feeEach: 5.5, annual: 264, feePct: 5.5 / 60, monthlyCash: 240, oneAnnual: 66, saving: 198 }, tolerance: 1e-9 },

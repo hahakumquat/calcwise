@@ -67,7 +67,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'USDA Food Safety and Inspection Service: safe food handling', url: 'https://www.fsis.usda.gov/food-safety' }],
   },
-  related: ['brine-calculator', 'turkey-cooking-time', 'turkey-size'],
+  related: ['brine-calculator', 'turkey-cooking-time', 'turkey-size', 'sodium-to-salt'],
   examples: [
     { values: { meat: 12 * 0.45359237, pct: 1, gtsp: 6 }, expect: { meatG: 5443.10844, grams: 54.4310844, ounces: 54.4310844 / 28.349523125, tsp: 54.4310844 / 6 }, tolerance: 1e-6 },
     { values: { meat: 3 * 0.45359237, pct: 1.5, gtsp: null }, expect: { grams: 20.41168, ounces: 0.72 }, tolerance: 5e-3 },

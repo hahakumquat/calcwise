@@ -78,7 +78,7 @@ export default defineCalculator({
       { label: 'ENERGY STAR: Dishwashers', url: 'https://www.energystar.gov/products/dishwashers' },
     ],
   },
-  related: ['dishwasher-vs-hand-wash', 'laundry-cost', 'unit-price'],
+  related: ['dishwasher-vs-hand-wash', 'laundry-cost', 'unit-price', 'printer-ink-cost-per-page'],
   examples: [
     // A 12.99/60=0.2165; B 9.49/45=0.210888...; loads 4*52=208; yearA 45.032; yearB 43.864889; diff 1.167111
     { values: { priceA: 12.99, loadsA: 60, priceB: 9.49, loadsB: 45, perWeek: 4 }, expect: { perA: 0.2165, perB: 0.21088888888888888, yearA: 45.032, yearB: 43.864888888888885, saving: 1.1671111111111077 }, tolerance: 1e-9 },

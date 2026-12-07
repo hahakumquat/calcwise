@@ -89,7 +89,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['foreign-transaction-fee', 'trip-budget'],
+  related: ['foreign-transaction-fee', 'trip-budget', 'christmas-ornaments-needed'],
   examples: [
     // 7 x 55 = 385; x 1.1 = 423.5; /0.92 = 460.326087; x 1.03 = 474.136; + 10 = 484.136; plain 385/0.92 = 418.478; fee 65.658
     { values: { days: 7, daily: 55, rate: 0.92, pct: 3, flat: 5, withdrawals: 2, buffer: 10 }, expect: { debited: 423.5 / 0.92 * 1.03 + 10, local: 423.5, usdValue: 423.5 / 0.92, feeCost: 423.5 / 0.92 * 1.03 + 10 - 385 / 0.92, perWithdrawal: 211.75 }, tolerance: 1e-6 },

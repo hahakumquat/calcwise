@@ -90,7 +90,7 @@ export default defineCalculator({
       { label: 'IRS Topic 409: Capital gains and losses', url: 'https://www.irs.gov/taxtopics/tc409' },
     ],
   },
-  related: ['capital-gains-tax', 'tax-loss-harvesting', 'stock-profit-calculator'],
+  related: ['capital-gains-tax', 'tax-loss-harvesting', 'stock-profit-calculator', 'safety-stock-reorder-point'],
   examples: [
     // gain 6000; tax 900; cash gift 9100; deduction 2400 vs 2184
     { values: { value: 10000, basis: 4000, cgRate: 15, deductRate: 24 }, expect: { taxAvoided: 900, charityStock: 10000, charityCash: 9100, deductStock: 2400, deductCash: 2184 }, tolerance: 1e-6 },

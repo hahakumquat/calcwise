@@ -76,7 +76,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['toilet-paper-value', 'unit-price', 'subscription-cost'],
+  related: ['toilet-paper-value', 'unit-price', 'subscription-cost', 'hand-warmers-payback'],
   examples: [
     // paper 4*52*0.85 = 176.8; saving 176.8*0.6 = 106.08; week 2.04; 50/2.04 = 24.5098; net 530.4-50 = 480.4
     { values: { rolls: 4, price: 0.85, pct: 60, bidet: 50 }, expect: { paperYear: 176.8, savingYear: 106.08, payWeeks: 24.509803921568633, net5: 480.4 }, tolerance: 1e-6 },

@@ -103,7 +103,7 @@ export default defineCalculator({
       { label: 'Guyton JT, Klinger WJ (2006). Decision Rules and Maximum Initial Withdrawal Rates. Journal of Financial Planning, 19(3).' },
     ],
   },
-  related: ['safe-withdrawal-rate', 'how-long-will-money-last'],
+  related: ['safe-withdrawal-rate', 'how-long-will-money-last', 'sequence-of-returns-order'],
   examples: [
     // 1,000,000 x 5% = 50,000; 50,000 x 1.03 = 51,500; 51,500/800,000 = 6.4375% > 6.0% -> cut 10% = 46,350; 46,350/800,000 = 5.79375%
     { values: { start: 1000000, rate: 5, current: 800000, last: 50000, inflation: 3, band: 20, adjust: 10 }, expect: { initial: 50000, thisYear: 51500, currentRate: 0.064375, upper: 0.06, lower: 0.04, recommended: 46350, newRate: 0.0579375 }, tolerance: 1e-6 },

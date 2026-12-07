@@ -92,7 +92,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['electricity-cost', 'energy-upgrade-payback', 'room-lumens-needed'],
+  related: ['electricity-cost', 'energy-upgrade-payback', 'room-lumens-needed', 'streaming-ad-tier-savings'],
   examples: [
     // old 10*60/1000*3*365=657; led 10*9/1000*1095=98.55; saved 558.45; *0.16=89.352; payback 25/89.352*12=3.3575; ten=893.52-25=868.52
     { values: { bulbs: 10, oldW: 60, newW: 9, hours: 3, rate: 0.16, price: 2.5 }, expect: { kwhSaved: 558.45, saveYear: 89.352, upfront: 25, payback: 3.357507386516251, ten: 868.52 }, tolerance: 1e-6 },

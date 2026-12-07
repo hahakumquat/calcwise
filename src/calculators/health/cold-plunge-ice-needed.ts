@@ -85,7 +85,7 @@ export default defineCalculator({
       { q: 'Why will I probably need more ice than shown?', a: 'The calculation ignores heat from the room, the tub and your body, all of which warm the water while the ice melts. Add a margin, and keep extra ice on hand.' },
     ],
   },
-  related: ['party-ice-needed', 'latent-heat-melting', 'water-intake', 'heart-rate-zones', 'calories-burned'],
+  related: ['party-ice-needed', 'latent-heat-melting', 'water-intake', 'heart-rate-zones', 'calories-burned', 'number-needed-to-treat'],
   examples: [
     // heat = 400 × 4.186 × 10 = 16,744; per kg = 334 + 41.86 = 375.86; ice = 16,744 / 375.86 = 44.5485
     { values: { water: 400, start: 20, target: 10 }, expect: { heat: 16744, ice: 44.5485, finalVolume: 444.5485 }, tolerance: 1e-3 },

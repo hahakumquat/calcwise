@@ -97,7 +97,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'Standard grouped-data formulas (midpoint mean, interpolated median, sample and population variance)' }],
   },
-  related: ['mean-median-mode', 'standard-deviation'],
+  related: ['mean-median-mode', 'standard-deviation', 'bonferroni-correction', 'pert-estimate'],
   examples: [
     // midpoints 5,15,25,35; n 20; Σfm = 10+75+200+175 = 460; mean 23; median 20 + (10-7)/8 x 10 = 23.75
     // Σf(m-23)² = 648+320+32+720 = 1720; sample var 1720/19 = 90.5263, SD 9.51454; pop SD sqrt(86) = 9.27362

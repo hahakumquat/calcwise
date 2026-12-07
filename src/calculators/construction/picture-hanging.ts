@@ -83,7 +83,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'Standard spacing arithmetic; the 57 in centre height is a common convention, not a code or standard' }],
   },
-  related: ['wall-stud-count', 'square-footage'],
+  related: ['wall-stud-count', 'square-footage', 'siding-squares'],
   examples: [
     // 120 wide, 3 x 20: gap (120-60)/4 = 15; edges 15, 15*2+20=50, 15*3+40=85; hook 57+12-3=66
     { values: { wallWidth: 120, count: 3, frameWidth: 20, frameHeight: 24, centre: 57, drop: 3 }, expect: { gap: 15, edges: '15, 50, 85 in', hook: 66 } },

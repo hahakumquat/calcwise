@@ -84,7 +84,7 @@ export default defineCalculator({
       { label: 'TreasuryDirect: Series I savings bonds, interest rates', url: 'https://www.treasurydirect.gov/savings-bonds/i-bonds/i-bonds-interest-rates/' },
     ],
   },
-  related: ['savings-interest-after-tax', 'cd-ladder', 'apy-calculator'],
+  related: ['savings-interest-after-tax', 'cd-ladder', 'apy-calculator', 'retainer-effective-rate'],
   examples: [
     // 0.01 + 2*0.015 + 0.01*0.015 = 0.04015 -> 4.02%; 5000*0.0402/2 = 100.50; yearly 201.00; inflation part 3.015
     { values: { amount: 5000, fixed: 1, infl: 1.5 }, expect: { composite: 4.02, interest6: 100.5, annual: 201, inflPart: 3.015 }, tolerance: 1e-6 },

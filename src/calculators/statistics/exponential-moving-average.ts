@@ -88,7 +88,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'NIST Engineering Statistics Handbook: Single Exponential Smoothing', url: 'https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc431.htm' }],
   },
-  related: ['moving-average', 'weight-change-rate', 'standard-deviation'],
+  related: ['moving-average', 'weight-change-rate', 'standard-deviation', 'kurtosis-calculator'],
   examples: [
     // alpha 0.5: 10, 11, 11, 13, 13.5
     { values: { series: [10, 12, 11, 15, 14], mode: 'period', period: 3 }, expect: { latest: 13.5, alphaUsed: 0.5, change: 3.5 }, tolerance: 1e-9 },

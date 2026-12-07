@@ -82,7 +82,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['unit-price', 'faucet-drip-cost', 'toilet-paper-value'],
+  related: ['unit-price', 'faucet-drip-cost', 'toilet-paper-value', 'sparkling-water-maker-payback'],
   examples: [
     // gal/day = 3*16.9/128 = 0.396094; bottled = 3*0.23*365 = 251.85; filter = 0.396094*15/40*365 = 54.2153; +30 = 84.2153; save = 167.6347
     { values: { bottles: 3, oz: 16.9, price: 0.23, pitcher: 30, cartridge: 15, cartGal: 40 }, expect: { gallonsDay: 0.396094, bottledYear: 251.85, filterYear: 54.215332, filterFirst: 84.215332, saveFirst: 167.634668 }, tolerance: 1e-4 },

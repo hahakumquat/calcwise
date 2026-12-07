@@ -76,7 +76,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'IRS Publication 590-B, Distributions from IRAs (check the current edition)', url: 'https://www.irs.gov/publications/p590b' }],
   },
-  related: ['roth-conversion', 'early-retirement-bridge'],
+  related: ['roth-conversion', 'early-retirement-bridge', 'fi-progress-percent'],
   examples: [
     // taxable 40000-15000 = 25000; tax 2500; 5 rungs convert 200000, tax 12500; bridge 5x40000 = 200000; opens 2032 .. 2036
     { values: { start: 2027, conv: 40000, rungs: 5, spend: 40000, wait: 5, offset: 15000, rate: 10 }, expect: { firstOpen: '2032', lastOpen: '2036', taxPerRung: 2500, totalConverted: 200000, totalTax: 12500, bridge: 200000 }, tolerance: 1e-9 },

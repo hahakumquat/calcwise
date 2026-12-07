@@ -79,7 +79,7 @@ export default defineCalculator({
       { label: 'NIST: Handbook 44 and 133 unit conversions (ounce to gram)', url: 'https://www.nist.gov/pml/owm/metric-program/metric-conversion-factors' },
     ],
   },
-  related: ['party-food-quantity', 'party-drinks'],
+  related: ['party-food-quantity', 'party-drinks', 'boiling-point-altitude', 'hot-pot-quantity'],
   examples: [
     // 12*2 = 24; 12*1.5 = 18; 18; 24*28.3495 = 680.388
     { values: { guests: 12, role: 'appetizer' }, expect: { cheeseOz: 24, meatOz: 18, extrasOz: 18, cheeseG: 680.388 }, tolerance: 1e-6 },

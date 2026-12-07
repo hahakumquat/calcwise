@@ -74,7 +74,7 @@ export default defineCalculator({
       { label: 'Mankiw, N. G. Principles of Economics, chapter on elasticity and its application (midpoint method)' },
     ],
   },
-  related: ['price-hike-impact', 'markup', 'profit-margin'],
+  related: ['price-hike-impact', 'markup', 'profit-margin', 'price-adjustment-refund'],
   examples: [
     // %ΔQ = -100/950 = -0.105263; %ΔP = 2/11 = 0.181818; PED = -0.578947; rev 10800 - 10000
     { values: { p1: 10, p2: 12, q1: 1000, q2: 900 }, expect: { ped: -0.578947, abs: 0.578947, kind: 'Inelastic', rev: 800 }, tolerance: 1e-5 },

@@ -67,7 +67,7 @@ export default defineCalculator({
       { q: 'Is 1 perfect?', a: 'No. It has no proper divisors, so the sum is 0, and it is deficient.' },
     ],
   },
-  related: ['prime-factorization', 'gcf-lcm', 'prime-number-checker'],
+  related: ['prime-factorization', 'gcf-lcm', 'prime-number-checker', 'complex-number-calculator'],
   examples: [
     { values: { n: 28 }, expect: { sum: 28, gap: 0, count: 5 } },
     // 1+2+3+4+6 = 16

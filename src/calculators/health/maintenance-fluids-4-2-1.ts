@@ -61,7 +61,7 @@ export default defineCalculator({
       { label: 'Holliday MA, Segar WE (1957). The maintenance need for water in parenteral fluid therapy. Pediatrics 19(5):823-832' },
     ],
   },
-  related: ['iv-drip-rate', 'body-surface-area'],
+  related: ['iv-drip-rate', 'body-surface-area', 'walking-pad-desk-steps'],
   examples: [
     { values: { weight: 25 }, expect: { hourly: 65, daily: 1560 }, tolerance: 1e-9 },
     { values: { weight: 8 }, expect: { hourly: 32, daily: 768 }, tolerance: 1e-9 },

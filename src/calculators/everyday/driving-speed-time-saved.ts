@@ -81,7 +81,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['road-trip-time', 'gas-cost', 'stopping-distance'],
+  related: ['road-trip-time', 'gas-cost', 'stopping-distance', 'boat-hull-speed'],
   examples: [
     // 100/65*60 = 92.3077; 100/75*60 = 80; saved 12.3077; gal 3.3333 vs 3.8462; extra = 0.51282*3.4 = 1.74359; /12.3077 = 0.141667; *60 = 8.5
     { values: { miles: 100, slow: 65, fast: 75, mpgSlow: 30, mpgFast: 26, gas: 3.4 }, expect: { saved: 12.307692, extraCost: 1.743590, perMin: 0.141667, perHour: 8.5 }, tolerance: 1e-4 },

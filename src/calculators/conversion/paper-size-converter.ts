@@ -127,7 +127,7 @@ export default defineCalculator({
       { label: 'International yard and pound agreement (1959): 1 inch = 25.4 mm exactly' },
     ],
   },
-  related: ['length-converter', 'aspect-ratio', 'area-converter'],
+  related: ['length-converter', 'aspect-ratio', 'area-converter', 'hat-size-converter'],
   examples: [
     // A4 = 210 x 297 mm; /25.4 = 8.268 x 11.693 in; x72/25.4 = 595.28 x 841.89 pt
     { values: { size: 'a4', unit: 'mm', other: 'none' }, expect: { dims: '210 × 297 mm', mm: '210 × 297 mm', inch: '8.268 × 11.693 in', pt: '595.28 × 841.89 pt' } },

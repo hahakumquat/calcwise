@@ -76,7 +76,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['pet-food-duration', 'bird-seed-needed', 'hay-bale-feed-duration'],
+  related: ['pet-food-duration', 'bird-seed-needed', 'hay-bale-feed-duration', 'slow-cooker-cost'],
   examples: [
     // 6*.25*30 = 45 lb; ceil(45/50) = 1; 6*.25*365 = 547.5 / 50 = 10.95 * 22 = 240.9; /12 = 20.075; dozens = 30*52/12 = 130; 240.9/130 = 1.853077
     { values: { hens: 6, perHen: 0.25, bagLb: 50, price: 22, eggs: 30 }, expect: { lbMonth: 45, bags: 1, yearly: 240.9, monthly: 20.075, perDozen: 1.853077 }, tolerance: 1e-4 },

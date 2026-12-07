@@ -84,7 +84,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['dry-january', 'sugary-drink-swap', 'bottled-water-vs-filter'],
+  related: ['dry-january', 'sugary-drink-swap', 'bottled-water-vs-filter', 'vegetable-garden-payback'],
   examples: [
     // litres 14*355/1000 = 4.97; perLitre 18/60+0.15 = 0.45; home 2.2365; cans 10.5; saving 8.2635; 90/8.2635 = 10.8913; year 429.702; net 339.702
     { values: { cans: 14, canPrice: 0.75, canMl: 355, maker: 90, cylinder: 18, litres: 60, flavour: 0.15 }, expect: { perLitre: 0.45, savingWeek: 8.2635, payWeeks: 10.891268832819023, savingYear: 429.702, net1: 339.702 }, tolerance: 1e-6 },

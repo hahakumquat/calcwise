@@ -79,7 +79,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['rental-rules-screen', 'house-hacking-offset', 'diy-vs-hire', 'roi'],
+  related: ['rental-rules-screen', 'house-hacking-offset', 'diy-vs-hire', 'roi', 'rule-of-55'],
   examples: [
     // 300000*.7-40000=170000; margin 90000; profit 300000-170000-40000=90000
     { values: { arv: 300000, repairs: 40000, pct: 70, offer: 170000 }, expect: { maxOffer: 170000, margin: 90000, profit: 90000 }, tolerance: 0.01 },

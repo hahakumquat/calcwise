@@ -86,7 +86,7 @@ export default defineCalculator({
       { label: 'Brown, Cai & DasGupta (2001), Interval estimation for a binomial proportion, Statistical Science 16(2)' },
     ],
   },
-  related: ['confidence-interval', 'ab-test', 'sample-size'],
+  related: ['confidence-interval', 'ab-test', 'sample-size', 'net-promoter-score'],
   examples: [
     // p .8, z 1.96: centre .716738, half .226581 -> .490157 to .943319
     { values: { successes: 8, trials: 10, conf: '95' }, expect: { lower: 0.4901568467, upper: 0.943319052, p: 0.8, centre: 0.7167379494, z: 1.96 }, tolerance: 1e-6 },

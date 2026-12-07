@@ -80,7 +80,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'NIST Engineering Statistics Handbook: Single Moving Average', url: 'https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc42.htm' }],
   },
-  related: ['mean-median-mode', 'weight-change-rate', 'standard-deviation'],
+  related: ['mean-median-mode', 'weight-change-rate', 'standard-deviation', 'exponential-moving-average'],
   examples: [
     // Windows of 3: 36/3=12, 39/3=13, 42/3=14, 45/3=15, 48/3=16. Count 7-3+1=5. Change 16-12=4.
     { values: { series: [10, 12, 14, 13, 15, 17, 16], window: 3 }, expect: { latest: 16, first: 12, change: 4, highest: 16, lowest: 12, count: 5 }, tolerance: 1e-9 },

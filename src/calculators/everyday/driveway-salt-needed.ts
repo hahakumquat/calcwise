@@ -61,7 +61,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['ice-melt-coverage', 'snow-removal-payback', 'snow-blower-time-fuel'],
+  related: ['ice-melt-coverage', 'snow-removal-payback', 'snow-blower-time-fuel', 'moving-boxes-needed'],
   examples: [
     // 40*12 = 480; 480/1000*4 = 1.92; *8 = 15.36; ceil(15.36/50) = 1; 1*9 = 9
     { values: { length: 40, width: 12, rate: 4, apps: 8, price: 9 }, expect: { area: 480, perApp: 1.92, seasonLb: 15.36, bags: 1, cost: 9 }, tolerance: 1e-9 },

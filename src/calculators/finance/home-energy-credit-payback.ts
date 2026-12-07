@@ -95,7 +95,7 @@ export default defineCalculator({
       { label: 'IRS: Home energy tax credits', url: 'https://www.irs.gov/credits-deductions/home-energy-tax-credits' },
     ],
   },
-  related: ['energy-upgrade-payback', 'heating-cost', 'estimated-tax-safe-harbor'],
+  related: ['energy-upgrade-payback', 'heating-cost', 'estimated-tax-safe-harbor', 'credit-utilization', 'home-ev-charger-payback'],
   examples: [
     {
       // credit = min(12,000 × 0.30 = 3,600, cap 2,000) = 2,000; usable = min(2,000, 6,000) = 2,000; net = 10,000; 10,000 / 600 = 16.6667; 12,000 / 600 = 20.

@@ -80,7 +80,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['daily-interest', 'credit-card-payoff', 'bill-negotiation-savings', 'apr'],
+  related: ['daily-interest', 'credit-card-payoff', 'bill-negotiation-savings', 'apr', 'tuition-payment-plan-cost'],
   examples: [
     // interest 850*.2999*10/365 = 6.98397; cost 41.98397; pct .049393; annual .049393*36.5 = 1.80284
     { values: { bill: 850, fee: 35, apr: 29.99, days: 10 }, expect: { interest: 6.98, cost: 41.98, pct: 0.0494, annual: 1.8028 }, tolerance: 0.001 },

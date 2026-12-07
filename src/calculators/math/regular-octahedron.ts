@@ -65,7 +65,7 @@ export default defineCalculator({
       { label: 'Weisstein, E. W. Octahedron. MathWorld', url: 'https://mathworld.wolfram.com/Octahedron.html' },
     ],
   },
-  related: ['volume', 'regular-tetrahedron', 'square-pyramid-volume', 'area'],
+  related: ['volume', 'regular-tetrahedron', 'square-pyramid-volume', 'area', 'regular-hexagon'],
   examples: [
     { values: { a: 6 }, expect: { volume: 101.82337649086286, surface: 124.70765814495917 }, tolerance: 1e-9 },
     { values: { a: 2 }, expect: { volume: 3.771236166328254, surface: 13.856406460551018 }, tolerance: 1e-9 },

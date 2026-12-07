@@ -70,7 +70,7 @@ export default defineCalculator({
       { q: 'How many values do I need to enter?', a: 'Exactly two. Clear the other fields and the calculator fills in voltage, current, resistance and power.' },
     ],
   },
-  related: ['electricity-cost', 'concrete'],
+  related: ['electricity-cost', 'concrete', 'shingle-bundles'],
   examples: [
     { values: { v: 12, i: 2, r: null, p: null }, expect: { rv: 12, ri: 2, rr: 6, rp: 24 }, tolerance: 1e-9 },
     { values: { v: null, i: null, r: 6, p: 24 }, expect: { rv: 12, ri: 2, rr: 6, rp: 24 }, tolerance: 1e-9 },

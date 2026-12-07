@@ -77,7 +77,7 @@ export default defineCalculator({
       { q: 'Are the default prices real?', a: 'No, they are an example. Prices change and differ by provider and model, so type in the figures from your provider price page.' },
     ],
   },
-  related: ['api-rate-limit-budget'],
+  related: ['api-rate-limit-budget', 'bandwidth-delay-product', 'cidr-calculator'],
   examples: [
     // in 2000/1e6*3 = 0.006; out 500/1e6*15 = 0.0075; per request 0.0135; day 13.5; month 405; share 0.0075/0.0135
     { values: { inTok: 2000, outTok: 500, reqs: 1000, priceIn: 3, priceOut: 15, days: 30 }, expect: { perRequest: 0.0135, perDay: 13.5, perMonth: 405, per1000: 13.5, outShare: 0.0075 / 0.0135 }, tolerance: 1e-9 },

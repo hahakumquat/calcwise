@@ -99,7 +99,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'Consumer Financial Protection Bureau: Budgeting and saving', url: 'https://www.consumerfinance.gov/consumer-tools/budgeting-saving/' }],
   },
-  related: ['savings-goal', 'emergency-fund', 'savings-challenge'],
+  related: ['savings-goal', 'emergency-fund', 'savings-challenge', 'sabbatical-fund'],
   examples: [
     // 1200/12 + 600/6 + 2400/12 = 100 + 100 + 200 = 400; goals 4200; interest 0.
     { values: { a1: 1200, m1: 12, a2: 600, m2: 6, a3: 2400, m3: 12, rate: 0 }, expect: { total: 400, count: 3, goalTotal: 4200, interest: 0 } },

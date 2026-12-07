@@ -108,7 +108,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['square-footage', 'wallpaper-rolls'],
+  related: ['square-footage', 'wallpaper-rolls', 'stair-runner-length'],
   examples: [
     // perimeter 2*(14+12)=52; base 52-6=46; *1.1=50.6; /8=6.325 -> 7; crown 52*1.1=57.2; /8=7.15 -> 8; total 15
     { values: { length: 14, width: 12, trim: 'both', doors: 2, doorWidth: 3, openings: 0, waste: 10, pieceLength: 8 }, expect: { pieces: 15, basePieces: 7, baseLength: 46, baseWaste: 50.6, crownPieces: 8, crownLength: 52, crownWaste: 57.2, corners: 4 }, tolerance: 1e-6 },

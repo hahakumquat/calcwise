@@ -67,7 +67,7 @@ export default defineCalculator({
       { q: 'What is not counted?', a: 'Your time, storage space, and jobs where a professional is the safer choice, such as delicate wool rugs or deep pet-odor treatment.' },
     ],
   },
-  related: ['cleaning-service-cost-per-year', 'car-detailing-diy-vs-pro', 'lawn-mowing-diy-vs-service'],
+  related: ['cleaning-service-cost-per-year', 'car-detailing-diy-vs-pro', 'lawn-mowing-diy-vs-service', 'interior-painting-diy-vs-pro'],
   examples: [
     // perDetail 230; pro 460; diy 30; saving 430; first 280; perSaving 215; 150/215=0.70 -> 1
     { values: { proPrice: 200, tip: 15, cleanings: 2, machine: 150, solution: 15 }, expect: { saving: 430, proYear: 460, diyYear: 30, firstYear: 280, payDetails: 1 }, tolerance: 1e-6 },

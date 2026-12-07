@@ -83,7 +83,7 @@ export default defineCalculator({
       { label: 'Sheldon Brown: Chain length', url: 'https://www.sheldonbrown.com/derailer-adjustment.html#chainlength' },
     ],
   },
-  related: ['bike-gear-speed', 'cycling-power-to-weight'],
+  related: ['bike-gear-speed', 'cycling-power-to-weight', 'magic-number'],
   examples: [
     // 2*16.5 = 33; (52+11)/4 = 15.75; +1 => 49.75 in; links 99.5; even 100; mm 49.75*25.4 = 1263.65
     { values: { unit: 'in', stay: 16.5, ring: 52, cog: 11, extra: 0 }, expect: { inches: 49.75, links: 99.5, buy: 100, mm: 1263.65 }, tolerance: 1e-9 },

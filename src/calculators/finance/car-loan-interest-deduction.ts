@@ -98,7 +98,7 @@ export default defineCalculator({
       { label: 'IRS: Tax information on tips and overtime deductions', url: 'https://www.irs.gov/node/157206' },
     ],
   },
-  related: ['auto-loan', 'tips-deduction', 'overtime-deduction'],
+  related: ['auto-loan', 'tips-deduction', 'overtime-deduction', 'one-car-household-savings'],
   examples: [
     // pmt 792.0479; interest months 1-12 = 12*pmt-(P-bal12)=2580.6569; saved 2580.6569*.22=567.7445
     { values: { loan: 40000, apr: 7, term: 60, prior: 0, months: 12, cap: 10000, income: 70000, threshold: 100000, step: 200, taxRate: 22 }, expect: { saved: 567.74, interest: 2580.66, deduction: 2580.66, payment: 792.05 }, tolerance: 0.01 },

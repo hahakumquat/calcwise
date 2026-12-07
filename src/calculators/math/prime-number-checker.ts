@@ -66,7 +66,7 @@ export default defineCalculator({
       { q: 'How can I tell by hand if a number is divisible by 3?', a: 'Add its digits. If the digit sum is divisible by 3, so is the number. For 91 the digit sum is 10, so it is not divisible by 3 (but 91 = 7 × 13 is still composite).' },
     ],
   },
-  related: ['gcf-lcm', 'fraction', 'square-root'],
+  related: ['gcf-lcm', 'fraction', 'square-root', 'harmonic-number'],
   examples: [
     { values: { n: 360 }, expect: { divisorCount: 24, divisorSum: 1170, nextPrime: 367 } },
     { values: { n: 97 }, expect: { divisorCount: 2, divisorSum: 98, nextPrime: 101 } },

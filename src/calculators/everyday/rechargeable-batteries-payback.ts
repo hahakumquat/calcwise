@@ -87,7 +87,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['battery-runtime', 'cost-per-use', 'unit-price'],
+  related: ['battery-runtime', 'cost-per-use', 'unit-price', 'toll-transponder-payback'],
   examples: [
     // disp/yr 48*.6=28.8; upfront 8*3.5+15=43; payback 43/28.8*12=17.9167; net 144-43=101; cycles 8*500/48=83.333
     { values: { used: 48, disp: 0.6, count: 8, rech: 3.5, charger: 15, cycles: 500, years: 5 }, expect: { dispYear: 28.8, upfront: 43, payback: 17.916666666666668, net: 101, cycleYears: 83.33333333333333 }, tolerance: 1e-6 },

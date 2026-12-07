@@ -71,7 +71,7 @@ export default defineCalculator({
       { q: 'Does the calculator include the crust?', a: 'Yes. It uses the full diameter, so the crust counts as pizza.' },
     ],
   },
-  related: ['unit-price', 'bill-splitter', 'tip'],
+  related: ['unit-price', 'bill-splitter', 'tip', 'air-purifier-size'],
   examples: [
     { values: { unit: 'in', dA: 12, pA: 14, nA: 1, dB: 16, pB: 22, nB: 1 }, expect: { best: 'Pizza B', areaA: 113.0973355, areaB: 201.0619298, unitA: 0.1237, unitB: 0.10942, moreB: 0.7777778 }, tolerance: 1e-3 },
     { values: { unit: 'in', dA: 12, pA: 10, nA: 2, dB: 16, pB: 22, nB: 1 }, expect: { best: 'Pizza A', areaA: 226.1946711 }, tolerance: 1e-3 },

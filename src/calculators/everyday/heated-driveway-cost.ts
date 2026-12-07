@@ -71,7 +71,7 @@ export default defineCalculator({
       { label: 'U.S. Department of Energy: Estimating appliance and home electronic energy use', url: 'https://www.energy.gov/energysaver/estimating-appliance-and-home-electronic-energy-use' },
     ],
   },
-  related: ['heat-cable-cost', 'snow-removal-payback', 'snow-blower-time-fuel', 'ice-melt-coverage'],
+  related: ['heat-cable-cost', 'snow-removal-payback', 'snow-blower-time-fuel', 'ice-melt-coverage', 'heated-floor-cost'],
   examples: [
     // kW = 600*50/1000 = 30; kWh/storm = 30*6 = 180; $/storm = 180*0.16 = 28.8; 15 storms = 2700 kWh, $432; $/sqft = 432/600 = 0.72
     { values: { area: 600, wsf: 50, hours: 6, storms: 15, rate: 0.16 }, expect: { kwhStorm: 180, perStorm: 28.8, kwhSeason: 2700, season: 432, perSqft: 0.72 }, tolerance: 1e-9 },

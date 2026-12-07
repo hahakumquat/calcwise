@@ -73,7 +73,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['subscription-cost', 'bill-negotiation-savings', 'unit-price'],
+  related: ['subscription-cost', 'bill-negotiation-savings', 'unit-price', 'robot-vacuum-payback'],
   examples: [
     // year 15*12 = 180; 80/15 = 5.3333; 180-80 = 100; 180*3-80 = 460
     { values: { fee: 15, price: 80, years: 3 }, expect: { rentalYear: 180, breakEven: 5.333333333333333, saveYear1: 100, saveHorizon: 460 }, tolerance: 1e-6 },

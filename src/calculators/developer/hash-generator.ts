@@ -42,7 +42,7 @@ export default defineCalculator({
       { q: 'Can a hash be reversed or "decrypted"?', a: 'No. Hashing is one-way. Sites that claim to reverse MD5 simply look the hash up in huge tables of previously hashed common words, which is why short or common inputs are not protected by hashing.' },
     ],
   },
-  related: ['base64', 'password-generator', 'uuid-generator', 'jwt-decoder'],
+  related: ['base64', 'password-generator', 'uuid-generator', 'jwt-decoder', 'hash-collision-probability'],
   examples: [
     {
       values: { text: 'abc', upper: 'off', trimEnd: 'off' },

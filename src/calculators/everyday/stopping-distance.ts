@@ -108,7 +108,7 @@ export default defineCalculator({
       { label: 'NHTSA: Speeding and stopping distance', url: 'https://www.nhtsa.gov/risky-driving/speeding' },
     ],
   },
-  related: ['winter-tire-cost', 'speed-converter', 'wind-chill', 'tire-pressure-cold'],
+  related: ['winter-tire-cost', 'speed-converter', 'wind-chill', 'tire-pressure-cold', 'great-circle-distance'],
   examples: [
     // 50 km/h = 13.889 m/s; reaction 13.889 x 1.5 = 20.83 m
     // v^2 = 192.90; dry 192.90 / (2 x 0.7 x 9.81 = 13.734) = 14.05 -> 34.88 m

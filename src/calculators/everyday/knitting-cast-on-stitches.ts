@@ -69,7 +69,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['yarn-yardage', 'christmas-tree-height'],
+  related: ['yarn-yardage', 'christmas-tree-height', 'yard-sale-earnings'],
   examples: [
     // raw 20/4*9 = 45; ceil(45/4)*4 = 48; width 48/5 = 9.6; rows 7*60 = 420; total 48*420 = 20160
     { values: { sts: 20, rws: 28, width: 9, length: 60, repeat: 4 }, expect: { raw: 45, caston: 48, actual: 9.6, rows: 420, total: 20160 }, tolerance: 1e-6 },

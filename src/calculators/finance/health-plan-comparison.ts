@@ -183,7 +183,7 @@ export default defineCalculator({
       { label: 'HealthCare.gov: Out-of-pocket maximum/limit', url: 'https://www.healthcare.gov/glossary/out-of-pocket-maximum-limit/' },
     ],
   },
-  related: ['hsa-fsa-savings', 'fsa-spend-down', 'take-home-pay'],
+  related: ['hsa-fsa-savings', 'fsa-spend-down', 'take-home-pay', 'dental-plan-worth-it'],
   examples: [
     {
       // A: 2400 + min(4000, 500 + 0.2 x 4500 = 1400) = 3800; B: 1440 + min(7000, 3000 + 0.3 x 2000 = 3600) = 5040; gap 1240

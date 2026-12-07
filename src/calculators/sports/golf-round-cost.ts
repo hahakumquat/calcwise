@@ -78,7 +78,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['season-pass-break-even', 'cost-per-use', 'running-shoe-cost'],
+  related: ['season-pass-break-even', 'cost-per-use', 'running-shoe-cost', 'golf-course-handicap'],
   examples: [
     // 45+18+8+12 = 83; /18 = 4.6111; rounds 3*7 = 21; season 21*83 = 1743
     { values: { green: 45, cart: 18, range: 8, food: 12, holes: 18, rpm: 3, months: 7 }, expect: { perRound: 83, perHole: 83 / 18, rounds: 21, season: 1743 }, tolerance: 1e-9 },

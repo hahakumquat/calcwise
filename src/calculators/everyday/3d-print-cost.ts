@@ -93,7 +93,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['electricity-cost', 'standby-power-cost'],
+  related: ['electricity-cost', 'standby-power-cost', 'audiobook-credit-cost', 'meeting-cost'],
   examples: [
     // filament = 50/1000*20 = 1.00; kwh = 150*4/1000 = 0.6; power = 0.6*0.16 = 0.096; subtotal = 1.096; /0.9 = 1.217777...
     { values: { price: 20, grams: 50, watts: 150, hours: 4, rate: 0.16, fail: 10, extra: 0 }, expect: { filament: 1, kwh: 0.6, power: 0.096, subtotal: 1.096, perPart: 1.096 / 0.9 }, tolerance: 1e-9 },

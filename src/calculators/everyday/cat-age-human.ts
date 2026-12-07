@@ -70,7 +70,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['dog-age-human', 'pet-lifetime-cost', 'cat-litter-cost'],
+  related: ['dog-age-human', 'pet-lifetime-cost', 'cat-litter-cost', 'half-age-plus-seven'],
   examples: [
     // 24 + 4 x (5 - 2) = 36
     { values: { age: 5 }, expect: { humanAge: 36 } },

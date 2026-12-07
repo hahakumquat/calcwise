@@ -59,7 +59,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['amdahls-law', 'api-rate-limit-budget'],
+  related: ['amdahls-law', 'api-rate-limit-budget', 'composite-availability'],
   examples: [
     // 0.95*1 + 0.05*100 = 5.95; 100/5.95 = 16.8067
     { values: { hit: 95, cacheNs: 1, memNs: 100 }, expect: { eat: 5.95, speedup: 100 / 5.95, miss: 0.05 }, tolerance: 1e-9 },

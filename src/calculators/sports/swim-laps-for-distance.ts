@@ -70,7 +70,7 @@ export default defineCalculator({
       { q: 'How long does 1500 m take?', a: 'At 120 seconds per 100, 30 minutes.' },
     ],
   },
-  related: ['swim-pace-per-100', 'pool-volume'],
+  related: ['swim-pace-per-100', 'pool-volume', 'track-laps'],
   examples: [
     // 1500/25=60 lengths; 30 laps; 15 x 120 / 60 = 30 min
     { values: { pool: 25, poolUnit: 'm', goal: 1500, goalUnit: 'pool', pace: 120 }, expect: { lengths: 60, laps: 30, minutes: 30 }, tolerance: 1e-9 },

@@ -96,7 +96,7 @@ export default defineCalculator({
       { label: 'CFPB: Paying for college', url: 'https://www.consumerfinance.gov/paying-for-college/' },
     ],
   },
-  related: ['college-net-price', 'bnpl-true-cost', 'annual-vs-monthly-plan', 'student-loan-payoff'],
+  related: ['college-net-price', 'bnpl-true-cost', 'annual-vs-monthly-plan', 'student-loan-payoff', 'phone-plan-total-cost'],
   examples: [
     // Defaults: avg = 6000 x 6 / 10 = 3600 (balances 6000,4800,3600,2400,1200 sum 18000 / 5 = 3600).
     // APR = 50 / (3600 x 5/12) = 50 / 1500 = 0.033333. Deferral = 3600 x 5 x 0.04 / 12 = 60. Net = 50 - 60 = -10. Instalment 1200, fee each 10.

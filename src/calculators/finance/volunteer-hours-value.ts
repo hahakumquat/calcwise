@@ -83,7 +83,7 @@ export default defineCalculator({
       { q: 'Can I deduct volunteer time or costs?', a: 'This page computes no tax. Out-of-pocket costs may be deductible only if you itemize, and time is not. See the charitable giving tax value calculator and ask a tax professional.' },
     ],
   },
-  related: ['charitable-giving-tax-value', 'cost-per-hour-entertainment', 'gift-budget'],
+  related: ['charitable-giving-tax-value', 'cost-per-hour-entertainment', 'gift-budget', 'gold-melt-value'],
   examples: [
     // hours 8 × 12 = 96; value 96 × 30 = 2,880; net 2,880 − 240 = 2,640; grant min(96 × 15 = 1,440, 500) = 500; wage 96 × 25 = 2,400
     { values: { hoursMonth: 8, months: 12, valueHour: 30, costs: 240, grantHour: 15, grantCap: 500, wage: 25 }, expect: { hours: 96, value: 2880, netValue: 2640, grant: 500, wageGivenUp: 2400 }, tolerance: 0.01 },

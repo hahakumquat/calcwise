@@ -81,7 +81,7 @@ export default defineCalculator({
       { label: 'NHTSA: Tires', url: 'https://www.nhtsa.gov/equipment/tires' },
     ],
   },
-  related: ['winter-tire-cost', 'tire-pressure-cold', 'cost-per-mile'],
+  related: ['winter-tire-cost', 'tire-pressure-cold', 'cost-per-mile', 'tire-tread-life'],
   examples: [
     // 225/45R17 = 24.9724; 235/40R18 = 25.4016; ratio 1.017215; true 61.0329
     { values: { w1: 225, a1: 45, r1: 17, w2: 235, a2: 40, r2: 18, speed: 60 }, expect: { d1: 24.97, d2: 25.40, trueSpeed: 61.03, side1: 101.25, side2: 94 }, tolerance: 0.001 },

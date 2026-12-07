@@ -97,7 +97,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['kinetic-energy', 'work-and-power', 'pendulum-period'],
+  related: ['kinetic-energy', 'work-and-power', 'pendulum-period', 'wien-displacement-law'],
   examples: [
     // F = 2000 × 0.1 = 200 N; E = 0.5 × 2000 × 0.01 = 10 J; series 1000, parallel 4000
     { values: { solve: 'force', k: 2000, xUnit: 'm', x: 0.1 }, expect: { force: 200, energy: 10, series2: 1000, parallel2: 4000 } },

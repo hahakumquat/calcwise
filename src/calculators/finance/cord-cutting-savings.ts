@@ -83,7 +83,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['subscription-cost', 'subscription-rotation', 'bill-negotiation-savings', 'price-hike-impact'],
+  related: ['subscription-cost', 'subscription-rotation', 'bill-negotiation-savings', 'price-hike-impact', 'year-end-savings-sprint'],
   examples: [
     // cable 95+15+12 = 122; streaming 15.49+10.99+7.99 = 34.47; 122-34.47 = 87.53; *12 = 1050.36; 40/87.53 = 0.45701
     { values: { cable: 95, box: 15, fees: 12, s1: 15.49, s2: 10.99, s3: 7.99, antenna: 40 }, expect: { cableTotal: 122, streamTotal: 34.47, monthly: 87.53, yearly: 1050.36, payback: 0.457 }, tolerance: 0.001 },

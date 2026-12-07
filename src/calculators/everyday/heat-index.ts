@@ -68,7 +68,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'US National Weather Service, The Heat Index Equation', url: 'https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml' }],
   },
-  related: ['wind-chill', 'dew-point'],
+  related: ['wind-chill', 'dew-point', 'ride-surge-fare'],
   examples: [
     // python: Rothfusz at 90 F, 60% = 99.6777
     { values: { t: 90, u: 'f', rh: 60 }, expect: { hif: 99.6777, hic: 37.5987 }, tolerance: 1e-3 },

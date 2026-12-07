@@ -82,7 +82,7 @@ export default defineCalculator({
       { label: 'Wikipedia: Running shoe', url: 'https://en.wikipedia.org/wiki/Running_shoe' },
     ],
   },
-  related: ['pace', 'mileage-build-plan', 'race-time-predictor'],
+  related: ['pace', 'mileage-build-plan', 'race-time-predictor', 'running-stride'],
   examples: [
     // 140/400 = 0.35; left 250; 250/20 = 12.5 wk; 20*52/400 = 2.6 pairs * 140 = 364
     { values: { price: 140, life: 400, used: 150, weekly: 20 }, expect: { perMile: 0.35, milesLeft: 250, weeksLeft: 12.5, yearly: 364 }, tolerance: 1e-6 },

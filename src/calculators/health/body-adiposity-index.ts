@@ -80,7 +80,7 @@ export default defineCalculator({
       { label: 'Body adiposity index (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Body_adiposity_index' },
     ],
   },
-  related: ['body-fat', 'bmi', 'waist-hip-ratio', 'waist-to-height-ratio'],
+  related: ['body-fat', 'bmi', 'waist-hip-ratio', 'waist-to-height-ratio', 'body-roundness-index', 'ponderal-index'],
   examples: [
     // 1.7^1.5 = 2.216528818; 100/2.216528818 = 45.11558758; - 18 = 27.11558758
     { values: { hip: 100, height: 170 }, expect: { bai: 27.1155875793, ratio: 45.1155875793 }, tolerance: 1e-7 },

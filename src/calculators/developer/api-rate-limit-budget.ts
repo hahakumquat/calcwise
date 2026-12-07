@@ -91,7 +91,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['uptime-downtime', 'download-time'],
+  related: ['uptime-downtime', 'download-time', 'ai-api-cost', 'nyquist-sampling-rate', 'pagination-offset-limit'],
   examples: [
     // 100/60 = 1.66667/s; *86400 = 144,000; *30 = 4,320,000; 50,000 / (100/60) = 30,000 s = 8 h 20 m
     { values: { limit: 100, unit: 'minute', users: 1, total: 50000 }, expect: { perDay: 144000, perMonth: 4320000, perSec: 100 / 60, perMin: 100, perHour: 6000, perUser: 144000, time: '8 h 20 m' }, tolerance: 1e-9 },

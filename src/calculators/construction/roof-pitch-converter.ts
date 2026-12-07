@@ -119,7 +119,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['rafter-length', 'roofing'],
+  related: ['rafter-length', 'roofing', 'roof-snow-load'],
   examples: [
     // atan(0.5)=26.5651 deg; 50%; sqrt(1.25)=1.1180
     { values: { mode: 'rise', rise: 6 }, expect: { riseOut: 6, angleOut: 26.5651, percentOut: 50, factor: 1.118 }, tolerance: 0.001 },

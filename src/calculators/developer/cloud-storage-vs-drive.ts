@@ -73,7 +73,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['raid-usable-capacity', 'data-storage-converter', 'annual-vs-monthly-plan'],
+  related: ['raid-usable-capacity', 'data-storage-converter', 'annual-vs-monthly-plan', 'log-storage-retention'],
   examples: [
     // cloud 2.99*12*5 = 179.4; drives 75*2 = 150; save 29.4; 150/2.99 = 50.167224
     { values: { monthly: 2.99, drive: 75, drives: 2, years: 5 }, expect: { cloudTotal: 179.4, driveTotal: 150, saveDrives: 29.4, breakEven: 50.167224 }, tolerance: 1e-4 },

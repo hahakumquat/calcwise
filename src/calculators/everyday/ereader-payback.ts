@@ -76,7 +76,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['reading-goal', 'book-reading-time', 'unit-price'],
+  related: ['reading-goal', 'book-reading-time', 'unit-price', 'modem-rental-payback'],
   examples: [
     // saving 15-9 = 6; ceil(120/6) = 20; 20/20*12 = 12; 6*20*5 - 120 = 480
     { values: { reader: 120, ebook: 9, paper: 15, books: 20, years: 5 }, expect: { saving: 6, payBooks: 20, payMonths: 12, saveHorizon: 480 }, tolerance: 1e-6 },

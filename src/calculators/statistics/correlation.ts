@@ -84,7 +84,7 @@ export default defineCalculator({
       { q: 'What does the p-value tell me?', a: 'It tests whether the true population correlation could be zero. A small p-value (say below 0.05) suggests the correlation in your sample is unlikely to be due to chance alone.' },
     ],
   },
-  related: ['slope', 'standard-deviation', 'mean-median-mode', 'p-value'],
+  related: ['slope', 'standard-deviation', 'mean-median-mode', 'p-value', 'spearman-rank-correlation'],
   examples: [
     { values: { x: [1, 2, 3, 4, 5], y: [2, 4, 5, 4, 5] }, expect: { r: 0.7745967, r2: 0.6, slope: 0.6, intercept: 2.2, n: 5, equation: 'y = 0.6x + 2.2' }, tolerance: 1e-6 },
     { values: { x: [1, 2, 3], y: [6, 4, 2] }, expect: { r: -1, slope: -2, intercept: 8, p: 0 } },

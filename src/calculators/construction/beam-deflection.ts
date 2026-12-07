@@ -86,7 +86,7 @@ export default defineCalculator({
       { label: 'Gere, J. M., Goodno, B. J. Mechanics of Materials, beam deflection tables for simple beams' },
     ],
   },
-  related: ['floor-joist-count', 'thermal-linear-expansion'],
+  related: ['floor-joist-count', 'thermal-linear-expansion', 'bolt-torque-preload'],
   examples: [
     // EI = 200e9 × 8e-5 = 1.6e7; δ = 5000 × 64 / (48 × 1.6e7) = 4.16667e-4 m; M = 5000; ratio 9600
     { values: { kind: 'point', load: 5000, span: 4, e: 200, i: 8000 }, expect: { defl: 0.416667, moment: 5000, ratio: 9600 }, tolerance: 1e-5 },

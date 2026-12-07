@@ -78,7 +78,7 @@ export default defineCalculator({
       { label: 'IRS: Instructions for Form 8606', url: 'https://www.irs.gov/instructions/i8606' },
     ],
   },
-  related: ['roth-conversion', 'roth-ira', 'bracket-headroom'],
+  related: ['roth-conversion', 'roth-ira', 'bracket-headroom', 'mega-backdoor-roth'],
   examples: [
     // total 52000; share 7000/52000; nontaxable 942.3077; taxable 6057.6923; tax 1453.8462
     { values: { pretax: 45000, basis: 7000, conv: 7000, rate: 24 }, expect: { share: 7000 / 52000, nontaxable: 942.31, taxable: 6057.69, tax: 1453.85 }, tolerance: 0.01 },

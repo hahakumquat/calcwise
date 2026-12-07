@@ -73,7 +73,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'NIST, Fundamental physical constants', url: 'https://physics.nist.gov/cgi-bin/cuu/Category?view=html' }],
   },
-  related: ['frequency-wavelength', 'stefan-boltzmann-radiation', 'kinetic-energy'],
+  related: ['frequency-wavelength', 'stefan-boltzmann-radiation', 'kinetic-energy', 'de-broglie-wavelength'],
   examples: [
     // h*c/500nm = 3.972892e-19 J = 2.479684 eV; f = 599.585 THz
     { values: { mode: 'wl', wl: 500, wu: 'nm', f: 2.4, fu: 'ghz' }, expect: { ev: 2.479684, wlnm: 500, thz: 599.584916 }, tolerance: 1e-5 },

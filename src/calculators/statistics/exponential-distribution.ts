@@ -90,7 +90,7 @@ export default defineCalculator({
       { label: 'NIST/SEMATECH e-Handbook of Statistical Methods: exponential distribution', url: 'https://www.itl.nist.gov/div898/handbook/eda/section3/eda3667.htm' },
     ],
   },
-  related: ['poisson-probability', 'geometric-distribution', 'normal-distribution', 'expected-value'],
+  related: ['poisson-probability', 'geometric-distribution', 'normal-distribution', 'expected-value', 'rayleigh-distribution'],
   examples: [
     // rate .5, x 3: e^-1.5 = 0.22313016; cdf .77686984; pdf .5*.22313016 = .11156508; mean 2; median ln2/.5 = 1.38629436
     { values: { rate: 0.5, x: 3 }, expect: { cdf: 0.776869840, survival: 0.223130160, pdf: 0.111565080, mean: 2, median: 1.386294361 }, tolerance: 1e-6 },

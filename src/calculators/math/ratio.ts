@@ -82,7 +82,7 @@ export default defineCalculator({
       { q: 'How do I turn a ratio into a fraction or percentage?', a: 'For a part-to-part ratio A : B, the share of A in the total is A ÷ (A + B). For 3 : 4 that is 3/7 ≈ 42.9%.' },
     ],
   },
-  related: ['fraction', 'gcf-lcm', 'percentage', 'percentage-change'],
+  related: ['fraction', 'gcf-lcm', 'percentage', 'percentage-change', 'split-by-ratio'],
   examples: [
     { values: { mode: 'solve', a: 3, b: 4, c: 15 }, expect: { x: 20, result: 'x = 20' } },
     { values: { mode: 'simplify', a: 12, b: 16, c: null }, expect: { result: '3 : 4' } },

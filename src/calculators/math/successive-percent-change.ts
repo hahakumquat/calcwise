@@ -109,7 +109,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['percentage-change', 'percentage-points', 'price-hike-impact'],
+  related: ['percentage-change', 'percentage-points', 'price-hike-impact', 'fewest-coins-change'],
   examples: [
     // 100*1.2=120; *0.8=96; *1.1=105.6; net 0.056; avg 1.056^(1/3)-1=0.018330; undo 1/1.056-1=-0.053030
     { values: { start: 100, s1: 20, s2: -20, s3: 10 }, expect: { final: 105.6, net: 0.056, avg: 0.0183287, undo: -0.0530303 }, tolerance: 1e-6 },

@@ -93,7 +93,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'Coggan power levels (widely published by TrainingPeaks and cycling coaches)' }],
   },
-  related: ['cycling-power-to-weight', 'heart-rate-zones'],
+  related: ['cycling-power-to-weight', 'heart-rate-zones', 'tournament-bracket-size'],
   examples: [
     // 260 W: 0.55->143, 0.75->195, 0.90->234, 1.05->273, 1.20->312, 1.50->390; Z4 low 0.91*260=236.6->237
     { values: { ftp: 260 }, expect: { z1: 'up to 143 W', z2: '146-195 W', z3: '198-234 W', z4: '237-273 W', z5: '276-312 W', z6: '315-390 W' } },

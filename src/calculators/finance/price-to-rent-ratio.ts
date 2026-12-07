@@ -93,7 +93,7 @@ export default defineCalculator({
       { label: 'Price-to-rent ratio (Investopedia)', url: 'https://www.investopedia.com/terms/p/price-to-rent-ratio.asp' },
     ],
   },
-  related: ['rent-vs-buy', 'gross-rent-multiplier', 'home-affordability', 'cap-rate-calculator'],
+  related: ['rent-vs-buy', 'gross-rent-multiplier', 'home-affordability', 'cap-rate-calculator', 'price-to-sales-ratio'],
   examples: [
     // 400000 / (2000 x 12) = 400000 / 24000 = 16.6667; yield 24000 / 400000 = 0.06
     { values: { price: 400000, rent: 2000 }, expect: { ratio: 16.666666667, yield: 0.06, annualRent: 24000 }, tolerance: 1e-6 },

@@ -106,7 +106,7 @@ export default defineCalculator({
       { label: 'IRS Publication 501, Dependents, Standard Deduction, and Filing Information', url: 'https://www.irs.gov/publications/p501' },
     ],
   },
-  related: ['income-tax', 'tax-refund-estimator'],
+  related: ['income-tax', 'tax-refund-estimator', 'profitability-index'],
   examples: [
     // itemized 8000+6000+2500+0 = 16500; extra 1500; saved 1500*0.22 = 330
     { values: { standard: 15000, mortgage: 8000, salt: 6000, charity: 2500, other: 0, rate: 22 }, expect: { itemized: 16500, extra: 1500, taxSaved: 330 }, tolerance: 1e-6 },

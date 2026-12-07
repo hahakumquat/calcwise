@@ -106,7 +106,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'CFPB: What is a credit utilization ratio?', url: 'https://www.consumerfinance.gov/ask-cfpb/what-is-a-credit-utilization-rate-en-2041/' }],
   },
-  related: ['credit-card-payoff', 'debt-to-income', 'debt-payoff-planner'],
+  related: ['credit-card-payoff', 'debt-to-income', 'debt-payoff-planner', 'savers-credit'],
   examples: [
     // 2000/8000 = 0.25; target 30% -> 2400 allowed -> 0.
     { values: { bal1: 1500, lim1: 5000, bal2: 500, lim2: 3000, bal3: 0, lim3: 0, bal4: 0, lim4: 0, target: 30 }, expect: { util: 0.25, balances: 2000, limits: 8000, payDown: 0 } },

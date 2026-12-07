@@ -99,7 +99,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['trip-budget', 'house-guest-cost'],
+  related: ['trip-budget', 'house-guest-cost', 'gaming-pc-electricity-cost'],
   examples: [
     // hotel night = 185 x 1.14 + 25 = 235.90; total 943.60. rental = 570 x 1.14 x 1.10 = 714.78; /4 = 178.695
     // diff 228.82; fixed 90 x 1.254 = 112.86; var 120 x 1.254 = 150.48; gap 85.42; 112.86/85.42 = 1.321237

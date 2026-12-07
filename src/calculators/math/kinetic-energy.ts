@@ -60,7 +60,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['stopping-distance', 'density'],
+  related: ['stopping-distance', 'density', 'josephus-problem'],
   examples: [
     // v=100/3.6=27.77778; v^2=771.60494; *750 = 578703.70
     { values: { m: 1500, kmh: 100 }, expect: { joules: 578703.7, kj: 578.70, double: 2314814.8 }, tolerance: 0.5 },

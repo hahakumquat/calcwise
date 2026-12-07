@@ -88,7 +88,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'CFPB: Buy now, pay later', url: 'https://www.consumerfinance.gov/ask-cfpb/what-is-buy-now-pay-later-en-2111/' }],
   },
-  related: ['credit-card-payoff', 'apr', 'loan', 'cost-per-use'],
+  related: ['credit-card-payoff', 'apr', 'loan', 'cost-per-use', 'mail-in-rebate-true-value'],
   examples: [
     // 450 financed / 6 = 75; no interest or fees -> extra 0.
     { values: { price: 600, down: 150, months: 6, apr: 0, fee: 0, late: 0 }, expect: { extra: 0, total: 600, pmt: 75, extraPct: 0 } },

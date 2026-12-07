@@ -94,7 +94,7 @@ export default defineCalculator({
       { label: 'IRS Publication 15: Employer\'s Tax Guide (supplemental wages)', url: 'https://www.irs.gov/publications/p15' },
     ],
   },
-  related: ['bonus-tax', 'job-offer-comparison', 'bonus-vs-raise'],
+  related: ['bonus-tax', 'job-offer-comparison', 'bonus-vs-raise', 'bank-bonus-apy'],
   examples: [
     // owed 10000 × 4/12 = 3333.333333; received 7000; kept 3666.666667
     { values: { bonus: 10000, period: 12, worked: 8, rule: 'prorated', rate: 30 }, expect: { owed: 3333.333333, received: 7000, kept: 3666.666667 }, tolerance: 1e-3 },

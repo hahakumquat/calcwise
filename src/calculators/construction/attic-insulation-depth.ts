@@ -95,7 +95,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['wall-heat-loss', 'home-energy-credit-payback', 'drywall', 'concrete'],
+  related: ['wall-heat-loss', 'home-energy-credit-payback', 'drywall', 'concrete', 'insulation-batts'],
   examples: [
     // existing 4*3=12; missing 37; 37/3.5=10.5714; cuft 1000*10.5714/12=880.952; total 14.5714
     { values: { area: 1000, currentDepth: 4, currentR: 3, targetR: 49, newR: 3.5 }, expect: { existingR: 12, missingR: 37, inches: 10.5714, cuft: 880.9524, totalDepth: 14.5714 }, tolerance: 0.0001 },

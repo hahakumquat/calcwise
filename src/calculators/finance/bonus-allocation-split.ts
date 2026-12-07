@@ -111,7 +111,7 @@ export default defineCalculator({
       { label: 'IRS Publication 15 (Employer\'s Tax Guide)', url: 'https://www.irs.gov/publications/p15' },
     ],
   },
-  related: ['bonus-tax', 'bonus-vs-raise', 'tax-refund-splitter', 'debt-vs-invest'],
+  related: ['bonus-tax', 'bonus-vs-raise', 'tax-refund-splitter', 'debt-vs-invest', 'signon-bonus-clawback'],
   examples: [
     {
       // net = 10,000 × (1 - 0.22 - 0.0765 - 0.05) = 10,000 × 0.6535 = 6,535; 40/30/20/10 -> 2,614 / 1,960.5 / 1,307 / 653.5.

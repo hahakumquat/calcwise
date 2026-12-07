@@ -93,7 +93,7 @@ export default defineCalculator({
       { q: 'How do snacks change the split?', a: 'A 10% snack share sets aside 240 kcal, leaving 2,160 kcal for 4 meals, or 540 kcal per meal. Protein per meal stays 37.5 g because protein is split across meals only.' },
     ],
   },
-  related: ['protein', 'macro-calories-check', 'weekly-calorie-budget'],
+  related: ['protein', 'macro-calories-check', 'weekly-calorie-budget', 'calorie-surplus-bulk'],
   examples: [
     // 2400 / 4 = 600; 150 / 4 = 37.5; protein kcal 150 x 4 = 600; 600 / 2400 = 0.25.
     { values: { calories: 2400, protein: 150, meals: '4', snacks: 0 }, expect: { perMeal: 600, proteinPerMeal: 37.5, proteinCalories: 600, proteinShare: 0.25, snackCalories: 0 } },

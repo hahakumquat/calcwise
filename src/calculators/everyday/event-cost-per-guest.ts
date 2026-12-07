@@ -93,7 +93,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['party-seating', 'group-gift-split', 'gift-budget', 'bill-splitter', 'holiday-spending-total'],
+  related: ['party-seating', 'group-gift-split', 'gift-budget', 'bill-splitter', 'holiday-spending-total', 'holiday-hosting-cost-per-guest'],
   examples: [
     // Variable 300 + 150 = 450; fixed 200; total 650; ÷ 25 = 26. At 40: 450/25 × 40 = 720 + 200 = 920; ÷ 40 = 23.
     { values: { guests: 25, food: 300, drinks: 150, venue: 200, decor: 0, alt: 40 }, expect: { perGuest: 26, total: 650, altTotal: 920, altPerGuest: 23 }, tolerance: 1e-6 },

@@ -91,7 +91,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'FINRA: Margin accounts', url: 'https://www.finra.org/' }],
   },
-  related: ['portfolio-rebalance', 'loan-comparison'],
+  related: ['portfolio-rebalance', 'loan-comparison', 'esim-vs-roaming-cost'],
   examples: [
     // V = 50000; interest 20000*0.09*12/12 = 1800; leverage 50000/30000 = 1.6667; 1800/50000 = 0.036
     // call 20000/0.75 = 26666.67; drop 1 - 26666.67/50000 = 0.466667; g=-20%: (-10000-1800)/30000 = -0.393333

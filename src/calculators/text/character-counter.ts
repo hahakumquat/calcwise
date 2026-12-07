@@ -87,7 +87,7 @@ export default defineCalculator({
       { q: 'Do line breaks count as characters?', a: 'Yes. Each line break counts as one character, which matches how most form fields and social networks measure length.' },
     ],
   },
-  related: ['word-counter', 'case-converter', 'slug-generator'],
+  related: ['word-counter', 'case-converter', 'slug-generator', 'vowel-consonant-counter'],
   examples: [
     {
       values: { text: 'Hello, world!' },

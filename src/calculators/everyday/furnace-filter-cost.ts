@@ -86,7 +86,7 @@ export default defineCalculator({
       { label: 'U.S. Department of Energy: Furnaces and boilers', url: 'https://www.energy.gov/energysaver/furnaces-and-boilers' },
     ],
   },
-  related: ['heating-cost', 'energy-upgrade-payback', 'electricity-cost'],
+  related: ['heating-cost', 'energy-upgrade-payback', 'electricity-cost', 'heat-pump-vs-furnace-cost'],
   examples: [
     // 365/60 = 6.083333; *8 = 48.666667; /12 = 4.055556; B: 365/180 = 2.027778 *22 = 44.611111; diff 4.055556
     { values: { price: 8, count: 1, days: 60, priceB: 22, daysB: 180 }, expect: { annual: 48.666667, monthly: 4.055556, changes: 6.083333, annualB: 44.611111, diff: 4.055556 }, tolerance: 1e-5 },

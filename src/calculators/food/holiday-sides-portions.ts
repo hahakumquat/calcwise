@@ -77,7 +77,7 @@ export default defineCalculator({
       { label: 'USDA FSIS: Let\'s Talk Turkey (holiday meal planning and food safety)', url: 'https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/poultry/lets-talk-turkey' },
     ],
   },
-  related: ['turkey-size', 'dinner-timeline'],
+  related: ['turkey-size', 'dinner-timeline', 'brisket-raw-weight'],
   examples: [
     // 10 normal: 5 lb, 2.5 lb, 7.5 cups, 2.5 cups, 20 tbsp = 1.25 cups
     { values: { guests: 10, appetite: 'normal' }, expect: { potatoes: 5, vegetables: 2.5, stuffing: 7.5, gravy: 2.5, cranberryTbsp: 20, cranberryCups: 1.25 }, tolerance: 1e-9 },

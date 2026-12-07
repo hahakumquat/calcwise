@@ -87,7 +87,7 @@ export default defineCalculator({
       { label: 'UPS: Dimensional weight pricing', url: 'https://www.ups.com/us/en/support/shipping-support/shipping-special-care-regulations/dimensional-weight.page' },
     ],
   },
-  related: ['weight-converter', 'volume', 'unit-price', 'trip-budget'],
+  related: ['weight-converter', 'volume', 'unit-price', 'trip-budget', 'weighted-blanket-weight'],
   examples: [
     {
       // 20 × 14 × 10 = 2,800; 2,800 / 139 = 20.1439 lb; actual 12 -> billable ceil(20.14) = 21.

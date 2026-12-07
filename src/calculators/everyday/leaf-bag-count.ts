@@ -60,7 +60,7 @@ export default defineCalculator({
       { q: 'Does it include bag costs?', a: 'Yes, at the price you enter. Set it to 0 if bags are free.' },
     ],
   },
-  related: ['mulch', 'lawn-seed-fertilizer', 'lawn-mowing-diy-vs-service'],
+  related: ['mulch', 'lawn-seed-fertilizer', 'lawn-mowing-diy-vs-service', 'weekday-count-in-year'],
   examples: [
     // 2000*3/12=500; 30/7.48052=4.010416; *2=8.020832; 500/8.020832=62.34 -> 63; cost 31.5
     { values: { area: 2000, depth: 3, bag: 30, squash: 2, price: 0.5 }, expect: { bags: 63, volume: 500, cost: 31.5 }, tolerance: 1e-6 },

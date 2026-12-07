@@ -76,7 +76,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'U.S. Department of Energy: Sizing a new water heater', url: 'https://www.energy.gov/energysaver/sizing-new-water-heater' }],
   },
-  related: ['water-heater-cost', 'shower-cost'],
+  related: ['water-heater-cost', 'shower-cost', 'fish-tank-stocking'],
   examples: [
     // usable 50*0.7 = 35; total 2.1*8 = 16.8; hot 16.8*0.6 = 10.08; 35/10.08 = 3.472222 -> 3
     { values: { tank: 50, share: 70, flow: 2.1, minutes: 8, hotShare: 60 }, expect: { usable: 35, hotPer: 10.08, exact: 3.472222, showers: 3 }, tolerance: 1e-5 },

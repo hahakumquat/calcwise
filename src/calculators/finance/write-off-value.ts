@@ -86,7 +86,7 @@ export default defineCalculator({
       { label: 'IRS: Self-employment tax', url: 'https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes' },
     ],
   },
-  related: ['self-employment-tax', 'home-office-deduction', 'business-mileage-deduction'],
+  related: ['self-employment-tax', 'home-office-deduction', 'business-mileage-deduction', 'dollars-off-vs-percent-off'],
   examples: [
     // fed 220; state 50; se 1000×0.9235×0.153 = 141.2955; saved 411.2955; cost 588.7045
     { values: { deduction: 1000, fed: 22, state: 5, se: 15.3 }, expect: { fedSaved: 220, stateSaved: 50, seSaved: 141.2955, saved: 411.2955, cost: 588.7045 }, tolerance: 0.01 },

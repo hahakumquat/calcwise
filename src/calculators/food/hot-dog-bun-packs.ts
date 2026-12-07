@@ -76,7 +76,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['party-food-quantity', 'taco-bar-quantity'],
+  related: ['party-food-quantity', 'taco-bar-quantity', 'brix-to-specific-gravity'],
   examples: [
     // 20*2*1.1 = 44; dogs ceil(4.4)=5; buns ceil(5.5)=6; spare dogs 50-44=6; buns 48-44=4
     { values: { guests: 20, each: 2, extra: 10, dogPack: 10, bunPack: 8 }, expect: { dogPacks: 5, bunPacks: 6, needed: 44, spareDogs: 6, spareBuns: 4 }, tolerance: 1e-6 },

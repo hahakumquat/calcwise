@@ -75,7 +75,7 @@ export default defineCalculator({
       { q: 'Can I use it for college or high school?', a: 'Yes. Change games in the season to match your league. Only the length of the season changes the pace.' },
     ],
   },
-  related: ['nfl-passer-rating', 'per-minute-stats'],
+  related: ['nfl-passer-rating', 'per-minute-stats', 'fantasy-football-points'],
   examples: [
     { values: { carries: 210, yards: 960, tds: 8, games: 11, season: 17, target: 1000 }, expect: { ypc: 960 / 210, ypg: 960 / 11, cpg: 210 / 11, pace: (960 / 11) * 17, tdpg: 8 / 11, need: 40 / 6 }, tolerance: 1e-9 },
     { values: { carries: 210, yards: 960, tds: 8, games: 11, season: 17, target: 1500 }, expect: { need: 90 }, tolerance: 1e-9 },

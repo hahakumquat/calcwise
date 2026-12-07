@@ -86,7 +86,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['bond-yield-calculator', 'investment', 'portfolio-rebalance'],
+  related: ['bond-yield-calculator', 'investment', 'portfolio-rebalance', 'shareholder-yield'],
   examples: [
     // k=0.76; 3.5/0.76=4.6052631; 4.2*0.76=3.192; gap 0.308; be 1-3.5/4.2=0.1666667
     { values: { taxfree: 3.5, taxable: 4.2, rate: 24 }, expect: { equiv: 4.6052632, aftertax: 3.192, gap: 0.308, breakeven: 16.6666667 }, tolerance: 1e-4 },

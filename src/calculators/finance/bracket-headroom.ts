@@ -78,7 +78,7 @@ export default defineCalculator({
       { label: 'IRS: Federal income tax rates and brackets', url: 'https://www.irs.gov/filing/federal-income-tax-rates-and-brackets' },
     ],
   },
-  related: ['roth-conversion', 'gains-harvest-headroom', 'income-tax'],
+  related: ['roth-conversion', 'gains-harvest-headroom', 'income-tax', 'withholding-adjuster'],
   examples: [
     // headroom 20000; 20000×.22=4400; 10000×.24=2400; 6800; avg 6800/30000
     { values: { income: 80000, top: 100000, rate: 22, next: 24, extra: 30000 }, expect: { headroom: 20000, tax: 6800, avg: 6800 / 30000, inside: 20000, over: 10000 }, tolerance: 0.0001 },

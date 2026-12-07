@@ -65,7 +65,7 @@ export default defineCalculator({
       { label: 'Federal Student Aid: Receiving your aid', url: 'https://studentaid.gov/understand-aid/types/loans' },
     ],
   },
-  related: ['college-net-price', 'student-work-hours-gap', 'paycheck-bill-planner'],
+  related: ['college-net-price', 'student-work-hours-gap', 'paycheck-bill-planner', 'home-maintenance-budget'],
   examples: [
     // free 1050; /15 = 70; /7 = 10
     { values: { refund: 3200, weeks: 15, fixed: 1800, oneoffs: 350 }, expect: { perWeek: 70, perDay: 10, free: 1050 }, tolerance: 0.01 },

@@ -138,7 +138,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'IRS Publication 550: Investment Income and Expenses', url: 'https://www.irs.gov/publications/p550' }],
   },
-  related: ['average-cost-basis', 'wash-sale-basis', 'capital-loss-carryover'],
+  related: ['average-cost-basis', 'wash-sale-basis', 'capital-loss-carryover', 'trade-in-vs-private-sale'],
   examples: [
     // A 100@20 L, B 100@80 L, C 100@50 S; sell 150 @70. FIFO: A +5000, B50 -500 -> LT 4500 *15% = 675
     // LIFO: C +2000 ST, B50 -500 LT -> net 1500 ST *24% = 360. HIFO: B100 -1000 LT, C50 +1000 ST -> net 0 -> 0

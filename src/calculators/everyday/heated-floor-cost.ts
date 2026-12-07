@@ -72,7 +72,7 @@ export default defineCalculator({
       { label: 'U.S. Department of Energy: Radiant heating', url: 'https://www.energy.gov/energysaver/radiant-heating' },
     ],
   },
-  related: ['electricity-cost', 'personal-heater-cost', 'heating-cost', 'electric-blanket-cost'],
+  related: ['electricity-cost', 'personal-heater-cost', 'heating-cost', 'electric-blanket-cost', 'heated-driveway-cost'],
   examples: [
     // kW = 100*12/1000 = 1.2; kWh/day = 1.2*6*0.6 = 4.32; $/day = 4.32*0.16 = 0.6912; 30d = 20.736; season = 518.4 kWh, 82.944
     { values: { area: 100, wsf: 12, hours: 6, duty: 60, days: 120, rate: 0.16 }, expect: { kwhDay: 4.32, perDay: 0.6912, perMonth: 20.736, kwhSeason: 518.4, season: 82.944 }, tolerance: 1e-9 },

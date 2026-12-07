@@ -115,7 +115,7 @@ export default defineCalculator({
       { label: 'Consumer Financial Protection Bureau: saving for a goal', url: 'https://www.consumerfinance.gov/consumer-tools/money-as-you-grow/' },
     ],
   },
-  related: ['savings-goal', 'paycheck-bill-planner', 'paychecks-per-year'],
+  related: ['savings-goal', 'paycheck-bill-planner', 'paychecks-per-year', 'college-savings-goal'],
   examples: [
     // need 5000; paychecks = floor(26*26/52)=13; 5000/13=384.6154; month 384.6154*26/12=833.33; week *26/52=192.31; share 384.6154/2000=0.192308
     { values: { goal: 6000, saved: 1000, weeks: 26, freq: 'biweekly', takehome: 2000 }, expect: { perCheck: 384.62, paychecks: 13, perMonth: 833.33, perWeek: 192.31, share: 0.192308 }, tolerance: 0.001 },

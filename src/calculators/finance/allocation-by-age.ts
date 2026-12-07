@@ -96,7 +96,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['investment', 'portfolio-rebalance', 'net-worth'],
+  related: ['investment', 'portfolio-rebalance', 'net-worth', 'bonus-allocation-split'],
   examples: [
     // age 30, $50,000: 70/80/90 -> stocks 35000/40000/45000, bonds 15000/10000/5000
     { values: { age: 30, value: 50000 }, expect: { s100: 70, s110: 80, s120: 90, d100: 35000, d110: 40000, d120: 45000, b100: 15000, b110: 10000, b120: 5000 }, tolerance: 1e-6 },

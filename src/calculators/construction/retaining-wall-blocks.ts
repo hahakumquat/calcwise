@@ -106,7 +106,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['gravel', 'paver-patio'],
+  related: ['gravel', 'paver-patio', 'three-phase-power'],
   examples: [
     // per course 20*12/12 = 20; courses 3*12/4 = 9; 180; *1.05 = 189; caps 20; backfill 20*3*12/12 = 60 cu ft = 2.2222 yd; base 20*2*6/12 = 20 cu ft = 0.7407 yd
     { values: { length: 20, height: 3, blockW: 12, blockH: 4, waste: 5, depth: 12, trenchW: 24, baseD: 6 }, expect: { blocks: 189, perCourse: 20, courses: 9, blocksNoWaste: 180, caps: 20, backfillFt: 60, backfillYd: 2.222222, baseFt: 20, baseYd: 0.740741 }, tolerance: 1e-4 },

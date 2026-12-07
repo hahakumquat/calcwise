@@ -58,7 +58,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['atm-fee-annual-cost', 'subscription-cost'],
+  related: ['atm-fee-annual-cost', 'subscription-cost', 'penny-doubling'],
   examples: [
     // fees 3*2*12 = 72; mail 4*(0.78+0.05)*12 = 39.84; total 111.84; month 9.32
     { values: { accounts: 3, fee: 2, mailed: 4, stamp: 0.78, supplies: 0.05 }, expect: { total: 111.84, feeYear: 72, mailYear: 39.84, month: 9.32 }, tolerance: 1e-9 },

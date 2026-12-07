@@ -61,7 +61,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'Wikipedia, Polygonal number', url: 'https://en.wikipedia.org/wiki/Polygonal_number' }],
   },
-  related: ['sum-of-first-n-numbers', 'sequence-calculator', 'square-root', 'factorial-calculator'],
+  related: ['sum-of-first-n-numbers', 'sequence-calculator', 'square-root', 'factorial-calculator', 'stirling-bell-numbers'],
   examples: [
     // 3: (100+10)/2=55; 4: 200/2=100; 5: (300-10)/2=145; 6: (400-20)/2=190
     { values: { n: 10, s: '3' }, expect: { value: 55, tri: 55, sq: 100, pent: 145, hex: 190 }, tolerance: 1e-9 },

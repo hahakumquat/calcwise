@@ -89,7 +89,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['pace', 'season-pass-break-even'],
+  related: ['pace', 'season-pass-break-even', 'pitch-count-projection'],
   examples: [
     // avg 1800/10 = 180; needed 185*15 - 1800 = 975; per game 975/5 = 195
     { values: { total: 1800, games: 10, target: 185, more: 5 }, expect: { avg: 180, exact: 180, needed: 975, perGame: 195 }, tolerance: 0.001 },

@@ -86,7 +86,7 @@ export default defineCalculator({
       { label: 'CDC: adult physical activity guidelines', url: 'https://www.cdc.gov/physical-activity-basics/guidelines/adults.html' },
     ],
   },
-  related: ['calories-burned', 'heart-rate-zones', 'workout-volume', 'weekly-activity-minutes'],
+  related: ['calories-burned', 'heart-rate-zones', 'workout-volume', 'weekly-activity-minutes', 'workout-session-length'],
   examples: [
     // block (40+20) x 8 / 60 = 8; hard 40 x 8 / 60 = 5.3333; total 8 + 5 + 5 = 18; ratio 40/20 = 2
     { values: { work: 40, rest: 20, rounds: 8, warmup: 5, cooldown: 5 }, expect: { block: 8, hard: 5.3333333, total: 18, ratio: 2, ratioText: '2 : 1' }, tolerance: 1e-6 },

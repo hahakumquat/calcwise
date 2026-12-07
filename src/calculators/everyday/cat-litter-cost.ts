@@ -85,7 +85,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['pet-food-duration', 'pet-lifetime-cost'],
+  related: ['pet-food-duration', 'pet-lifetime-cost', 'fundraiser-items-to-sell'],
   examples: [
     // lb = 1*2*10 + 1*4.345 = 24.345; monthly = 24.345*20/40 = 12.1725; yearly = 146.07; bags = 24.345/40 = 0.608625
     { values: { boxes: 1, changes: 2, fill: 10, topoff: 1, price: 20, bag: 40 }, expect: { lbMonth: 24.345, monthly: 12.1725, yearly: 146.07, bagsMonth: 0.608625 }, tolerance: 1e-9 },

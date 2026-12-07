@@ -59,7 +59,7 @@ export default defineCalculator({
       { q: 'Is the fee percentage fixed?', a: 'No. It is an input; use the figure at checkout.' },
     ],
   },
-  related: ['date-night-budget', 'ski-day-cost', 'cost-per-use'],
+  related: ['date-night-budget', 'ski-day-cost', 'cost-per-use', 'unpaid-sick-day-cost'],
   examples: [
     // fee 85*.22=18.7; tickets (85+18.7)*2=207.4; allIn 277.4; per person 138.7; fees 37.4
     { values: { face: 85, tickets: 2, fee: 22, parking: 30, food: 40 }, expect: { allIn: 277.4, perPerson: 138.7, ticketsTotal: 207.4, feesTotal: 37.4 }, tolerance: 1e-6 },

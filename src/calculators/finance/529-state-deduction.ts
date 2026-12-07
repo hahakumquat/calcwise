@@ -75,7 +75,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['charitable-giving-tax-value', 'savings-goal', 'degree-payback'],
+  related: ['charitable-giving-tax-value', 'savings-goal', 'degree-payback', 'qbi-deduction'],
   examples: [
     // deductible min(6000,4000)=4000; saved 200; room 0
     { values: { gift: 6000, cap: 4000, rate: 5 }, expect: { deductible: 4000, saved: 200, room: 0 } },

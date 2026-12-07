@@ -61,7 +61,7 @@ export default defineCalculator({
       { q: 'How many for 5 houses?', a: '5 houses need 7.5 pounds, so 3 batches (rounded up from 2.5) and 18 cups of flour.' },
     ],
   },
-  related: ['cookie-bake-batches', 'cookie-exchange', 'recipe-scaler'],
+  related: ['cookie-bake-batches', 'cookie-exchange', 'recipe-scaler', 'pizza-dough-quantity'],
   examples: [
     // 8 x 1.5 = 12 lb; 12 / 3 = 4 batches; 4 x 6 = 24 cups
     { values: { houses: 8, perHouse: 1.5, batchLb: 3, flour: 6 }, expect: { dough: 12, batches: 4, flourCups: 24 }, tolerance: 1e-9 },

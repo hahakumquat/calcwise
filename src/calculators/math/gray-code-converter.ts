@@ -90,7 +90,7 @@ export default defineCalculator({
       { label: 'Gray code (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Gray_code' },
     ],
   },
-  related: ['number-base-converter', 'twos-complement', 'bitwise-calculator', 'binary-search-steps'],
+  related: ['number-base-converter', 'twos-complement', 'bitwise-calculator', 'binary-search-steps', 'roman-numeral-converter'],
   examples: [
     // 10 = 1010; 10>>1 = 0101; XOR = 1111
     { values: { mode: 'toGray', value: '10' }, expect: { result: '1111', gray: '1111', binary: '1010', decimal: 10 } },

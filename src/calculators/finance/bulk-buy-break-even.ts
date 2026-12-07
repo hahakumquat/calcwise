@@ -89,7 +89,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['unit-price', 'warehouse-membership-break-even'],
+  related: ['unit-price', 'warehouse-membership-break-even', 'commission-calculator'],
   examples: [
     // used min(48,40)=40; eff 24/40=.6; small 5/6=.83333; savings 40*.83333-24=9.3333; waste 8/48=16.667%; breakeven 24/.83333=28.8
     { values: { bulkPrice: 24, bulkUnits: 48, smallPrice: 5, smallUnits: 6, use: 2, shelf: 20 }, expect: { effective: 0.6, small: 5 / 6, savings: 40 * (5 / 6) - 24, wastePct: (8 / 48) * 100, breakEven: 28.8 } },

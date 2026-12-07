@@ -78,7 +78,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['latte-factor', 'coffee-ratio', 'recipe-cost'],
+  related: ['latte-factor', 'coffee-ratio', 'recipe-cost', 'coffee-pod-vs-beans', 'tea-cost-per-cup'],
   examples: [
     // 14/340*18 = 0.741176; +0.25 = 0.991176; 4.75-0.991176 = 3.758824; *7 = 26.311765; *52 = 1368.211765
     { values: { bagPrice: 14, bagGrams: 340, gramsCup: 18, extras: 0.25, cafe: 4.75, cups: 7 }, expect: { cupCost: 0.991176, saveCup: 3.758824, saveWeek: 26.311765, saveYear: 1368.211765 }, tolerance: 1e-4 },

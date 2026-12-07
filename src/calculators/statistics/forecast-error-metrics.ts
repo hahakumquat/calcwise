@@ -80,7 +80,7 @@ export default defineCalculator({
       { label: 'Hyndman & Koehler (2006), Another look at measures of forecast accuracy, International Journal of Forecasting' },
     ],
   },
-  related: ['mean-absolute-deviation', 'standard-deviation', 'coefficient-of-variation'],
+  related: ['mean-absolute-deviation', 'standard-deviation', 'coefficient-of-variation', 'diagnostic-test-metrics'],
   examples: [
     // errors 2,-3,2,-5: MAE 12/4=3; RMSE sqrt(42/4)=3.24037; MAPE (.02+.027273+.016667+.038462)/4 = 2.560023%; bias -4/4 = -1
     { values: { actual: [100, 110, 120, 130], forecast: [98, 113, 118, 135] }, expect: { mae: 3, rmse: 3.24037035, mape: 0.0256002331, bias: -1, n: 4 }, tolerance: 1e-6 },

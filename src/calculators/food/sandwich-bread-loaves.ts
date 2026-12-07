@@ -69,7 +69,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['party-food-quantity', 'taco-bar-quantity'],
+  related: ['party-food-quantity', 'taco-bar-quantity', 'smoothie-vs-cafe-savings'],
   examples: [
     // 30*1.5*2 = 90; /20 = 4.5 -> 5; 5*3.5 = 17.5
     { values: { guests: 30, each: 1.5, slices: 2, loaf: 20, price: 3.5 }, expect: { loaves: 5, slicesNeeded: 90, cost: 17.5 }, tolerance: 1e-6 },

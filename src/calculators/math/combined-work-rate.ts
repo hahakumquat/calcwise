@@ -129,7 +129,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['distance-rate-time', 'ratio'],
+  related: ['distance-rate-time', 'ratio', 'clock-angle'],
   examples: [
     // rates 1/6 + 1/3 = 1/2; together = 2; shares: (1/6)/(1/2) = 33.333%, (1/3)/(1/2) = 66.667%
     { values: { mode: 'together', unit: 'hours', a: 6, b: 3 }, expect: { together: 2, rate: 0.5, shareA: 100 / 3, shareB: 200 / 3 }, tolerance: 1e-6 },

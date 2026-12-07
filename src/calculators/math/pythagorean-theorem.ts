@@ -89,7 +89,7 @@ export default defineCalculator({
       { q: 'How do I find distance on a graph with it?', a: 'The horizontal and vertical gaps between two points are the legs, and the straight-line distance is the hypotenuse: d = √(Δx² + Δy²).' },
     ],
   },
-  related: ['triangle', 'slope', 'square-root', 'area'],
+  related: ['triangle', 'slope', 'square-root', 'area', 'chinese-remainder-theorem', 'pythagorean-triples'],
   examples: [
     { values: { find: 'c', a: 3, b: 4, c: null }, expect: { missing: 5, area: 6, perimeter: 12 } },
     { values: { find: 'b', a: 5, b: null, c: 13 }, expect: { missing: 12, sideB: 12 } },

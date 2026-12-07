@@ -94,7 +94,7 @@ export default defineCalculator({
       { label: 'Kreider RB et al. (2017). International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation in exercise, sport, and medicine. Journal of the International Society of Sports Nutrition.' },
     ],
   },
-  related: ['protein', 'progressive-overload'],
+  related: ['protein', 'progressive-overload', 'sunscreen-amount'],
   examples: [
     // 80 kg: load 0.3*80 = 24 g/day, 6 g per serving, 24*5 = 120 g; by weight 0.03*80 = 2.4 -> floor 3; 300/3 = 100 days
     { values: { weight: 80, loading: 'on', days: 5, tub: 300 }, expect: { loadDaily: 24, serving: 6, loadTotal: 120, maintByWeight: 2.4, maintDose: 3, tubDays: 100 }, tolerance: 1e-6 },

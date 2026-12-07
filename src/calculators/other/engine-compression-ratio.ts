@@ -60,7 +60,7 @@ export default defineCalculator({
       { label: 'Heywood, J. B. Internal Combustion Engine Fundamentals, section 1.2 (geometric relations)' },
     ],
   },
-  related: ['engine-displacement', 'ideal-gas-law', 'torque-horsepower', 'premium-gas-break-even'],
+  related: ['engine-displacement', 'ideal-gas-law', 'torque-horsepower', 'premium-gas-break-even', 'gear-ratio-rpm-torque'],
   examples: [
     { values: { bore: 86, stroke: 86, clear: 60 }, expect: { cr: 9.32595357, swept: 499.5572142 }, tolerance: 1e-6 },
     // swept = 785.398; (785.398 + 50) / 50 = 16.70796

@@ -71,7 +71,7 @@ export default defineCalculator({
       { label: 'Wang et al., Cell Systems (2020): Quantitative translation of dog-to-human aging by conserved remodeling of the DNA methylome', url: 'https://doi.org/10.1016/j.cels.2020.06.006' },
     ],
   },
-  related: ['age', 'days-until-holiday', 'time-with-loved-ones'],
+  related: ['age', 'days-until-holiday', 'time-with-loved-ones', 'cat-age-human', 'dog-calorie-needs'],
   examples: [
     { values: { age: 1 }, expect: { humanAge: 31, sevenRule: 7, gap: -24 } },
     { values: { age: 3 }, expect: { humanAge: 48.57779, sevenRule: 21 } },

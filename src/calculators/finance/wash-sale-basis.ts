@@ -87,7 +87,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['tax-loss-harvesting', 'capital-loss-carryover'],
+  related: ['tax-loss-harvesting', 'capital-loss-carryover', 'roic-calculator'],
   examples: [
     // loss 10*100=1000; washed 60; disallowed 600; allowed 400; basis 42+600/60=52
     { values: { sold: 100, salePrice: 40, cost: 50, rebought: 60, rebuyPrice: 42 }, expect: { disallowed: 600, allowed: 400, loss: 1000, newBasis: 52 } },

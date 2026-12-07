@@ -75,7 +75,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'NIST, CODATA 2018 value of the molar gas constant', url: 'https://physics.nist.gov/cgi-bin/cuu/Value?r' }],
   },
-  related: ['pressure-converter', 'temperature-converter'],
+  related: ['pressure-converter', 'temperature-converter', 'coulombs-law'],
   examples: [
     { values: { solve: 'v', p: 101325, n: 1, t: 0 }, expect: { vOut: 0.022414 }, tolerance: 1e-6 },
     { values: { solve: 'p', v: 0.05, n: 2, t: 26.85 }, expect: { pOut: 99773.55 }, tolerance: 0.01 },

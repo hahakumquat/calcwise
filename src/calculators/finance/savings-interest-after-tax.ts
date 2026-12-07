@@ -92,7 +92,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['tax-equivalent-yield', 'savings-account-switch', 'real-rate-of-return'],
+  related: ['tax-equivalent-yield', 'savings-account-switch', 'real-rate-of-return', 'back-pay-after-raise', 'state-move-tax-savings'],
   examples: [
     // 10000*.045=450; k=.76; tax 108; kept 342; aty 3.42; real 1.0342/1.03-1=0.4077670%
     { values: { balance: 10000, apy: 4.5, fed: 22, state: 2, infl: 3 }, expect: { interest: 450, tax: 108, aftertaxInterest: 342, aty: 3.42, real: 0.407767 }, tolerance: 1e-4 },

@@ -91,7 +91,7 @@ export default defineCalculator({
       { label: 'Adrogue HJ, Madias NE (2000), Hypernatremia, N Engl J Med 342(20):1493-1499' },
     ],
   },
-  related: ['sodium-correction-hyperglycemia', 'serum-osmolality', 'corrected-calcium'],
+  related: ['sodium-correction-hyperglycemia', 'serum-osmolality', 'corrected-calcium', 'water-bottle-refills'],
   examples: [
     // TBW = 70 * 0.6 = 42; 42 * (150/140 - 1) = 3.0
     { values: { unit: 'kg', wkg: 70, group: 'man', na: 150, target: 140 }, expect: { tbw: 42, deficit: 3 }, tolerance: 1e-6 },

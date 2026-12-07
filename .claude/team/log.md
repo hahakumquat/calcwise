@@ -3896,3 +3896,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: fixed a dangling `related` slug (`roth-conversion` pointed at non-existent `rmd-calculator`, now `required-minimum-distribution`) and added a test check that every `related` slug exists. Verify passed (1368 pages, 0 problems). No new calculators: 395 of 1,351 pages are in no other page's `related` list and many recent pages are thin near-duplicates, so internal linking beats more pages.
 - Health: last deploys green at start. Marketing/SEO/research: not run (daily report is after 14:00). No 375px browser pass.
 - Next: add `related` links to orphan pages (395) rather than new thin calculators; owner still needs AdSense slot vars.
+
+## Cycle 10:51 UTC (2026-12-07)
+- Shipped: internal linking pass: all 394 orphan calculators (in no other page's `related` list) now appear in a same-category page's `related` (350 files; matched by slug-word overlap, max 6 per page since only 6 render). Orphans now 0. Verify passed (1368 pages, 0 problems).
+- Health: last 3 deploys green at start. Marketing/SEO/research: not run (daily report is after 14:00). No 375px browser pass. Some pairings are loose (same category only); a later pass could hand-tune.
+- Next: hand-tune weak related pairs on high-traffic pages or deepen thin pages; owner still needs AdSense slot vars.

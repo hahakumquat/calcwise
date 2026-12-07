@@ -102,7 +102,7 @@ export default defineCalculator({
       { label: 'IRS Topic 409: Capital gains and losses', url: 'https://www.irs.gov/taxtopics/tc409' },
     ],
   },
-  related: ['roth-vs-traditional', 'investment-fee-drag', 'roth-conversion'],
+  related: ['roth-vs-traditional', 'investment-fee-drag', 'roth-conversion', 'use-tax-online-purchases'],
   examples: [
     // 1.07^30 = 7.6122550; 1.065^30 = 6.6143663; tax = 0.15 × 56143.663 = 8421.549; after 57722.114; gap 18400.44
     { values: { balance: 10000, contrib: 0, years: 30, ret: 7, drag: 0.5, rate: 15 }, expect: { advantaged: 76122.55, taxableBefore: 66143.66, endTax: 8421.55, taxableAfter: 57722.11, gap: 18400.44 }, tolerance: 0.05 },

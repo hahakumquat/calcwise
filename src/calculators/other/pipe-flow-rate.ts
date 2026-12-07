@@ -73,7 +73,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'Wikipedia, Volumetric flow rate', url: 'https://en.wikipedia.org/wiki/Volumetric_flow_rate' }],
   },
-  related: ['reynolds-number', 'hydraulic-force', 'buoyancy-float-or-sink'],
+  related: ['reynolds-number', 'hydraulic-force', 'buoyancy-float-or-sink', 'hagen-poiseuille-flow'],
   examples: [
     // A=pi*0.025^2=0.0019635; Q=0.003927 m3/s=3.927 L/s; gpm 62.24
     { values: { diameter: 50, velocity: 2 }, expect: { lps: 3.927, m3h: 14.137, gpm: 62.24, area: 19.635 }, tolerance: 1e-3 },

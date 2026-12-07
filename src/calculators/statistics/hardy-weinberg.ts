@@ -65,7 +65,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'Hardy (1908), Mendelian Proportions in a Mixed Population, Science 28', url: 'https://doi.org/10.1126/science.28.706.49' }],
   },
-  related: ['probability', 'binomial-probability', 'bayes-theorem'],
+  related: ['probability', 'binomial-probability', 'bayes-theorem', 'rule-of-three'],
   examples: [
     { values: { mode: 'p', value: 0.3, n: 1000 }, expect: { carriers: 0.42, p: 0.3, q: 0.7, AA: 0.09, aa: 0.49, nAA: 90, nAa: 420, naa: 490 }, tolerance: 1e-9 },
     { values: { mode: 'q2', value: 0.49, n: 1000 }, expect: { carriers: 0.42, p: 0.3, q: 0.7 }, tolerance: 1e-9 },

@@ -83,7 +83,7 @@ export default defineCalculator({
       { label: 'CFPB: What is a grace period for a credit card?', url: 'https://www.consumerfinance.gov/ask-cfpb/what-is-a-grace-period-for-a-credit-card-en-51/' },
     ],
   },
-  related: ['credit-card-payoff', 'average-daily-balance-interest'],
+  related: ['credit-card-payoff', 'average-daily-balance-interest', 'days-sales-outstanding'],
   examples: [
     // Dec 5 -> close Dec 20 (15 days) + 25 = 40; due Dec 20 + 25 = Jan 14
     { values: { purchase: '2026-12-05', closeDay: 20, grace: 25 }, expect: { total: 40, toClose: 15 }, tolerance: 1e-9 },

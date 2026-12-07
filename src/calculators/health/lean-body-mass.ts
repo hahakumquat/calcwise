@@ -89,7 +89,7 @@ export default defineCalculator({
       { label: 'Kouri EM et al. Fat-free mass index in users and nonusers of anabolic-androgenic steroids. Clin J Sport Med 1995;5(4):223-8', url: 'https://doi.org/10.1097/00042752-199510000-00003' },
     ],
   },
-  related: ['body-fat', 'tdee', 'protein', 'bmi'],
+  related: ['body-fat', 'tdee', 'protein', 'bmi', 'relative-fat-mass'],
   examples: [
     { values: { sex: 'male', weight: 80, height: 1.8, bodyFat: 15 }, expect: { lbm: 68, fatMass: 12, leanPct: 85, ffmi: 20.987654, nffmi: 20.987654 }, tolerance: 1e-4 },
     { values: { sex: 'male', weight: 80, height: 1.8 }, expect: { lbm: 61.42, ffmi: 18.95679 }, tolerance: 1e-4 },

@@ -66,7 +66,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['pool-volume', 'pipe-insulation-sleeves', 'rainwater-harvest'],
+  related: ['pool-volume', 'pipe-insulation-sleeves', 'rainwater-harvest', 'epoxy-pour-volume'],
   examples: [
     // pi x 0.5^2 x 100 x 12 = 942.477796 in3; /231 = 4.079990; x 3.78541 = 15.444437
     { values: { diameter: 1, length: 100, runs: 1 }, expect: { gallons: 4.07999, litres: 15.444437, cubicInches: 942.477796 }, tolerance: 1e-4 },

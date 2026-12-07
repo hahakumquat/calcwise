@@ -71,7 +71,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['screen-time-life', 'reading-goal', 'commute-cost'],
+  related: ['screen-time-life', 'reading-goal', 'commute-cost', 'driving-speed-time-saved'],
   examples: [
     // 7/1.5 = 4.6667; saved 2.3333/wk; *52 = 121.3333 h; /24 = 5.05556 days
     { values: { hours: 7, speed: 1.5 }, expect: { days: 5.055556, savedYear: 121.333333, savedWeek: 2.333333, timeAtSpeed: 4.666667 }, tolerance: 1e-4 },

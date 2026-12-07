@@ -127,7 +127,7 @@ export default defineCalculator({
       { q: 'Does the height of a cone mean the slant side?', a: 'No — h is the vertical height from the centre of the base straight up to the tip. The slanted length is the slant height, which is longer.' },
     ],
   },
-  related: ['area', 'circle', 'pythagorean-theorem'],
+  related: ['area', 'circle', 'pythagorean-theorem', 'hollow-cylinder-volume'],
   examples: [
     { values: { shape: 'cylinder', radius: 1, height: 2 }, expect: { volume: 2 * Math.PI, surface: 6 * Math.PI }, tolerance: 1e-12 },
     { values: { shape: 'sphere', radius: 3 }, expect: { volume: 36 * Math.PI, surface: 36 * Math.PI }, tolerance: 1e-12 },

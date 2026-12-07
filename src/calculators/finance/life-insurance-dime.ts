@@ -85,7 +85,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'CFPB: Consumer tools', url: 'https://www.consumerfinance.gov/consumer-tools/' }],
   },
-  related: ['emergency-fund', 'mortgage', 'debt-to-income'],
+  related: ['emergency-fund', 'mortgage', 'debt-to-income', 'insurance-bundle-savings'],
   examples: [
     // income part 80,000 × 10 = 800,000; need = 15,000 + 800,000 + 250,000 + 100,000 + 0 = 1,165,000
     // gap = 1,165,000 − 300,000 − 50,000 = 815,000; 10 × income = 800,000

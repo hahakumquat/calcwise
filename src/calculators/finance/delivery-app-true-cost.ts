@@ -97,7 +97,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['eating-out-cost', 'subscription-cost', 'tip', 'lifestyle-creep', 'hours-of-work-cost'],
+  related: ['eating-out-cost', 'subscription-cost', 'tip', 'lifestyle-creep', 'hours-of-work-cost', 'grocery-delivery-vs-driving'],
   examples: [
     // food 23; tax 1.84; tip 4.14; total 23+1.84+4.14+3.99+2.5 = 35.47; pickup 21.6; premium 13.87; pct 13.87/21.6*100 = 64.213; yearly 13.87*2*52 = 1442.48
     { values: { menu: 20, markup: 15, delivery: 3.99, service: 2.5, tip: 18, tax: 8, orders: 2 }, expect: { total: 35.47, pickup: 21.6, premium: 13.87, premiumPct: 0.642130, yearly: 1442.48 }, tolerance: 1e-3 },

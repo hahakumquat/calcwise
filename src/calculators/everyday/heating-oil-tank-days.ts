@@ -67,7 +67,7 @@ export default defineCalculator({
       { label: 'U.S. EIA: Heating oil explained', url: 'https://www.eia.gov/energyexplained/heating-oil/' },
     ],
   },
-  related: ['heating-fuel-cost', 'heating-cost', 'firewood-burn-nights'],
+  related: ['heating-fuel-cost', 'heating-cost', 'firewood-burn-nights', 'propane-tank-days'],
   examples: [
     // left 275*0.4 = 110; days 110/4.5 = 24.4444; toFill 275*0.8 - 110 = 110; cost 110*3.6 = 396
     { values: { tank: 275, gauge: 40, burn: 4.5, price: 3.6, fillTo: 80 }, expect: { left: 110, days: 24.444444444444443, toFill: 110, cost: 396 }, tolerance: 1e-9 },

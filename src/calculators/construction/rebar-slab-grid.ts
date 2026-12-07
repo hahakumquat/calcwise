@@ -92,7 +92,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['concrete', 'gravel'],
+  related: ['concrete', 'gravel', 'thinset-bags'],
   examples: [
     // barsLen floor(114/16=7.125)+1 = 8 x 19.5 = 156; barsWid floor(234/16=14.625)+1 = 15 x 9.5 = 142.5; total 298.5; *1.1 = 328.35; /20 = 16.4 -> 17; weight 298.5*0.668 = 199.398
     { values: { length: 20, width: 10, spacing: 16, cover: 3, size: '4', stick: 20, waste: 10 }, expect: { sticks: 17, totalFt: 298.5, withWaste: 328.35, barsLen: 8, barsWid: 15, weight: 199.398 }, tolerance: 1e-3 },

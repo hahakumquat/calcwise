@@ -70,7 +70,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['party-food-quantity', 'taco-bar-quantity', 'hot-dog-bun-packs'],
+  related: ['party-food-quantity', 'taco-bar-quantity', 'hot-dog-bun-packs', 'gravy-amount-needed'],
   examples: [
     // 12*1.5 = 18; *1.1 = 19.8 -> 20 patties; 20*6/16 = 7.5 lb; 7.5*6 = 45
     { values: { guests: 12, each: 1.5, extra: 10, oz: 6, price: 6 }, expect: { pounds: 7.5, patties: 20, cost: 45 }, tolerance: 1e-6 },

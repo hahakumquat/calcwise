@@ -88,7 +88,7 @@ export default defineCalculator({
       { label: 'Senter, R. J., Smith, E. A. (1967). Automated Readability Index. Technical report AMRL-TR-66-220, Aerospace Medical Research Laboratories' },
     ],
   },
-  related: ['coleman-liau-index', 'flesch-reading-ease', 'word-counter'],
+  related: ['coleman-liau-index', 'flesch-reading-ease', 'word-counter', 'smog-index'],
   examples: [
     // 4.71 × 4.5 = 21.195; 0.5 × 100/6 = 8.33333; 21.195 + 8.33333 − 21.43 = 8.098333
     { values: { chars: 450, words: 100, sentences: 6 }, expect: { ari: 8.098333, band: 'Middle school', cpw: 4.5 }, tolerance: 1e-5 },

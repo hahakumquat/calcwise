@@ -96,7 +96,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['sepp-72t-payment', 'early-withdrawal-penalty', 'fire-number', 'coast-fire'],
+  related: ['sepp-72t-payment', 'early-withdrawal-penalty', 'fire-number', 'coast-fire', 'retirement-countdown'],
   examples: [
     // n = 59.5-45 = 14.5; nominal = 50000*14.5 = 725000; PV = 50000*(1-1.03^-14.5)/0.03 = 580968.78; growth = 144031.22
     { values: { retireAge: 45, accessAge: 59.5, spending: 50000, realReturn: 3 }, expect: { years: 14.5, nominal: 725000, pv: 580968.78 }, tolerance: 0.0001 },

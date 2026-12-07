@@ -61,7 +61,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'Sharpe, W. F. (1966). Mutual Fund Performance. Journal of Business 39(1)' }],
   },
-  related: ['cagr-calculator', 'coefficient-of-variation'],
+  related: ['cagr-calculator', 'coefficient-of-variation', 'cash-ratio-calculator', 'information-ratio'],
   examples: [
     { values: { rp: 10, rf: 4, sd: 15 }, expect: { sharpe: 0.4, excess: 0.06 }, tolerance: 0.0001 },
     { values: { rp: 8, rf: 4, sd: 8 }, expect: { sharpe: 0.5 }, tolerance: 0.0001 },

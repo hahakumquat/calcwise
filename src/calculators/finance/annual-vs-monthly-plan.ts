@@ -79,7 +79,7 @@ export default defineCalculator({
       { label: 'Break-even point (Investopedia)', url: 'https://www.investopedia.com/terms/b/breakevenpoint.asp' },
     ],
   },
-  related: ['subscription-cost', 'cost-per-use', 'latte-factor', 'hours-of-work-cost'],
+  related: ['subscription-cost', 'cost-per-use', 'latte-factor', 'hours-of-work-cost', 'meal-plan-value'],
   examples: [
     // 12 x 12.99 = 155.88; saving 56.88; 56.88/155.88 = 0.364895...; 99/12 = 8.25; 99/12.99 = 7.6212
     { values: { monthly: 12.99, annual: 99 }, expect: { saving: 56.88, pct: 0.36490, effective: 8.25, breakeven: 7.6212 }, tolerance: 1e-3 },

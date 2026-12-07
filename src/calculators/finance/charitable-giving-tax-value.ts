@@ -86,7 +86,7 @@ export default defineCalculator({
       { label: 'IRS Topic 506: Charitable contributions', url: 'https://www.irs.gov/taxtopics/tc506' },
     ],
   },
-  related: ['standard-vs-itemized', 'donate-stock-vs-cash', 'capital-gains-tax'],
+  related: ['standard-vs-itemized', 'donate-stock-vs-cash', 'capital-gains-tax', 'child-tax-credit'],
   examples: [
     // even year max(32200, 30000)=32200 → 64400; bunch 24000+12000=36000 + max(32200,24000)=32200 → 68200; extra 3800; saved 836
     { values: { std: 32200, other: 24000, gift: 6000, rate: 22 }, expect: { evenDed: 64400, bunchDed: 68200, extra: 3800, saved: 836 }, tolerance: 1e-6 },

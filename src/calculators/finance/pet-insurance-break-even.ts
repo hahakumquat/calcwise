@@ -85,7 +85,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['pet-lifetime-cost', 'emergency-fund', 'extended-warranty-worth-it'],
+  related: ['pet-lifetime-cost', 'emergency-fund', 'extended-warranty-worth-it', 'life-insurance-dime'],
   examples: [
     // premium 660; (1800-250)*0.8=1240; net 580; breakEven 250+660/0.8=1075
     { values: { monthly: 55, deductible: 250, pct: 80, limit: 10000, bills: 1800 }, expect: { premiumYear: 660, reimbursed: 1240, net: 580, breakEven: 1075 }, tolerance: 0.001 },

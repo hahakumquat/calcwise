@@ -107,7 +107,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['square-footage', 'rent-affordability'],
+  related: ['square-footage', 'rent-affordability', 'original-price-from-sale', 'per-diem-vs-actual'],
   examples: [
     // A 450000/1800 = 250; B 520000/2100 = 247.619048; diff -2.380952; pct -2.380952/250 = -0.0095238
     { values: { priceA: 450000, sqftA: 1800, priceB: 520000, sqftB: 2100 }, expect: { ppsfA: 250, ppsfB: 247.619048, diff: -2.380952, diffPct: -0.0095238 }, tolerance: 0.0001 },

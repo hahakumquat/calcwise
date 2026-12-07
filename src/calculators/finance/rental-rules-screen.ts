@@ -87,7 +87,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['gross-rent-multiplier', 'cap-rate-calculator', 'cash-on-cash-return'],
+  related: ['gross-rent-multiplier', 'cap-rate-calculator', 'cash-on-cash-return', 'rental-property-calculator'],
   examples: [
     // 1900/190000=1%; need1 1900; need2 3800; avail 950; flow 50
     { values: { price: 190000, rent: 1900, mortgage: 900, expPct: 50 }, expect: { ratio: 1, need1: 1900, need2: 3800, avail: 950, flow: 50 }, tolerance: 1e-6 },

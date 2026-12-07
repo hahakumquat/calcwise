@@ -60,7 +60,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['ohms-law', 'holiday-lights'],
+  related: ['ohms-law', 'holiday-lights', 'rlc-series-impedance'],
   examples: [
     // 100+220+330=650; 1/(0.01+0.0045454545+0.0030303030)=56.89655
     { values: { r1: 100, r2: 220, r3: 330 }, expect: { series: 650, parallel: 56.89655 }, tolerance: 0.001 },

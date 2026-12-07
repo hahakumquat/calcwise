@@ -66,7 +66,7 @@ export default defineCalculator({
       { label: 'Laupacis A, Sackett DL, Roberts RS (1988). An assessment of clinically useful measures of the consequences of treatment. N Engl J Med 318:1728-1733' },
     ],
   },
-  related: ['body-surface-area', 'mean-arterial-pressure', 'anion-gap'],
+  related: ['body-surface-area', 'mean-arterial-pressure', 'anion-gap', 'cold-plunge-ice-needed'],
   examples: [
     // ARR 0.05, NNT 20, RRR 0.25
     { values: { cer: 20, eer: 15 }, expect: { nnt: 20, arr: 0.05, rrr: 0.25 }, tolerance: 1e-9 },

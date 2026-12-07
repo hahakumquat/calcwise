@@ -74,7 +74,7 @@ export default defineCalculator({
       { label: 'College Board: Estimating costs', url: 'https://bigfuture.collegeboard.org/pay-for-college/college-costs/college-costs-how-to-estimate' },
     ],
   },
-  related: ['college-net-price', 'eating-out-cost', 'meal-kit-vs-groceries'],
+  related: ['college-net-price', 'eating-out-cost', 'meal-kit-vs-groceries', 'customer-lifetime-value'],
   examples: [
     // 2400/150=16; 2400/105=22.857; 45*16=720; 105*9=945; 2400-945=1455
     { values: { price: 2400, included: 150, used: 105, other: 9 }, expect: { perPaid: 16, perUsed: 22.86, unused: 720, alt: 945, diff: 1455 }, tolerance: 0.01 },

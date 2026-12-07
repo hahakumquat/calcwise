@@ -90,7 +90,7 @@ export default defineCalculator({
       { label: 'IRS Form 8995 instructions', url: 'https://www.irs.gov/instructions/i8995' },
     ],
   },
-  related: ['self-employment-tax', 'estimated-tax-safe-harbor', 'bracket-headroom'],
+  related: ['self-employment-tax', 'estimated-tax-safe-harbor', 'bracket-headroom', 'senior-deduction'],
   examples: [
     {
       // min(0.2 × 60,000 = 12,000, 0.2 × 70,000 = 14,000) = 12,000; × 22% = 2,640.

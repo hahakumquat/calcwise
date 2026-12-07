@@ -143,7 +143,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['probability', 'expected-value'],
+  related: ['probability', 'expected-value', 'chebyshev-inequality'],
   examples: [
     // +150: 150/100+1=2.5; implied 0.4. -170: 100/170+1=1.588235, implied 0.629630. total 1.029630, margin 0.029630. fair 0.4/1.02963=0.388489
     { values: { format: 'american', odds: 150, odds2: -170 }, expect: { decimal: 2.5, implied: 0.4, implied2: 0.62963, bookTotal: 1.02963, margin: 0.02963, fair: 0.388489 }, tolerance: 0.0001 },

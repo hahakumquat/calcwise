@@ -83,7 +83,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'SEC Investor.gov: Stock splits', url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/stock-split' }],
   },
-  related: ['average-cost-basis', 'stock-profit-calculator', 'roi'],
+  related: ['average-cost-basis', 'stock-profit-calculator', 'roi', 'stock-concentration-risk'],
   examples: [
     // 100*4=400; 200/4=50; 120/4=30; whole 400; cash 0; value 20000
     { values: { shares: 100, price: 200, basis: 120, to: 4, from: 1 }, expect: { newShares: 400, newPrice: 50, newBasis: 30, whole: 400, cash: 0, value: 20000 } },

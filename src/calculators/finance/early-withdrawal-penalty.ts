@@ -101,7 +101,7 @@ export default defineCalculator({
       { label: 'IRS: Topic no. 557, Additional tax on early distributions from traditional and Roth IRAs', url: 'https://www.irs.gov/taxtopics/tc557' },
     ],
   },
-  related: ['roth-vs-traditional', '401k-loan', 'retirement', 'bonus-tax'],
+  related: ['roth-vs-traditional', '401k-loan', 'retirement', 'bonus-tax', 'underpayment-penalty-estimate'],
   examples: [
     // pen 1000; fed 2200; state 500; total 3700; net 6300; effective 37%
     { values: { amount: 10000, penalty: 10, fed: 22, state: 5, pretax: 'on', share: 0 }, expect: { penaltyAmt: 1000, fedTax: 2200, stateTax: 500, total: 3700, net: 6300, effective: 37 } },

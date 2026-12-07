@@ -81,7 +81,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['triangle', 'area', 'circle'],
+  related: ['triangle', 'area', 'circle', 'shoelace-polygon-area'],
   examples: [
     // hexagon s=10: interior 120, exterior 60, sum 720, perimeter 60, apothem 10/(2 tan30)=8.660254, circumradius 10, area 0.5*60*8.660254=259.80762
     { values: { n: 6, s: 10 }, expect: { interior: 120, exterior: 60, sum: 720, perimeter: 60, apothem: 8.660254, circumradius: 10, area: 259.80762 }, tolerance: 0.001 },

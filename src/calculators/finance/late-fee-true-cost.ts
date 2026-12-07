@@ -68,7 +68,7 @@ export default defineCalculator({
       { q: 'Can I ask for the fee to be waived?', a: 'Often, yes, especially for a first slip. Calling the provider is free and the savings are the full fee.' },
     ],
   },
-  related: ['payday-loan-apr', 'overdraft-fee-cost', 'late-payment-cost', 'bill-negotiation-savings'],
+  related: ['payday-loan-apr', 'overdraft-fee-cost', 'late-payment-cost', 'bill-negotiation-savings', 'hotel-resort-fee-true-cost'],
   examples: [
     // share 29/120 = 0.241667; rate 0.241667*365/5 = 17.6417; perDay 5.8
     { values: { bill: 120, fee: 29, days: 5 }, expect: { share: 0.241667, rate: 17.641667, perDay: 5.8 }, tolerance: 1e-3 },

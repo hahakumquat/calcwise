@@ -85,7 +85,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['square-footage', 'wrapping-paper'],
+  related: ['square-footage', 'wrapping-paper', 'humidex'],
   examples: [
     // width 48*2 = 96; panels ceil(96/54)=2; cut 60+12 = 72; 2*72 = 144 in = 4.0 yd; buy 4.0
     { values: { windowWidth: 48, height: 60, fullness: 2, fabricWidth: 54, allowance: 12, repeat: 0 }, expect: { finishedWidth: 96, panels: 2, cutLength: 72, yards: 4, buyYards: 4 }, tolerance: 0.001 },

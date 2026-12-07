@@ -87,7 +87,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['commute-cost', 'gas-cost'],
+  related: ['commute-cost', 'gas-cost', 'ereader-payback'],
   examples: [
     // pass 2.5*.75=1.875; cash 100; pass 75; save 25; 10/25=0.4; 25*12-10=290
     { values: { trips: 40, cash: 2.5, discount: 25, price: 10, fee: 0 }, expect: { passTrip: 1.875, cashMonth: 100, passMonth: 75, saveMonth: 25, payback: 0.4, saveYear: 290 }, tolerance: 1e-6 },

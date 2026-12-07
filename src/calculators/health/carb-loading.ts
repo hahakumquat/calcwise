@@ -95,7 +95,7 @@ export default defineCalculator({
       { label: 'Thomas DT, Erdman KA, Burke LM (2016). Position of the Academy of Nutrition and Dietetics, Dietitians of Canada, and the American College of Sports Medicine: Nutrition and athletic performance. Medicine & Science in Sports & Exercise.' },
     ],
   },
-  related: ['race-fueling-plan', 'macro'],
+  related: ['race-fueling-plan', 'macro', 'pack-years'],
   examples: [
     // 70 kg x 10 = 700 g; *4 = 2800 kcal; /4 = 175; usual 70*5 = 350; extra 350; x2 = 700; total 1400
     { values: { weight: 70, gPerKg: 10, days: 2, meals: 4, usual: 5 }, expect: { daily: 700, kcal: 2800, perMeal: 175, usualDaily: 350, extraDaily: 350, extraTotal: 700, total: 1400 }, tolerance: 1e-6 },

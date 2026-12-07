@@ -83,7 +83,7 @@ export default defineCalculator({
       { q: 'How slow does 110 words per minute make a speech?', a: 'A 1,500-word script takes 13.64 minutes at 110 wpm with no pauses, compared with 11.54 minutes at 130 wpm.' },
     ],
   },
-  related: ['word-counter', 'reading-goal'],
+  related: ['word-counter', 'reading-goal', 'type-token-ratio'],
   examples: [
     // 1500 / 130 = 11.5385; x 1.10 = 12.6923 min = 761.54 s -> 12 min 42 sec
     { values: { words: 1500, pace: 130, pause: 10 }, expect: { minutes: 12.69, time: '12 min 42 sec' }, tolerance: 0.01 },

@@ -62,7 +62,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['pet-food-duration', 'unit-price'],
+  related: ['pet-food-duration', 'unit-price', 'pomodoro-planner'],
   examples: [
     // 20*50 = 1000; 2*20 = 40; 1000/40 = 25; 60*40/50 = 48; 48-20 = 28
     { values: { bales: 20, weight: 50, animals: 2, feed: 20, period: 60 }, expect: { totalLb: 1000, dailyLb: 40, days: 25, needed: 48, short: 28 }, tolerance: 1e-9 },

@@ -75,7 +75,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['binge-watch-time', 'book-reading-time'],
+  related: ['binge-watch-time', 'book-reading-time', 'morning-routine-wake-time'],
   examples: [
     // 25h; ceil(12.5)=13; ceil(4.33)=5; 1.5
     { values: { pieces: 1000, pace: 40, sess: 2, wk: 3 }, expect: { hours: 25, sessions: 13, weeks: 5, minPer: 1.5 }, tolerance: 1e-6 },

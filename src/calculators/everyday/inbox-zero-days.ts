@@ -69,7 +69,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['real-hourly-wage', 'reading-goal'],
+  related: ['real-hourly-wage', 'reading-goal', 'toothpaste-tube-lasts', 'twelve-days-of-christmas'],
   examples: [
     // net = 150 - 80 = 70; 12400 / 70 = 177.14 -> 178
     { values: { unread: 12400, incoming: 80, cleared: 150 }, expect: { days: 178, net: 70, breakEven: 80 }, tolerance: 1e-9 },

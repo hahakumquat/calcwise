@@ -93,7 +93,7 @@ export default defineCalculator({
       { label: 'NIST/SEMATECH e-Handbook of Statistical Methods: Chi-square distribution', url: 'https://www.itl.nist.gov/div898/handbook/eda/section3/eda3666.htm' },
     ],
   },
-  related: ['chi-square-test', 'gamma-distribution', 'p-value', 'normal-distribution'],
+  related: ['chi-square-test', 'gamma-distribution', 'p-value', 'normal-distribution', 'pareto-distribution'],
   examples: [
     // k4 x5: cdf 1-3.5e^-2.5=.71270250; sf .28729750; pdf 5e^-2.5/4=.10260625; mean 4; var 8; mode 2
     { values: { k: 4, x: 5 }, expect: { cdf: 0.7127025, survival: 0.2872975, pdf: 0.10260625, mean: 4, variance: 8, mode: 2 }, tolerance: 1e-6 },

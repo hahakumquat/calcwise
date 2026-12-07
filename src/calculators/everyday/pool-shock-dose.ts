@@ -70,7 +70,7 @@ export default defineCalculator({
       { label: 'CDC Healthy Swimming', url: 'https://www.cdc.gov/healthy-swimming/' },
     ],
   },
-  related: ['pool-volume', 'aquarium-water-change'],
+  related: ['pool-volume', 'aquarium-water-change', 'office-lottery-pool-share'],
   examples: [
     // 10*15000/10000 = 15 / 0.749 = 20.0267 oz pure; /0.65 = 30.8103; /16 = 1.92564
     { values: { gallons: 15000, ppm: 10, strength: 65 }, expect: { pure: 20.026702, oz: 30.810311, lb: 1.925644 }, tolerance: 1e-4 },

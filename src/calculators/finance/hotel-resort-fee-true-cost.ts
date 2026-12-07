@@ -63,7 +63,7 @@ export default defineCalculator({
       { q: 'How do I compare a hotel with a fee to one without?', a: 'Run both through this calculator and compare the real price per night, not the headline rate.' },
     ],
   },
-  related: ['concert-ticket-all-in-cost', 'rental-car-total-cost', 'airport-parking-vs-rideshare'],
+  related: ['concert-ticket-all-in-cost', 'rental-car-total-cost', 'airport-parking-vs-rideshare', 'late-fee-true-cost', 'true-cost-of-employee'],
   examples: [
     // perNight 164*1.12=183.68; total 551.04; extra 551.04-387=164.04; pct 164.04/387
     { values: { rate: 129, fee: 35, tax: 12, nights: 3 }, expect: { perNight: 183.68, total: 551.04, extra: 164.04, pct: 164.04 / 387 }, tolerance: 1e-6 },

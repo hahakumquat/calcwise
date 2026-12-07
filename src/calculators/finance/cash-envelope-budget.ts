@@ -126,7 +126,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'Consumer Financial Protection Bureau: Budgeting and saving', url: 'https://www.consumerfinance.gov/consumer-tools/budgeting-saving/' }],
   },
-  related: ['sinking-fund', 'no-spend-challenge'],
+  related: ['sinking-fund', 'no-spend-challenge', 'budget-billing-true-up', 'card-surcharge-vs-cash'],
   examples: [
     // 480+160+120 = 760 a month. Biweekly: 760*12/26 = 9120/26 = 350.769; per week: 9120/52 = 175.385.
     { values: { n1: 'Groceries', a1: 480, n2: 'Gas', a2: 160, n3: 'Fun', a3: 120, schedule: '26' }, expect: { perPaycheck: 350.77, perWeek: 175.38, monthly: 760 }, tolerance: 0.01 },

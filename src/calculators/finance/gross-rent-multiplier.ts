@@ -75,7 +75,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'Investopedia: Gross Rent Multiplier (GRM)', url: 'https://www.investopedia.com/terms/g/gross-rent-multiplier.asp' }],
   },
-  related: ['cap-rate-calculator', 'rent-vs-buy', 'ltv-ratio'],
+  related: ['cap-rate-calculator', 'rent-vs-buy', 'ltv-ratio', 'bonus-gross-up', 'utilities-included-rent-compare'],
   examples: [
     // annual 28800; 300000/28800=10.416667; yield 9.6; ratio 0.8; need 3000
     { values: { price: 300000, rent: 2400 }, expect: { grm: 10.416667, annualRent: 28800, yield: 9.6, ratio: 0.8, rentFor1: 3000 } },

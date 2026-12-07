@@ -73,7 +73,7 @@ export default defineCalculator({
       { label: 'IRS Publication 970: Tax Benefits for Education', url: 'https://www.irs.gov/publications/p970' },
     ],
   },
-  related: ['student-loan-payoff', 'student-loan-accrual', 'standard-vs-itemized', 'bracket-headroom'],
+  related: ['student-loan-payoff', 'student-loan-accrual', 'standard-vs-itemized', 'bracket-headroom', 'car-loan-interest-deduction'],
   examples: [
     // eligible 1800; share 7500/15000=0.5; ded 900; saved 198; lost 900
     { values: { interest: 1800, magi: 92500, cap: 2500, start: 85000, end: 100000, rate: 22 }, expect: { deduction: 900, taxSaved: 198, lost: 900 }, tolerance: 0.01 },

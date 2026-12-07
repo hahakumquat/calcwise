@@ -94,7 +94,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['free-fall', 'kinetic-energy', 'projectile-motion'],
+  related: ['free-fall', 'kinetic-energy', 'projectile-motion', 'terminal-velocity'],
   examples: [
     // 2GM = 2 * 6.674e-11 * 5.972e24 = 7.9715e14; / 6.371e6 = 1.25122e8; sqrt = 11185.73 m/s
     { values: { body: 'earth' }, expect: { ms: 11185.7265, kms: 11.185726, kmh: 40268.615, earth: 1 }, tolerance: 0.000001 },

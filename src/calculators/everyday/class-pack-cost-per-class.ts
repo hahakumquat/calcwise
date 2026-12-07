@@ -92,7 +92,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['gym-cost-per-visit', 'cost-per-use', 'date-night-budget'],
+  related: ['gym-cost-per-visit', 'cost-per-use', 'date-night-budget', 'dishwasher-detergent-cost-per-load'],
   examples: [
     // 12; 30/7*2=8.57 floor 8; unused 2; 120/8=15; 24; 200-120=80; ceil(4.8)=5
     { values: { price: 120, classes: 10, days: 30, perWeek: 2, drop: 25 }, expect: { listed: 12, used: 8, unused: 2, effective: 15, wasted: 24, saving: 80, breakEven: 5 }, tolerance: 1e-6 },

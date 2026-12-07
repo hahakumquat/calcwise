@@ -72,7 +72,7 @@ export default defineCalculator({
       { label: 'Harris, F. W. (1913). How many parts to make at once. Factory, The Magazine of Management, 10(2), 135-136' },
     ],
   },
-  related: ['inventory-turnover-calculator', 'bulk-buy-break-even'],
+  related: ['inventory-turnover-calculator', 'bulk-buy-break-even', 'heloc-borrowing-power'],
   examples: [
     // 2 × 12000 × 50 / 2.4 = 500000; √ = 707.1068; orders 16.9706; each cost 848.528; total 1697.056
     { values: { demand: 12000, order: 50, holding: 2.4 }, expect: { eoq: 707.106781, orders: 16.970563, ordering: 848.528137, holdingCost: 848.528137, total: 1697.056275 }, tolerance: 1e-4 },

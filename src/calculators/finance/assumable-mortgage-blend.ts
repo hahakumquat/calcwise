@@ -88,7 +88,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'CFPB: Consumer finance mortgage help', url: 'https://www.consumerfinance.gov/owning-a-home/' }],
   },
-  related: ['mortgage', 'refinance', 'loan-comparison'],
+  related: ['mortgage', 'refinance', 'loan-comparison', 'shrinkflation'],
   examples: [
     // gap 400000-40000-250000 = 110000
     // pay1: 250000 at 3%/12=0.0025, n=300: 1185.53; pay2: 110000 at 7%, n=360: 731.83; total 1917.36

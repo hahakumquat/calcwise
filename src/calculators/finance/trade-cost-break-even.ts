@@ -98,7 +98,7 @@ export default defineCalculator({
       { label: 'Investor.gov (SEC): brokerage fees and commissions', url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/brokerage-commission' },
     ],
   },
-  related: ['investment-fee-drag', 'stock-profit-calculator'],
+  related: ['investment-fee-drag', 'stock-profit-calculator', 'holiday-lights-electricity-cost'],
   examples: [
     // fixed = 2*5 = 10; spread = 2000*0.002 = 4; total 14; move 14/2000 = 0.007; price 50*1.007 = 50.35
     { values: { amount: 2000, commission: 5, spread: 0.2, price: 50 }, expect: { fixed: 10, spreadCost: 4, total: 14, move: 0.007, beprice: 50.35 }, tolerance: 0.001 },

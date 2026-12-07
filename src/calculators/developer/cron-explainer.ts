@@ -235,7 +235,7 @@ export default defineCalculator({
       { q: 'Are L, W and # supported?', a: 'No. "Last day of month" (L), nearest weekday (W) and "nth weekday" (#) are Quartz extensions that standard cron does not understand.' },
     ],
   },
-  related: ['unix-timestamp', 'regex-tester'],
+  related: ['unix-timestamp', 'regex-tester', 'semver-compare'],
   examples: [
     {
       values: { expr: '*/15 9-17 * * 1-5', from: '2026-01-03' },

@@ -85,7 +85,7 @@ export default defineCalculator({
       { label: 'The expected waiting time for a run of k successes with probability p is (1 - p^k) / ((1 - p) p^k), a standard result for runs in Bernoulli trials.' },
     ],
   },
-  related: ['binomial-probability', 'probability', 'expected-value'],
+  related: ['binomial-probability', 'probability', 'expected-value', 'hardy-weinberg'],
   examples: [
     // p=0.5, k=5: (1 - 1/32) / (0.5 x 1/32) = (31/32) / (1/64) = 62; p^k = 1/32 = 0.03125
     { values: { k: 5, p: 50 }, expect: { flips: 62, chance: 0.03125, odds: '1 in 32' }, tolerance: 1e-6 },

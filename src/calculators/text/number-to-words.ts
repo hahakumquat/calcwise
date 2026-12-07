@@ -106,7 +106,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['word-counter', 'case-converter'],
+  related: ['word-counter', 'case-converter', 'sms-segments'],
   examples: [
     { values: { amount: 1234.56 }, expect: { check: 'One thousand two hundred thirty-four and 56/100', words: 'One thousand two hundred thirty-four dollars and fifty-six cents', numeric: '$1,234.56' } },
     { values: { amount: 500 }, expect: { check: 'Five hundred and 00/100', words: 'Five hundred dollars', numeric: '$500.00' } },

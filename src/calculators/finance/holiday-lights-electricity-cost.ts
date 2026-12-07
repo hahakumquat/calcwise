@@ -63,7 +63,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['holiday-lights', 'electricity-cost', 'outdoor-light-strands'],
+  related: ['holiday-lights', 'electricity-cost', 'outdoor-light-strands', 'youth-sports-season-cost'],
   examples: [
     // 6*40*6*30/1000 = 43.2 kWh; *0.17 = 7.344; /30 = 0.2448; LED 6*5*6*30/1000 = 5.4 kWh *0.17 = 0.918; saving 6.426
     { values: { strands: 6, watts: 40, hours: 6, days: 30, price: 0.17, ledWatts: 5 }, expect: { kwh: 43.2, cost: 7.344, perNight: 0.2448, ledCost: 0.918, saving: 6.426 }, tolerance: 1e-9 },

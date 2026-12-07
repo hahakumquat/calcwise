@@ -89,7 +89,7 @@ export default defineCalculator({
       { label: 'Levenshtein distance (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Levenshtein_distance' },
     ],
   },
-  related: ['anagram-checker', 'word-frequency', 'palindrome-checker'],
+  related: ['anagram-checker', 'word-frequency', 'palindrome-checker', 'hamming-distance'],
   examples: [
     // kitten -> sitten -> sittin -> sitting = 3; similarity 1 - 3/7 = 0.5714
     { values: { a: 'kitten', b: 'sitting', cs: 'off' }, expect: { distance: 3, similarity: 0.5714, lenA: 6, lenB: 7 }, tolerance: 1e-4 },

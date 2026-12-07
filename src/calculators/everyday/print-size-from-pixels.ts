@@ -111,7 +111,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['aspect-ratio', 'screen-ppi', 'wrapping-paper'],
+  related: ['aspect-ratio', 'screen-ppi', 'wrapping-paper', 'tablecloth-size'],
   examples: [
     // 4000/300 = 13.3333, 6000/300 = 20; /150 = 26.6667 x 40; 24 MP.
     { values: { mode: 'photo', wpx: 4000, hpx: 6000, dpi: 300 }, expect: { printAt: '13.33 x 20 in', at300: '13.33 x 20 in', at150: '26.67 x 40 in', mp: 24 }, tolerance: 0.001 },

@@ -75,7 +75,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['shower-cost', 'electricity-cost'],
+  related: ['shower-cost', 'electricity-cost', 'block-heater-cost', 'water-softener-salt-cost'],
   examples: [
     { values: { gallons: 40, inlet: 55, setTemp: 120, efficiency: 0.92, price: 0.16 }, expect: { kwhDay: 6.907844436515623, daily: 1.1052551098424996, yearly: 403.4181150925124 } },
     { values: { gallons: 60, inlet: 50, setTemp: 125, efficiency: 1, price: 0.2 }, expect: { kwhDay: 10.999413833528722, yearly: 802.9572098475967 } },

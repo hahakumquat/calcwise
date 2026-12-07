@@ -77,7 +77,7 @@ export default defineCalculator({
       { label: 'Noise measurement and decibels (CDC NIOSH)', url: 'https://www.cdc.gov/niosh/noise/about/noise.html' },
     ],
   },
-  related: ['log', 'exponent', 'scientific-notation', 'ratio'],
+  related: ['log', 'exponent', 'scientific-notation', 'ratio', 'digit-sum-digital-root'],
   examples: [
     // 10^6 + 10^6 = 2e6 -> 10*log10(2e6) = 60 + 3.0103 = 63.0103
     { values: { levels: [60, 60] }, expect: { total: 63.0103, gain: 3.0103, loudest: 60, count: 2 }, tolerance: 1e-4 },

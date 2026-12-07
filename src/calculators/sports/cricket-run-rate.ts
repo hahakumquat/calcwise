@@ -146,7 +146,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'Laws of Cricket, MCC' , url: 'https://www.lords.org/mcc/the-laws-of-cricket' }],
   },
-  related: ['bowling-average', 'baseball-stats', 'pythagorean-win-expectation'],
+  related: ['bowling-average', 'baseball-stats', 'pythagorean-win-expectation', 'run-walk-pace'],
   examples: [
     // 12.3 -> 12 + 3/6 = 12.5; current 98/12.5 = 7.84; need 82 from 7.5 overs = 10.9333; balls left = 7.5*6 = 45
     { values: { target: 180, runs: 98, overs: 12.3, matchOvers: 20 }, expect: { trueOvers: 12.5, currentRate: 7.84, runsNeeded: 82, ballsLeft: 45, requiredRate: 82 / 7.5 }, tolerance: 1e-6 },

@@ -127,7 +127,7 @@ export default defineCalculator({
       { q: 'How often do the hands overlap?', a: 'Every 12 ÷ 11 hours, about 65.45 minutes, which is 11 times in 12 hours.' },
     ],
   },
-  related: ['angle-converter', 'military-time-converter'],
+  related: ['angle-converter', 'military-time-converter', 'guitar-fret-positions'],
   examples: [
     // 3:40 -> hour 110, minute 240, diff 130, reflex 230
     { values: { mode: 'angle', hour: 3, minute: 40, target: null }, expect: { hourHand: 110, minuteHand: 240, difference: 130, smaller: 130, reflex: 230 }, tolerance: 1e-9 },

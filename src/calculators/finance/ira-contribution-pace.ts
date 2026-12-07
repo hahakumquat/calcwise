@@ -80,7 +80,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['roth-ira', '401k-max-out', 'roth-vs-traditional', 'backdoor-roth-pro-rata'],
+  related: ['roth-ira', '401k-max-out', 'roth-vs-traditional', 'backdoor-roth-pro-rata', 'spending-pace-check'],
   examples: [
     // room 7500-1200 = 6300; per 6300/10 = 630; share 630/2500 = 0.252
     { values: { limit: 7500, done: 1200, paychecks: 10, gross: 2500 }, expect: { room: 6300, per: 630, share: 0.252 } },

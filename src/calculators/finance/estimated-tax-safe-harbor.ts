@@ -90,7 +90,7 @@ export default defineCalculator({
       { label: 'IRS: Estimated taxes', url: 'https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes' },
     ],
   },
-  related: ['self-employment-tax', 'take-home-pay', 'standard-vs-itemized'],
+  related: ['self-employment-tax', 'take-home-pay', 'standard-vs-itemized', 'tax-prep-diy-vs-pro'],
   examples: [
     // 90% = 18000; prior 100% = 16000; required 16000; paid 12000 -> 4000; quarter 4000
     { values: { current: 20000, prior: 16000, agi: 'low', paid: 12000 }, expect: { ninety: 18000, priorRule: 16000, required: 16000, remaining: 4000, quarter: 4000 }, tolerance: 1e-6 },

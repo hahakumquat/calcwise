@@ -100,7 +100,7 @@ export default defineCalculator({
       { label: 'Beta distribution (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Beta_distribution' },
     ],
   },
-  related: ['uniform-distribution', 'gamma-distribution', 'binomial-probability', 'bayes-theorem'],
+  related: ['uniform-distribution', 'gamma-distribution', 'binomial-probability', 'bayes-theorem', 'f-distribution'],
   examples: [
     // a2 b3 x.4: cdf = sum_{j=2..4} C(4,j) .4^j .6^(4-j) = .3456+.1536+.0256 = .5248; pdf 12*.4*.36=1.728; mean .4; var 6/150=.04; sd .2; mode 1/3
     { values: { alpha: 2, beta: 3, x: 0.4 }, expect: { cdf: 0.5248, survival: 0.4752, pdf: 1.728, mean: 0.4, variance: 0.04, sd: 0.2, mode: 0.33333333 }, tolerance: 1e-6 },

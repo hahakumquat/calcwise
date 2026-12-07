@@ -57,7 +57,7 @@ export default defineCalculator({
       { q: 'Is a board foot the same as a linear foot?', a: 'No. A linear foot is just length, regardless of the board’s width and thickness. Trim and mouldings are sold by the linear foot; hardwood stock by the board foot.' },
     ],
   },
-  related: ['roofing', 'drywall', 'volume-converter'],
+  related: ['roofing', 'drywall', 'volume-converter', 'feet-inches-calculator'],
   examples: [
     { values: { thickness: 0.0508, width: 0.1524, length: 2.4384, qty: 1, price: 5 }, expect: { bf: 8, cost: 40, volume: (8 / 12) * 0.028316846592 } },
     { values: { thickness: 0.0254, width: 0.2032, length: 3.048, qty: 3, price: null }, expect: { bf: 20 } },

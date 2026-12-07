@@ -66,7 +66,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['gas-cost', 'cost-per-mile'],
+  related: ['gas-cost', 'cost-per-mile', 'bottle-deposit-refund'],
   examples: [
     // hours 10*120/60 = 20; gallons 6; cost 21
     { values: { minutes: 10, days: 120, burn: 0.3, price: 3.5 }, expect: { hours: 20, gallons: 6, cost: 21 }, tolerance: 0.001 },

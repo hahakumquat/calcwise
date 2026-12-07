@@ -63,7 +63,7 @@ export default defineCalculator({
       { label: 'Sinnott, R. W. (1984). Virtues of the haversine. Sky and Telescope 68(2):159' },
     ],
   },
-  related: ['layover-buffer', 'airport-leave-time', 'drive-vs-fly-cost', 'time-zone-converter'],
+  related: ['layover-buffer', 'airport-leave-time', 'drive-vs-fly-cost', 'time-zone-converter', 'tv-viewing-distance'],
   examples: [
     { values: { lat1: 40.6413, lon1: -73.7781, lat2: 51.47, lon2: -0.4543 }, expect: { km: 5540.011318, mi: 3442.403438, nmi: 2991.366802 }, tolerance: 1e-4 },
     // quarter of the equator: 6371 × π / 2 = 10007.5434

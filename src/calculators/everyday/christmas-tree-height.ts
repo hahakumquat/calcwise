@@ -71,7 +71,7 @@ export default defineCalculator({
       { q: 'How wide will the tree be?', a: 'It is an estimate: tree height times the width percentage you enter. For an 80 inch tree at 60% that is 48 inches.' },
     ],
   },
-  related: ['christmas-tree-water', 'christmas-tree-cost', 'tree-light-strands'],
+  related: ['christmas-tree-water', 'christmas-tree-cost', 'tree-light-strands', 'cloud-base-height'],
   examples: [
     { values: { ceiling: 8, stand: 4, topper: 10, clearance: 2, ratio: 60 }, expect: { feet: 80 / 12, inches: 80, width: 48, size: 6 }, tolerance: 1e-9 },
     { values: { ceiling: 9, stand: 5, topper: 0, clearance: 3, ratio: 50 }, expect: { inches: 100, width: 50, size: 8 }, tolerance: 1e-9 },

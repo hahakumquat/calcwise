@@ -80,7 +80,7 @@ export default defineCalculator({
       { label: 'HUD: Tenant rights, laws and protections', url: 'https://www.hud.gov/topics/rental_assistance/tenantrights' },
     ],
   },
-  related: ['rent-vs-buy', 'moving-cost', 'budget-50-30-20'],
+  related: ['rent-vs-buy', 'moving-cost', 'budget-50-30-20', 'required-return-for-goal'],
   examples: [
     {
       // interest = 1,800 × 1% × 12 ÷ 12 = 18; deductions 150 + 75 = 225; refund = 1,800 + 18 - 225 = 1,593.

@@ -61,7 +61,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['lottery-odds', 'raffle-odds', 'bill-splitter'],
+  related: ['lottery-odds', 'raffle-odds', 'bill-splitter', 'pool-shock-dose'],
   examples: [
     // total 60; 1000*20/60 = 333.33; 1000*10/60 = 166.67; 333.33*2 + 166.67*2 = 1000.00
     { values: { c1: 20, c2: 20, c3: 10, c4: 10, c5: 0, c6: 0, prize: 1000 }, expect: { total: 60, p1: 333.33, p2: 333.33, p3: 166.67, p4: 166.67, p5: 0, leftover: 0 }, tolerance: 1e-9 },

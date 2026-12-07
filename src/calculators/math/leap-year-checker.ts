@@ -84,7 +84,7 @@ export default defineCalculator({
       { label: 'The divisible by 4, except 100 unless 400 rule is the Gregorian calendar rule, introduced by Pope Gregory XIII in 1582.' },
     ],
   },
-  related: ['date-difference', 'age', 'year-progress'],
+  related: ['date-difference', 'age', 'year-progress', 'divisibility-checker'],
   examples: [
     { values: { year: 2024 }, expect: { verdict: '2024 is a leap year', days: '366', feb: '29', next: '2028', prev: '2020' } },
     { values: { year: 1900 }, expect: { verdict: '1900 is not a leap year', days: '365', feb: '28', next: '1904', prev: '1896' } },

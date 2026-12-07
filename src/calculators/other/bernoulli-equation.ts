@@ -84,7 +84,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'Wikipedia, Bernoulli\'s principle', url: 'https://en.wikipedia.org/wiki/Bernoulli%27s_principle' }],
   },
-  related: ['dynamic-pressure', 'pipe-flow-rate', 'tank-drain-torricelli'],
+  related: ['dynamic-pressure', 'pipe-flow-rate', 'tank-drain-torricelli', 'rocket-equation'],
   examples: [
     // 300000 + 0.5*998.2*(4-36) + 998.2*9.80665*(-5) = 235083.81 Pa
     { values: { fluid: 'water', p1: 300, v1: 2, h1: 0, v2: 6, h2: 5 }, expect: { p2: 235.08381, dp: -64.91619, pa: 235084 }, tolerance: 1e-3 },

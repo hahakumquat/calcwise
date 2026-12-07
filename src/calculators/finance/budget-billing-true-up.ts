@@ -87,7 +87,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['heating-cost', 'thermostat-setback', 'sinking-fund'],
+  related: ['heating-cost', 'thermostat-setback', 'sinking-fund', 'cash-envelope-budget'],
   examples: [
     { values: { m0: 220, m1: 200, m2: 150, m3: 100, m4: 70, m5: 60, m6: 80, m7: 90, m8: 70, m9: 90, m10: 130, m11: 190 }, expect: { level: 120.83, total: 1450, worst: -207.5, best: 78.33 }, tolerance: 0.01 },
     // flat bills: level 100, no shortfall

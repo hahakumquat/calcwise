@@ -73,7 +73,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'IRS Publication 15-B, Employer\'s Tax Guide to Fringe Benefits (check the current edition)', url: 'https://www.irs.gov/publications/p15b' }],
   },
-  related: ['transit-pass-break-even', 'remote-work-savings', 'pretax-contribution-cost'],
+  related: ['transit-pass-break-even', 'remote-work-savings', 'pretax-contribution-cost', 'fund-distribution-tax', 'round-up-savings', 'unemployment-benefit-runway'],
   examples: [
     // eligible 120; rate 0.22+0.0765+0.05 = 0.3465; 120 x 0.3465 = 41.58; x12 = 498.96; net 120 - 41.58 = 78.42
     { values: { transit: 120, parking: 0, limit: 340, fed: 22, fica: 7.65, state: 5 }, expect: { eligible: 120, monthly: 41.58, annual: 498.96, discount: 0.3465, netCost: 78.42 }, tolerance: 1e-9 },

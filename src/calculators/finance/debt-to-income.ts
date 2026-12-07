@@ -92,7 +92,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'CFPB: What is a debt-to-income ratio?', url: 'https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-why-is-the-43-debt-to-income-ratio-important-en-1791/' }],
   },
-  related: ['home-affordability', 'mortgage', 'debt-payoff-planner'],
+  related: ['home-affordability', 'mortgage', 'debt-payoff-planner', 'debt-ratio-calculator'],
   examples: [
     // 2100/6000 = 0.35; front 0.25; toBench 0 (0.36*6000=2160 > 2100).
     { values: { income: 6000, housing: 1500, debts: 600 }, expect: { back: 0.35, front: 0.25, total: 2100, toBench: 0 } },

@@ -74,7 +74,7 @@ export default defineCalculator({
       { q: 'Does it work for no-boil noodles?', a: 'Yes, but no-boil sheets are often smaller and fewer per box, so enter the size and count from your box.' },
     ],
   },
-  related: ['dry-pasta-portions', 'party-food-quantity', 'baking-pan-converter'],
+  related: ['dry-pasta-portions', 'party-food-quantity', 'baking-pan-converter', 'dumpling-wrapper-count'],
   examples: [
     // across ceil(9/3)=3; along ceil(13/10)=2; 6/layer; 18; ceil(18/12)=2 boxes; 24-18=6
     { values: { panL: 13, panW: 9, noodleW: 3, noodleL: 10, layers: 3, perBox: 12 }, expect: { perLayer: 6, total: 18, boxes: 2, spare: 6 } },

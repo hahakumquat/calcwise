@@ -164,7 +164,7 @@ export default defineCalculator({
       { q: 'What is the difference between HSL and HSV?', a: 'Both use the same hue. In HSL, 100% lightness is always white and 50% is the pure color. In HSV (also called HSB), 100% value is the pure color at full brightness, and white needs 0% saturation. Photoshop\'s color picker uses HSB; CSS uses HSL.' },
     ],
   },
-  related: ['number-base-converter', 'hash-generator'],
+  related: ['number-base-converter', 'hash-generator', 'crc32-adler32-checksum'],
   examples: [
     { values: { color: '#FF8800' }, expect: { hex: '#FF8800', rgb: 'rgb(255, 136, 0)', hsl: 'hsl(32 100% 50%)', hsv: 'hsv(32, 100%, 100%)', cmyk: 'cmyk(0%, 47%, 100%, 0%)' } },
     { values: { color: 'rgb(59 130 246 / 50%)' }, expect: { hex: '#3B82F680', rgb: 'rgba(59, 130, 246, 0.5)' } },

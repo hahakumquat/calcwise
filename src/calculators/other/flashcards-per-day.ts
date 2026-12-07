@@ -66,7 +66,7 @@ export default defineCalculator({
       { q: 'Do rest days matter?', a: 'Yes. They shrink the number of study days, which raises the daily count.' },
     ],
   },
-  related: ['study-time-planner'],
+  related: ['study-time-planner', 'bounce-height-restitution', 'inclined-plane-acceleration'],
   examples: [
     // 30-4=26; 500x3=1500; 1500/26=57.69->58; 58x10/60 = 9.6667
     { values: { cards: 500, days: 30, rest: 4, passes: 3, seconds: 10 }, expect: { studyDays: 26, total: 1500, perDay: 58, minutes: 58 * 10 / 60 }, tolerance: 1e-9 },

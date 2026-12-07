@@ -103,7 +103,7 @@ export default defineCalculator({
       { q: 'Why does the calculator round portions down?', a: 'A partial portion is not a serving, so it counts only whole portions. The cooked weight is shown too, in case you want to stretch the last bit.' },
     ],
   },
-  related: ['holiday-ham-size', 'turkey-size', 'meal-prep-containers'],
+  related: ['holiday-ham-size', 'turkey-size', 'meal-prep-containers', 'dried-food-yield'],
   examples: [
     // 5 lb x 0.75 = 3.75 lb = 60 oz; 60 / 4 = 15 portions.
     { values: { raw: 5, loss: 25, portion: 4 }, expect: { portions: 15, cookedLb: 3.75, cookedOz: 60 } },

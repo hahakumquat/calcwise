@@ -91,7 +91,7 @@ export default defineCalculator({
       { label: 'OEIS A000110: Bell numbers', url: 'https://oeis.org/A000110' },
     ],
   },
-  related: ['permutation-combination', 'catalan-number', 'pascals-triangle-row', 'factorial-calculator'],
+  related: ['permutation-combination', 'catalan-number', 'pascals-triangle-row', 'factorial-calculator', 'polygonal-numbers'],
   examples: [
     // n=5: row 1,15,25,10,1 -> S(5,2)=15, B(5)=52, share 15/52 = 0.288461538
     { values: { n: 5, k: 2 }, expect: { stirling: 15, bell: 52, share: 0.288461538 }, tolerance: 1e-6 },

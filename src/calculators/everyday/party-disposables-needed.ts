@@ -72,7 +72,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['party-drinks', 'party-food-quantity', 'party-seating'],
+  related: ['party-drinks', 'party-food-quantity', 'party-seating', 'party-playlist-length'],
   examples: [
     // 25*2*1.1 = 55; 25*4*1.1 = 110; 25*3*1.1 = 82.5 -> 83
     { values: { guests: 25, platesEach: 2, napkinsEach: 4, cupsEach: 3, extra: 10 }, expect: { plates: 55, napkins: 110, cups: 83 }, tolerance: 1e-6 },

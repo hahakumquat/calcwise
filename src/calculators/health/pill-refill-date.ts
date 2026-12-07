@@ -67,7 +67,7 @@ export default defineCalculator({
       { q: 'How long do 90 pills last at one a day?', a: '90 days. From 2026-12-01 that is 2027-03-01.' },
     ],
   },
-  related: ['supplement-cost-per-day'],
+  related: ['supplement-cost-per-day', 'blood-donation-next-date'],
   examples: [
     // 60/(1x2)=30; 2026-12-01 + 30 = 2026-12-31; -7 = 2026-12-24
     { values: { pills: 60, perDose: 1, dosesPerDay: 2, start: '2026-12-01', lead: 7 }, expect: { days: 30, runOutIso: '2026-12-31', reorderIso: '2026-12-24' } },

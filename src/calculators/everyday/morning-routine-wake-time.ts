@@ -79,7 +79,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['airport-leave-time', 'declutter-pace'],
+  related: ['airport-leave-time', 'declutter-pace', 'jigsaw-puzzle-time'],
   examples: [
     // 12+10+15+10+0+10 = 57; 480 - 57 = 423 = 7:03 AM.
     { values: { leave: '08:00', shower: 12, dressing: 10, breakfast: 15, grooming: 10, custom: 0, buffer: 10 }, expect: { wake: '7:03 AM', total: '0 h 57 min' } },

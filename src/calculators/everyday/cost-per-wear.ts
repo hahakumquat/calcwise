@@ -59,7 +59,7 @@ export default defineCalculator({
       { q: 'Does a low cost per wear mean I should buy it?', a: 'No. It only helps if you will actually wear it that often.' },
     ],
   },
-  related: ['cost-per-use', 'laundry-cost', 'subscription-cost'],
+  related: ['cost-per-use', 'laundry-cost', 'subscription-cost', 'price-per-piece'],
   examples: [
     // (120-0)/40+0.5=3.5; total 120+20=140; 120/(2-.5)=80
     { values: { price: 120, resale: 0, wears: 40, care: 0.5, target: 2 }, expect: { cpw: 3.5, total: 140, needed: 80 }, tolerance: 1e-6 },

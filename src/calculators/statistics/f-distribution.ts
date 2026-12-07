@@ -94,7 +94,7 @@ export default defineCalculator({
       { label: 'NIST/SEMATECH e-Handbook of Statistical Methods: F distribution', url: 'https://www.itl.nist.gov/div898/handbook/eda/section3/eda3665.htm' },
     ],
   },
-  related: ['chi-square-distribution', 'p-value', 'normal-distribution', 'beta-distribution'],
+  related: ['chi-square-distribution', 'p-value', 'normal-distribution', 'beta-distribution', 'triangular-distribution'],
   examples: [
     // d1 2, d2 4, x 2: sf (4/8)^2=.25; cdf .75; pdf 2*16/(.5*512)=.125; mean 4/2=2
     { values: { d1: 2, d2: 4, x: 2 }, expect: { cdf: 0.75, right: 0.25, pdf: 0.125, mean: 2 }, tolerance: 1e-6 },

@@ -81,7 +81,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['position-size-calculator', 'expected-value'],
+  related: ['position-size-calculator', 'expected-value', 'annualized-volatility', 'i-bond-composite-rate'],
   examples: [
     // R = 200/100 = 2; breakeven = 100/300 = 1/3; EV = .4*200 - .6*100 = 80 - 60 = 20
     { values: { win: 200, loss: 100, rate: 40 }, expect: { breakeven: 1 / 3, ratio: 2, ev: 20 }, tolerance: 1e-9 },

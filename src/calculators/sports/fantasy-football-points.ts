@@ -94,7 +94,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['nfl-passer-rating', 'football-rushing-stats'],
+  related: ['nfl-passer-rating', 'football-rushing-stats', 'training-impulse-trimp'],
   examples: [
     // pass 300*0.04=12 + 2*4=8 + 1*-2 = -2 ; rush 20*0.1=2 -> 20
     { values: { passYd: 300, passTd: 2, int: 1, rushYd: 20, rushTd: 0, rec: 0, recYd: 0, recTd: 0, fum: 0, recPts: '1', passTdPts: '4', passYdPts: 0.04, intPts: -2, yd10Pts: 0.1, tdPts: 6, fumPts: -2 }, expect: { total: 20, passing: 18, rushing: 2, receiving: 0 }, tolerance: 1e-9 },

@@ -69,7 +69,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'Stull (2011), Wet-Bulb Temperature from Relative Humidity and Air Temperature, J. Appl. Meteor. Climatol. 50', url: 'https://doi.org/10.1175/JAMC-D-11-0143.1' }],
   },
-  related: ['dew-point', 'absolute-humidity', 'humidifier-runtime'],
+  related: ['dew-point', 'absolute-humidity', 'humidifier-runtime', 'mixing-temperature'],
   examples: [
     // Stull 2011 evaluated at 20 °C, 50% = 13.6993; °F = 56.6588; gap 6.3007
     { values: { temp: 20, rh: 50 }, expect: { wb: 13.6993, wbf: 56.6588, gap: 6.3007 }, tolerance: 1e-3 },

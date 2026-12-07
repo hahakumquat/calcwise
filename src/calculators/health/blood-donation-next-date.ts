@@ -87,7 +87,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'American Red Cross: donation eligibility (check the current intervals)', url: 'https://www.redcross.org/donate-blood.html' }],
   },
-  related: ['pill-refill-date'],
+  related: ['pill-refill-date', 'carb-loading', 'homa-ir'],
   examples: [
     // 2026-10-20 + 56 = 2026-12-15 (Dec 15 - Dec 1 = 14); floor(365/56)=6; +112 = 2027-02-09; +168 = 2027-04-06
     { values: { last: '2026-10-20', type: 'whole', wait: null, cap: null, ref: '2026-12-01' }, expect: { daysToGo: 14, nextIso: '2026-12-15', perYear: 6, nextThree: '2026-12-15, 2027-02-09, 2027-04-06' } },

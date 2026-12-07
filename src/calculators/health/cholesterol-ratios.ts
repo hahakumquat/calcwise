@@ -112,7 +112,7 @@ export default defineCalculator({
       { label: 'American Heart Association: What your cholesterol levels mean (heart.org).', url: 'https://www.heart.org' },
     ],
   },
-  related: ['bmi', 'waist-to-height-ratio'],
+  related: ['bmi', 'waist-to-height-ratio', 'plank-hold-progression'],
   examples: [
     // LDL = 200 - 50 - 150/5 = 120; non-HDL 150; 200/50 = 4; 150/50 = 3
     { values: { units: 'mgdl', total: 200, hdl: 50, tg: 150 }, expect: { ldl: 120, nonHdl: 150, ratio: 4, tgHdl: 3, ldlBand: 'Near optimal', totalBand: 'Borderline high' }, tolerance: 1e-6 },

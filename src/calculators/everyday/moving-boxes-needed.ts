@@ -88,7 +88,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['moving-cost', 'renew-vs-move', 'prorated-rent'],
+  related: ['moving-cost', 'renew-vs-move', 'prorated-rent', 'driveway-salt-needed'],
   examples: [
     // base 3*15+15+25+3+10=98; 98*1.1=107.8 -> 108; 108/20=5.4 -> 6
     { values: { bedCount: 3, bedPer: 15, livingCount: 1, livingPer: 15, kitchenCount: 1, kitchenPer: 25, bathCount: 1, bathPer: 3, otherCount: 1, otherPer: 10, spare: 10, perRoll: 20 }, expect: { base: 98, boxes: 108, rolls: 6 }, tolerance: 0 },

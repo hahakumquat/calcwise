@@ -60,7 +60,7 @@ export default defineCalculator({
       { label: 'Standard cylinder volume formula; see Heywood, J. B. Internal Combustion Engine Fundamentals' },
     ],
   },
-  related: ['torque-horsepower', 'work-and-power', 'volume', 'cost-per-mile'],
+  related: ['torque-horsepower', 'work-and-power', 'volume', 'cost-per-mile', 'engine-compression-ratio'],
   examples: [
     { values: { bore: 86, stroke: 86, cyl: 4 }, expect: { cc: 1998.2288569, l: 1.9982289, ci: 121.9394064 }, tolerance: 1e-5 },
     // π/4 × 100 × 10 = 785.398 cc × 6 = 4712.389; /16.387064 = 287.5676

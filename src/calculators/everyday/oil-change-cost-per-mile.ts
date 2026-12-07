@@ -106,7 +106,7 @@ export default defineCalculator({
       { label: 'U.S. Department of Energy: Fuel Economy, Maintenance', url: 'https://www.fueleconomy.gov/feg/maintain.shtml' },
     ],
   },
-  related: ['keep-vs-replace-car', 'cost-per-mile'],
+  related: ['keep-vs-replace-car', 'cost-per-mile', 'class-pack-cost-per-class', 'oil-change-diy-vs-shop'],
   examples: [
     // conv 5*5+8+12 = 45; 45/5000 = 0.009; *12000 = 108. syn 5*9+12+18 = 75; 75/7500 = 0.01; *12000 = 120. diff 12. break-even 75/0.009 = 8333.33
     { values: { cQuarts: 5, cPrice: 5, cFilter: 8, cLabor: 12, cInterval: 5000, sQuarts: 5, sPrice: 9, sFilter: 12, sLabor: 18, sInterval: 7500, miles: 12000 }, expect: { cChange: 45, sChange: 75, cPerMile: 0.009, sPerMile: 0.01, cYear: 108, sYear: 120, diffYear: 12, breakEven: 8333.3333 }, tolerance: 0.001 },

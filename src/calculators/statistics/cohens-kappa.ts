@@ -80,7 +80,7 @@ export default defineCalculator({
       { label: "Cohen's kappa (Wikipedia)", url: 'https://en.wikipedia.org/wiki/Cohen%27s_kappa' },
     ],
   },
-  related: ['chi-square-test', 'relative-risk', 'confidence-interval'],
+  related: ['chi-square-test', 'relative-risk', 'confidence-interval', 'gamblers-ruin'],
   examples: [
     // N=50, po=.7, pe=(25*30+25*20)/2500=.5, kappa=.4, se=sqrt(.21/12.5)=.129615, lo=.145955, hi=.654045
     { values: { a: 20, b: 5, c: 10, d: 15 }, expect: { kappa: 0.4, po: 0.7, pe: 0.5, se: 0.129615, lo: 0.145955, hi: 0.654045 }, tolerance: 1e-5 },

@@ -95,7 +95,7 @@ export default defineCalculator({
       { label: 'IRS Publication 525: Taxable and Nontaxable Income', url: 'https://www.irs.gov/publications/p525' },
     ],
   },
-  related: ['rsu-tax', 'stock-option-exercise', 'stock-profit-calculator'],
+  related: ['rsu-tax', 'stock-option-exercise', 'stock-profit-calculator', 'covered-call-return'],
   examples: [
     // 40 × 0.85 = 34; 6000/34 = 176.470588; value 176.470588 × 50 = 8823.5294; gain 2823.5294; return 0.470588
     { values: { contribution: 6000, discount: 15, start: 40, end: 50, lookback: 'on' }, expect: { purchasePrice: 34, shares: 176.4706, value: 8823.53, gain: 2823.53, returnPct: 0.4706 }, tolerance: 1e-3 },

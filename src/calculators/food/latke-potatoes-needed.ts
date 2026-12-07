@@ -70,7 +70,7 @@ export default defineCalculator({
       { q: 'How long will frying take?', a: '40 latkes in batches of 8 is 5 batches. At 8 minutes each that is 40 minutes.' },
     ],
   },
-  related: ['hanukkah-candles', 'party-food-quantity'],
+  related: ['hanukkah-candles', 'party-food-quantity', 'chicken-wings-needed'],
   examples: [
     // 10x4=40; 40/6=6.667 -> buy 7; onions ceil(3.33)=4; batches 5; 40 min
     { values: { guests: 10, each: 4, perLb: 6, lbPerOnion: 2, perBatch: 8, minutes: 8 }, expect: { latkes: 40, potatoes: 40 / 6, buy: 7, onions: 4, batches: 5, fryMin: 40 }, tolerance: 1e-9 },

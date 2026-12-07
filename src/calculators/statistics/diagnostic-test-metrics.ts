@@ -82,7 +82,7 @@ export default defineCalculator({
       { label: 'Sensitivity and specificity (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Sensitivity_and_specificity' },
     ],
   },
-  related: ['bayes-theorem', 'cohens-kappa', 'relative-risk'],
+  related: ['bayes-theorem', 'cohens-kappa', 'relative-risk', 'forecast-error-metrics'],
   examples: [
     // pos=100, neg=200, n=300; sens=.9, spec=.85, J=.75, ppv=90/120=.75, npv=170/180=.944444, acc=260/300=.866667, prev=1/3, LR+=.9/.15=6, LR-=.1/.85=.117647
     { values: { tp: 90, fp: 30, fn: 10, tn: 170 }, expect: { j: 0.75, sens: 0.9, spec: 0.85, ppv: 0.75, npv: 0.944444, acc: 0.866667, prev: 0.333333, lrp: 6, lrn: 0.117647 }, tolerance: 1e-5 },

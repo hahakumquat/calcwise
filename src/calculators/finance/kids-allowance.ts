@@ -78,7 +78,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['savings-challenge', 'daily-spending-allowance'],
+  related: ['savings-challenge', 'daily-spending-allowance', 'operating-leverage'],
   examples: [
     // weekly 9 × 1 = 9; yearly 9 × 52 = 468; jars 9 × .5 = 4.5, 9 × .3 = 2.7, 9 × .2 = 1.8
     { values: { age: 9, rate: 1, weeks: 52, save: 50, spend: 30, give: 20 }, expect: { weekly: 9, yearly: 468, saveWeek: 4.5, spendWeek: 2.7, giveWeek: 1.8 }, tolerance: 1e-9 },

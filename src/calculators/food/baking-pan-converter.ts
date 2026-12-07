@@ -78,7 +78,7 @@ export default defineCalculator({
       { q: 'Does it account for pan depth?', a: 'No. It assumes the batter fills the new pan to the same depth as the old one. A much deeper or shallower pan changes the bake time.' },
     ],
   },
-  related: ['recipe-scaler', 'cooking-converter', 'bakers-percentage'],
+  related: ['recipe-scaler', 'cooking-converter', 'bakers-percentage', 'yeast-converter'],
   examples: [
     { values: { oldShape: 'round', oldA: 9, oldB: null, newShape: 'rect', newA: 9, newB: 13 }, expect: { scale: 117 / (Math.PI * 20.25), oldArea: Math.PI * 20.25, newArea: 117 }, tolerance: 1e-9 },
     { values: { oldShape: 'square', oldA: 8, oldB: null, newShape: 'round', newA: 9, newB: null }, expect: { scale: (Math.PI * 20.25) / 64, oldArea: 64 }, tolerance: 1e-9 },

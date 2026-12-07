@@ -71,7 +71,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['weight-loss-goal', 'weight-change-rate', 'calories-burned', 'tdee'],
+  related: ['weight-loss-goal', 'weight-change-rate', 'calories-burned', 'tdee', 'pregnancy-weight-gain'],
   examples: [
     // 4*3500=14000; /500=28 days; 4 weeks
     { values: { lbs: 4, kcal: 3500, deficit: 500 }, expect: { days: 28, weeks: 4, total: 14000 } },

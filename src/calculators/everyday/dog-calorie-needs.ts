@@ -85,7 +85,7 @@ export default defineCalculator({
       { label: 'National Research Council (2006). Nutrient Requirements of Dogs and Cats. National Academies Press.' },
     ],
   },
-  related: ['pet-food-duration', 'dog-age-human'],
+  related: ['pet-food-duration', 'dog-age-human', 'knitting-cast-on-stitches'],
   examples: [
     // 20^0.75 = e^(0.75*ln 20) = e^2.2468 = 9.4574; RER = 662.02; x1.6 = 1059.2; /350 = 3.0264
     { values: { weight: 20, stage: 'neutered', kcalCup: 350 }, expect: { rer: 662.02, daily: 1059.23, cups: 3.0264, factor: 1.6 }, tolerance: 0.01 },

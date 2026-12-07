@@ -84,7 +84,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'SEC Investor.gov: Stocks', url: 'https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks' }],
   },
-  related: ['roi', 'capital-gains-tax', 'investment'],
+  related: ['roi', 'capital-gains-tax', 'investment', 'margin-loan-cost'],
   examples: [
     // cost 6500; 150 sh; avg 43.3333; P/L (30-43.3333)*150 = -2000; buy 150*3.3333/10 = 50; check 8000/200 = 40
     { values: { sh1: 100, px1: 50, sh2: 50, px2: 30, cur: 30, target: 40 }, expect: { avg: 43.33333333, shares: 150, cost: 6500, pl: -2000, buy: 50 } },

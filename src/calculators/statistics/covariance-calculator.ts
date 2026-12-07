@@ -79,7 +79,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'Standard definitions of sample and population covariance and Pearson correlation' }],
   },
-  related: ['correlation', 'standard-deviation'],
+  related: ['correlation', 'standard-deviation', 'benford-law', 'herfindahl-hirschman-index'],
   examples: [
     // means 3 and 4; products 4, 0, 0, 0, 2 = 6; sample 6/4 = 1.5; population 6/5 = 1.2; r = 6 / sqrt(10 x 6) = 0.7745967
     { values: { x: [1, 2, 3, 4, 5], y: [2, 4, 5, 4, 5] }, expect: { sample: 1.5, population: 1.2, sxy: 6, mx: 3, my: 4, r: 0.7745967, n: 5 }, tolerance: 1e-6 },

@@ -87,7 +87,7 @@ export default defineCalculator({
       { label: 'IRS Topic 409: Capital gains and losses', url: 'https://www.irs.gov/taxtopics/tc409' },
     ],
   },
-  related: ['hsa-fsa-savings', 'compound-interest', 'tax-drag'],
+  related: ['hsa-fsa-savings', 'compound-interest', 'tax-drag', 'hsa-prorated-limit'],
   examples: [
     // 1.07^20 = 3.8696844; hsa 3869.68; tax 0.15×2869.68 = 430.45; after 3439.23
     { values: { expense: 1000, years: 20, ret: 7, rate: 15 }, expect: { hsa: 3869.68, tax: 430.45, taxableAfter: 3439.23, advantage: 430.45 }, tolerance: 0.01 },

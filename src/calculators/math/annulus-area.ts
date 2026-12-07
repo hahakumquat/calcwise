@@ -74,7 +74,7 @@ export default defineCalculator({
       { label: 'Weisstein, E. W. Annulus. MathWorld', url: 'https://mathworld.wolfram.com/Annulus.html' },
     ],
   },
-  related: ['circle', 'area', 'torus-calculator', 'ellipse-calculator'],
+  related: ['circle', 'area', 'torus-calculator', 'ellipse-calculator', 'kite-area'],
   examples: [
     // pi*(100-36) = 64pi = 201.0619298; width 4; edges 2pi*16 = 100.5309649
     { values: { R: 10, r: 6 }, expect: { area: 201.06192982974676, width: 4, edges: 100.53096491487338 }, tolerance: 1e-9 },

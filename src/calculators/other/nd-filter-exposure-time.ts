@@ -92,7 +92,7 @@ export default defineCalculator({
       { label: 'Wikipedia: Exposure value', url: 'https://en.wikipedia.org/wiki/Exposure_value' },
     ],
   },
-  related: ['exposure-value', 'hyperfocal-distance', 'print-size-from-pixels'],
+  related: ['exposure-value', 'hyperfocal-distance', 'print-size-from-pixels', 'snooze-button-time'],
   examples: [
     // 2^10 = 1024; 1024/125 = 8.192 s; density 10*0.30103 = 3.0103
     { values: { denom: 125, stops: '10' }, expect: { seconds: 8.192, readable: '8.19 s', factor: 1024, density: 3.0103 }, tolerance: 1e-4 },

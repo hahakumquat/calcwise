@@ -62,7 +62,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['bottled-water-vs-filter', 'trash-bags-per-year'],
+  related: ['bottled-water-vs-filter', 'trash-bags-per-year', 'excess-baggage-fee'],
   examples: [
     // week 30*0.1 = 3; year 156; containers 200/0.1 = 2000; weeks 2000/30 = 66.67 -> 67
     { values: { perWeek: 30, deposit: 0.1, goal: 200 }, expect: { year: 156, week: 3, containers: 2000, weeks: 67 }, tolerance: 1e-9 },

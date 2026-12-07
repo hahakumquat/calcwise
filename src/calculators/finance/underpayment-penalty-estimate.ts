@@ -89,7 +89,7 @@ export default defineCalculator({
       { label: 'IRS: Quarterly interest rates', url: 'https://www.irs.gov/payments/quarterly-interest-rates' },
     ],
   },
-  related: ['estimated-tax-safe-harbor', 'self-employment-tax', 'take-home-pay'],
+  related: ['estimated-tax-safe-harbor', 'self-employment-tax', 'take-home-pay', 'niit-estimate'],
   examples: [
     // required/quarter 5000; shortfalls 1000,0,2000,0. Q1 1000*0.08*300/365 = 24000/365 = 65.7534; Q3 2000*0.08*150/365 = 24000/365 = 65.7534; total 48000/365 = 131.5068
     { values: { annual: 20000, paid1: 4000, paid2: 5000, paid3: 3000, paid4: 5000, days1: 300, days2: 240, days3: 150, days4: 90, rate: 8 }, expect: { quarter: 5000, shortfall: 3000, p1: 24000 / 365, p2: 0, p3: 24000 / 365, p4: 0, total: 48000 / 365 }, tolerance: 1e-6 },

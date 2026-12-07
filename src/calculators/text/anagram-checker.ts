@@ -119,7 +119,7 @@ export default defineCalculator({
       { q: 'Does case or punctuation matter?', a: 'Not by default. Turn off the ignore setting to require every character, including spaces and capitals, to match.' },
     ],
   },
-  related: ['palindrome-checker', 'word-frequency', 'reverse-text'],
+  related: ['palindrome-checker', 'word-frequency', 'reverse-text', 'writing-goal-pace'],
   examples: [
     // listen / silent: both sort to eilnst; 6 distinct letters, 6! = 720
     { values: { a: 'Listen', b: 'Silent', ignore: 'on' }, expect: { result: 'Yes', lettersA: 6, sortedA: 'eilnst', sortedB: 'eilnst', arrangementsA: '720' } },

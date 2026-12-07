@@ -95,7 +95,7 @@ export default defineCalculator({
       { label: 'Future value of an annuity (Investopedia)', url: 'https://www.investopedia.com/terms/f/future-value-annuity.asp' },
     ],
   },
-  related: ['529-state-deduction', 'college-net-price', 'savings-goal', 'gift-tax-annual-exclusion'],
+  related: ['529-state-deduction', 'college-net-price', 'savings-goal', 'gift-tax-annual-exclusion', 'paycheck-savings-goal'],
   examples: [
     // need = sum_{k=0..3} 30000*1.04^(10+k)/(1.005)^(12k) = 172,262.62; grown = 5000*1.005^120 = 9,096.98
     // gap = 163,165.64; monthly = gap*0.005/(1.005^120-1) = 995.64; total = 119,477.39

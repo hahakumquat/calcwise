@@ -56,7 +56,7 @@ export default defineCalculator({
       { q: 'Are the prices from a carrier?', a: 'No. Use a quote from your own carrier.' },
     ],
   },
-  related: ['holiday-card-cost', 'free-shipping-threshold', 'holiday-tipping-budget'],
+  related: ['holiday-card-cost', 'free-shipping-threshold', 'holiday-tipping-budget', 'gift-return-deadline'],
   examples: [
     // 11.5+2.25=13.75; *8=110; gifts 480; 110/480=22.9166667%
     { values: { packages: 8, postage: 11.5, packing: 2.25, gift: 60 }, expect: { perPackage: 13.75, total: 110, share: 22.9166667 }, tolerance: 1e-6 },

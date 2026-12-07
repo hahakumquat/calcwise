@@ -89,7 +89,7 @@ export default defineCalculator({
       { q: 'Does this include mixing and cooling?', a: 'No, only oven time and swaps.' },
     ],
   },
-  related: ['cookie-exchange', 'oven-cost', 'recipe-scaler'],
+  related: ['cookie-exchange', 'oven-cost', 'recipe-scaler', 'gingerbread-dough-batches'],
   examples: [
     // 60/12 = 5 sheets; 5/2 = 2.5 -> 3 rounds; 3 x 11 = 33; + 2 x 2 = 37; dough 90 tbsp = 5.625 cups.
     { values: { cookies: 60, perSheet: 12, bakeMin: 11, racks: 2, swapMin: 2, doughTbsp: 1.5 }, expect: { sheets: 5, rounds: 3, ovenMin: 33, totalMin: 37, doughTbspTotal: 90, doughCups: 5.625 } },

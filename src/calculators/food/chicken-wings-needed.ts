@@ -67,7 +67,7 @@ export default defineCalculator({
       { label: 'USDA FSIS: Safe minimum internal temperature chart', url: 'https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart' },
     ],
   },
-  related: ['party-food-quantity', 'game-day-dip-amount', 'burger-meat-needed'],
+  related: ['party-food-quantity', 'game-day-dip-amount', 'burger-meat-needed', 'popcorn-kernels-needed'],
   examples: [
     // 12*8 = 96; *1.1 = 105.6 -> 106; 106/8 = 13.25; 13.25*4 = 53
     { values: { guests: 12, each: 8, extra: 10, perLb: 8, price: 4 }, expect: { pounds: 13.25, wings: 106, cost: 53 }, tolerance: 1e-9 },

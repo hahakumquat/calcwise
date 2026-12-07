@@ -90,7 +90,7 @@ export default defineCalculator({
       { label: 'NHTSA: Drowsy driving', url: 'https://www.nhtsa.gov/risky-driving/drowsy-driving' },
     ],
   },
-  related: ['gas-cost', 'commute-cost', 'ev-vs-gas-cost', 'tire-pressure-cold'],
+  related: ['gas-cost', 'commute-cost', 'ev-vs-gas-cost', 'tire-pressure-cold', 'ev-road-trip-stops'],
   examples: [
     { values: { distance: 450, speed: 60, stops: 3, stopMin: 20, depHour: 8, depMin: 0 }, expect: { total: '8 h 30 min', arrival: '4:30 PM', driving: '7 h 30 min', stopTime: '1 h 0 min' } },
     { values: { distance: 300, speed: 65, stops: 0, stopMin: 20, depHour: 22, depMin: 0 }, expect: { total: '4 h 37 min', arrival: '2:37 AM (+1 day)', driving: '4 h 37 min', stopTime: '0 min' } },

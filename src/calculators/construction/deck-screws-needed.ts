@@ -89,7 +89,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['deck-boards', 'floor-joist-count', 'deck-stain-gallons'],
+  related: ['deck-boards', 'floor-joist-count', 'deck-stain-gallons', 'plywood-sheets-needed'],
   examples: [
     // rows = ceil(192/5.625)=ceil(34.13)=35; crossings = floor(144/16)+1=10; screws=35*10*2=700; 700*1.05=735; boxes=ceil(735/350)=3
     { values: { width: 12, length: 16, boardWidth: 5.5, gap: 0.125, spacing: 16, perJoist: 2, waste: 5, box: 350 }, expect: { order: 735, boxes: 3, rows: 35, crossings: 10, screws: 700 }, tolerance: 1e-6 },

@@ -85,7 +85,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['mortgage', 'extra-mortgage-payment', 'rent-vs-buy', 'capital-gains-tax', 'mortgage-points'],
+  related: ['mortgage', 'extra-mortgage-payment', 'rent-vs-buy', 'capital-gains-tax', 'mortgage-points', 'home-sale-exclusion'],
   examples: [
     // costs 400000*0.065 = 26000 + 3000 = 29000; net 400000-29000-250000 = 121000; needed (121000+250000+3000)/0.935 = 400000
     { values: { price: 400000, payoff: 250000, commission: 5, closing: 1.5, credits: 3000, target: 121000 }, expect: { costs: 29000, net: 121000, needed: 400000 }, tolerance: 1e-4 },

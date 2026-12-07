@@ -109,6 +109,6 @@ export default defineCalculator({
     ],
     sources: [SOURCES.mmm, SOURCES.trinity],
   },
-  related: ['fire-calculator', 'fire-number', 'lean-fire', 'take-home-pay', 'savings-goal'],
+  related: ['fire-calculator', 'fire-number', 'lean-fire', 'take-home-pay', 'savings-goal', 'windfall-fi-years-sooner'],
   examples: [{ values: { income: 100000, rate: 50, portfolio: null, returnRate: 3, inflation: 3, swr: 4 }, expect: { years: 25, saved: 50000, target: 1250000, savedMonthly: 4166.67, savedDaily: 136.99, spendMultiple: 25 }, tolerance: 0.01 }],
 });

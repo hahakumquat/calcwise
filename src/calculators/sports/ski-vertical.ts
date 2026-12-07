@@ -81,7 +81,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['ski-day-cost', 'season-pass-break-even'],
+  related: ['ski-day-cost', 'season-pass-break-even', 'vertical-jump-power'],
   examples: [
     // total 1200*15=18000; per1000 120/18000*1000=6.6667; per run 8; ft/$ 150; runs 120/(0.005*1200)=20
     { values: { price: 120, vert: 1200, runs: 15, target: 5 }, expect: { total: 18000, per1000: 6.6667, perRun: 8, ftPerDollar: 150, runsNeeded: 20 }, tolerance: 0.001 },

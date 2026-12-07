@@ -92,7 +92,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['ski-day-cost', 'personal-heater-cost', 'electric-blanket-cost'],
+  related: ['ski-day-cost', 'personal-heater-cost', 'electric-blanket-cost', 'rechargeable-batteries-payback'],
   examples: [
     // 12/10*2=2.4; .05*2=.1; 2.4*60=144; 30+.1*60=36; 108; 30/2.3=13.04 -> 14
     { values: { packPrice: 12, packCount: 10, used: 2, days: 60, price: 30, charge: 0.05, rUsed: 2 }, expect: { dispDay: 2.4, rechDay: 0.1, seasonDisp: 144, seasonRech: 36, saveYear1: 108, payDays: 14 }, tolerance: 1e-6 },

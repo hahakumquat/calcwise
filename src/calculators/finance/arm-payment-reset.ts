@@ -91,7 +91,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['mortgage', 'refinance', 'interest-only-loan'],
+  related: ['mortgage', 'refinance', 'interest-only-loan', 'save-or-finance'],
   examples: [
     // 300k 30y 5% -> 1610.4649; bal after 60 = 275486.196; 7% over 300 -> 1947.0791; jump 336.6143; 20.9%
     { values: { loan: 300000, term: 30, rate: 5, fixed: 5, newrate: 7 }, expect: { pay1: 1610.4649, bal: 275486.196, pay2: 1947.0791, jump: 336.6143, jumppct: 20.9 }, tolerance: 0.1 },

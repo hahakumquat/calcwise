@@ -113,7 +113,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['coin-counter', 'sales-tax', 'discount'],
+  related: ['coin-counter', 'sales-tax', 'discount', 'successive-percent-change'],
   examples: [
     // 87 = 3 x 25 (75) + 1 x 10 (10) + 0 x 5 + 2 x 1 (2); 3+1+0+2 = 6 coins.
     { values: { mode: 'change', amount: 0.87 }, expect: { coins: 6, change: 0.87, dollars: 0, quarters: 3, dimes: 1, nickels: 0, pennies: 2 } },

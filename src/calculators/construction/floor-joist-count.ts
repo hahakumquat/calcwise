@@ -71,7 +71,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['deck-boards', 'flooring', 'wall-stud-count'],
+  related: ['deck-boards', 'flooring', 'wall-stud-count', 'brick-count'],
   examples: [
     // 16*12=192; 192/16=12; +1 = 13; 13*12 = 156; 13*1.1=14.3 -> 15; rim 2*16 = 32
     { values: { length: 16, width: 12, spacing: '16', spare: 10 }, expect: { joists: 13, buy: 15, total: 156, rim: 32 }, tolerance: 0 },

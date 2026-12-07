@@ -79,7 +79,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'Leap year (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Leap_year' }],
   },
-  related: ['paychecks-per-year', 'leap-year-checker', 'workdays-left-in-year', 'week-number'],
+  related: ['paychecks-per-year', 'leap-year-checker', 'workdays-left-in-year', 'week-number', 'leaf-bag-count'],
   examples: [
     // 2027 not leap; Jan 1 2027 is Friday -> Fridays 53
     { values: { year: 2027, weekday: '5' }, expect: { count: 53, days: 365, jan1: 'Friday' } },

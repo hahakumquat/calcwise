@@ -81,7 +81,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'Investor.gov: How to read a company’s financial statements', url: 'https://www.investor.gov/introduction-investing/getting-started/researching-investments/how-read-10-k10-q' }],
   },
-  related: ['dividend-calculator', 'free-cash-flow-calculator', 'dividend-payout-ratio-calculator'],
+  related: ['dividend-calculator', 'free-cash-flow-calculator', 'dividend-payout-ratio-calculator', 'treasury-bill-yield'],
   examples: [
     // 15/500 = 0.03; (25-5)/500 = 0.04; total 0.07
     { values: { cap: 500, div: 15, buy: 25, issued: 5 }, expect: { divYield: 0.03, buybackYield: 0.04, shareholderYield: 0.07, returned: 35 }, tolerance: 1e-9 },

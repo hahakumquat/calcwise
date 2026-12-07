@@ -63,7 +63,7 @@ export default defineCalculator({
       { q: 'How many hangers?', a: 'At 2 foot spacing, ceil(73.5 ÷ 2) = 37, plus one extra per run (2) makes 39.' },
     ],
   },
-  related: ['gutter-downspout-count', 'rainwater-harvest', 'roofing'],
+  related: ['gutter-downspout-count', 'rainwater-harvest', 'roofing', 'sandbags-needed'],
   examples: [
     // 40 + 30 = 70; x 1.05 = 73.5; 73.5 / 10 = 7.35 -> 8; ceil(73.5 / 2) = 37 + 2 runs = 39
     { values: { runs: [40, 30], section: 10, spacing: 2, waste: 5 }, expect: { total: 73.5, sections: 8, hangers: 39 }, tolerance: 1e-9 },

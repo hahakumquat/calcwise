@@ -53,7 +53,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'Investor.gov, Price-to-sales ratio glossary', url: 'https://www.investor.gov/introduction-investing/investing-basics/glossary' }],
   },
-  related: ['pe-ratio-calculator', 'ebitda-calculator', 'gordon-growth-model', 'break-even'],
+  related: ['pe-ratio-calculator', 'ebitda-calculator', 'gordon-growth-model', 'break-even', 'price-to-rent-ratio'],
   examples: [
     { values: { price: 48, shares: 250, revenue: 4000, debt: 2000, cash: 500 }, expect: { ps: 3, mcap: 12000, ev: 13500, evs: 3.375 }, tolerance: 1e-9 },
     { values: { price: 10, shares: 100, revenue: 500, debt: 0, cash: 0 }, expect: { ps: 2, ev: 1000, evs: 2 }, tolerance: 1e-9 },

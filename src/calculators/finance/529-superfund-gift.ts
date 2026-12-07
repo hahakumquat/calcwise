@@ -91,7 +91,7 @@ export default defineCalculator({
       { label: 'IRS: Form 709', url: 'https://www.irs.gov/forms-pubs/about-form-709' },
     ],
   },
-  related: ['gift-tax-annual-exclusion', '529-state-deduction', 'gift-budget'],
+  related: ['gift-tax-annual-exclusion', '529-state-deduction', 'gift-budget', 'gift-card-balance'],
   examples: [
     // limit 19000*5*1 = 95000; used 60000; room 35000; excess 0
     { values: { exclusion: 19000, givers: '1', contribution: 60000, prior: 0, years: 5 }, expect: { limit: 95000, room: 35000, excess: 0 } },

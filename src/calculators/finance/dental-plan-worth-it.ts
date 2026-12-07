@@ -79,7 +79,7 @@ export default defineCalculator({
       { label: 'HealthCare.gov: Dental coverage in the Marketplace', url: 'https://www.healthcare.gov/dental/' },
     ],
   },
-  related: ['health-plan-comparison', 'hsa-fsa-savings', 'deductible-breakeven'],
+  related: ['health-plan-comparison', 'hsa-fsa-savings', 'deductible-breakeven', 'giving-plan'],
   examples: [
     // plan pays (1500-50)*.8 = 1160; you pay 340; with plan 820; saves 680
     { values: { premium: 480, deductible: 50, pct: 80, max: 1500, care: 1500 }, expect: { planPays: 1160, youPay: 340, withPlan: 820, diff: 680 }, tolerance: 0.01 },

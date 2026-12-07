@@ -83,7 +83,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['cost-per-use', 'subscription-cost', 'bill-negotiation-savings'],
+  related: ['cost-per-use', 'subscription-cost', 'bill-negotiation-savings', 'raise-needed-to-keep-up'],
   examples: [
     // net 999-300-150=549; 549/36=15.25; 89/12=7.41667; diff 7.83333; year 94
     { values: { price: 999, credit: 300, resale: 150, years: 3, oldCost: 89, oldYears: 1 }, expect: { netNew: 549, newMonth: 15.25, keepMonth: 7.4167, diff: 7.8333, extraYear: 94 }, tolerance: 0.01 },

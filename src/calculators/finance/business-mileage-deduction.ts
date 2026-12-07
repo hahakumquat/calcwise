@@ -80,7 +80,7 @@ export default defineCalculator({
       { label: 'IRS: Standard mileage rates', url: 'https://www.irs.gov/tax-professionals/standard-mileage-rates' },
     ],
   },
-  related: ['gas-cost', 'commute-cost', 'freelance-rate', 'home-office-deduction'],
+  related: ['gas-cost', 'commute-cost', 'freelance-rate', 'home-office-deduction', 'lease-mileage-overage'],
   examples: [
     {
       // 9000 × 0.70 = 6300; saved 6300 × 0.30 = 1890; per mile 0.70 × 0.30 = 0.21; per month 525.

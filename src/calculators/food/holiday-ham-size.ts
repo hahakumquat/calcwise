@@ -86,7 +86,7 @@ export default defineCalculator({
       { label: 'USDA FSIS: Ham and Food Safety', url: 'https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/meat/ham-and-food-safety' },
     ],
   },
-  related: ['turkey-size', 'roast-cooking-time', 'dinner-timeline'],
+  related: ['turkey-size', 'roast-cooking-time', 'dinner-timeline', 'egg-size-substitution'],
   examples: [
     // 10 * 0.5 = 5; * 1.25 = 6.25; leftover = 1.25
     { values: { guests: 10, type: 'bone', leftovers: 'some' }, expect: { pounds: 6.25, servingLb: 5, leftoverLb: 1.25, perPerson: 0.5 }, tolerance: 1e-9 },

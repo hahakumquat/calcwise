@@ -83,7 +83,7 @@ export default defineCalculator({
       { q: 'Why is my weighted grade different from my simple average?', a: 'A simple average treats every score equally. In a weighted average, a low score in a heavily weighted category such as the final pulls the result down more.' },
     ],
   },
-  related: ['final-grade', 'gpa', 'test-grade'],
+  related: ['final-grade', 'gpa', 'test-grade', 'grade-curve'],
   examples: [
     { values: { items: '92 20\n85 30\n78 50' }, expect: { grade: 0.829, letter: 'B-', totalWeight: 100 } },
     { values: { items: 'Homework 95% 15\nMidterm 80 35' }, expect: { grade: 0.845, totalWeight: 50 } },

@@ -80,7 +80,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['coffee-cost-per-cup', 'grocery-cost-per-meal'],
+  related: ['coffee-cost-per-cup', 'grocery-cost-per-meal', 'homemade-bread-cost'],
   examples: [
     // 5/30+.4=.566667; 4.5/12+.3=.675; diff .108333; *260=28.1667
     { values: { oatP: 5, oatS: 30, top: 0.4, cerP: 4.5, cerS: 12, milk: 0.3, wk: 5 }, expect: { oats: 0.5666667, cereal: 0.675, diff: 0.1083333, year: 28.16667 }, tolerance: 1e-4 },

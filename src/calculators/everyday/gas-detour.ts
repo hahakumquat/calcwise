@@ -90,7 +90,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['gas-cost', 'cost-per-mile'],
+  related: ['gas-cost', 'cost-per-mile', 'perfect-streak-odds'],
   examples: [
     // gross 12 x (3.50-3.30) = 2.40; fuel 6/25 x 3.30 = 0.792; net 2.40-0.792 = 1.608; break-even 2.4x25/3.30 = 18.1818
     { values: { gallons: 12, near: 3.5, far: 3.3, miles: 6, mpg: 25, wage: 0, minutes: 0 }, expect: { gross: 2.4, fuel: 0.792, timeCost: 0, net: 1.608, breakEven: 18.1818 }, tolerance: 0.001 },

@@ -61,7 +61,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['concrete', 'paint'],
+  related: ['concrete', 'paint', 'rebar-slab-grid'],
   examples: [
     // 24*12*0.25 = 72 in3; *16.387064 = 1179.868608 mL; /29.5735295625 = 39.896; waste 0 for raw checked below
     // with 10%: 79.2 in3 = 1297.855469 mL = 43.886 fl oz

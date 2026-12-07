@@ -93,7 +93,7 @@ export default defineCalculator({
       { q: 'Does the extra go to principal?', a: 'Only if you tell your lender to apply it that way. Check your statement after the first extra payment.' },
     ],
   },
-  related: ['mortgage', 'refinance', 'loan'],
+  related: ['mortgage', 'refinance', 'loan', 'assumable-mortgage-blend'],
   examples: [
     { values: { balance: 250000, rate: 6, years: 30, extra: 200 }, expect: { payment: 1498.88, newMonths: 267, monthsSaved: 93, interestNow: 289595.47, interestNew: 203362.51, saved: 86232.96 }, tolerance: 1e-2 },
     { values: { balance: 250000, rate: 6, years: 30, extra: 500 }, expect: { newMonths: 197, monthsSaved: 163, interestNew: 143467.07, saved: 146128.41 }, tolerance: 1e-2 },

@@ -90,7 +90,7 @@ export default defineCalculator({
       { label: 'U.S. Energy Information Administration, Degree days explained', url: 'https://www.eia.gov/energyexplained/units-and-calculators/degree-days.php' },
     ],
   },
-  related: ['heating-cost', 'thermostat-setback'],
+  related: ['heating-cost', 'thermostat-setback', 'game-backlog-days', 'growing-degree-days'],
   examples: [
     // mean (40+20)/2 = 30; 65-30 = 35/day; 35*31 = 1085; 1085/930 - 1 = 0.166667
     { values: { unit: 'us', high: 40, low: 20, days: 31, last: 930 }, expect: { total: 1085, daily: 35, mean: 30, vs: 0.166667 } },

@@ -71,7 +71,7 @@ export default defineCalculator({
       { label: 'ENERGY STAR: Dishwashers', url: 'https://www.energystar.gov/products/dishwashers' },
     ],
   },
-  related: ['laundry-cost', 'shower-cost', 'electricity-cost'],
+  related: ['laundry-cost', 'shower-cost', 'electricity-cost', 'dry-clean-vs-home-wash'],
   examples: [
     // dw 4*.005+.9*.16=.02+.144=.164; hand .075+.24=.315; diff .151; *260 = 39.26
     { values: { dwWater: 4, dwKwh: 0.9, handWater: 15, handKwh: 1.5, waterPrice: 0.005, kwhPrice: 0.16, loads: 5 }, expect: { saved: 39.26, dwCost: 0.164, handCost: 0.315 }, tolerance: 0.001 },

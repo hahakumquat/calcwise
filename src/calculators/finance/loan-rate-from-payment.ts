@@ -94,7 +94,7 @@ export default defineCalculator({
       { label: 'CFPB: What is an APR?', url: 'https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-loans-interest-rate-and-the-apr-en-1759/' },
     ],
   },
-  related: ['loan', 'apr', 'auto-loan', 'loan-comparison'],
+  related: ['loan', 'apr', 'auto-loan', 'loan-comparison', 'rate-change-payment-shift'],
   examples: [
     // 20,000, 60 months, 396.02: python bisection -> 6.99958%; total 23,761.20; interest 3,761.20; 0.18806 per dollar
     { values: { amount: 20000, payment: 396.02, term: 5 * 31556952 }, expect: { rate: 0.0699958, total: 23761.2, interest: 3761.2, perDollar: 0.18806 }, tolerance: 0.001 },

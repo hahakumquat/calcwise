@@ -82,7 +82,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['pet-lifetime-cost', 'pet-food-duration'],
+  related: ['pet-lifetime-cost', 'pet-food-duration', 'bookshelf-capacity', 'hot-water-showers-per-tank'],
   examples: [
     // 48*13*21 = 13104 in3 / 231 = 56.7273 gal; 25% = 14.1818 gal; liters 14.1818*3.78541 = 53.684; tank 214.736 L; keep 42.5455
     { values: { length: 48, width: 13, height: 21, displace: 0, change: 25 }, expect: { waterGal: 56.7273, changeGal: 14.1818, changeL: 53.684, waterL: 214.736, keepGal: 42.5455 }, tolerance: 0.001 },

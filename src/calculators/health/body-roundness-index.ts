@@ -80,7 +80,7 @@ export default defineCalculator({
       { label: 'Thomas et al. (2013), Body Roundness Index, Obesity (PubMed search)', url: 'https://pubmed.ncbi.nlm.nih.gov/?term=thomas+body+roundness+index+2013' },
     ],
   },
-  related: ['waist-to-height-ratio', 'waist-hip-ratio', 'bmi', 'body-fat'],
+  related: ['waist-to-height-ratio', 'waist-hip-ratio', 'bmi', 'body-fat', 'body-adiposity-index'],
   examples: [
     // w85 h175: (85/2pi)^2/(87.5)^2=.023904..; ecc .98797595; BRI 3.09479139
     { values: { waist: 85, height: 175 }, expect: { bri: 3.09479139, ecc: 0.98797595, ratio: 0.48571429 }, tolerance: 1e-6 },

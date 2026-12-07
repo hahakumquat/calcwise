@@ -131,7 +131,7 @@ export default defineCalculator({
       { label: 'MLB Glossary: official definitions of AVG, OBP, SLG, OPS, ERA and WHIP', url: 'https://www.mlb.com/glossary' },
     ],
   },
-  related: ['pace', 'one-rep-max'],
+  related: ['pace', 'one-rep-max', 'fielding-percentage', 'hockey-goalie-stats'],
   examples: [
     // 1B = 150-30-3-20 = 97; TB = 97+60+9+80 = 246; OBP = 215/570; SLG = 246/500 = .492
     { values: { mode: 'batter', ab: 500, h: 150, doubles: 30, triples: 3, hr: 20, bb: 60, hbp: 5, sf: 5 }, expect: { avg: 0.3, obp: 215 / 570, slg: 0.492, ops: 215 / 570 + 0.492, tb: 246 }, tolerance: 1e-9 },

@@ -79,7 +79,7 @@ export default defineCalculator({
       { label: 'IRS: Tax information on tips and overtime deductions', url: 'https://www.irs.gov/node/157211' },
     ],
   },
-  related: ['overtime-pay', 'bracket-headroom', 'tax-refund-estimator'],
+  related: ['overtime-pay', 'bracket-headroom', 'tax-refund-estimator', 'self-employed-health-deduction'],
   examples: [
     // premium 200*30*.5=3000; cap ok; no phase-out; saved 660
     { values: { hours: 200, rate: 30, mult: 1.5, cap: 12500, income: 80000, threshold: 150000, step: 100, taxRate: 22 }, expect: { saved: 660, deduction: 3000, premium: 3000, reduction: 0 }, tolerance: 0.01 },

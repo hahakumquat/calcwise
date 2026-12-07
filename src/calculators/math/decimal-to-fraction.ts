@@ -158,7 +158,7 @@ export default defineCalculator({
       { q: 'Can I convert a negative decimal?', a: 'Yes. Put a minus sign in front, such as -0.125. The sign stays on the fraction, giving -1/8.' },
     ],
   },
-  related: ['fraction', 'gcf-lcm', 'percentage'],
+  related: ['fraction', 'gcf-lcm', 'percentage', 'continued-fraction'],
   examples: [
     // 0.75 = 75/100, gcd 25 -> 3/4
     { values: { decimal: '0.75', repeat: '', maxDen: 1000 }, expect: { result: '3/4', mixedNumber: '3/4', percent: 0.75 } },

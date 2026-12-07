@@ -89,7 +89,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'WMO / UK Met Office Beaufort scale' }],
   },
-  related: ['wind-chill', 'speed-converter'],
+  related: ['wind-chill', 'speed-converter', 'college-application-budget'],
   examples: [
     // 25 mph: km/h = 40.2336; kn = 40.2336/1.852 = 21.7246; rounds to 22 -> force 6; m/s = 11.176
     { values: { speed: 25, unit: 'mph' }, expect: { force: 6, name: 'Strong breeze', kn: 21.7246, kmh: 40.2336, ms: 11.176 }, tolerance: 0.001 },

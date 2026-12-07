@@ -85,7 +85,7 @@ export default defineCalculator({
       { label: 'ISO/IEC 7812-1: identification cards, numbering system (Annex B, Luhn formula)' },
     ],
   },
-  related: ['hash-generator', 'number-base-converter', 'base64'],
+  related: ['hash-generator', 'number-base-converter', 'base64', 'contrast-checker'],
   examples: [
     // from right: 3,2,7,7(16-9),9,6,7,4,9,9(18-9),7 = 70
     { values: { mode: 'validate', number: '79927398713' }, expect: { result: 'Valid', sum: 70 } },

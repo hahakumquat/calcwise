@@ -96,7 +96,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['eating-out-cost', 'latte-factor'],
+  related: ['eating-out-cost', 'latte-factor', 'hummingbird-nectar', 'red-envelope-budget'],
   examples: [
     // per night 60+20+4*15+10 = 150; 2 nights x 12 = 24 -> 3600; share 1800; month 300
     { values: { food: 60, activity: 20, sitHours: 4, sitRate: 15, transport: 10, nights: 2, split: 'on' }, expect: { perNight: 150, monthly: 300, yearly: 3600, share: 1800 }, tolerance: 0.001 },

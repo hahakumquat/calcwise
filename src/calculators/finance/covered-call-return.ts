@@ -95,7 +95,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'Options Clearing Corporation', url: 'https://www.theocc.com/' }],
   },
-  related: ['dividend-calculator', 'yield-on-cost'],
+  related: ['dividend-calculator', 'yield-on-cost', 'average-vs-geometric-return', 'espp-return'],
   examples: [
     // premium 2.50/100 = 2.5% (0.025); total 250; breakeven 97.50; max (105-100+2.5)*100 = 750; 7.5/100 = 0.075
     // annualized 0.025*365/30 = 0.304167; at S=110: min(110,105)=105 -> 750; stock (110-100)*100 = 1000

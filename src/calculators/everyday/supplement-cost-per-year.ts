@@ -63,7 +63,7 @@ export default defineCalculator({
       { q: 'Is a bigger bottle cheaper?', a: 'Often, but compare cost per pill, not bottle price. Run both bottles through this calculator and check that you will finish a bigger one before it expires.' },
     ],
   },
-  related: ['protein-cost', 'cost-per-wear', 'pillow-cost-per-night'],
+  related: ['protein-cost', 'cost-per-wear', 'pillow-cost-per-night', 'snack-habit-cost-per-year'],
   examples: [
     // perPill 0.15; day 0.9; year 328.5; month 27.375; lasts 60
     { values: { price: 18, count: 120, perDay: 2, products: 3 }, expect: { perPill: 0.15, day: 0.9, year: 328.5, month: 27.375, lasts: 60 }, tolerance: 1e-6 },

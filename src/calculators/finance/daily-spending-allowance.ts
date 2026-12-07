@@ -108,7 +108,7 @@ export default defineCalculator({
       { q: 'Should I count days in the month or days until payday?', a: 'Use days until your next income arrives. If you are paid on the 25th, count the days to the 25th, and use that pay period\'s income and bills.' },
     ],
   },
-  related: ['budget-50-30-20', 'savings-goal', 'emergency-fund', 'latte-factor', 'take-home-pay'],
+  related: ['budget-50-30-20', 'savings-goal', 'emergency-fund', 'latte-factor', 'take-home-pay', 'kids-allowance'],
   examples: [
     // left = 3200 − 1700 − 400 − 0 = 1100; per day 1100/30 = 36.666…; week ×7 = 256.666…; zero day 1100/(36.666…×1.25) = 24.
     { values: { income: 3200, bills: 1700, savings: 400, spent: 0, days: 30 }, expect: { perDay: 1100 / 30, perWeek: (1100 / 30) * 7, left: 1100, zeroDay: 24 }, tolerance: 1e-9 },

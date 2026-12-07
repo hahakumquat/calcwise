@@ -81,7 +81,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['wedding-budget', 'engagement-ring-budget'],
+  related: ['wedding-budget', 'engagement-ring-budget', 'kettle-boil-cost'],
   examples: [
     // hotel 2 x 140 = 280; per wedding 150 + 120 + 180 + 280 + 60 = 790; year 790 x 4 = 3160; month 3160 / 12 = 263.3333
     { values: { gift: 150, outfit: 120, travel: 180, nights: 2, rate: 140, care: 60, weddings: 4 }, expect: { hotel: 280, perWedding: 790, perYear: 3160, perMonth: 263.33 }, tolerance: 0.01 },

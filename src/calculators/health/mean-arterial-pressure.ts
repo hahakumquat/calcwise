@@ -73,7 +73,7 @@ export default defineCalculator({
       { q: 'Is this medical advice?', a: 'No. It is a standard textbook estimate from one reading. Ask a doctor or nurse what your numbers mean for you.' },
     ],
   },
-  related: ['bmi', 'bmr', 'sweat-rate', 'water-intake'],
+  related: ['bmi', 'bmr', 'sweat-rate', 'water-intake', 'alveolar-arterial-gradient'],
   examples: [
     // 120/80: PP = 40, MAP = 80 + 40/3 = 93.3333
     { values: { sbp: 120, dbp: 80 }, expect: { map: 93.333333, pulse: 40, category: 'Normal' }, tolerance: 1e-5 },

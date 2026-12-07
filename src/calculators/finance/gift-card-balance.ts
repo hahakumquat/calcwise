@@ -90,7 +90,7 @@ export default defineCalculator({
       { q: 'Does the calculator work if there is no sales tax?', a: 'Yes. Enter 0 for the tax rate. Charges then equal the pre-tax prices, and the largest item that fits is simply the remaining balance.' },
     ],
   },
-  related: ['discount', 'sales-tax'],
+  related: ['discount', 'sales-tax', '529-superfund-gift', 'punch-card-loyalty-value'],
   examples: [
     // charges 34.50 × 1.08 = 37.26 and 28.00 × 1.08 = 30.24; spent 67.50; remaining 100 − 67.50 = 32.50;
     // largest floor(32.50 ÷ 1.08 × 100) / 100 = floor(3009.259) / 100 = 30.09; candidate 35 × 1.08 = 37.80; top-up 37.80 − 32.50 = 5.30.

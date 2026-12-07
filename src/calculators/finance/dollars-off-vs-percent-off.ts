@@ -77,7 +77,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['discount', 'black-friday-deal-check'],
+  related: ['discount', 'black-friday-deal-check', 'escrow-shortage'],
   examples: [
     // A = 100-20 = 80; B = 100*0.85 = 85; diff 5; break-even 20/0.15 = 133.3333
     { values: { price: 100, dollars: 20, pct: 15 }, expect: { priceA: 80, priceB: 85, diff: 5, winner: 'Dollars off', breakEven: 133.3333 }, tolerance: 0.001 },

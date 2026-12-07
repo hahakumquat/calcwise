@@ -81,7 +81,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['percentage', 'scientific-notation', 'ratio', 'percentage-change'],
+  related: ['percentage', 'scientific-notation', 'ratio', 'percentage-change', 'scale-drawing-converter'],
   examples: [
     // 50 ppm: fraction 5e-5; percent 5e-5 x 100 = 0.005; ppb 50,000; one in 20,000
     { values: { value: 50, unit: 'ppm' }, expect: { ppm: 50, percent: 0.005, ppb: 50000, oneIn: 20000, mgL: 50 }, tolerance: 1e-9 },

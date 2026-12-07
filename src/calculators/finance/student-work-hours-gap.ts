@@ -68,7 +68,7 @@ export default defineCalculator({
       { label: 'Federal Student Aid: Federal Work-Study', url: 'https://studentaid.gov/understand-aid/types/work-study' },
     ],
   },
-  related: ['college-net-price', 'hours-of-work-cost', 'salary-to-hourly'],
+  related: ['college-net-price', 'hours-of-work-cost', 'salary-to-hourly', 'volunteer-hours-value'],
   examples: [
     // 15*0.9=13.5; 5200/13.5=385.185; /15=25.679
     { values: { gap: 5200, wage: 15, withheld: 10, weeks: 15 }, expect: { net: 13.5, hours: 385.19, perWeek: 25.68 }, tolerance: 0.01 },

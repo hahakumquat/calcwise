@@ -67,7 +67,7 @@ export default defineCalculator({
       { q: 'Does it include kerf?', a: 'No. Saw kerf and grain direction are ignored, so keep some waste.' },
     ],
   },
-  related: ['drywall'],
+  related: ['drywall', 'baluster-spacing', 'gutter-length-needed', 'sandbox-sand-needed'],
   examples: [
     // 12x24x36=10368; x1.15=11923.2; /4608=2.59 ->3; layout 2x2=4 -> 3
     { values: { pieces: 12, w: 24, l: 36, sw: 48, sl: 96, waste: 15 }, expect: { byArea: 3, perSheet: 4, byLayout: 3, sheets: 3 } },

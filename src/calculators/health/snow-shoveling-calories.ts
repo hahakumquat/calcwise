@@ -73,7 +73,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'Compendium of Physical Activities (MET values)', url: 'https://pacompendium.com/' }],
   },
-  related: ['calories-burned', 'holiday-weight-burn-off', 'food-burn-off', 'snow-removal-payback'],
+  related: ['calories-burned', 'holiday-weight-burn-off', 'food-burn-off', 'snow-removal-payback', 'jump-rope-calories'],
   examples: [
     // 180 lb = 81.6466266 kg; 6 x 81.6466266 = 489.8797596 kcal/h; 1 h -> 489.88 kcal; treat 250: 250 x 60 / 489.8797596 = 30.6199 min; share 489.88/250 = 1.95952
     { values: { weight: 81.6466266, duration: 3600, met: 6, treat: 250 }, expect: { kcal: 489.8797596, perHour: 489.8797596, treatMin: 30.6199, treatShare: 1.9595190 }, tolerance: 1e-3 },

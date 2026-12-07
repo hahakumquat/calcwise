@@ -76,7 +76,7 @@ export default defineCalculator({
       { label: 'ENERGY STAR: Room air conditioners', url: 'https://www.energystar.gov/products/room_air_conditioners' },
     ],
   },
-  related: ['electricity-cost', 'ceiling-fan-cost', 'dehumidifier-cost'],
+  related: ['electricity-cost', 'ceiling-fan-cost', 'dehumidifier-cost', 'window-condensation-humidity-limit'],
   examples: [
     // 12000/11 = 1090.909 W; kWh/h = 1.0909091; *0.17 = 0.1854545/h; *8 = 1.4836364/day; *120 = 178.03636
     { values: { btu: 12000, eer: 11, hours: 8, days: 120, price: 0.17 }, expect: { kwhHour: 1.0909090909090908, perHour: 0.18545454545454546, daily: 1.4836363636363636, season: 178.03636363636363 }, tolerance: 1e-9 },

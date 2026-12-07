@@ -86,7 +86,7 @@ export default defineCalculator({
       { label: 'NHTSA: Tires', url: 'https://www.nhtsa.gov/equipment/tires' },
     ],
   },
-  related: ['tire-pressure-cold', 'cost-per-mile', 'ev-vs-gas-cost'],
+  related: ['tire-pressure-cold', 'cost-per-mile', 'ev-vs-gas-cost', 'winter-daylight-hours'],
   examples: [
     // upfront 1000; 1000/6 = 166.6667; running 80; perYear 246.6667; total 1480
     { values: { tires: 600, rims: 400, life: 6, fee: 40, swaps: 2, storage: 0, wear: 0 }, expect: { perYear: 246.6667, upfront: 1000, running: 80, total: 1480 }, tolerance: 0.001 },

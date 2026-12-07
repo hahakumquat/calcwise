@@ -64,7 +64,7 @@ export default defineCalculator({
       { q: 'What is the standard error?', a: 'The standard error of the mean, s ÷ √n, estimates how much the sample mean itself varies between samples. It shrinks as the sample grows, while the standard deviation of the data does not.' },
     ],
   },
-  related: ['mean-median-mode', 'z-score', 'confidence-interval', 'normal-distribution'],
+  related: ['mean-median-mode', 'z-score', 'confidence-interval', 'normal-distribution', 'pooled-standard-deviation'],
   examples: [
     { values: { data: [2, 4, 4, 4, 5, 5, 7, 9] }, expect: { popSd: 2, sampleSd: 2.138089935, mean: 5, popVar: 4, sampleVar: 4.571428571, count: 8 }, tolerance: 1e-9 },
     { values: { data: [10, 12, 23, 23, 16, 23, 21, 16] }, expect: { sampleSd: 5.237229366, popSd: 4.898979486 }, tolerance: 1e-9 },

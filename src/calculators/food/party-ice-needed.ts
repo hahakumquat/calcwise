@@ -88,7 +88,7 @@ export default defineCalculator({
       { q: 'Why round up to whole bags?', a: '69 lb at 10 lb a bag is 6.9 bags. You cannot buy 0.9 of a bag, so the calculator rounds up to 7.' },
     ],
   },
-  related: ['party-drinks', 'keg-servings', 'party-food-quantity'],
+  related: ['party-drinks', 'keg-servings', 'party-food-quantity', 'ice-cream-pints-needed'],
   examples: [
     // 30 x 1.5 = 45; 48 x 0.5 = 24; total 69; 69 / 10 = 6.9 -> 7 bags; 7 x 2.50 = 17.50.
     { values: { guests: 30, perGuest: 1.5, cooled: 48, perDrink: 0.5, bag: 10, price: 2.5 }, expect: { bags: 7, totalLb: 69, drinkLb: 45, coolerLb: 24, cost: 17.5 } },
