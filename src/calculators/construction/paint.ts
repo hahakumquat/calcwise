@@ -76,6 +76,10 @@ export default defineCalculator({
     faq: [
       { q: 'How much does a gallon of paint cover?', a: 'Most interior wall paints claim 350–400 ft² per gallon on smooth, primed walls. Real-world coverage is often closer to 300–350 ft².' },
       { q: 'Should I include trim?', a: 'Trim, doors and cabinets are usually painted in a different sheen, so estimate them separately. A quart covers the trim of an average room.' },
+      { q: 'How much paint does a 12 × 12 ft room with 8 ft walls need?', a: 'The walls are 2 × (12 + 12) × 8 = 384 ft². Subtract one door (20 ft²) and two windows (30 ft²) to get 334 ft². Two coats at 350 ft² per gallon is 334 × 2 ÷ 350 = 1.91 gallons, so buy 2 one-gallon cans (about 7.2 litres of paint).' },
+      { q: 'How much more paint does the ceiling add?', a: 'The 12 × 12 ft ceiling adds 144 ft², making 478 ft² in total. Two coats is 478 × 2 ÷ 350 = 2.73 gallons, so you move from 2 cans to 3.' },
+      { q: 'Can I save paint by doing one coat?', a: 'For the same room, one coat needs 334 ÷ 350 = 0.95 gallons, so a single can is enough. That only works when you repaint a similar color over sound, primed walls.' },
+      { q: 'What if my walls are rough or porous?', a: 'Use 300 ft² per gallon instead of 350. The same 334 ft² room at two coats then needs 334 × 2 ÷ 300 = 2.23 gallons, which means 3 cans instead of 2.' },
     ],
   },
   related: ['drywall', 'square-footage', 'flooring'],
@@ -84,5 +88,9 @@ export default defineCalculator({
     { values: { length: 3.6576, width: 3.6576, height: 2.4384, doors: 1, windows: 2, coats: 2, coverage: 350, ceiling: 'off' }, expect: { paint: 1.9085714286 * 0.003785411784, cans: 2, area: 334 * 0.09290304 }, tolerance: 1e-8 },
     // With the 144 ft² ceiling: 478 ft² × 2 ÷ 350 = 2.7314 gal → 3 cans
     { values: { length: 3.6576, width: 3.6576, height: 2.4384, doors: 1, windows: 2, coats: 2, coverage: 350, ceiling: 'on' }, expect: { cans: 3 } },
+    // One coat: 334 ÷ 350 = 0.954 gal → 1 can
+    { values: { length: 3.6576, width: 3.6576, height: 2.4384, doors: 1, windows: 2, coats: 1, coverage: 350, ceiling: 'off' }, expect: { cans: 1 } },
+    // Rough walls at 300 ft²/gal: 334 × 2 ÷ 300 = 2.2267 gal → 3 cans
+    { values: { length: 3.6576, width: 3.6576, height: 2.4384, doors: 1, windows: 2, coats: 2, coverage: 300, ceiling: 'off' }, expect: { paint: 2.2266666667 * 0.003785411784, cans: 3 }, tolerance: 1e-8 },
   ],
 });
