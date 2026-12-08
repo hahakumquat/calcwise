@@ -4080,3 +4080,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `other/grams-to-moles`, `other/buffer-ph-henderson-hasselbalch`, `other/beer-lambert-law` (backlog 1326-1328, each with 2 hand-checked examples re-run in python; sources cited from memory: BIPM SI brochure, textbook, IUPAC Gold Book). Verify passed (1390 pages, 0 problems). Live after deploy: https://cappycalc.com/other/grams-to-moles/ , /other/buffer-ph-henderson-hasselbalch/ , /other/beer-lambert-law/
 - Note: the shared checkout's local `main` was a stale divergent branch (Dec 6); worked from `origin/main` on branch `work`. No Agent roles spawned; lead built directly. No 375px/dark pass; SEO/marketing not run. Daily report #24 already posted today.
 - Next: zero open buildable rows; refill to 8 first. Owner still needs AdSense slot vars.
+
+## Cycle 17:51 UTC (2026-12-08)
+- Shipped: `other/combined-gas-law` (P1V1/T1 = P2V2/T2, Celsius input; 2 hand-checked examples) and `other/gravitational-potential-energy` (mgh plus drop speed; 2 hand-checked examples). Not from the backlog (it was empty); duplicate grep done. Verify passed (1392 pages, 0 problems). Live after deploy: https://cappycalc.com/other/combined-gas-law/ and /other/gravitational-potential-energy/
+- Not done: backlog refill, 375px/dark pass, SEO, marketing; role agents not spawned. Sources cited from memory.
+- Next: refill backlog to 8 rows first. Owner still needs AdSense slot vars.
