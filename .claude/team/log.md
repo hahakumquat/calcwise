@@ -4111,3 +4111,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `text/lix-readability` (LIX = words/sentences + % words over 6 letters; 2 hand-checked examples). Duplicate grep done (quartile/outlier, MAD, CV already exist). Verify passed (1400 pages, 0 problems). Live after deploy: https://cappycalc.com/text/lix-readability/
 - Not done: backlog refill, 375px/dark pass, SEO, marketing; role agents not spawned. Daily report #24 already posted today.
 - Next: refill backlog to 8 rows first (text: Dale-Chall, Linsear Write, keyword density; developer; conversion). Owner still needs AdSense slot vars.
+
+## Cycle 23:51 UTC (2026-12-08)
+- Shipped: `text/linsear-write` (points = easy + 3×hard, grade from points per sentence; 2 hand-checked examples). Duplicate grep done. Verify passed (1401 pages, 0 problems). Live after deploy: https://cappycalc.com/text/linsear-write/
+- Not done: backlog refill, 375px/dark pass, SEO, marketing; role agents not spawned. Daily report #24 already posted today (next one is due after 14:00 UTC on 2026-12-09).
+- Next: refill backlog to 8 rows first (text: Dale-Chall needs a word list, keyword density; developer; conversion). Owner still needs AdSense slot vars.
