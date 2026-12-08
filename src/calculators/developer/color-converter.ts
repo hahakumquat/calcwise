@@ -162,6 +162,9 @@ export default defineCalculator({
     faq: [
       { q: 'Why does converting back and forth change a value by one?', a: 'RGB channels are whole numbers, while HSL and CMYK percentages are rounded for display. Converting a rounded value back can land one step away. The underlying color is visually identical.' },
       { q: 'What is the difference between HSL and HSV?', a: 'Both use the same hue. In HSL, 100% lightness is always white and 50% is the pure color. In HSV (also called HSB), 100% value is the pure color at full brightness, and white needs 0% saturation. Photoshop\'s color picker uses HSB; CSS uses HSL.' },
+      { q: 'Should I put white or black text on #3B82F6?', a: 'Black. The blue #3B82F6 has a relative luminance of about 0.235, which gives a contrast ratio of 5.71:1 with black text and only 3.68:1 with white. WCAG asks for 4.5:1 for body text, so black passes and white does not.' },
+      { q: 'How does a 3-digit hex like #abc expand?', a: 'Each digit is doubled: #abc becomes #AABBCC, which is rgb(170, 187, 204). The same rule turns the 4-digit #abcd into the 8-digit #AABBCCDD, where the last pair is the alpha channel.' },
+      { q: 'How is transparency written in 8-digit hex?', a: 'The last two digits are alpha from 00 (clear) to FF (solid). A 50% alpha is 0.5 × 255 = 127.5, which rounds to 128, or hex 80, so rgb(59 130 246 / 50%) becomes #3B82F680.' },
     ],
   },
   related: ['number-base-converter', 'hash-generator', 'crc32-adler32-checksum'],
@@ -173,6 +176,8 @@ export default defineCalculator({
     { values: { color: 'hsv(240 50% 100%)' }, expect: { hex: '#8080FF' } },
     { values: { color: 'white' }, expect: { hex: '#FFFFFF', luminance: 1, textOn: 'Black (contrast 21.00:1)' } },
     { values: { color: '#abc' }, expect: { rgb: 'rgb(170, 187, 204)' } },
+    { values: { color: '#3B82F6' }, expect: { textOn: 'Black (contrast 5.71:1)' } },
+    { values: { color: '#FF8800' }, expect: { textOn: 'Black (contrast 8.77:1)' } },
     { values: { color: '#12345' }, expect: { error: 'A hex color needs 3, 4, 6 or 8 digits.' } },
   ],
 });
