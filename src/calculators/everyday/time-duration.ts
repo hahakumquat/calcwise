@@ -56,6 +56,10 @@ export default defineCalculator({
     faq: [
       { q: 'How do I convert minutes to decimal hours?', a: 'Divide by 60. 15 minutes is 0.25 h, 20 minutes is 0.333 h, 30 minutes is 0.5 h and 45 minutes is 0.75 h.' },
       { q: 'What if start and end are the same?', a: 'The duration is zero. If you meant a full 24 hours, enter 00:00 and 24:00.' },
+      { q: 'Does it take off a lunch break?', a: 'No, it measures the whole span from start to end. For 09:00 to 17:30 it shows 8 h 30 min (8.5 h). If you take an unpaid 30-minute break, subtract it yourself to get 8 h. The hours worked calculator handles breaks for you.' },
+      { q: 'How do 12 am and 12 pm work?', a: '12 am is midnight (00:00) and 12 pm is noon (12:00). So 12:00 am to 12:00 pm is 12 h 0 min, or 720 minutes. If that looks odd, switch to 24-hour times and the confusion goes away.' },
+      { q: 'What is the longest span it can show?', a: 'Just under 24 hours. An end time earlier than the start is treated as the next day, so 23:00 to 22:59 gives 23 h 59 min (1,439 minutes). For anything longer, use the date difference calculator.' },
+      { q: 'How do I read a result like 7 h 20 min in decimal hours?', a: 'Divide the minutes by 60. 20 minutes is 0.3333 h, so 7 h 20 min is 7.3333 h, not 7.20. From 08:00 to 15:20 the calculator shows 440 minutes, which is 7.3333 hours.' },
     ],
   },
   related: ['hours-worked', 'date-difference', 'time-converter'],
@@ -63,5 +67,13 @@ export default defineCalculator({
     { values: { start: '22:30', end: '06:15' }, expect: { duration: '7 h 45 min', decimalHours: 7.75, minutes: 465 } },
     { values: { start: '9:15 am', end: '5:45 pm' }, expect: { duration: '8 h 30 min', minutes: 510 } },
     { values: { start: '00:00', end: '24:00' }, expect: { minutes: 1440 } },
+    // 09:00 -> 17:30: 17*60+30 - 9*60 = 1050 - 540 = 510 min = 8 h 30 min = 8.5 h
+    { values: { start: '09:00', end: '17:30' }, expect: { duration: '8 h 30 min', decimalHours: 8.5, minutes: 510 } },
+    // 12 am = 0 min, 12 pm = 720 min
+    { values: { start: '12:00 am', end: '12:00 pm' }, expect: { duration: '12 h 0 min', minutes: 720 } },
+    // 23:00 = 1380, 22:59 = 1379 -> overnight: 1379 + 1440 - 1380 = 1439 min = 23 h 59 min
+    { values: { start: '23:00', end: '22:59' }, expect: { duration: '23 h 59 min', minutes: 1439 } },
+    // 08:00 = 480, 15:20 = 920 -> 440 min = 7 h 20 min; 440 / 60 = 7.3333
+    { values: { start: '08:00', end: '15:20' }, expect: { duration: '7 h 20 min', minutes: 440, seconds: 26400 } },
   ],
 });

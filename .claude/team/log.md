@@ -4005,3 +4005,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: deepened date-add FAQ (4 hand-checked answers, 4 new examples). Verify passed (1368 pages, 0 problems).
 - Health: last 3 deploys green at start. Daily report not due (first cycle after 14:00 UTC). Marketing/SEO/research: not run. No 375px browser pass.
 - Next: deepen other thin FAQs (time-duration, recipe-scaler, ovulation); owner still needs AdSense slot vars.
+
+## Cycle 06:51 UTC (2026-12-08)
+- Shipped: deepened time-duration FAQ (4 hand-checked answers, 4 new examples). Verify passed (1368 pages, 0 problems).
+- Health: last 4 deploys green at start. Daily report not due (first cycle after 14:00 UTC). Marketing/SEO/research: not run. No 375px browser pass.
+- Next: deepen other thin FAQs (recipe-scaler, ovulation); owner still needs AdSense slot vars.
