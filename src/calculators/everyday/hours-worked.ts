@@ -84,11 +84,17 @@ export default defineCalculator({
     faq: [
       { q: 'Should paid breaks be subtracted?', a: 'No. Only subtract unpaid breaks such as a lunch break. In the US, short rest breaks of up to 20 minutes are normally paid and count as hours worked.' },
       { q: 'How do I write 8 hours 20 minutes as a decimal?', a: '20 ÷ 60 = 0.333, so it is 8.33 hours. Writing 8.20 would underpay by about 8 minutes.' },
+      { q: 'How many hours is a 10 pm to 6 am night shift?', a: 'Clock out is earlier than clock in, so the shift runs into the next day: 8 hours on the clock. With a 30-minute unpaid break that is 7.5 hours paid, or 7 h 30 min.' },
+      { q: 'What is the pay for 9:00 to 5:45 with no break at $25 an hour?', a: 'The shift is 8 h 45 min, which is 8.75 hours. 8.75 × $25 = $218.75 before tax.' },
+      { q: 'What happens if I work six 8-hour days at $20?', a: 'That is 48 hours a week, so the calculator shows $960 at the straight rate (48 × $20). If you are a US non-exempt employee, the 8 hours over 40 are usually paid at 1.5×: 40 × $20 + 8 × $30 = $1,040. Use the overtime pay calculator for that.' },
     ],
   },
   related: ['overtime-pay', 'time-duration', 'date-difference', 'time-zone-converter'],
   examples: [
     { values: { start: '08:30', end: '17:00', breakMin: 30, rate: 20, days: 5 }, expect: { hours: 8, hm: '8 h 0 min', pay: 160, weeklyHours: 40, weeklyPay: 800 } },
     { values: { start: '10:00 pm', end: '6:45 am', breakMin: 45, rate: 18, days: null }, expect: { hours: 8, pay: 144 } },
+    { values: { start: '22:00', end: '06:00', breakMin: 30, rate: 20, days: 5 }, expect: { hours: 7.5, hm: '7 h 30 min', pay: 150 } },
+    { values: { start: '09:00', end: '17:45', breakMin: 0, rate: 25, days: 5 }, expect: { hours: 8.75, pay: 218.75 } },
+    { values: { start: '07:00', end: '16:00', breakMin: 60, rate: 20, days: 6 }, expect: { hours: 8, weeklyHours: 48, weeklyPay: 960 } },
   ],
 });
