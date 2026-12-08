@@ -4090,3 +4090,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `other/heat-conduction-fourier`, `other/thermal-expansion`, `other/freezing-point-depression` (not from backlog, which is empty; duplicate grep done; 2 hand-checked examples each). Verify passed (1395 pages, 0 problems). Live after deploy: https://cappycalc.com/other/heat-conduction-fourier/ , /other/thermal-expansion/ , /other/freezing-point-depression/
 - Health: last deploys green. Daily report #24 already posted today. Not done: backlog refill, 375px/dark pass, SEO, marketing; role agents not spawned. Sources cited from memory.
 - Next: refill backlog to 8 rows first. Owner still needs AdSense slot vars.
+
+## Cycle 19:51 UTC (2026-12-08)
+- Shipped: `other/osmotic-pressure` (van't Hoff, π = iMRT) and `other/solenoid-field-inductance` (B, L, stored energy); 2 and 1 hand-checked examples re-run in python. Verify passed (1397 pages, 0 problems). Live after deploy: https://cappycalc.com/other/osmotic-pressure/ , /other/solenoid-field-inductance/
+- Health: last deploys green. Daily report #24 already posted today. Not done: backlog refill, 375px/dark pass, SEO, marketing; role agents not spawned. Sources cited from memory. Physics/chemistry duplicates are now frequent (boiling elevation, Stefan-Boltzmann already exist), so the next cycle should refill the backlog from other categories.
+- Next: refill backlog to 8 rows first. Owner still needs AdSense slot vars.
