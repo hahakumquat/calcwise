@@ -123,6 +123,9 @@ export default defineCalculator({
     faq: [
       { q: 'How do I halve a recipe with 3 eggs?', a: 'The scaler will show 1 1/2 eggs. Beat 2 eggs together and use about three-quarters of the mixture, or use 1 egg plus 1 egg yolk.' },
       { q: 'Can I convert the units too?', a: 'This tool keeps your original units. To switch between cups and grams, use the cups-to-grams converter after scaling.' },
+      { q: 'How do I double a recipe?', a: 'Set "Servings you want" to twice the original servings, for example 4 and 8. The scale factor is 2, so 1 1/2 cups flour becomes 3 cups, 3/4 tsp salt becomes 1 1/2 tsp and 2 eggs become 4.' },
+      { q: 'How do I scale a 12-cookie recipe to make 30?', a: 'Enter 12 and 30. The factor is 30 ÷ 12 = 2.5, so 2 cups flour becomes 5 cups, 3/4 cup sugar becomes 1 7/8 cups and 1 egg becomes 2 1/2 eggs (round to 2 or 3, or beat one and use half).' },
+      { q: 'Does it scale ranges like 2-3 cloves of garlic?', a: 'Yes, both ends are scaled. Halving a recipe (factor 0.5) turns 2-3 cloves into 1–1 1/2 cloves.' },
     ],
   },
   related: ['cooking-converter', 'turkey-cooking-time', 'percentage', 'macro'],
@@ -132,5 +135,8 @@ export default defineCalculator({
       expect: { factor: 1.5, scaled: '3 cups flour\n2 1/4 tsp salt\n3/4 cup sugar\n4 1/2 eggs\nPinch of nutmeg' },
     },
     { values: { original: 6, desired: 2, recipe: '1 cup milk\n2-3 cloves garlic\n½ tsp pepper\n1.5 kg potatoes' }, expect: { scaled: '1/3 cup milk\n2/3–1 cloves garlic\n0.17 tsp pepper\n1/2 kg potatoes' } },
+    { values: { original: 4, desired: 8, recipe: '1 1/2 cups flour\n3/4 tsp salt\n2 eggs' }, expect: { factor: 2, scaled: '3 cups flour\n1 1/2 tsp salt\n4 eggs' } },
+    { values: { original: 12, desired: 30, recipe: '2 cups flour\n3/4 cup sugar\n1 egg' }, expect: { factor: 2.5, scaled: '5 cups flour\n1 7/8 cup sugar\n2 1/2 egg' } },
+    { values: { original: 4, desired: 2, recipe: '2-3 cloves garlic' }, expect: { scaled: '1–1 1/2 cloves garlic' } },
   ],
 });
