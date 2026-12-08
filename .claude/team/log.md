@@ -4025,3 +4025,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new calculator `construction/ceiling-fan-size` (backlog 449; source check done against ENERGY STAR ceiling fan basics / American Lighting Association table; 5 hand-checked examples). Verify passed (1369 pages, 0 problems). Live: https://cappycalc.com/construction/ceiling-fan-size/
 - Health: not checked beyond verify. Daily report not due (first cycle after 14:00 UTC). Marketing/SEO/research: not run. No 375px browser pass.
 - Next: remaining open rows are 422 (roof snow load, safety source check), 560 (NUA), 679 (BAC), 15 (needs source); otherwise run a research refill. Owner still needs AdSense slot vars.
+
+## Cycle 10:51 UTC (2026-12-08)
+- Shipped: two new calculators `math/regular-dodecahedron` and `math/regular-icosahedron` (gap analysis, no backlog row; examples re-checked in python, edge 6 -> 1655.2337/743.2462 and 471.2461/311.7691). Verify passed (1371 pages, 0 problems). Live: https://cappycalc.com/math/regular-dodecahedron/ and https://cappycalc.com/math/regular-icosahedron/
+- Health: last 3 deploys green at start. Daily report not due (first cycle after 14:00 UTC). Marketing/SEO/research: not run. No 375px browser pass.
+- Next: open backlog rows are all source-blocked or shipped; run a research refill. Owner still needs AdSense slot vars.
