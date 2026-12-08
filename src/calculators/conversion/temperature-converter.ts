@@ -56,6 +56,8 @@ export default defineCalculator({
     ],
     faq: [
       { q: 'Is there a quick mental shortcut for °C to °F?', a: 'Double the Celsius figure and add 30. It is within a couple of degrees for everyday weather (20 °C → 70 °F; the exact answer is 68 °F).' },
+      { q: 'What is normal body temperature in Celsius?', a: '98.6 °F is (98.6 − 32) × 5/9 = 37 °C exactly. Fevers are usually counted from about 38 °C (100.4 °F).' },
+      { q: 'What is a 350 °F oven in Celsius?', a: '(350 − 32) × 5/9 = 176.67 °C, which recipes round to 175 or 180 °C. In kelvin that is 449.82 K, and in Rankine 809.67 °R.' },
       { q: 'At what temperature are Celsius and Fahrenheit equal?', a: 'At −40°. Solve x = x × 9/5 + 32 to see why.' },
     ],
   },
@@ -63,6 +65,8 @@ export default defineCalculator({
   examples: [
     { values: { value: 100 }, expect: { f: 212, k: 373.15, r: 671.67 } },
     { values: { value: -40 }, expect: { f: -40 } },
+    { values: { value: 37 }, expect: { f: 98.6 }, tolerance: 1e-9 },
+    { values: { value: 176.6666666667 }, expect: { f: 350, k: 449.82, r: 809.67 }, tolerance: 0.01 },
     { values: { value: 22.2222222222 }, expect: { f: 72 }, tolerance: 1e-9 },
   ],
 });
