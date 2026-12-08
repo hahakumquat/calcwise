@@ -116,6 +116,10 @@ export default defineCalculator({
       { q: 'How do I convert square feet to square meters?', a: 'Multiply by 0.0929 (or divide by 10.764). 120 ft² is about 11.15 m².' },
       { q: 'How do I measure a room with inches?', a: 'Enter feet and inches as decimal feet (10 ft 6 in = 10.5 ft) or switch the unit to inches; 126 in × 120 in works just as well.' },
       { q: 'Does square footage include walls and closets?', a: 'For flooring, measure each area you will cover, including closets. Real-estate listings follow separate rules (such as ANSI Z765 in the US) that measure finished living area from exterior walls.' },
+      { q: 'How many square feet are in a circle 10 feet across?', a: 'Use A = π × (d ÷ 2)². With d = 10 ft the radius is 5 ft, so A = 3.14159 × 25 = 78.54 ft². Measure the diameter straight across through the center.' },
+      { q: 'How do I find the square footage of an L-shaped room?', a: 'Split it into two rectangles and add them. A 12 × 10 ft section (120 ft²) plus a 6 × 4 ft section (24 ft²) gives 144 ft² in total.' },
+      { q: 'What does three identical 12 × 10 ft bedrooms cost to floor at $4 per square foot?', a: 'Each room is 120 ft², so three rooms are 360 ft². At $4 per ft² that is 360 × 4 = $1,440 before waste, which is usually 5–10% extra for cuts.' },
+      { q: 'How do I convert square feet to square yards?', a: 'Divide by 9, because 1 yd² = 3 ft × 3 ft = 9 ft². A 120 ft² room is 120 ÷ 9 = 13.33 yd², the unit carpet is often sold in.' },
     ],
   },
   related: ['flooring', 'paint', 'concrete', 'stair-calculator', 'area-converter'],
@@ -124,5 +128,6 @@ export default defineCalculator({
     { values: { shape: 'circle', length: null, width: null, diameter: 3.048, base: null, base2: null, height: null, qty: 1, price: 1 }, expect: { cost: 78.5398163 }, tolerance: 1e-8 },
     { values: { shape: 'trapezoid', length: null, width: null, diameter: null, base: 3.048, base2: 1.8288, height: 1.524, qty: 2, price: 1 }, expect: { cost: 80 } },
     { values: { shape: 'triangle', length: null, width: null, diameter: null, base: 3.048, base2: null, height: 1.524, qty: 1, price: 1 }, expect: { cost: 25 } },
+    { values: { shape: 'rect', length: 3.6576, width: 3.048, diameter: null, base: null, base2: null, height: null, qty: 3, price: 4 }, expect: { area: 33.4450944, cost: 1440 } },
   ],
 });
