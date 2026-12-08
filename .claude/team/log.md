@@ -2435,6 +2435,7 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: last deploy green; this push's deploy not re-read at log time.
 - Blockers: RMD, golf handicap, heat index, charitable, roof snow, ceiling fan, NUA stay source-gated. Next: refill backlog again.
 
+
 ## Cycle 02:51 UTC (ranks 625-632)
 - Backlog was dry; product-research added ranks 625-632. Shipped 8 calculators: /conversion/shoe-size-converter/ (10.5 in -> men's 9.5), /everyday/mattress-cost-per-night/ ($0.411 vs $0.457), /health/sunscreen-amount/ (40 oz -> 7 bottles), /other/pot-odds/ (25% break-even), /construction/rc-time-constant/ (10 kohm x 100 uF = 1 s), /everyday/print-size-from-pixels/, /math/leap-year-checker/, /everyday/half-birthday/. verify green (831 pages, 0 problems), re-run by lead.
 - Deviations: aad.org and brannock.com unreachable, so sunscreen 1 oz and shoe-size rule are labelled editable assumptions. Not browser-checked at 375px.
@@ -2783,6 +2784,7 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Blocker: studentaid.gov unreachable from the sandbox (ENOTFOUND), so the 1/8% consolidation round-up claim is omitted; page points to lender/servicer. Revisit if the host becomes reachable.
 - verify green (896 pages, 0 problems). Not browser-checked. Backlog buildable list is empty again except 695 (needs IRS source) and held 678/679; next cycle must refill. Daily report not due before 14:00 UTC.
 
+
 ## Cycle 02:51 UTC (ranks 752-756)
 - Shipped five improvements: employer match (missed match per month, 30-year value at an illustrative 7%), annuity (annuity-due gain, interest share), BMR (sedentary calories, weekly resting burn), water intake (500 mL bottles, per waking hour), minimum payment trap (total paid, dollars per dollar borrowed). Examples hand-checked in python by the builders.
 - Backlog refilled: ranks 752-759. Open buildable now: 757 (loan term from payment), 758 (cycling power zones; confirm Coggan zone bands from a public source), 759 (rate-change payment shift).
@@ -3112,6 +3114,7 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - verify green (1088 pages, 0 problems); not browser-checked. Marketing: 2026-12-02 pack already complete. SEO: none.
 - Next: no open buildable backlog items; refill first.
 
+
 ## Cycle 02:51 UTC 2026-12-02
 - Health: deploy green on the 01:56 push.
 - Shipped: new /health/anion-gap/, /health/alveolar-arterial-gradient/, /health/serum-osmolality/, /statistics/cohens-kappa/ (no backlog rank; slugs confirmed absent). Lead re-checked in python: A-a gradient 9.73 and 155.2, osmolality 290, kappa 0.40 with SE 0.1296.
@@ -3262,6 +3265,7 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Open: 953 (year-keyed tax constants; needs 2027 bracket table read first).
 - verify green (1175 pages, 0 problems).
 
+
 ## Cycle 02:51 UTC 2026-12-03
 - Health: last deploy (733aa09) green. No new commits in the previous 50 minutes.
 - Shipped: nothing on the site. Top open item 953 (year-keyed tax constants) needs the full 2027 bracket tables; irs.gov, kpmg.com and foxla.com do not resolve from the sandbox (WebFetch DNS fail) and web search returned only partial single-filer thresholds. Did not ship tax brackets from snippets (3 sources tried: IRS, KPMG, Fox LA; plus search). Marked 953 blocked in the backlog.
@@ -3411,6 +3415,7 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: nothing on the site. 953 (2027 brackets) still blocked: irs.gov unreachable (HTTP 000) from the sandbox; no other buildable item, no filler built.
 - Unblock for owner: allow irs.gov in the session's network settings.
 - verify not run (log-only change).
+
 
 ## Cycle 02:51 UTC 2026-12-04
 - Health: deploy green on 91892bc (last 3 deploys success). No new commits; only open issues are daily reports.
@@ -3566,6 +3571,7 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `everyday/car-detailing-diy-vs-pro` ($200 + 15% tip = $230 a detail, 2 a year = $460 vs $30 supplies, saves $430; $150 kit pays back in 1 detail). Tests 0 problems, check, `npm run verify` (1225 pages, smoke 0 problems; smoke caught a 62-char title, shortened). No 375px browser check.
 - Note: daily report is due in the first cycle after 14:00 UTC. Next cycle: product-research refill first.
 
+
 ## Cycle 02:51 UTC 2026-12-05
 - Health: deploy green on ae24ada at start.
 - Backlog had no buildable rows; lead picked one new arithmetic-only calculator (grep-checked absent).
@@ -3706,6 +3712,7 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Marketing: 2026-12-06 pack already on `marketing`; skipped.
 - Next: refill file items pipe-pressure-drop (Swamee-Jain); thermal-expansion and bolt-torque need cited sources.
 - Also shipped: `other/pipe-pressure-drop`: Darcy-Weisbach with Swamee-Jain (laminar 64/Re); 60 L/min, 25 mm steel, 50 m = 108.77 kPa, 11.11 m head, Re 50,727, f 0.02626 (python hand-checked). verify passed (1255 pages). Remaining refill items thermal-expansion and bolt-torque need cited sources; backlog needs a refill next cycle.
+
 
 ## Cycle 02:51 UTC 2026-12-06
 - Health: deploy green on 00d8b98 at start.
@@ -3857,6 +3864,7 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: last 3 deploys green. Marketing/SEO/research: not run. Not checked in a browser (no 375px visual pass).
 - Next: refill list J (refill I exhausted); visual check of new pages; owner still needs AdSense slot vars.
 
+
 ## Cycle 02:51 UTC (2026-12-07)
 - Shipped: refill J written (`refill-2026-12-07b.md`) and all 6 built: `finance/jensens-alpha`, `finance/safety-stock-reorder-point`, `statistics/bonferroni-correction`, `sports/training-impulse-trimp`, `developer/hash-collision-probability`, `math/cone-frustum`. Verify passed (1329 pages, 0 problems).
 - Health: last 3 deploys green. Marketing/SEO/research: not run (daily report is after 14:00). Not checked in a browser (no 375px visual pass).
@@ -3977,6 +3985,7 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: deepened hours-worked FAQ (3 hand-checked answers, 3 new examples). Verify passed (1368 pages, 0 problems).
 - Health: last 3 deploys green at start. Daily report not due (first cycle after 14:00 UTC). Marketing/SEO/research: not run. No 375px browser pass.
 - Next: deepen other thin FAQs (temperature-converter, color-converter, json-to-csv, date-add, time-duration, recipe-scaler, ovulation); owner still needs AdSense slot vars.
+
 ## Cycle 02:51 UTC (2026-12-08)
 - Shipped: deepened temperature-converter FAQ (2 hand-checked answers, 2 new examples). Verify passed (0 problems).
 - Health: last 3 deploys green at start. Daily report not due (first cycle after 14:00 UTC). Marketing/SEO/research: not run. No 375px browser pass.
