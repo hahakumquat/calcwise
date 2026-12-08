@@ -4049,3 +4049,4 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `developer/isbn-check-digit` (backlog 1310; validate/complete ISBN-10/13, convert 10<->13; 4 hand-checked examples). ISO 2108 / ISBN Agency cited from memory, not fetched. Verify passed (1375 pages, 0 problems). Live: https://cappycalc.com/developer/isbn-check-digit/
 - Not done: no visual check at 375px / dark mode (no screenshot run); SEO/marketing skipped this cycle.
 - Next: open rows 1314, 1315. Daily report is due on the first cycle after 14:00 UTC. Owner still needs AdSense slot vars.
+- 14:02 second item: shipped `developer/upc-ean-check-digit` (backlog 1314; UPC-A/EAN-13 calculate+validate; hand-checked 03600029145 -> 2, 400638133393 -> 1). GS1 cited from memory, not fetched. Verify passed (1376 pages, 0 problems). Live: https://cappycalc.com/developer/upc-ean-check-digit/. No visual check at 375px. Next: row 1315; daily report due next cycle (first after 14:00 UTC).
