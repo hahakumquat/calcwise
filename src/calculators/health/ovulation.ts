@@ -67,6 +67,9 @@ export default defineCalculator({
     faq: [
       { q: 'What if my cycle length varies?', a: 'Use your average, but treat the dates as approximate. For a wider safety margin when trying to conceive, run the calculator with your shortest and longest cycles and combine the windows.' },
       { q: 'Can I get pregnant outside the fertile window?', a: 'It is unlikely but possible, because ovulation can come earlier or later than predicted. Calendar methods alone are not dependable contraception.' },
+      { q: 'When do I ovulate with a short 21-day cycle?', a: 'The calculator subtracts the 14-day luteal phase, so ovulation is about day 8 of the cycle (7 days after your period starts). If your period began on 1 January, ovulation is about 8 January and the fertile window runs 3 January to 9 January. With a short cycle the window can overlap the end of your period.' },
+      { q: 'When do I ovulate with a long 35-day cycle?', a: 'Ovulation is about 21 days after your period starts (cycle length 35 minus 14), which is day 22. If your period began on 1 January, ovulation is about 22 January, the fertile window is 17 January to 23 January and the next period is due 5 February.' },
+      { q: 'What is the longest cycle the calculator accepts, and what does it predict?', a: 'It accepts cycles from 21 to 45 days. For a 45-day cycle starting 1 January, ovulation is 31 days later, about 1 February, with a fertile window of 27 January to 2 February and the next period due 15 February. Cycles that long are often irregular, so an ovulation test is a better guide than the calendar.' },
     ],
   },
   related: ['due-date', 'bmi', 'water-intake'],
@@ -75,6 +78,9 @@ export default defineCalculator({
       values: { lmp: '2026-01-01', cycle: 28 },
       expect: { ovulation: 'Thu, January 15, 2026', fertile: 'Jan 10 – Jan 16, 2026', nextPeriod: 'Thu, January 29, 2026', dueIfConceived: 'Thu, October 8, 2026' },
     },
+    { values: { lmp: '2026-01-01', cycle: 21 }, expect: { ovulation: 'Thu, January 8, 2026', fertile: 'Jan 3 – Jan 9, 2026', nextPeriod: 'Thu, January 22, 2026', dueIfConceived: 'Thu, October 1, 2026' } },
+    { values: { lmp: '2026-01-01', cycle: 35 }, expect: { ovulation: 'Thu, January 22, 2026', fertile: 'Jan 17 – Jan 23, 2026', nextPeriod: 'Thu, February 5, 2026' } },
+    { values: { lmp: '2026-01-01', cycle: 45 }, expect: { ovulation: 'Sun, February 1, 2026', fertile: 'Jan 27 – Feb 2, 2026', nextPeriod: 'Sun, February 15, 2026' } },
     { values: { lmp: '2026-03-01', cycle: 32 }, expect: { ovulation: 'Thu, March 19, 2026', nextPeriod: 'Thu, April 2, 2026' } },
   ],
 });
