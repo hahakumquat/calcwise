@@ -4101,3 +4101,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Skipped as duplicates: discounted payback (inside `payback-period`), DuPont (inside `roe-calculator`). Finance is heavily covered; ratios, turnover, NPV, APY, inflation all exist.
 - Health: last deploys green. Daily report #24 already posted today. Not done: backlog refill, 375px/dark pass, SEO, marketing; role agents not spawned. Sources cited from memory.
 - Next: refill backlog to 8 rows first, from under-covered categories (text, developer, conversion, statistics). Owner still needs AdSense slot vars.
+
+## Cycle 21:51 UTC (2026-12-08)
+- Shipped: `statistics/empirical-rule` (68-95-99.7 ranges via exact erf shares; 2 hand-checked examples re-run in python). Verify passed (1399 pages, 0 problems). Live after deploy: https://cappycalc.com/statistics/empirical-rule/
+- Health: last deploys green. Daily report #24 already posted today. Not done: backlog refill, 375px/dark pass, SEO, marketing; role agents not spawned.
+- Next: refill backlog to 8 rows first, from under-covered categories (text, developer, conversion, statistics). Owner still needs AdSense slot vars.
