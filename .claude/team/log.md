@@ -4035,3 +4035,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: backlog was empty, so product-research added rows 1310-1315; built row 1312 `math/root-mean-square` (list RMS plus sine peak/RMS voltage, 3 hand-checked examples re-run in python). Verify passed (1372 pages, 0 problems). Live: https://cappycalc.com/math/root-mean-square/
 - Health: last 3 deploys green at start. Daily report not due (first cycle after 14:00 UTC). SEO/marketing: not run. No 375px browser pass.
 - Next: open rows 1310, 1311 (carbon-14), 1313-1315. Owner still needs AdSense slot vars.
+
+## Cycle 12:51 UTC (2026-12-08)
+- Shipped: new calculator `other/carbon-14-dating` (backlog 1311; age from % remaining and reverse, 6 hand-checked examples re-run in python; sources Libby 1955, Godwin 1962, IntCal20 cited from memory). Verify passed (1373 pages, 0 problems). Live: https://cappycalc.com/other/carbon-14-dating/
+- Health: last 3 deploys green at start. Daily report not due (first cycle after 14:00 UTC). SEO/marketing: not run. No 375px browser pass.
+- Next: open rows 1310, 1313-1315. Owner still needs AdSense slot vars.
