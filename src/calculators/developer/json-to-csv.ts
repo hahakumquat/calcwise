@@ -102,6 +102,9 @@ export default defineCalculator({
     faq: [
       { q: 'How do I open the CSV in Excel?', a: 'Copy the output into a text file saved with a .csv extension, then open it. If accented characters look wrong, use Data → From Text/CSV and choose UTF-8 encoding.' },
       { q: 'What if my JSON is a single object?', a: 'A single object is treated as a one-row table. A list of plain values becomes a single "value" column, and an array of arrays is written row by row without a header.' },
+      { q: 'What happens to keys that only some records have?', a: 'Columns are the union of all keys in first-seen order, and a record without a key gets an empty cell. For [{"a":1},{"b":2}] the output is a,b then 1, then ,2 — two columns, two data rows.' },
+      { q: 'What does turning off flattening do?', a: 'Nested objects stay in one cell as compact JSON text, quoted because it contains double quotes. For [{"a":{"b":1}}] the header is a and the cell is "{""b"":1}", with the inner quotes doubled.' },
+      { q: 'Why choose a semicolon delimiter?', a: 'Excel in locales that write 1,5 for one and a half expects semicolons between columns. The converter still quotes any cell containing a comma, so [{"p":"1,5"}] gives p then "1,5" — one column, one data row — and a semicolon-aware spreadsheet reads the quoted value as 1,5.' },
     ],
   },
   related: ['csv-to-json', 'json-formatter'],
@@ -111,6 +114,9 @@ export default defineCalculator({
       expect: { csv: 'a,b.c,d\r\n1,"x,y",\r\n2,,"[1,2]"', rows: 2, columns: 3 },
     },
     { values: { json: '[{"q":"say \\"hi\\""}]', delim: 'semicolon', flatten: 'off', header: 'off' }, expect: { csv: '"say ""hi"""', rows: 1 } },
+    { values: { json: '[{"a":1},{"b":2}]', delim: 'comma', flatten: 'on', header: 'on' }, expect: { csv: 'a,b\r\n1,\r\n,2', rows: 2, columns: 2 } },
+    { values: { json: '[{"a":{"b":1}}]', delim: 'comma', flatten: 'off', header: 'on' }, expect: { csv: 'a\r\n"{""b"":1}"', rows: 1, columns: 1 } },
+    { values: { json: '[{"p":"1,5"}]', delim: 'semicolon', flatten: 'on', header: 'on' }, expect: { csv: 'p\r\n"1,5"', rows: 1, columns: 1 } },
     { values: { json: '[[1,2],[3,4]]', delim: 'tab', flatten: 'on', header: 'on' }, expect: { csv: '1\t2\r\n3\t4', columns: 2 } },
   ],
 });
