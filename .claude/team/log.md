@@ -4020,3 +4020,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: deepened ovulation FAQ (3 hand-checked answers for 21/35/45-day cycles, 3 new examples). Verify passed (1314 pages, 0 problems; earlier entries' "1368" was a typo).
 - Health: last 3 deploys green at start. Daily report not due (first cycle after 14:00 UTC). Marketing/SEO/research: not run. No 375px browser pass.
 - Next: thin-FAQ list is done; pick next backlog item; owner still needs AdSense slot vars.
+
+## Cycle 09:51 UTC (2026-12-08)
+- Shipped: new calculator `construction/ceiling-fan-size` (backlog 449; source check done against ENERGY STAR ceiling fan basics / American Lighting Association table; 5 hand-checked examples). Verify passed (1369 pages, 0 problems). Live: https://cappycalc.com/construction/ceiling-fan-size/
+- Health: not checked beyond verify. Daily report not due (first cycle after 14:00 UTC). Marketing/SEO/research: not run. No 375px browser pass.
+- Next: remaining open rows are 422 (roof snow load, safety source check), 560 (NUA), 679 (BAC), 15 (needs source); otherwise run a research refill. Owner still needs AdSense slot vars.
