@@ -4070,3 +4070,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Next: only 1325 (limiting reagent) open; refill to 8 buildable rows before the next build. Owner still needs AdSense slot vars.
 - 15:20 third item: shipped `other/limiting-reagent-calculator` (backlog 1325; two reactants with coefficients, product grams and excess left over; 3 hand-checked examples incl. both-run-out tie). Duplicate grep done. Verify passed (1365 calculators, 1382 pages, 0 problems). Live after deploy: https://cappycalc.com/other/limiting-reagent-calculator/. Textbook method cited, not fetched.
 - Backlog now has zero open buildable rows. Next cycle must refill to 8 (product-research) before building. Owner still needs AdSense slot vars.
+
+## Cycle 15:51 UTC (2026-12-08)
+- Shipped (one commit): backlog 1317-1321 — `everyday/camping-water-needed`, `sports/tennis-game-win-probability` (exact deuce formula, python-checked 73.57% at p=0.6), `finance/early-payment-discount-cost` (2/10 net 30 = 37.24% simple, 44.59% compounded), `everyday/hiking-pack-weight`, `finance/invoice-factoring-cost` (42.94% APR example). Each has 2 hand-checked examples. Verify passed (1370 calculators, 1387 pages, 0 problems). Live after deploy: https://cappycalc.com/finance/early-payment-discount-cost/ (others under their category paths).
+- Daily report: #24 already posted today; not duplicated. Not done: no 375px/dark pass, SEO and marketing not run; sources cited from memory. Role agents not spawned; lead built directly.
+- Next: backlog has zero open buildable rows; refill to 8 first. Owner still needs AdSense slot vars.

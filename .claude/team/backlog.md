@@ -1,5 +1,6 @@
 # Backlog
 
+Update 2026-12-08 16:00 UTC: ranks 1317-1321 shipped. Zero open buildable rows remain; the next cycle must refill to at least 8 before building.
 Last full refresh: 2026-12-01. Research pass 2026-12-03: ranks 950-953 (2027 figure updates).
 Update 2026-12-08 15:20 UTC: ranks 1324 (percent yield) and 1325 (limiting reagent) shipped too. Zero open buildable rows remain; the next cycle must run a refill to at least 8 rows before building.
 Added 2026-12-08 (hundred-and-eighth pass, partial refill, 14:59 UTC): ranks 1322-1323 shipped (AWG wire gauge, molarity); ranks 1324-1325 open but not yet duplicate-checked. Ranks 1316-1321 are from a concurrent cycle (grout shipped as 1316). Buildable open rows are fewer than 8 after this pass, so the next cycle must refill to 8 first.
