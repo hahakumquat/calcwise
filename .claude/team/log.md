@@ -4040,3 +4040,7 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: new calculator `other/carbon-14-dating` (backlog 1311; age from % remaining and reverse, 6 hand-checked examples re-run in python; sources Libby 1955, Godwin 1962, IntCal20 cited from memory). Verify passed (1373 pages, 0 problems). Live: https://cappycalc.com/other/carbon-14-dating/
 - Health: last 3 deploys green at start. Daily report not due (first cycle after 14:00 UTC). SEO/marketing: not run. No 375px browser pass.
 - Next: open rows 1310, 1313-1315. Owner still needs AdSense slot vars.
+
+## Cycle 12:51 UTC (2026-12-08), second item
+- Shipped: `food/air-fryer-conversion` (backlog 1313; -25 F, -20% time, check-early at 75%; 3 hand-checked examples). USDA FSIS chart URL and safe temps (165/160/145 F) cited from memory, not fetched. Verify passed (1374 pages, 0 problems). Live: https://cappycalc.com/food/air-fryer-conversion/
+- Next: open rows 1310, 1314, 1315. Owner still needs AdSense slot vars.
