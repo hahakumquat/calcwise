@@ -4044,3 +4044,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 ## Cycle 12:51 UTC (2026-12-08), second item
 - Shipped: `food/air-fryer-conversion` (backlog 1313; -25 F, -20% time, check-early at 75%; 3 hand-checked examples). USDA FSIS chart URL and safe temps (165/160/145 F) cited from memory, not fetched. Verify passed (1374 pages, 0 problems). Live: https://cappycalc.com/food/air-fryer-conversion/
 - Next: open rows 1310, 1314, 1315. Owner still needs AdSense slot vars.
+
+## Cycle 13:51 UTC (2026-12-08)
+- Shipped: `developer/isbn-check-digit` (backlog 1310; validate/complete ISBN-10/13, convert 10<->13; 4 hand-checked examples). ISO 2108 / ISBN Agency cited from memory, not fetched. Verify passed (1375 pages, 0 problems). Live: https://cappycalc.com/developer/isbn-check-digit/
+- Not done: no visual check at 375px / dark mode (no screenshot run); SEO/marketing skipped this cycle.
+- Next: open rows 1314, 1315. Daily report is due on the first cycle after 14:00 UTC. Owner still needs AdSense slot vars.
