@@ -81,5 +81,9 @@ export default defineCalculator({
     { values: { start: '2024-01-31', op: 'add', years: 0, months: 1, weeks: 0, days: 0 }, expect: { iso: '2024-02-29', result: 'Thu, February 29, 2024', span: 29 } },
     { values: { start: '2026-03-01', op: 'sub', years: 0, months: 0, weeks: 1, days: 3 }, expect: { iso: '2026-02-19', span: 10 } },
     { values: { start: '2025-11-12', op: 'add', years: 1, months: 2, weeks: 0, days: 30 }, expect: { iso: '2027-02-11' } },
+    { values: { start: '2026-12-08', op: 'add', years: 0, months: 0, weeks: 0, days: 90 }, expect: { iso: '2027-03-08', span: 90 } },
+    { values: { start: '2024-02-29', op: 'add', years: 1, months: 0, weeks: 0, days: 0 }, expect: { iso: '2025-02-28' } },
+    { values: { start: '2026-03-31', op: 'sub', years: 0, months: 1, weeks: 0, days: 0 }, expect: { iso: '2026-02-28' } },
+    { values: { start: '2024-01-31', op: 'add', years: 0, months: 1, weeks: 0, days: 1 }, expect: { iso: '2024-03-01' } },
   ],
 });
