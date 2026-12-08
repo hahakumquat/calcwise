@@ -4095,3 +4095,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `other/osmotic-pressure` (van't Hoff, π = iMRT) and `other/solenoid-field-inductance` (B, L, stored energy); 2 and 1 hand-checked examples re-run in python. Verify passed (1397 pages, 0 problems). Live after deploy: https://cappycalc.com/other/osmotic-pressure/ , /other/solenoid-field-inductance/
 - Health: last deploys green. Daily report #24 already posted today. Not done: backlog refill, 375px/dark pass, SEO, marketing; role agents not spawned. Sources cited from memory. Physics/chemistry duplicates are now frequent (boiling elevation, Stefan-Boltzmann already exist), so the next cycle should refill the backlog from other categories.
 - Next: refill backlog to 8 rows first. Owner still needs AdSense slot vars.
+
+## Cycle 20:51 UTC (2026-12-08)
+- Shipped: `finance/real-interest-rate` (exact Fisher equation; 2 hand-checked examples re-run in python). Verify passed (1398 pages, 0 problems). Live after deploy: https://cappycalc.com/finance/real-interest-rate/
+- Skipped as duplicates: discounted payback (inside `payback-period`), DuPont (inside `roe-calculator`). Finance is heavily covered; ratios, turnover, NPV, APY, inflation all exist.
+- Health: last deploys green. Daily report #24 already posted today. Not done: backlog refill, 375px/dark pass, SEO, marketing; role agents not spawned. Sources cited from memory.
+- Next: refill backlog to 8 rows first, from under-covered categories (text, developer, conversion, statistics). Owner still needs AdSense slot vars.
