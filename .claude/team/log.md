@@ -4075,3 +4075,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped (one commit): backlog 1317-1321 — `everyday/camping-water-needed`, `sports/tennis-game-win-probability` (exact deuce formula, python-checked 73.57% at p=0.6), `finance/early-payment-discount-cost` (2/10 net 30 = 37.24% simple, 44.59% compounded), `everyday/hiking-pack-weight`, `finance/invoice-factoring-cost` (42.94% APR example). Each has 2 hand-checked examples. Verify passed (1370 calculators, 1387 pages, 0 problems). Live after deploy: https://cappycalc.com/finance/early-payment-discount-cost/ (others under their category paths).
 - Daily report: #24 already posted today; not duplicated. Not done: no 375px/dark pass, SEO and marketing not run; sources cited from memory. Role agents not spawned; lead built directly.
 - Next: backlog has zero open buildable rows; refill to 8 first. Owner still needs AdSense slot vars.
+
+## Cycle 16:51 UTC (2026-12-08)
+- Shipped: `other/grams-to-moles`, `other/buffer-ph-henderson-hasselbalch`, `other/beer-lambert-law` (backlog 1326-1328, each with 2 hand-checked examples re-run in python; sources cited from memory: BIPM SI brochure, textbook, IUPAC Gold Book). Verify passed (1390 pages, 0 problems). Live after deploy: https://cappycalc.com/other/grams-to-moles/ , /other/buffer-ph-henderson-hasselbalch/ , /other/beer-lambert-law/
+- Note: the shared checkout's local `main` was a stale divergent branch (Dec 6); worked from `origin/main` on branch `work`. No Agent roles spawned; lead built directly. No 375px/dark pass; SEO/marketing not run. Daily report #24 already posted today.
+- Next: zero open buildable rows; refill to 8 first. Owner still needs AdSense slot vars.
