@@ -4030,3 +4030,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: two new calculators `math/regular-dodecahedron` and `math/regular-icosahedron` (gap analysis, no backlog row; examples re-checked in python, edge 6 -> 1655.2337/743.2462 and 471.2461/311.7691). Verify passed (1371 pages, 0 problems). Live: https://cappycalc.com/math/regular-dodecahedron/ and https://cappycalc.com/math/regular-icosahedron/
 - Health: last 3 deploys green at start. Daily report not due (first cycle after 14:00 UTC). Marketing/SEO/research: not run. No 375px browser pass.
 - Next: open backlog rows are all source-blocked or shipped; run a research refill. Owner still needs AdSense slot vars.
+
+## Cycle 11:51 UTC (2026-12-08)
+- Shipped: backlog was empty, so product-research added rows 1310-1315; built row 1312 `math/root-mean-square` (list RMS plus sine peak/RMS voltage, 3 hand-checked examples re-run in python). Verify passed (1372 pages, 0 problems). Live: https://cappycalc.com/math/root-mean-square/
+- Health: last 3 deploys green at start. Daily report not due (first cycle after 14:00 UTC). SEO/marketing: not run. No 375px browser pass.
+- Next: open rows 1310, 1311 (carbon-14), 1313-1315. Owner still needs AdSense slot vars.
