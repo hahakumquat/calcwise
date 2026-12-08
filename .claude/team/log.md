@@ -4085,3 +4085,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `other/combined-gas-law` (P1V1/T1 = P2V2/T2, Celsius input; 2 hand-checked examples) and `other/gravitational-potential-energy` (mgh plus drop speed; 2 hand-checked examples). Not from the backlog (it was empty); duplicate grep done. Verify passed (1392 pages, 0 problems). Live after deploy: https://cappycalc.com/other/combined-gas-law/ and /other/gravitational-potential-energy/
 - Not done: backlog refill, 375px/dark pass, SEO, marketing; role agents not spawned. Sources cited from memory.
 - Next: refill backlog to 8 rows first. Owner still needs AdSense slot vars.
+
+## Cycle 18:51 UTC (2026-12-08)
+- Shipped: `other/heat-conduction-fourier`, `other/thermal-expansion`, `other/freezing-point-depression` (not from backlog, which is empty; duplicate grep done; 2 hand-checked examples each). Verify passed (1395 pages, 0 problems). Live after deploy: https://cappycalc.com/other/heat-conduction-fourier/ , /other/thermal-expansion/ , /other/freezing-point-depression/
+- Health: last deploys green. Daily report #24 already posted today. Not done: backlog refill, 375px/dark pass, SEO, marketing; role agents not spawned. Sources cited from memory.
+- Next: refill backlog to 8 rows first. Owner still needs AdSense slot vars.
