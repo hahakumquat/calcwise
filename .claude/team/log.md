@@ -4197,3 +4197,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `construction/power-factor-correction-capacitor` (kVAR needed, capacitance, apparent power before/after; 3 hand-checked examples, re-run in python). Duplicate grep done (no PF correction calc). Verify passed (1418 pages, 0 problems). Live after deploy: https://cappycalc.com/construction/power-factor-correction-capacitor/
 - Health: last deploys green at start. Not done: SEO, marketing; role agents not spawned. Daily report already posted today.
 - Next: refill backlog (conversion; statistics; electronics: LC filter). Owner still needs AdSense slot vars.
+
+## Cycle 16:51 UTC (2026-12-09)
+- Shipped: `construction/adc-resolution` (LSB, number of codes, output code, ±½ LSB error; 3 hand-checked examples, re-run in python). Duplicate grep done (no ADC calc). Verify passed (1419 pages, 0 problems). Live after deploy: https://cappycalc.com/construction/adc-resolution/
+- Health: last deploys green at start. Not done: SEO, marketing; role agents not spawned. Daily report already posted today.
+- Next: refill backlog (conversion; statistics; electronics: LC filter). Owner still needs AdSense slot vars.
