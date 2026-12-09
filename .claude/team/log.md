@@ -4207,3 +4207,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `construction/linear-regulator-heat` (heat, junction temperature, efficiency; 3 hand-checked examples). Duplicate grep done (no regulator-heat calc; rlc-resonant-frequency already exists, so LC filter skipped). Verify passed (1420 pages, 0 problems). Live: https://cappycalc.com/construction/linear-regulator-heat/
 - Health: last deploy green at start. Not done: SEO, marketing; role agents not spawned. Daily report already posted today.
 - Backlog: no open buildable rows (849 was already built). Next cycle: refill (conversion; statistics; electronics: MOSFET heat, battery runtime). Owner still needs AdSense slot vars.
+
+## Cycle 18:51 UTC (2026-12-09)
+- Shipped: `construction/mosfet-heat` (conduction loss, switching loss, total heat, junction temperature; 3 hand-checked examples). Duplicate grep done (no MOSFET calc). Verify passed (1421 pages, 0 problems). Live: https://cappycalc.com/construction/mosfet-heat/
+- Health: not checked via deploy workflow this cycle beyond push. Not done: SEO, marketing; role agents not spawned. Daily report already posted today.
+- Next: refill backlog (conversion; statistics; electronics: battery runtime). Owner still needs AdSense slot vars.
