@@ -4136,3 +4136,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `developer/vswr-return-loss` (|Γ|, VSWR, return loss, reflected %, mismatch loss; 3 hand-checked examples, re-run in python). Duplicate grep done. Verify passed (1405 pages, 0 problems). Live after deploy: https://cappycalc.com/developer/vswr-return-loss/
 - Health: last deploys green. Backlog still has no open buildable rows; refill needed. Not done: SEO, marketing; role agents not spawned. Daily report due on first cycle after 14:00 UTC.
 - Next: refill backlog (developer: BCD; conversion; statistics). Owner still needs AdSense slot vars.
+
+## Cycle 04:51 UTC (2026-12-09)
+- Shipped: `developer/bcd-converter` (8421 BCD and excess-3, decode with invalid-group check; 3 hand-checked examples). Duplicate grep done (math/series-sum skipped: duplicates sequence-calculator). Verify passed (1406 pages, 0 problems). Live after deploy: https://cappycalc.com/developer/bcd-converter/
+- Health: last deploys green at start. Backlog has no open buildable rows; refill needed. Not done: SEO, marketing; role agents not spawned. Daily report due on first cycle after 14:00 UTC.
+- Next: refill backlog (conversion; statistics; developer). Owner still needs AdSense slot vars.
