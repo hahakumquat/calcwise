@@ -4222,3 +4222,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `construction/rectifier-smoothing-capacitor` (capacitor µF and ripple frequency; full/half wave, 50/60 Hz; 3 hand-checked examples). Duplicate grep done (no ripple calc). Verify passed (1423 pages, 0 problems). Live: https://cappycalc.com/construction/rectifier-smoothing-capacitor/
 - Health: not checked via deploy workflow beyond push. Not done: SEO, marketing; role agents not spawned. Daily report already posted today.
 - Next: refill backlog (conversion; statistics; electronics). Owner still needs AdSense slot vars.
+
+## Cycle 21:51 UTC (2026-12-09)
+- Shipped: `construction/current-shunt-resistor` (shunt mΩ and power from max current and sense voltage; 3 hand-checked examples). Duplicate grep done (no shunt calc). Verify passed (1424 pages, 0 problems). Live: https://cappycalc.com/construction/current-shunt-resistor/
+- Health: previous deploy (20:51) green. Not done: SEO, marketing; role agents not spawned. Daily report already posted today.
+- Next: refill backlog (conversion; statistics; electronics). Owner still needs AdSense slot vars.
