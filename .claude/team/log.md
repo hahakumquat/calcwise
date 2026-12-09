@@ -4146,3 +4146,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `developer/hamming-code-7-4` (encode 4 data bits, syndrome and single-bit correction; 3 hand-checked examples). Duplicate grep done (hamming-distance is a different tool). Verify passed (1407 pages, 0 problems). Live after deploy: https://cappycalc.com/developer/hamming-code-7-4/
 - Health: last deploys green at start. Backlog has no open buildable rows; refill needed. Not done: SEO, marketing; role agents not spawned. Daily report due on first cycle after 14:00 UTC.
 - Next: refill backlog (conversion; statistics; developer). Owner still needs AdSense slot vars.
+
+## Cycle 06:51 UTC (2026-12-09)
+- Shipped: `construction/rc-filter-cutoff` (fc = 1/(2πRC), gain, dB and phase at a test frequency; 3 hand-checked examples, re-run in python). Duplicate grep done (rc-time-constant has no cutoff). Verify passed (1408 pages, 0 problems). Live after deploy: https://cappycalc.com/construction/rc-filter-cutoff/
+- Health: last deploys green at start. Backlog has no open buildable rows; refill needed. Not done: SEO, marketing; role agents not spawned. Daily report due on first cycle after 14:00 UTC.
+- Next: refill backlog (conversion; statistics; electronics: op-amp gain, 555 timer). Owner still needs AdSense slot vars.
