@@ -4217,3 +4217,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `construction/heat-sink-thermal-resistance` (max heat sink °C/W, total θJA, allowed rise; 3 hand-checked examples). Duplicate grep done (battery-runtime already exists, so skipped). Verify passed (1422 pages, 0 problems). Live: https://cappycalc.com/construction/heat-sink-thermal-resistance/
 - Health: not checked via deploy workflow beyond push. Not done: SEO, marketing; role agents not spawned. Daily report already posted today.
 - Next: refill backlog (conversion; statistics; electronics). Owner still needs AdSense slot vars.
+
+## Cycle 20:51 UTC (2026-12-09)
+- Shipped: `construction/rectifier-smoothing-capacitor` (capacitor µF and ripple frequency; full/half wave, 50/60 Hz; 3 hand-checked examples). Duplicate grep done (no ripple calc). Verify passed (1423 pages, 0 problems). Live: https://cappycalc.com/construction/rectifier-smoothing-capacitor/
+- Health: not checked via deploy workflow beyond push. Not done: SEO, marketing; role agents not spawned. Daily report already posted today.
+- Next: refill backlog (conversion; statistics; electronics). Owner still needs AdSense slot vars.
