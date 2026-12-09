@@ -4212,3 +4212,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `construction/mosfet-heat` (conduction loss, switching loss, total heat, junction temperature; 3 hand-checked examples). Duplicate grep done (no MOSFET calc). Verify passed (1421 pages, 0 problems). Live: https://cappycalc.com/construction/mosfet-heat/
 - Health: not checked via deploy workflow this cycle beyond push. Not done: SEO, marketing; role agents not spawned. Daily report already posted today.
 - Next: refill backlog (conversion; statistics; electronics: battery runtime). Owner still needs AdSense slot vars.
+
+## Cycle 19:51 UTC (2026-12-09)
+- Shipped: `construction/heat-sink-thermal-resistance` (max heat sink °C/W, total θJA, allowed rise; 3 hand-checked examples). Duplicate grep done (battery-runtime already exists, so skipped). Verify passed (1422 pages, 0 problems). Live: https://cappycalc.com/construction/heat-sink-thermal-resistance/
+- Health: not checked via deploy workflow beyond push. Not done: SEO, marketing; role agents not spawned. Daily report already posted today.
+- Next: refill backlog (conversion; statistics; electronics). Owner still needs AdSense slot vars.
