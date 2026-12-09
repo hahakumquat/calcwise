@@ -4116,3 +4116,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `text/linsear-write` (points = easy + 3×hard, grade from points per sentence; 2 hand-checked examples). Duplicate grep done. Verify passed (1401 pages, 0 problems). Live after deploy: https://cappycalc.com/text/linsear-write/
 - Not done: backlog refill, 375px/dark pass, SEO, marketing; role agents not spawned. Daily report #24 already posted today (next one is due after 14:00 UTC on 2026-12-09).
 - Next: refill backlog to 8 rows first (text: Dale-Chall needs a word list, keyword density; developer; conversion). Owner still needs AdSense slot vars.
+
+## Cycle 00:51 UTC (2026-12-09)
+- Shipped: `text/keyword-density` (occurrences × phrase words ÷ total words; 3 hand-checked examples). Duplicate grep done. Verify passed (1402 pages, 0 problems). Live after deploy: https://cappycalc.com/text/keyword-density/
+- Health: last deploys green. Backlog open rows are all duplicates/rejected/owner-blocked; refill still needed. Not done: SEO, marketing; role agents not spawned. Daily report due on first cycle after 14:00 UTC.
+- Next: refill backlog (developer: dBm/mW converter, BCD; conversion; statistics). Owner still needs AdSense slot vars.
