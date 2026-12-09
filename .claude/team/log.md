@@ -4182,3 +4182,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: last deploys green at start. Not done: SEO, marketing; role agents not spawned. Daily report due on first cycle after 14:00 UTC.
 - Next: refill backlog (conversion; statistics; electronics: boost converter, LC filter). Owner still needs AdSense slot vars.
 - Also shipped same cycle: `construction/boost-converter-duty-cycle` (duty, average/peak/minimum inductor current; 3 hand-checked examples, re-run in python). Verify passed (1415 pages, 0 problems). Live after deploy: https://cappycalc.com/construction/boost-converter-duty-cycle/
+
+## Cycle 13:51 UTC (2026-12-09)
+- Shipped: `construction/lm317-output-voltage` (output voltage, minimum input, regulator heat, R1 current; 3 hand-checked examples, re-run in python). Duplicate grep done (no LM317 calc). Verify passed (1416 pages, 0 problems). Live after deploy: https://cappycalc.com/construction/lm317-output-voltage/
+- Health: last deploys green at start. Not done: SEO, marketing; role agents not spawned. Daily report due on the first cycle starting after 14:00 UTC (next cycle).
+- Next: refill backlog (conversion; statistics; electronics: LC filter). Owner still needs AdSense slot vars.
