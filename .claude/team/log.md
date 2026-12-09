@@ -4161,3 +4161,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `construction/op-amp-gain` (inverting and non-inverting gain, dB, output voltage, supply-rail clipping; 3 hand-checked examples). Duplicate grep done (no op-amp calc). Verify passed (1410 pages, 0 problems). Live after deploy: https://cappycalc.com/construction/op-amp-gain/
 - Health: deploy status checked after push. Not done: SEO, marketing; role agents not spawned. Daily report due on first cycle after 14:00 UTC.
 - Next: refill backlog (conversion; statistics; electronics: inductor reactance, zener resistor). Owner still needs AdSense slot vars.
+
+## Cycle 09:51 UTC (2026-12-09)
+- Shipped: `construction/inductor-capacitor-reactance` (XL, XC, net series reactance, resonant frequency; 3 hand-checked examples, re-run in python). Duplicate grep done (no existing XL/XC calc). Verify passed (1411 pages, 0 problems). Live after deploy: https://cappycalc.com/construction/inductor-capacitor-reactance/
+- Health: deploy status checked after push. Not done: SEO, marketing; role agents not spawned. Daily report due on first cycle after 14:00 UTC.
+- Next: refill backlog (conversion; statistics; electronics: zener resistor). Owner still needs AdSense slot vars.
