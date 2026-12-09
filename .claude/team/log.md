@@ -4126,3 +4126,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `developer/dbm-to-milliwatts` (mW = 10^(dBm/10), dBW, RMS volts over a load; 3 hand-checked examples). Duplicate grep done. Verify passed (1403 pages, 0 problems). Live after deploy: https://cappycalc.com/developer/dbm-to-milliwatts/
 - Health: backlog has no open buildable rows (all shipped); refill still needed. Not done: SEO, marketing; role agents not spawned. Daily report due on first cycle after 14:00 UTC.
 - Next: refill backlog (developer, conversion, statistics). Owner still needs AdSense slot vars.
+
+## Cycle 02:51 UTC (2026-12-09)
+- Shipped: `developer/free-space-path-loss` (FSPL = 20log10(km)+20log10(MHz)+32.44, received dBm from gains; 3 hand-checked examples, re-run in python). Duplicate grep done. Verify passed (1404 pages, 0 problems). Live after deploy: https://cappycalc.com/developer/free-space-path-loss/
+- Health: last deploys green. Backlog still has no open buildable rows; refill needed. Not done: SEO, marketing; role agents not spawned. Daily report due on first cycle after 14:00 UTC.
+- Next: refill backlog (developer: VSWR/return loss, BCD; conversion; statistics). Owner still needs AdSense slot vars.
