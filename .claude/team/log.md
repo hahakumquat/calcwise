@@ -4202,3 +4202,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `construction/adc-resolution` (LSB, number of codes, output code, ±½ LSB error; 3 hand-checked examples, re-run in python). Duplicate grep done (no ADC calc). Verify passed (1419 pages, 0 problems). Live after deploy: https://cappycalc.com/construction/adc-resolution/
 - Health: last deploys green at start. Not done: SEO, marketing; role agents not spawned. Daily report already posted today.
 - Next: refill backlog (conversion; statistics; electronics: LC filter). Owner still needs AdSense slot vars.
+
+## Cycle 17:51 UTC (2026-12-09)
+- Shipped: `construction/linear-regulator-heat` (heat, junction temperature, efficiency; 3 hand-checked examples). Duplicate grep done (no regulator-heat calc; rlc-resonant-frequency already exists, so LC filter skipped). Verify passed (1420 pages, 0 problems). Live: https://cappycalc.com/construction/linear-regulator-heat/
+- Health: last deploy green at start. Not done: SEO, marketing; role agents not spawned. Daily report already posted today.
+- Backlog: no open buildable rows (849 was already built). Next cycle: refill (conversion; statistics; electronics: MOSFET heat, battery runtime). Owner still needs AdSense slot vars.
