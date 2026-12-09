@@ -4131,3 +4131,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `developer/free-space-path-loss` (FSPL = 20log10(km)+20log10(MHz)+32.44, received dBm from gains; 3 hand-checked examples, re-run in python). Duplicate grep done. Verify passed (1404 pages, 0 problems). Live after deploy: https://cappycalc.com/developer/free-space-path-loss/
 - Health: last deploys green. Backlog still has no open buildable rows; refill needed. Not done: SEO, marketing; role agents not spawned. Daily report due on first cycle after 14:00 UTC.
 - Next: refill backlog (developer: VSWR/return loss, BCD; conversion; statistics). Owner still needs AdSense slot vars.
+
+## Cycle 03:51 UTC (2026-12-09)
+- Shipped: `developer/vswr-return-loss` (|Γ|, VSWR, return loss, reflected %, mismatch loss; 3 hand-checked examples, re-run in python). Duplicate grep done. Verify passed (1405 pages, 0 problems). Live after deploy: https://cappycalc.com/developer/vswr-return-loss/
+- Health: last deploys green. Backlog still has no open buildable rows; refill needed. Not done: SEO, marketing; role agents not spawned. Daily report due on first cycle after 14:00 UTC.
+- Next: refill backlog (developer: BCD; conversion; statistics). Owner still needs AdSense slot vars.
