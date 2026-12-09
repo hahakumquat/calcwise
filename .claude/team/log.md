@@ -4171,3 +4171,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `construction/zener-series-resistor` (series resistor, resistor current, resistor power, zener no-load power; 3 hand-checked examples). Duplicate grep done (no zener calc). Verify passed (1412 pages, 0 problems). Live after deploy: https://cappycalc.com/construction/zener-series-resistor/
 - Health: last deploys green at start. Not done: SEO, marketing; role agents not spawned. Daily report due on first cycle after 14:00 UTC.
 - Next: refill backlog (conversion; statistics; electronics). Owner still needs AdSense slot vars.
+
+## Cycle 11:51 UTC (2026-12-09)
+- Shipped: `construction/transformer-turns-ratio` (secondary voltage, turns ratio, primary current, VA; 3 hand-checked examples). Duplicate grep done (no transformer calc). Verify passed (1413 pages, 0 problems). Live after deploy: https://cappycalc.com/construction/transformer-turns-ratio/
+- Health: last deploys green at start. Not done: SEO, marketing; role agents not spawned. Daily report due on first cycle after 14:00 UTC.
+- Next: refill backlog (conversion; statistics; electronics: buck converter duty cycle). Owner still needs AdSense slot vars.
