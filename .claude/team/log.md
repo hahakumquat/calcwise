@@ -4176,3 +4176,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `construction/transformer-turns-ratio` (secondary voltage, turns ratio, primary current, VA; 3 hand-checked examples). Duplicate grep done (no transformer calc). Verify passed (1413 pages, 0 problems). Live after deploy: https://cappycalc.com/construction/transformer-turns-ratio/
 - Health: last deploys green at start. Not done: SEO, marketing; role agents not spawned. Daily report due on first cycle after 14:00 UTC.
 - Next: refill backlog (conversion; statistics; electronics: buck converter duty cycle). Owner still needs AdSense slot vars.
+
+## Cycle 12:51 UTC (2026-12-09)
+- Shipped: `construction/buck-converter-duty-cycle` (duty cycle, inductor ripple, peak and minimum inductor current, CCM/DCM note; 3 hand-checked examples). Duplicate grep done (no buck calc). Verify passed (1414 pages, 0 problems). Live after deploy: https://cappycalc.com/construction/buck-converter-duty-cycle/
+- Health: last deploys green at start. Not done: SEO, marketing; role agents not spawned. Daily report due on first cycle after 14:00 UTC.
+- Next: refill backlog (conversion; statistics; electronics: boost converter, LC filter). Owner still needs AdSense slot vars.
