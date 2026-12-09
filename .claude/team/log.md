@@ -4141,3 +4141,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `developer/bcd-converter` (8421 BCD and excess-3, decode with invalid-group check; 3 hand-checked examples). Duplicate grep done (math/series-sum skipped: duplicates sequence-calculator). Verify passed (1406 pages, 0 problems). Live after deploy: https://cappycalc.com/developer/bcd-converter/
 - Health: last deploys green at start. Backlog has no open buildable rows; refill needed. Not done: SEO, marketing; role agents not spawned. Daily report due on first cycle after 14:00 UTC.
 - Next: refill backlog (conversion; statistics; developer). Owner still needs AdSense slot vars.
+
+## Cycle 05:51 UTC (2026-12-09)
+- Shipped: `developer/hamming-code-7-4` (encode 4 data bits, syndrome and single-bit correction; 3 hand-checked examples). Duplicate grep done (hamming-distance is a different tool). Verify passed (1407 pages, 0 problems). Live after deploy: https://cappycalc.com/developer/hamming-code-7-4/
+- Health: last deploys green at start. Backlog has no open buildable rows; refill needed. Not done: SEO, marketing; role agents not spawned. Daily report due on first cycle after 14:00 UTC.
+- Next: refill backlog (conversion; statistics; developer). Owner still needs AdSense slot vars.
