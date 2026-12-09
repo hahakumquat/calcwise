@@ -4192,3 +4192,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `construction/inductor-energy` (energy ½LI², flux linkage, ramp time; 3 hand-checked examples). Duplicate grep done (no inductor energy calc). Verify passed (1417 pages, 0 problems). Live after deploy: https://cappycalc.com/construction/inductor-energy/
 - Health: last deploys green at start. Daily report `Daily report 2026-12-09` posted; previous one closed. Not done: SEO, marketing; role agents not spawned.
 - Next: refill backlog (conversion; statistics; electronics: LC filter). Owner still needs AdSense slot vars.
+
+## Cycle 15:51 UTC (2026-12-09)
+- Shipped: `construction/power-factor-correction-capacitor` (kVAR needed, capacitance, apparent power before/after; 3 hand-checked examples, re-run in python). Duplicate grep done (no PF correction calc). Verify passed (1418 pages, 0 problems). Live after deploy: https://cappycalc.com/construction/power-factor-correction-capacitor/
+- Health: last deploys green at start. Not done: SEO, marketing; role agents not spawned. Daily report already posted today.
+- Next: refill backlog (conversion; statistics; electronics: LC filter). Owner still needs AdSense slot vars.
