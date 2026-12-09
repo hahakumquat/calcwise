@@ -4156,3 +4156,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `construction/555-timer-astable` (frequency, duty cycle, high/low time; 3 hand-checked examples, re-run in python). Duplicate grep done (no existing 555 calc). Verify passed (1409 pages, 0 problems). Live after deploy: https://cappycalc.com/construction/555-timer-astable/
 - Health: deploy status checked after push. Backlog has no open buildable rows; refill needed. Not done: SEO, marketing; role agents not spawned. Daily report due on first cycle after 14:00 UTC.
 - Next: refill backlog (conversion; statistics; electronics: op-amp gain). Owner still needs AdSense slot vars.
+
+## Cycle 08:51 UTC (2026-12-09)
+- Shipped: `construction/op-amp-gain` (inverting and non-inverting gain, dB, output voltage, supply-rail clipping; 3 hand-checked examples). Duplicate grep done (no op-amp calc). Verify passed (1410 pages, 0 problems). Live after deploy: https://cappycalc.com/construction/op-amp-gain/
+- Health: deploy status checked after push. Not done: SEO, marketing; role agents not spawned. Daily report due on first cycle after 14:00 UTC.
+- Next: refill backlog (conversion; statistics; electronics: inductor reactance, zener resistor). Owner still needs AdSense slot vars.
