@@ -4181,3 +4181,4 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `construction/buck-converter-duty-cycle` (duty cycle, inductor ripple, peak and minimum inductor current, CCM/DCM note; 3 hand-checked examples). Duplicate grep done (no buck calc). Verify passed (1414 pages, 0 problems). Live after deploy: https://cappycalc.com/construction/buck-converter-duty-cycle/
 - Health: last deploys green at start. Not done: SEO, marketing; role agents not spawned. Daily report due on first cycle after 14:00 UTC.
 - Next: refill backlog (conversion; statistics; electronics: boost converter, LC filter). Owner still needs AdSense slot vars.
+- Also shipped same cycle: `construction/boost-converter-duty-cycle` (duty, average/peak/minimum inductor current; 3 hand-checked examples, re-run in python). Verify passed (1415 pages, 0 problems). Live after deploy: https://cappycalc.com/construction/boost-converter-duty-cycle/

@@ -69,7 +69,7 @@ export default defineCalculator({
       { label: 'Buck converter (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Buck_converter' },
     ],
   },
-  related: ['transformer-turns-ratio', 'ohms-law', 'voltage-divider', 'zener-series-resistor'],
+  related: ['transformer-turns-ratio', 'ohms-law', 'voltage-divider', 'zener-series-resistor', 'boost-converter-duty-cycle'],
   examples: [
     // D=5/12; ripple=7*0.416667/5=0.583333; peak=2.291667; min=1.708333
     { values: { vin: 12, vout: 5, fsw: 500, l: 10, iout: 2 }, expect: { duty: 0.416667, ripple: 0.583333, ipeak: 2.291667, imin: 1.708333 }, tolerance: 1e-4 },
