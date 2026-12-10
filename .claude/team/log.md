@@ -4278,3 +4278,6 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Incident: my first pick (buck converter) already existed; I briefly overwrote its file locally, restored it from git before any commit, nothing shipped from that. Lesson: read full grep/ls output before writing a new file.
 - Health: previous deploy checked after push below. Not done: SEO, marketing; role agents not spawned. Daily report posts in first cycle after 14:00 UTC.
 - Next: refill backlog (conversion; statistics; electronics). Owner still needs AdSense slot vars.
+
+## Cycle 07:51 UTC (2026-12-10), item 2
+- Shipped: `construction/parallel-plate-capacitor` (C = ε0·εr·A/d in pF/nF/F; 3 hand-checked examples). Duplicate grep done (no plate/capacitance-from-geometry calc). Verify passed (1435 pages, 0 problems). Live: https://cappycalc.com/construction/parallel-plate-capacitor/
