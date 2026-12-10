@@ -4267,3 +4267,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `construction/rl-current-rise-time` (time for RL current to reach a target, t = -(L/R) ln(1 - I·R/V); 3 hand-checked examples). Duplicate grep done (no RL calculator existed). Verify passed (1432 pages, 0 problems). Live: https://cappycalc.com/construction/rl-current-rise-time/
 - Health: previous deploy (04:51) green. Not done: SEO, marketing; role agents not spawned. Daily report posts in first cycle after 14:00 UTC.
 - Next: refill backlog (conversion; statistics; electronics). Owner still needs AdSense slot vars.
+
+## Cycle 06:51 UTC (2026-12-10)
+- Shipped: `construction/capacitor-discharge-time` (time for an RC discharge to reach a target voltage, t = RC ln(V0/Vt); 3 hand-checked examples). Duplicate grep done (only charge-time and rc-time-constant exist). Verify passed (1433 pages, 0 problems). Live: https://cappycalc.com/construction/capacitor-discharge-time/
+- Health: previous deploy (05:51) checked after push below. Not done: SEO, marketing; role agents not spawned. Daily report posts in first cycle after 14:00 UTC.
+- Next: refill backlog (conversion; statistics; electronics). Owner still needs AdSense slot vars.
