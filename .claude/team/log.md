@@ -4385,3 +4385,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `finance/rent-to-own-cost` (3 hand-checked examples). Verify passed (1457 pages, 0 problems). Live: https://cappycalc.com/finance/rent-to-own-cost/
 - Caveat: source link is the generic Ask CFPB page (no specific article verified). Rent below market adds nothing to "lost if you walk away". No browser check.
 - Not done: SEO, marketing, health beyond deploy status. Next: home-warranty-worth-it (1334), bridge-loan-cost (1335).
+
+## Cycle 22:51 UTC 2026-12-10, item 4
+- Shipped: `finance/home-warranty-worth-it` (3 python-checked examples). Verify passed (1458 pages, 0 problems). Live: https://cappycalc.com/finance/home-warranty-worth-it/
+- Caveat: source is the generic FTC consumer advice home page (specific article not verified). No browser check.
+- Next: bridge-loan-cost (1335), black-scholes (1336); then research refill (backlog has few open buildable items left).
