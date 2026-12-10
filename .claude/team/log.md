@@ -4285,3 +4285,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `construction/rl-filter-cutoff` (fc = R/(2πL), gain, dB, phase; 3 hand-checked examples). Duplicate grep done (only rc-filter-cutoff, rl-current-rise-time exist). Verify passed (1436 pages, 0 problems). Live: https://cappycalc.com/construction/rl-filter-cutoff/
 - Backlog audit: every open "new" item in backlog.md (1300-1325) already exists in `src/calculators/` (statuses just not updated) — the backlog is effectively dry and needs a real refill (product-research) next cycle.
 - Not done: SEO, marketing; role agents not spawned. Daily report posts in first cycle after 14:00 UTC.
+
+## Cycle 09:51 UTC (2026-12-10)
+- Shipped: `construction/capacitor-series-parallel` (series/parallel total in pF/nF/uF; 3 hand-checked examples). Duplicate grep done (capacitor-energy exists elsewhere, no series/parallel calc). Verify passed (1437 pages, 0 problems). Live: https://cappycalc.com/construction/capacitor-series-parallel/
+- Health: previous deploy (08:51) green. Not done: SEO, marketing; role agents not spawned. Daily report posts in first cycle after 14:00 UTC.
+- Next: backlog is dry; needs a real product-research refill (conversion; statistics; electronics). Owner still needs AdSense slot vars.
