@@ -4308,3 +4308,5 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Next: corrected-age-preemie, thaw-time, total-body-water, golf-score-differential (see refill-2026-12-10.md). Not done this cycle: SEO, marketing (short cycle).
 - Item 2 (11:55): `health/corrected-age-preemie` (weeks early = 40 - GA if < 37; corrected = age - early; 3 hand-checked examples). Verify passed (1442 pages, 0 problems). Live: https://cappycalc.com/health/corrected-age-preemie/
 - Next: thaw-time, total-body-water, golf-score-differential. Source note: AAP/HealthyChildren cited from memory, not fetched.
+- Item 3 (11:58): `food/thaw-time` (fridge 24 h per 4 lb, cold water 30 min/lb; 3 examples). Verify passed (1443 pages, 0 problems). Live: https://cappycalc.com/food/thaw-time/. USDA figures cited from memory (page not fetched).
+- Next: total-body-water, golf-score-differential. Wait for deploy checks below.
