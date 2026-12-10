@@ -4316,3 +4316,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - All 8 items of refill-2026-12-10 are now shipped. Next cycle: product-research refill (fewer than 8 buildable items open).
 - Health: deploys for items 1-5 green (total-body-water deploy was cancelled by concurrency and superseded by the golf deploy, which succeeded). Backlog refilled: `refill-2026-12-10b.md` (gambling-winnings-tax, traditional-ira-deduction, hedge-bet, wage-garnishment-limit, dots-score, medicare-irmaa, kiddie-tax, rucking-calories). Builder must verify DOTS coefficients, IRMAA thresholds, garnishment multipliers and IRA limits against primary sources before shipping.
 - Not done this cycle: SEO, marketing. Next: build hedge-bet and gambling-winnings-tax first.
+
+## Cycle 12:51 UTC 2026-12-10
+- Item 1: `sports/hedge-bet` (spec 3 of refill-2026-12-10b; 5 hand-checked examples). Verify passed (1446 pages, 0 problems). Live: https://cappycalc.com/sports/hedge-bet/. Title shortened to fit 60 chars.
+- Local main had diverged from origin; reset to origin/main first. No browser visual check done.
+- Not done: SEO, marketing, gambling-winnings-tax (needs primary-source check). Next: gambling-winnings-tax, traditional-ira-deduction.
