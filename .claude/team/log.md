@@ -4390,3 +4390,7 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `finance/home-warranty-worth-it` (3 python-checked examples). Verify passed (1458 pages, 0 problems). Live: https://cappycalc.com/finance/home-warranty-worth-it/
 - Caveat: source is the generic FTC consumer advice home page (specific article not verified). No browser check.
 - Next: bridge-loan-cost (1335), black-scholes (1336); then research refill (backlog has few open buildable items left).
+
+## Cycle 22:51 UTC 2026-12-10, item 5
+- Shipped: `finance/bridge-loan-cost` (3 hand-checked examples). Verify passed (1459 pages, 0 problems). Live: https://cappycalc.com/finance/bridge-loan-cost/
+- Caveat: CFPB HELOC link not opened. No browser check. Next: black-scholes (1336, needs normal CDF), then research refill.
