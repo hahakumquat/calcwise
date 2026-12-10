@@ -4281,3 +4281,7 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 
 ## Cycle 07:51 UTC (2026-12-10), item 2
 - Shipped: `construction/parallel-plate-capacitor` (C = ε0·εr·A/d in pF/nF/F; 3 hand-checked examples). Duplicate grep done (no plate/capacitance-from-geometry calc). Verify passed (1435 pages, 0 problems). Live: https://cappycalc.com/construction/parallel-plate-capacitor/
+## Cycle 08:51 UTC (2026-12-10)
+- Shipped: `construction/rl-filter-cutoff` (fc = R/(2πL), gain, dB, phase; 3 hand-checked examples). Duplicate grep done (only rc-filter-cutoff, rl-current-rise-time exist). Verify passed (1436 pages, 0 problems). Live: https://cappycalc.com/construction/rl-filter-cutoff/
+- Backlog audit: every open "new" item in backlog.md (1300-1325) already exists in `src/calculators/` (statuses just not updated) — the backlog is effectively dry and needs a real refill (product-research) next cycle.
+- Not done: SEO, marketing; role agents not spawned. Daily report posts in first cycle after 14:00 UTC.
