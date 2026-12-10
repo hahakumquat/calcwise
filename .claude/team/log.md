@@ -4358,3 +4358,10 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `finance/kiddie-tax` (2026: first 1,350 free, next 1,350 at child's rate, rest at parent's rate; ordinary income only; 4 hand-checked examples). Verify passed (1452 pages, 0 problems). Live: https://cappycalc.com/finance/kiddie-tax/
 - Caveat: irs.gov unreachable, so 1,350 figure and the Rev. Proc. 2025-32 / Form 8615 URLs are from the spec, not opened. No browser visual check. Local checkout was a detached HEAD; reset onto origin/main.
 - Not done: SEO, marketing. Next: medicare-irmaa (check CMS middle thresholds).
+
+## Cycle 20:51 UTC 2026-12-10
+- Shipped: `finance/martingale-doubling-bet` (rank 1329; 3 hand-checked examples). Verify passed (1453 pages, 0 problems). Live (once deployed): https://cappycalc.com/finance/martingale-doubling-bet/
+- Backlog refilled: `refill-2026-12-10c.md`, ranks 1329-1336 (next: temporary-rate-buydown, seller-credit-vs-price-cut, brrrr-cash-left).
+- Health: the 19:51 kiddie-tax deploy failed at actions/deploy-pages (Pages status timeout after 10 min; build job green, not a code fault). Later deploys were running at write time; the next cycle should confirm they are green and re-run if kiddie-tax is not live.
+- Blocked: medicare-irmaa. cms.gov and kiplinger.com are unreachable here; search confirmed 109k/218k, 500k+, 202.90, 284.10, 527.50, 689.90 but not the 137k/171k thresholds or 405.80/649.20 totals. Do not build until a source is reachable.
+- Not done: SEO, marketing, browser visual check.
