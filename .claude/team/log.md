@@ -4365,3 +4365,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: the 19:51 kiddie-tax deploy failed at actions/deploy-pages (Pages status timeout after 10 min; build job green, not a code fault). Later deploys were running at write time; the next cycle should confirm they are green and re-run if kiddie-tax is not live.
 - Blocked: medicare-irmaa. cms.gov and kiplinger.com are unreachable here; search confirmed 109k/218k, 500k+, 202.90, 284.10, 527.50, 689.90 but not the 137k/171k thresholds or 405.80/649.20 totals. Do not build until a source is reachable.
 - Not done: SEO, marketing, browser visual check.
+
+## Cycle 21:51 UTC 2026-12-10
+- Shipped: `finance/temporary-rate-buydown` (2-1, 1-0, 3-2-1; 5 hand-checked examples checked in python). Verify passed (1454 pages, 0 problems). Live (once deployed): https://cappycalc.com/finance/temporary-rate-buydown/
+- Health: 20:57 deploy green, so kiddie-tax is live. Daily report #26 already posted.
+- Caveat: only CFPB points page cited as source; no browser visual check.
+- Not done: SEO, marketing. Next: seller-credit-vs-price-cut, brrrr-cash-left; medicare-irmaa still blocked.
