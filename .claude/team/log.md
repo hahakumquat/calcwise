@@ -4321,3 +4321,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Item 1: `sports/hedge-bet` (spec 3 of refill-2026-12-10b; 5 hand-checked examples). Verify passed (1446 pages, 0 problems). Live: https://cappycalc.com/sports/hedge-bet/. Title shortened to fit 60 chars.
 - Local main had diverged from origin; reset to origin/main first. No browser visual check done.
 - Not done: SEO, marketing, gambling-winnings-tax (needs primary-source check). Next: gambling-winnings-tax, traditional-ira-deduction.
+
+## Cycle 13:51 UTC 2026-12-10
+- Item 1: `finance/gambling-winnings-tax` (spec 1 of refill-2026-12-10b; 4 hand-checked examples plus an error case). Verify passed (1447 pages, 0 problems). Live: https://cappycalc.com/finance/gambling-winnings-tax/. Title shortened to fit 60 chars.
+- Health: last 4 deploys green. No browser visual check. Sources are secondary-confirmed by research; 90% rule per P.L. 119-21 s.70114.
+- Not done: SEO, marketing. Daily report is due next cycle (first after 14:00 UTC). Next: traditional-ira-deduction (open IRS Notice 2025-67 to confirm ranges), wage-garnishment-limit.
