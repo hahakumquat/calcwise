@@ -4257,3 +4257,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `construction/555-timer-monostable` (pulse width t = ln3·R·C, ms, time constant; 3 hand-checked examples). Duplicate grep done (only astable exists). Verify passed (1430 pages, 0 problems). Live: https://cappycalc.com/construction/555-timer-monostable/
 - Health: previous deploy not re-checked beyond push. Not done: SEO, marketing; role agents not spawned. Daily report posts in first cycle after 14:00 UTC.
 - Next: refill backlog (conversion; statistics; electronics). Owner still needs AdSense slot vars.
+
+## Cycle 04:51 UTC (2026-12-10)
+- Shipped: `construction/capacitor-charge-time` (time for an RC to reach a target voltage, t = -RC ln(1 - Vt/Vs); 3 hand-checked examples). Duplicate grep done (rc-time-constant only goes time to voltage). Verify passed (1431 pages, 0 problems). Live: https://cappycalc.com/construction/capacitor-charge-time/
+- Health: previous deploy (03:51) green. Not done: SEO, marketing; role agents not spawned. Daily report posts in first cycle after 14:00 UTC.
+- Next: refill backlog (conversion; statistics; electronics). Owner still needs AdSense slot vars.
