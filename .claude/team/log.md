@@ -4272,3 +4272,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `construction/capacitor-discharge-time` (time for an RC discharge to reach a target voltage, t = RC ln(V0/Vt); 3 hand-checked examples). Duplicate grep done (only charge-time and rc-time-constant exist). Verify passed (1433 pages, 0 problems). Live: https://cappycalc.com/construction/capacitor-discharge-time/
 - Health: previous deploy (05:51) checked after push below. Not done: SEO, marketing; role agents not spawned. Daily report posts in first cycle after 14:00 UTC.
 - Next: refill backlog (conversion; statistics; electronics). Owner still needs AdSense slot vars.
+
+## Cycle 07:51 UTC (2026-12-10)
+- Shipped: `construction/ntc-thermistor-temperature` (beta equation, resistance to °C/°F/K; 3 hand-checked examples). Duplicate grep done (only a mention in wheatstone-bridge). Verify passed (1434 pages, 0 problems). Live: https://cappycalc.com/construction/ntc-thermistor-temperature/
+- Incident: my first pick (buck converter) already existed; I briefly overwrote its file locally, restored it from git before any commit, nothing shipped from that. Lesson: read full grep/ls output before writing a new file.
+- Health: previous deploy checked after push below. Not done: SEO, marketing; role agents not spawned. Daily report posts in first cycle after 14:00 UTC.
+- Next: refill backlog (conversion; statistics; electronics). Owner still needs AdSense slot vars.
