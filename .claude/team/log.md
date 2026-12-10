@@ -4314,3 +4314,5 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Next: golf-score-differential (cite WHS Rule 5.1 before shipping), then refill backlog (fewer than 8 open items remain).
 - Item 5 (12:03): `sports/golf-score-differential` (WHS Rule 5.1, differential only; 2 hand-checked examples + error case). Verify passed (1445 pages, 0 problems). Live: https://cappycalc.com/sports/golf-score-differential/. Rule cited from memory (usga.org not fetched).
 - All 8 items of refill-2026-12-10 are now shipped. Next cycle: product-research refill (fewer than 8 buildable items open).
+- Health: deploys for items 1-5 green (total-body-water deploy was cancelled by concurrency and superseded by the golf deploy, which succeeded). Backlog refilled: `refill-2026-12-10b.md` (gambling-winnings-tax, traditional-ira-deduction, hedge-bet, wage-garnishment-limit, dots-score, medicare-irmaa, kiddie-tax, rucking-calories). Builder must verify DOTS coefficients, IRMAA thresholds, garnishment multipliers and IRA limits against primary sources before shipping.
+- Not done this cycle: SEO, marketing. Next: build hedge-bet and gambling-winnings-tax first.
