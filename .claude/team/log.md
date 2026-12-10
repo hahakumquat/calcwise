@@ -4290,3 +4290,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `construction/capacitor-series-parallel` (series/parallel total in pF/nF/uF; 3 hand-checked examples). Duplicate grep done (capacitor-energy exists elsewhere, no series/parallel calc). Verify passed (1437 pages, 0 problems). Live: https://cappycalc.com/construction/capacitor-series-parallel/
 - Health: previous deploy (08:51) green. Not done: SEO, marketing; role agents not spawned. Daily report posts in first cycle after 14:00 UTC.
 - Next: backlog is dry; needs a real product-research refill (conversion; statistics; electronics). Owner still needs AdSense slot vars.
+
+## Cycle 10:51 UTC (2026-12-10)
+- Shipped: `sports/parlay-payout` (multi-leg American odds to combined odds, payout, profit, implied probability; 3 examples hand-checked). Verify passed (1438 pages, 0 problems). Live: https://cappycalc.com/sports/parlay-payout/
+- Backlog: product-research refill in `.claude/team/refill-2026-12-10.md` (8 new items; parlay done; next: lottery-winnings-after-tax, kd-ratio, predicted-adult-height, corrected-age-preemie, thaw-time, golf-score-differential, total-body-water).
+- Health: previous deploy (09:51) green. Not done: SEO, marketing; other role agents not spawned. Daily report posts in first cycle after 14:00 UTC.
