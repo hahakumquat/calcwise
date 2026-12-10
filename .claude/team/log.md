@@ -4394,3 +4394,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 ## Cycle 22:51 UTC 2026-12-10, item 5
 - Shipped: `finance/bridge-loan-cost` (3 hand-checked examples). Verify passed (1459 pages, 0 problems). Live: https://cappycalc.com/finance/bridge-loan-cost/
 - Caveat: CFPB HELOC link not opened. No browser check. Next: black-scholes (1336, needs normal CDF), then research refill.
+
+## Cycle 22:51 UTC 2026-12-10, item 6
+- Shipped: `finance/black-scholes-option-price` (call, put, deltas, d1, d2; uses `normalCdf` from `src/lib/math.ts`; 3 python-checked examples, put-call parity checked). Verify passed (1460 pages, 0 problems). Live: https://cappycalc.com/finance/black-scholes-option-price/
+- Caveat: JSTOR source link not opened. No dividends modelled (stated). No browser check.
+- Batch 2026-12-10c is now fully shipped (1329-1336). Next cycle: product-research refill (highest-score open items are now the low-score 1300-1317 rows), medicare-irmaa still blocked on CMS thresholds.
