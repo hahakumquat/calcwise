@@ -4303,3 +4303,6 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 ## Cycle 10:51 UTC (2026-12-10), item 3
 - Shipped: `other/kd-ratio` (K/D, KDA, kills needed, matches at pace; 3 hand-checked examples). Verify passed (1440 pages, 0 problems). Live: https://cappycalc.com/other/kd-ratio/
 - Next: predicted-adult-height, corrected-age-preemie, thaw-time (see refill-2026-12-10.md). Not done this cycle: SEO, marketing.
+## Cycle 11:51 UTC (2026-12-10)
+- Shipped: `health/predicted-adult-height` (Tanner mid-parental height, ±8.5 cm range; 3 hand-checked examples). Verify passed (1441 pages, 0 problems). Live: https://cappycalc.com/health/predicted-adult-height/
+- Next: corrected-age-preemie, thaw-time, total-body-water, golf-score-differential (see refill-2026-12-10.md). Not done this cycle: SEO, marketing (short cycle).
