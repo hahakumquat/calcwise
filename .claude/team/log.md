@@ -4380,3 +4380,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 ## Cycle 22:51 UTC 2026-12-10, item 2
 - Shipped: `finance/brrrr-cash-left` (cash in, refinance loan, cash out, cash left, % recovered, 70% rule check; 3 python-checked examples). Verify passed (1456 pages, 0 problems). Live: https://cappycalc.com/finance/brrrr-cash-left/
 - Caveat: CFPB cash-out refinance link not opened. No browser visual check. Next: rent-to-own-cost (1333), home-warranty-worth-it (1334).
+
+## Cycle 22:51 UTC 2026-12-10, item 3
+- Shipped: `finance/rent-to-own-cost` (3 hand-checked examples). Verify passed (1457 pages, 0 problems). Live: https://cappycalc.com/finance/rent-to-own-cost/
+- Caveat: source link is the generic Ask CFPB page (no specific article verified). Rent below market adds nothing to "lost if you walk away". No browser check.
+- Not done: SEO, marketing, health beyond deploy status. Next: home-warranty-worth-it (1334), bridge-loan-cost (1335).
