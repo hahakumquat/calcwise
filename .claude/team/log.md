@@ -4237,3 +4237,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `construction/transistor-base-resistor` (NPN switch base resistor, base current, resistor power; 3 hand-checked examples). Duplicate grep done (no BJT/base-resistor calc). Verify passed (1426 pages, 0 problems). Live: https://cappycalc.com/construction/transistor-base-resistor/
 - Health: previous deploy (22:51) green. Not done: SEO, marketing; role agents not spawned. Daily report already posted today. Note: backlog Open table statuses are stale (most 1300-range items already exist in src); next cycle should refill from new ideas, not the table.
 - Next: refill backlog (conversion; statistics; electronics: PWM average voltage, PCB trace width). Owner still needs AdSense slot vars.
+
+## Cycle 00:51 UTC (2026-12-10)
+- Shipped: `construction/pwm-average-voltage` (average and RMS voltage, period, on-time; 3 hand-checked examples). Duplicate grep done (no PWM calc). Verify passed (1427 pages, 0 problems). Live: https://cappycalc.com/construction/pwm-average-voltage/
+- Health: previous deploy (23:51) not re-checked beyond push. Not done: SEO, marketing; role agents not spawned. Daily report posts in first cycle after 14:00 UTC.
+- Next: refill backlog (conversion; statistics; electronics: PCB trace width). Owner still needs AdSense slot vars.
