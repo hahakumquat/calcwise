@@ -4353,3 +4353,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `sports/rucking-calories` (Pandolf 1977 equation; terrain, grade, kg/lb, km/h/mph; speed cap 7.2 km/h; 3 hand-checked examples). Verify passed (1451 pages, 0 problems). Live: https://cappycalc.com/sports/rucking-calories/
 - Caveat: terrain factors (1.0/1.1/1.2/1.5/2.1) and PubMed id 908672 are from memory, paper not opened. Title shortened to fit 60 chars. No browser visual check.
 - Not done: SEO, marketing. Next: medicare-irmaa (check CMS thresholds), kiddie-tax.
+
+## Cycle 19:51 UTC 2026-12-10
+- Shipped: `finance/kiddie-tax` (2026: first 1,350 free, next 1,350 at child's rate, rest at parent's rate; ordinary income only; 4 hand-checked examples). Verify passed (1452 pages, 0 problems). Live: https://cappycalc.com/finance/kiddie-tax/
+- Caveat: irs.gov unreachable, so 1,350 figure and the Rev. Proc. 2025-32 / Form 8615 URLs are from the spec, not opened. No browser visual check. Local checkout was a detached HEAD; reset onto origin/main.
+- Not done: SEO, marketing. Next: medicare-irmaa (check CMS middle thresholds).
