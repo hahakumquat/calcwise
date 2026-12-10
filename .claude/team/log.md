@@ -4310,3 +4310,5 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Next: thaw-time, total-body-water, golf-score-differential. Source note: AAP/HealthyChildren cited from memory, not fetched.
 - Item 3 (11:58): `food/thaw-time` (fridge 24 h per 4 lb, cold water 30 min/lb; 3 examples). Verify passed (1443 pages, 0 problems). Live: https://cappycalc.com/food/thaw-time/. USDA figures cited from memory (page not fetched).
 - Next: total-body-water, golf-score-differential. Wait for deploy checks below.
+- Item 4 (12:01): `health/total-body-water` (Watson 1980; 3 hand-checked examples). Verify passed (1444 pages, 0 problems). Live: https://cappycalc.com/health/total-body-water/
+- Next: golf-score-differential (cite WHS Rule 5.1 before shipping), then refill backlog (fewer than 8 open items remain).
