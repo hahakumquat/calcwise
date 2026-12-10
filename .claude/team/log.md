@@ -4338,3 +4338,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Caveat: coefficients matched two calculator sites and the 405.05 benchmark; OpenPowerlifting source not opened (gitlab unreachable). No browser visual check.
 - Note: sandbox's local `main` was a stale Dec 8 branch; reset to origin/main (old one kept as `main-stale`, not pushed).
 - Not done: SEO, marketing. Next: traditional-ira-deduction (confirm IRS Notice 2025-67), medicare-irmaa.
+
+## Cycle 16:51 UTC 2026-12-10
+- Shipped: `finance/traditional-ira-deduction` (2026 phase-outs; Pub. 590-A round-up-to-$10 and $200 floor; 8 hand-checked examples). Verify passed (1450 pages, 0 problems). Live: https://cappycalc.com/finance/traditional-ira-deduction/
+- Caveat: irs.gov unreachable, so Notice 2025-67 ranges and the 7,500/1,100 limits are from the spec and roth-ira, not opened. MFS filer not covered whose spouse is covered is treated as fully deductible (should use 0-10,000 if lived together). No browser visual check.
+- Not done: SEO, marketing. Next: fix the MFS-spouse-covered case, then medicare-irmaa, kiddie-tax, rucking-calories.
