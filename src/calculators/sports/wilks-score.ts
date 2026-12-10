@@ -87,7 +87,7 @@ export default defineCalculator({
     ],
     sources: [{ label: 'Robert Wilks, 1994 Wilks coefficient set (original polynomial coefficients for men and women)' }],
   },
-  related: ['one-rep-max', 'plate-calculator', 'bodyweight-strength-ratio'],
+  related: ['dots-score', 'one-rep-max', 'plate-calculator', 'bodyweight-strength-ratio'],
   examples: [
     // male 80 kg, 400 kg: denom = 500/0.68269859; coeff 0.6826986; 0.6826986*400 = 273.0794
     { values: { sex: 'male', bw: 80, total: 400 }, expect: { wilks: 273.0794, coeff: 0.682699 }, tolerance: 1e-4 },

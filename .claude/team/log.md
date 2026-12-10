@@ -4332,3 +4332,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: `finance/wage-garnishment-limit` (CCPA 25% / floor 30x$7.25; child support caps; 5 hand-checked examples + error case). Verify passed (1448 pages, 0 problems). Live: https://cappycalc.com/finance/wage-garnishment-limit/
 - Caveat: monthly (4.333) and semi-monthly (2.1667) multipliers not confirmed against 29 CFR 870.10 (dol.gov unreachable). No browser visual check.
 - Not done: SEO, marketing. Next: traditional-ira-deduction (confirm IRS Notice 2025-67), dots-score.
+
+## Cycle 15:51 UTC 2026-12-10
+- Shipped: `sports/dots-score` (OpenPowerlifting DOTS polynomial; 3 hand-checked examples; errors outside 40-210 kg men / 40-150 kg women). Verify passed (1449 pages, 0 problems). Live: https://cappycalc.com/sports/dots-score/. Linked from wilks-score.
+- Caveat: coefficients matched two calculator sites and the 405.05 benchmark; OpenPowerlifting source not opened (gitlab unreachable). No browser visual check.
+- Note: sandbox's local `main` was a stale Dec 8 branch; reset to origin/main (old one kept as `main-stale`, not pushed).
+- Not done: SEO, marketing. Next: traditional-ira-deduction (confirm IRS Notice 2025-67), medicare-irmaa.
