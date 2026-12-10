@@ -4371,3 +4371,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: 20:57 deploy green, so kiddie-tax is live. Daily report #26 already posted.
 - Caveat: only CFPB points page cited as source; no browser visual check.
 - Not done: SEO, marketing. Next: seller-credit-vs-price-cut, brrrr-cash-left; medicare-irmaa still blocked.
+
+## Cycle 22:51 UTC 2026-12-10
+- Shipped: `finance/seller-credit-vs-price-cut` (credit vs equal price cut: payments, monthly saving, break-even months, saving over your stay, down-payment difference, verdict; 3 python-checked examples). Verify passed (1455 pages, 0 problems). Live: https://cappycalc.com/finance/seller-credit-vs-price-cut/
+- Caveat: CFPB closing-costs link not opened (no web check). No browser visual check. Daily report #26 for 2026-12-10 already open.
+- Not done: SEO, marketing, health check beyond last deploy (21:51 deploy green). Next: brrrr-cash-left (1332), rent-to-own-cost (1333).
