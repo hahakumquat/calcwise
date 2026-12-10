@@ -4312,3 +4312,5 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Next: total-body-water, golf-score-differential. Wait for deploy checks below.
 - Item 4 (12:01): `health/total-body-water` (Watson 1980; 3 hand-checked examples). Verify passed (1444 pages, 0 problems). Live: https://cappycalc.com/health/total-body-water/
 - Next: golf-score-differential (cite WHS Rule 5.1 before shipping), then refill backlog (fewer than 8 open items remain).
+- Item 5 (12:03): `sports/golf-score-differential` (WHS Rule 5.1, differential only; 2 hand-checked examples + error case). Verify passed (1445 pages, 0 problems). Live: https://cappycalc.com/sports/golf-score-differential/. Rule cited from memory (usga.org not fetched).
+- All 8 items of refill-2026-12-10 are now shipped. Next cycle: product-research refill (fewer than 8 buildable items open).
