@@ -4299,3 +4299,7 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 ## Cycle 10:51 UTC (2026-12-10), item 2
 - Shipped: `finance/lottery-winnings-after-tax` (flat federal/state rates, withholding gap, per-share take-home; 3 hand-checked examples). Verify passed (1439 pages, 0 problems). Live: https://cappycalc.com/finance/lottery-winnings-after-tax/
 - Health: parlay deploy (10:55) green. Next: kd-ratio, predicted-adult-height, corrected-age-preemie, thaw-time (see refill-2026-12-10.md).
+
+## Cycle 10:51 UTC (2026-12-10), item 3
+- Shipped: `other/kd-ratio` (K/D, KDA, kills needed, matches at pace; 3 hand-checked examples). Verify passed (1440 pages, 0 problems). Live: https://cappycalc.com/other/kd-ratio/
+- Next: predicted-adult-height, corrected-age-preemie, thaw-time (see refill-2026-12-10.md). Not done this cycle: SEO, marketing.
