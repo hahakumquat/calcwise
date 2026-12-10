@@ -4326,3 +4326,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Item 1: `finance/gambling-winnings-tax` (spec 1 of refill-2026-12-10b; 4 hand-checked examples plus an error case). Verify passed (1447 pages, 0 problems). Live: https://cappycalc.com/finance/gambling-winnings-tax/. Title shortened to fit 60 chars.
 - Health: last 4 deploys green. No browser visual check. Sources are secondary-confirmed by research; 90% rule per P.L. 119-21 s.70114.
 - Not done: SEO, marketing. Daily report is due next cycle (first after 14:00 UTC). Next: traditional-ira-deduction (open IRS Notice 2025-67 to confirm ranges), wage-garnishment-limit.
+
+## Cycle 14:51 UTC 2026-12-10
+- Posted Daily report 2026-12-10 (#26), closed #25.
+- Shipped: `finance/wage-garnishment-limit` (CCPA 25% / floor 30x$7.25; child support caps; 5 hand-checked examples + error case). Verify passed (1448 pages, 0 problems). Live: https://cappycalc.com/finance/wage-garnishment-limit/
+- Caveat: monthly (4.333) and semi-monthly (2.1667) multipliers not confirmed against 29 CFR 870.10 (dol.gov unreachable). No browser visual check.
+- Not done: SEO, marketing. Next: traditional-ira-deduction (confirm IRS Notice 2025-67), dots-score.
