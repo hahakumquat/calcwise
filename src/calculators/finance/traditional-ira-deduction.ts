@@ -11,7 +11,7 @@ const RANGES = {
   single: { lower: 81000, upper: 91000, name: 'Single or head of household, covered by a workplace plan' },
   mfjYou: { lower: 129000, upper: 149000, name: 'Married filing jointly, you are covered by a workplace plan' },
   mfjSpouse: { lower: 242000, upper: 252000, name: 'Married filing jointly, only your spouse is covered' },
-  mfs: { lower: 0, upper: 10000, name: 'Married filing separately, covered (lived with your spouse)' },
+  mfs: { lower: 0, upper: 10000, name: 'Married filing separately, you or your spouse covered (lived together)' },
 } as const;
 
 /** Deduction limit after the phase-out (IRS Pub 590-A worksheet rule). */
@@ -34,7 +34,9 @@ export default defineCalculator({
   popular: false,
   inputs: [
     { id: 'status', label: 'Filing status', type: 'select', options: [{ value: 'single', label: 'Single or head of household' }, { value: 'mfj', label: 'Married filing jointly' }, { value: 'mfs', label: 'Married filing separately' }], default: 'single', info: 'Your tax filing status for the year. Head of household uses the same ranges as single.' },
-    { id: 'cover', label: 'Covered by a workplace retirement plan?', type: 'select', options: [{ value: 'you', label: 'Yes, I am covered' }, { value: 'none', label: 'No, not covered' }], default: 'you', showWhen: { input: 'status', is: ['single', 'mfs'] }, info: 'Covered means you took part in a 401(k), 403(b), pension or similar plan at work this year. Box 13 of your W-2 is ticked if so. If you are not covered, your IRA is fully deductible.' },
+    { id: 'cover', label: 'Covered by a workplace retirement plan?', type: 'select', options: [{ value: 'you', label: 'Yes, I am covered' }, { value: 'none', label: 'No, not covered' }], default: 'you', showWhen: { input: 'status', is: 'single' }, info: 'Covered means you took part in a 401(k), 403(b), pension or similar plan at work this year. Box 13 of your W-2 is ticked if so. If you are not covered, your IRA is fully deductible.' },
+    { id: 'coverSep', label: 'Who is covered by a workplace plan?', type: 'select', options: [{ value: 'you', label: 'I am covered (spouse may be too)' }, { value: 'spouse', label: 'Only my spouse is covered' }, { value: 'none', label: 'Neither of us' }], default: 'you', showWhen: { input: 'status', is: 'mfs' }, info: 'If you are covered at work, the range applies even if your spouse is covered too.' },
+    { id: 'apart', label: 'I lived apart from my spouse all year', type: 'toggle', default: false, showWhen: { input: 'status', is: 'mfs' }, info: 'If you and your spouse did not live together at any time during the year, you use the single filer rules instead of the $0 to $10,000 range.' },
     { id: 'coverJoint', label: 'Who is covered by a workplace plan?', type: 'select', options: [{ value: 'you', label: 'I am covered (spouse may be too)' }, { value: 'spouse', label: 'Only my spouse is covered' }, { value: 'none', label: 'Neither of us' }], default: 'you', showWhen: { input: 'status', is: 'mfj' }, info: 'If you are covered at work, the lower range applies even if your spouse is covered too. If only your spouse is covered, a much higher range applies.' },
     { id: 'magi', label: 'Modified adjusted gross income (MAGI)', type: 'number', prefix: '$', default: 86000, min: 0, step: 1000, info: 'For this test, your adjusted gross income with a few items added back, such as student loan interest and the IRA deduction itself. For most people it is close to AGI. For a joint return, use the combined income.' },
     { id: 'limit', label: 'IRA contribution limit', type: 'number', prefix: '$', default: IRA_LIMIT, min: 0, step: 100, info: `The most you contributed to your traditional IRA, up to the ${TAX_YEAR} limit of ${money(IRA_LIMIT, 0)}. Enter a smaller amount if that is all you put in; turn on the switch below to add the catch-up.` },
@@ -57,7 +59,10 @@ export default defineCalculator({
 
     let r: { lower: number; upper: number; name: string } | null;
     if (status === 'mfj') r = v.coverJoint === 'none' ? null : v.coverJoint === 'spouse' ? RANGES.mfjSpouse : RANGES.mfjYou;
-    else r = v.cover === 'none' ? null : status === 'mfs' ? RANGES.mfs : RANGES.single;
+    else if (status === 'mfs') {
+      if (v.apart === 'on') r = v.coverSep === 'you' ? RANGES.single : null; // lived apart: single rules; a covered spouse alone does not limit you
+      else r = v.coverSep === 'none' ? null : RANGES.mfs; // lived together: 0-10,000 if you or your spouse is covered
+    } else r = v.cover === 'none' ? null : RANGES.single;
 
     const deductible = r ? Math.min(contribution, deductLimit(contribution, magi, r.lower, r.upper)) : contribution;
     const nonDeductible = contribution - deductible;
@@ -140,13 +145,13 @@ export default defineCalculator({
         heading: `${TAX_YEAR} traditional IRA deduction ranges`,
         paragraphs: [
           `For ${TAX_YEAR}, the deduction phases out between ${money(RANGES.single.lower, 0)} and ${money(RANGES.single.upper, 0)} of MAGI for single and head of household filers covered at work, and between ${money(RANGES.mfjYou.lower, 0)} and ${money(RANGES.mfjYou.upper, 0)} for married couples filing jointly when you are covered.`,
-          `If you file jointly and only your spouse is covered, the range is ${money(RANGES.mfjSpouse.lower, 0)} to ${money(RANGES.mfjSpouse.upper, 0)}. For married filing separately and covered, it is ${money(RANGES.mfs.lower, 0)} to ${money(RANGES.mfs.upper, 0)} if you lived with your spouse at any time during the year.`,
+          `If you file jointly and only your spouse is covered, the range is ${money(RANGES.mfjSpouse.lower, 0)} to ${money(RANGES.mfjSpouse.upper, 0)}. For married filing separately, it is ${money(RANGES.mfs.lower, 0)} to ${money(RANGES.mfs.upper, 0)} if you or your spouse is covered and you lived together at any time during the year. If you lived apart all year, the single filer rules apply.`,
         ],
       },
       {
         heading: 'What this calculator leaves out',
         paragraphs: [
-          'It assumes you have enough earned income to cover the contribution, and that you are not married filing separately having lived apart from your spouse all year (a different, more generous rule). Other IRAs, an existing non-deductible basis and state rules are not considered. Check the IRS Publication 590-A worksheets or ask a tax professional for your full return.',
+          'It assumes you have enough earned income to cover the contribution. Other IRAs, an existing non-deductible basis and state rules are not considered. Check the IRS Publication 590-A worksheets or ask a tax professional for your full return.',
         ],
       },
     ],
@@ -207,8 +212,23 @@ export default defineCalculator({
     },
     // MFS covered: 7500 x (1 - 4000/10000) = 4500
     {
-      values: { status: 'mfs', cover: 'you', magi: 4000, limit: 7500, catchUp: 'off' },
+      values: { status: 'mfs', coverSep: 'you', apart: 'off', magi: 4000, limit: 7500, catchUp: 'off' },
       expect: { deductible: 4500, nonDeductible: 3000 },
+    },
+    // MFS, only spouse covered, lived together: same 0-10,000 range, 7500 x (1 - 4000/10000) = 4500
+    {
+      values: { status: 'mfs', coverSep: 'spouse', apart: 'off', magi: 4000, limit: 7500, catchUp: 'off' },
+      expect: { deductible: 4500, nonDeductible: 3000 },
+    },
+    // MFS lived apart, only spouse covered: not limited, full 7500 even at 150000
+    {
+      values: { status: 'mfs', coverSep: 'spouse', apart: 'on', magi: 150000, limit: 7500, catchUp: 'off' },
+      expect: { deductible: 7500, nonDeductible: 0 },
+    },
+    // MFS lived apart, you covered: single range, 7500 x (1 - 5000/10000) = 3750
+    {
+      values: { status: 'mfs', coverSep: 'you', apart: 'on', magi: 86000, limit: 7500, catchUp: 'off' },
+      expect: { deductible: 3750, nonDeductible: 3750 },
     },
   ],
 });
