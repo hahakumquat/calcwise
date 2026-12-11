@@ -68,7 +68,7 @@ export default defineCalculator({
       { label: 'American Academy of Ophthalmology: Computer vision syndrome', url: 'https://www.aao.org/eye-health/tips-prevention/computer-usage' },
     ],
   },
-  related: ['screen-time-life', 'pomodoro-planner'],
+  related: ['screen-time-life', 'pomodoro-planner', 'sleep-debt'],
   examples: [
     // 8*60/20 = 24 breaks; 24*20/60 = 8 min; 60/20 = 3 per hour
     { values: { hours: 8, interval: 20, seconds: 20 }, expect: { breaks: 24, breakMinutes: 8, perHour: 3 }, tolerance: 1e-9 },

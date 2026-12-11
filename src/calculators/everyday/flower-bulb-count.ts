@@ -64,7 +64,7 @@ export default defineCalculator({
       { q: 'How many tulip bulbs per square foot?', a: 'At 4 inch spacing, 3 × 3 = 9 per square foot. At 6 inch spacing, 2 × 2 = 4 per square foot.' },
       { q: 'Why are the counts rounded down?', a: 'Only whole bulbs fit, so a partial space at the edge is not counted.' },
     ],
-    sources: [],
+    sources: [{ label: 'Royal Horticultural Society: Bulbs', url: 'https://www.rhs.org.uk/plants/types/bulbs' }],
   },
   related: ['plants-needed-for-bed', 'raised-bed-soil', 'mulch'],
   examples: [

@@ -82,7 +82,7 @@ export default defineCalculator({
       { label: 'Weisstein, E. W. Lattice Path. MathWorld', url: 'https://mathworld.wolfram.com/LatticePath.html' },
     ],
   },
-  related: ['permutation-combination', 'tower-of-hanoi-moves'],
+  related: ['permutation-combination', 'tower-of-hanoi-moves', 'catalan-number', 'pascals-triangle-row'],
   examples: [
     // C(10,5) = 252
     { values: { w: 5, h: 5 }, expect: { paths: '252', length: 10 }, tolerance: 1e-9 },

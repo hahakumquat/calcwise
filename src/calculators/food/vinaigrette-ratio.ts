@@ -67,9 +67,9 @@ export default defineCalculator({
       { q: 'What size is a tablespoon here?', a: '15 ml, the metric tablespoon. A US tablespoon is about 14.8 ml, so the difference is small.' },
       { q: 'Do the extras count in the total?', a: 'No. The total is only oil plus acid. Add salt, mustard or herbs on top.' },
     ],
-    sources: [],
+    sources: [{ label: 'Vinaigrette (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Vinaigrette' }],
   },
-  related: ['recipe-scaler', 'cooking-converter'],
+  related: ['recipe-scaler', 'cooking-converter', 'brine-calculator', 'coffee-ratio'],
   examples: [
     // 240*3/4 = 180 oil; 60 acid; 180/15 = 12 tbsp; 60/15 = 4 tbsp
     { values: { total: 240, oilParts: 3, acidParts: 1 }, expect: { oil: 180, acid: 60, oilTbsp: 12, acidTbsp: 4 }, tolerance: 1e-9 },
