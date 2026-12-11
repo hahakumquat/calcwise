@@ -4435,3 +4435,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: earlier deploys green; intermediate deploys show "cancelled" (superseded by the next push); the final push's deploy was in progress at log time.
 - Caveats: no visual/375px/dark checks; refill had no web evidence; several calculators have no sources; negative/never edge paths covered by examples only.
 - Not done: SEO, marketing (12-11 pack already complete). Backlog has zero open buildable rows: next cycle refills first. Daily report issue due for the first cycle after 14:00 UTC.
+
+## Cycle 03:51 UTC 2026-12-11
+- Refill 11h: ranks 1369-1372 added and shipped: `food/granola-batch-cost`, `baby-food-puree-savings`, `protein-bar-cost`, `homemade-yogurt-cost`. Verify passed (1496 pages, 0 problems). Live under https://cappycalc.com/food/<slug>/.
+- Health: 02:51 deploys green. Intermediate deploys show "cancelled" (superseded).
+- Caveats: no visual/375px/dark checks; yogurt assumes output volume equals milk volume; refill had no web evidence.
+- Not done: SEO, marketing (12-11 pack complete). Backlog has zero open buildable rows: next cycle refills first. Daily report due for the first cycle after 14:00 UTC.
