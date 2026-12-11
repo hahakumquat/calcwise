@@ -24,7 +24,7 @@ Beats (one still each, reel-01 to reel-06):
 2. 1.5 to 4 s, Savings challenge inputs (form; start 1, step 1, weeks 52, direction increase): "the *52 week challenge*" / "$1 in week 1, plus $1 more every week"
 3. 4 to 6.5 s, result card (stage; same inputs): "that ends at *$1,378*" / "and my last week is $52. i can do $52. probably"
 4. 6.5 to 9 s, result card (stage; start 5, step 5): "ok now start at $5 and add $5: *$6,890*" / "week 52 is $260. i am no longer a fan"
-5. 9 to 11.5 s, result card (stage; start 52, step 1, direction decrease): "flip it: start at $52 and the *first 13 weeks are $598*" / "same $1,378 total. the hard part is just earlier"
+5. 9 to 11.5 s, result card (stage; start 52, step 1, direction decrease): "flip it: first 13 weeks are *$598*" / "same total as the classic. the hard part is just earlier" (frame shows the output rows, where $598 appears)
 6. 11.5 to 13 s, end card: "plug in *your* numbers" / cappycalc.com/finance/savings-challenge
 Audio mood: dry, deadpan "new year, new me" montage bed that gets suspiciously optimistic and then cuts out on beat 4; a tiny cash-register-style blip on the totals (royalty-free or in-app trend, no named tracks).
 Caption: the classic 52 week savings challenge, example numbers: $1 in week 1, +$1 every week, ends at $1,378 with a $52 last week. start at $5 and add $5 and it is $6,890 with a $260 last week. start at $52 and count down and it is the same $1,378, but $598 of it lands in the first 13 weeks. no interest counted. not a plan, just the sum. you type yours: https://cappycalc.com/finance/savings-challenge/

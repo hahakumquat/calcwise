@@ -11,8 +11,8 @@ await frames(dir, [
   { caption: 'new year resolution: save *$1* this week. that\'s it. that\'s the plan' },
   { ...sc(), focus: 'form', caption: 'the *52 week challenge*', sub: '$1 in week 1, plus $1 more every week' },
   { ...sc(), focus: 'stage', caption: 'that ends at *$1,378*', sub: 'and my last week is $52. i can do $52. probably' },
-  { ...sc({ start: 5, step: 5 }), focus: 'dl.rows', caption: 'start at $5, add $5: *$6,890*', sub: 'week 52 is $260. i am no longer a fan' },
-  { ...sc(rev), focus: 'dl.rows', caption: 'flip it: first 13 weeks are *$598*', sub: 'same $1,378 total. the hard part is just earlier' },
+  { ...sc({ start: 5, step: 5 }), focus: 'stage', caption: 'start at $5, add $5: *$6,890*', sub: 'week 52 is $260. i am no longer a fan' },
+  { ...sc(rev), focus: 'dl.rows', caption: 'flip it: first 13 weeks are *$598*', sub: 'same total as the classic. the hard part is just earlier' },
   { caption: 'plug in *your* numbers', sub: 'cappycalc.com/finance/savings-challenge' },
 ], { prefix: 'reel' });
 
