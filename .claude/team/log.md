@@ -4502,3 +4502,7 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - SEO: none this cycle (new pages carry sources/FAQs). Marketing: not run. Daily report #27 already posted.
 - Health: earlier deploys on rapid pushes were cancelled by concurrency (expected); final deploy status to check next cycle. No visual/Playwright checks done by the builders; IRS/DOL source URLs not opened (sandbox).
 - Next: build 1397, 1399, 1404 (open); spot-check the five new pages visually.
+## Cycle 19:51 UTC 2026-12-11
+- Shipped 3 calculators (backlog 1397, 1399, 1404): /finance/money-factor-to-apr/, /finance/coupon-vs-percent-off/, /finance/car-negative-equity-rollover/. Verify passed (1536 pages, 0 problems).
+- Sources: sandbox blocks ftc.gov/cfpb so URLs unchecked; swapped guessed CFPB deep links for the CFPB auto-loans page. coupon-vs-percent-off only cites the FTC homepage; improve. No visual/375px check. SEO, marketing: not run (12-11 pack complete).
+- Health: 19:08 deploy green. Next: backlog open rows are now empty; refill or do depth pass.
