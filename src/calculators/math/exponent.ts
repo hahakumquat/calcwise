@@ -47,7 +47,10 @@ export default defineCalculator({
     faq: [
       { q: 'Why is anything to the power 0 equal to 1?', a: 'Follow the pattern: 2³ = 8, 2² = 4, 2¹ = 2 — each step divides by 2. One more step gives 2⁰ = 1. It also keeps the rule aᵐ ÷ aᵐ = aᵐ⁻ᵐ = a⁰ = 1 consistent.' },
       { q: 'Is −2² equal to 4 or −4?', a: 'By convention −2² = −(2²) = −4, because exponents are applied before the minus sign. To square negative two, write (−2)² = 4. Here, entering −2 as the base squares the whole −2.' },
+      { q: 'What does the calculator give for 0 to the power 0?', a: 'It returns 1, the common convention in algebra, combinatorics and most programming languages. In calculus 0⁰ is treated as an indeterminate form, so check which convention your course uses.' },
+      { q: 'Why does (−8)^(1/3) show an error when the cube root of −8 is −2?', a: 'A negative base with a fractional exponent is rejected here because the general rule goes through logarithms, which are not defined for negative reals. For odd roots of negative numbers, use the root calculator: the cube root of −27 is −3.' },
     ],
+    sources: [{ label: 'Wolfram MathWorld: Power', url: 'https://mathworld.wolfram.com/Power.html' }],
   },
   related: ['log', 'square-root', 'scientific-notation'],
   examples: [

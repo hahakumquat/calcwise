@@ -91,7 +91,10 @@ export default defineCalculator({
     faq: [
       { q: 'Does a square root have two answers?', a: 'The equation x² = 49 has two solutions, 7 and −7. The symbol √49 means the principal (non-negative) root only, which is 7.' },
       { q: 'How can I estimate a square root by hand?', a: 'Find the perfect squares on either side. √50 is between √49 = 7 and √64 = 8, and much closer to 7, so it’s a bit over 7 (actually 7.071).' },
+      { q: 'What is √200 in simplest form?', a: 'The largest perfect square dividing 200 is 100, so √200 = √100 × √2 = 10√2, which is about 14.142136.' },
+      { q: 'Why does the calculator show an error for the square root of −9?', a: 'No real number squared gives a negative result, so there is no real answer. In complex numbers √−9 = 3i, but this calculator only returns real roots. Odd roots such as ∛−27 = −3 work fine.' },
     ],
+    sources: [{ label: 'Wolfram MathWorld: Square Root', url: 'https://mathworld.wolfram.com/SquareRoot.html' }],
   },
   related: ['exponent', 'pythagorean-theorem', 'log', 'quadratic'],
   examples: [

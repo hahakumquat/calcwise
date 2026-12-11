@@ -74,7 +74,10 @@ export default defineCalculator({
     faq: [
       { q: 'Is the start date counted as day 0 or day 1?', a: 'Day 0. Adding 1 day to Monday gives Tuesday. If your rule says “within 10 days including today”, add 9.' },
       { q: 'Why not just treat a month as 30 days?', a: 'Because calendar months range from 28 to 31 days. Use the Days box with 30 if your rule really means 30 days rather than one month.' },
+      { q: 'What date is 90 days from December 8, 2026?', a: 'March 8, 2027. Enter 90 in the Days box and leave months empty; the days are added as exact 24-hour days.' },
+      { q: 'What happens when I add a year to February 29?', a: 'The target year may not have a February 29, so the result moves to the last day of February. Adding one year to February 29, 2024 gives February 28, 2025. Leap years follow the Gregorian calendar rule.' },
     ],
+    sources: [{ label: 'Wikipedia: Gregorian calendar (leap year rule)', url: 'https://en.wikipedia.org/wiki/Gregorian_calendar' }],
   },
   related: ['date-difference', 'age', 'time-duration', 'last-ship-date'],
   examples: [

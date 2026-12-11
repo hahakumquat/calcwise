@@ -89,7 +89,10 @@ export default defineCalculator({
     faq: [
       { q: 'Why is area in square units but circumference isn’t?', a: 'Circumference is a length (a distance around), so it has the same unit as the radius. Area multiplies two lengths (r × r), so its unit is squared — cm², m², ft².' },
       { q: 'If I double the radius, what happens to the area?', a: 'It quadruples, because area depends on r². The circumference only doubles.' },
+      { q: 'Is one 14-inch pizza more food than two 10-inch pizzas?', a: 'No. A 14-inch pizza has radius 7, so its area is π × 49 ≈ 153.94 square inches. Two 10-inch pizzas have radius 5 each, so 2 × π × 25 ≈ 157.08 square inches, slightly more.' },
+      { q: 'How do I find the area from the circumference alone?', a: 'Find the radius first with r = C ÷ 2π, then use A = πr². Equivalently A = C² ÷ 4π. For C = 10 the radius is about 1.5915 and the area is about 7.9577.' },
     ],
+    sources: [{ label: 'Wolfram MathWorld: Circle', url: 'https://mathworld.wolfram.com/Circle.html' }],
   },
   related: ['area', 'volume', 'pythagorean-theorem'],
   examples: [

@@ -48,7 +48,10 @@ export default defineCalculator({
     faq: [
       { q: 'What is a good percent error?', a: 'It depends on the experiment. In many school labs, under 5% is considered good and under 1% excellent, but precise physics or chemistry measurements may expect far less.' },
       { q: 'Is percent error the same as percentage change?', a: 'The arithmetic is similar, but percent error always compares against a known true value and is usually reported as a positive number. Percentage change compares an old value to a new one and keeps its sign.' },
+      { q: 'Why divide by the true value and not the measured one?', a: 'The accepted value is the fixed reference, so the error is expressed relative to it. Measuring 98 when the true value is 100 gives |98 − 100| ÷ 100 = 2%. Swapping the roles (measuring 100 against a true value of 98) gives 2 ÷ 98 ≈ 2.04%.' },
+      { q: 'What if the true value is zero?', a: 'Percent error is undefined, because it would divide by zero. In that case report the absolute error instead, which the calculator shows alongside the percentage.' },
     ],
+    sources: [{ label: 'Wolfram MathWorld: Percentage Error', url: 'https://mathworld.wolfram.com/PercentageError.html' }],
   },
   related: ['percentage-change', 'percentage', 'significant-figures', 'standard-deviation'],
   examples: [

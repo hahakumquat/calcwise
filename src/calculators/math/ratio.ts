@@ -80,7 +80,10 @@ export default defineCalculator({
     faq: [
       { q: 'Does the order in a ratio matter?', a: 'Yes. 3 : 4 (flour to milk) is not the same as 4 : 3. Always keep the terms in the order the question describes.' },
       { q: 'How do I turn a ratio into a fraction or percentage?', a: 'For a part-to-part ratio A : B, the share of A in the total is A ÷ (A + B). For 3 : 4 that is 3/7 ≈ 42.9%.' },
+      { q: 'How do I scale a recipe with a ratio?', a: 'Set up A : B = C : x and solve x = B × C ÷ A. If a mix uses 2 parts concentrate to 5 parts water and you have 12 parts concentrate, you need 5 × 12 ÷ 2 = 30 parts water.' },
+      { q: 'Why does the calculator reject a ratio with a zero term?', a: 'A ratio with 0 as one term cannot be scaled to another quantity, and solving the proportion would divide by zero when A is 0. Enter both terms as non-zero numbers.' },
     ],
+    sources: [{ label: 'Wolfram MathWorld: Ratio', url: 'https://mathworld.wolfram.com/Ratio.html' }],
   },
   related: ['fraction', 'gcf-lcm', 'percentage', 'percentage-change', 'split-by-ratio'],
   examples: [
