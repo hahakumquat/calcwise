@@ -4423,3 +4423,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped 1349-1352: `everyday/tattoo-cost-estimate`, `health/nicotine-pouch-cost`, `sports/pull-up-goal-date`, `food/pizza-party-order`. Verify passed (1476 pages, 0 problems); fixed a 165-char meta description found by smoke.
 - Marketing: 2026-12-11 pack complete on the `marketing` branch (brief, rendered PNGs, posting-guide.md). Owner posts manually; Reddit draft needs a rules check.
 - Caveats: no visual check at 375px for any of 1345-1352. Backlog has zero open buildable rows: next cycle refills first.
+
+## Cycle 01:51 UTC 2026-12-11
+- Refill 11f: ranks 1353-1360 added (spec refill-2026-12-11b.md). Shipped all eight: `finance/work-lunch-savings`, `finance/home-espresso-payback`, `finance/period-product-cost-per-year`, `health/diet-break-planner`, `health/carb-cycling-targets`, `everyday/grow-light-cost`, `food/brunch-quantity`, `food/trail-mix-batch`. Verify passed each time (1484 pages, 0 problems). Live under https://cappycalc.com/<category>/<slug>/.
+- Health: previous deploys green; 1353-1358 deploys green, last (1359+1360) was queued at log time. No issues needing action.
+- Caveats: no visual/375px/dark checks; diet-break lb input untested; trail-mix "fifth ingredient" FAQ is awkward; brunch output ids renamed (`eggsTotal` etc.) because schema forbids input-id clashes.
+- Not done: SEO, marketing (pack for 12-11 already complete). Backlog has zero open buildable rows: next cycle refills first. Daily report issue is due for the first cycle after 14:00 UTC.
