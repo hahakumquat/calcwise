@@ -4403,3 +4403,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 ## Cycle 22:51 UTC 2026-12-10, wrap-up
 - Six calculators shipped this cycle (1331-1336). Deploy of the Black-Scholes commit (carrying all six): build, deploy and verify green. One intermediate deploy (bridge loan) failed with a Pages "syncing_files" timeout, an infrastructure flake from overlapping deploys, not a code problem; the next deploy superseded it. Lesson: space pushes out or batch when deploys queue.
 - Not done: SEO, marketing, product-research refill. Next cycle: refill backlog (batch 1329-1336 is done), then continue.
+
+## Cycle 23:51 UTC 2026-12-10 (into 12-11)
+- Refill 10d: 8 specs (1337-1344) added and pushed. Shipped 1337 `finance/option-payoff-at-expiry`, 1338 `health/habit-formation-date`, 1339 `sports/barbell-warmup-sets`, 1340 `everyday/hiking-time-naismith`. Verify passed each time (1464 pages, 0 problems). Live under https://cappycalc.com/<category>/<slug>/.
+- Caveats: no visual check; habit Lally DOI not opened; habit ready/weekday text outputs untested; barbell and hiking have no sources. One transient build failure when two builds ran at once in dist/.
+- Not done: SEO, marketing. Next: 1341 wendler-531-weights, 1342 pasta-water-salt, 1343 julian-day-number, 1344 egyptian-fraction (cap terms; round-half-up epsilon for 531).
