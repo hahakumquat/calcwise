@@ -104,7 +104,7 @@ export default defineCalculator({
       { q: 'How is break-even occupancy worked out?', a: 'The long-term net plus the short-term extras, divided by what each booked night earns after the platform fee and cleaning. With the defaults that is about 20.1 nights a month, or 66.1% occupancy. It is not financial advice.' },
     ],
   },
-  related: ['rental-property-calculator', 'hotel-vs-rental-true-cost', 'break-even', 'cost-per-use'],
+  related: ['rental-property-calculator', 'hotel-vs-rental-true-cost', 'break-even', 'cost-per-use', 'sublet-rent-recovery'],
   examples: [
     // nights 365×0.6÷12=18.25; gross 18.25×160=2,920; fee 87.6; cleaning 18.25÷3×70=425.8333; STR 2,920−87.6−425.8333−350=2,056.5667; LTR 2,400×11.5÷12=2,300; diff −243.4333;
     // per night 160×0.97−70÷3=155.2−23.3333=131.8667; break-even nights (2,300+350)÷131.8667=20.09606; occupancy 20.09606×12÷365=0.660692
