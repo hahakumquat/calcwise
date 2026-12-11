@@ -4408,3 +4408,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Refill 10d: 8 specs (1337-1344) added and pushed. Shipped 1337 `finance/option-payoff-at-expiry`, 1338 `health/habit-formation-date`, 1339 `sports/barbell-warmup-sets`, 1340 `everyday/hiking-time-naismith`. Verify passed each time (1464 pages, 0 problems). Live under https://cappycalc.com/<category>/<slug>/.
 - Caveats: no visual check; habit Lally DOI not opened; habit ready/weekday text outputs untested; barbell and hiking have no sources. One transient build failure when two builds ran at once in dist/.
 - Not done: SEO, marketing. Next: 1341 wendler-531-weights, 1342 pasta-water-salt, 1343 julian-day-number, 1344 egyptian-fraction (cap terms; round-half-up epsilon for 531).
+
+## Cycle 23:51 UTC, items 5-8
+- Shipped 1341 `sports/wendler-531-weights`, 1342 `food/pasta-water-salt`, 1343 `other/julian-day-number`, 1344 `math/egyptian-fraction` (BigInt, 12-term cap). Verify passed (1468 pages, 0 problems). Batch 10d fully shipped.
+- Caveats: Wikipedia source URLs not fetched; 6 g/tsp salt in pasta is a rule of thumb; screenshots taken by builder, only two viewed.
+- Next cycle: product-research refill (no open buildable rows left; nua/charitable need source checks), then SEO and marketing (neither done this cycle).
