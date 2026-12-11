@@ -27,3 +27,4 @@ Lives on the `marketing` branch because `main` is off limits to the marketing cy
 | Sun 12-06 | FIRE edition: savings rate, FIRE number, coast FIRE (pulled forward from 12-07) | /fire/years-to-fi/, /fire/fire-number/, /fire/coast-fire/ | weekend money reset (brief written) |
 | Mon 12-07 | HSA/FSA or QCD (slipped from 12-02); FIRE round 2 (spending-cut, one-more-year) if skipped | /finance/hsa-fsa-savings/ | year-end use-it-or-lose-it |
 | Wed 12-09 | Self-employment quarterly set-aside | /finance/self-employment-tax/ | |
+| Fri 12-11 | New year resolutions, make it math: 52 week challenge, savings rate escalator, emergency fund | /finance/savings-challenge/, /finance/savings-rate-escalator/, /finance/emergency-fund/ | three weeks before Jan 1 (brief written); HSA/FSA, self-employment tax, holiday-savings-plan, year-end-savings-sprint stay spare |
