@@ -62,6 +62,7 @@ export default defineCalculator({
       { q: 'What is the duty cycle for 12 V in and 5 V out?', a: '5 / 12 = 41.67% for an ideal buck converter.' },
       { q: 'What is the ripple current with a 10 µH inductor at 500 kHz?', a: '(12 − 5) × 0.4167 / (10 µH × 500 kHz) = 0.583 A peak to peak.' },
       { q: 'What is the peak inductor current at a 2 A load?', a: '2 + 0.583 / 2 = 2.292 A.' },
+      { q: 'What is the minimum inductor current with the defaults?', a: '2 − 0.583 / 2 = 1.708 A. It stays above zero, so the converter runs in continuous mode and the duty cycle formula holds.' },
       { q: 'How do I reduce ripple current?', a: 'Use a larger inductor or a higher switching frequency. Either one lowers the ripple in proportion.' },
       { q: 'What is discontinuous mode?', a: 'When the load is light or the ripple is large, the inductor current falls to zero during each cycle. The simple duty cycle formula then no longer holds.' },
     ],
@@ -69,7 +70,7 @@ export default defineCalculator({
       { label: 'Buck converter (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Buck_converter' },
     ],
   },
-  related: ['transformer-turns-ratio', 'ohms-law', 'voltage-divider', 'zener-series-resistor', 'boost-converter-duty-cycle'],
+  related: ['boost-converter-duty-cycle', 'inductor-energy', 'linear-regulator-heat', 'mosfet-heat', 'pwm-average-voltage', 'voltage-divider'],
   examples: [
     // D=5/12; ripple=7*0.416667/5=0.583333; peak=2.291667; min=1.708333
     { values: { vin: 12, vout: 5, fsw: 500, l: 10, iout: 2 }, expect: { duty: 0.416667, ripple: 0.583333, ipeak: 2.291667, imin: 1.708333 }, tolerance: 1e-4 },

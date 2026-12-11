@@ -79,6 +79,7 @@ export default defineCalculator({
     faq: [
       { q: 'How do you calculate how long a capacitor takes to charge to a voltage?', a: 'Use t = -R × C × ln(1 - Vtarget / Vsupply). The calculator does this and also shows the time constant R × C.' },
       { q: 'What is the result with the default values?', a: '10 kΩ and 100 µF give R × C = 1 s. Charging to 6 V on a 12 V supply is half the supply, so t = ln 2 = 0.6931 s.' },
+      { q: 'What voltage is the capacitor at after one time constant?', a: 'About 63.2% of the supply. With 12 V and R × C = 1 s, that is 12 × (1 − e^−1) ≈ 7.59 V after 1 s.' },
       { q: 'Why can I not enter a target equal to the supply voltage?', a: 'The capacitor voltage approaches the supply along a curve and never reaches it, so the time would be infinite. Five time constants gets to 99.3% and is usually called fully charged.' },
       { q: 'Does this work for discharging?', a: 'Not directly. For discharge from the supply voltage, the time to fall to a level Vtarget is -R × C × ln(Vtarget / Vsupply). The RC time constant calculator also shows the discharge voltage at a given time.' },
       { q: 'Why is my real circuit slower or faster?', a: 'Capacitor tolerance can be ±20%, electrolytic parts leak, and any load across the capacitor changes the effective charging path. Treat the result as an ideal value.' },
@@ -88,7 +89,7 @@ export default defineCalculator({
       { label: 'Time constant (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Time_constant' },
     ],
   },
-  related: ['rc-time-constant', 'rc-filter-cutoff', 'capacitor-energy', '555-timer-monostable'],
+  related: ['capacitor-discharge-time', 'rc-time-constant', 'rc-filter-cutoff', 'capacitor-energy', '555-timer-monostable', 'rl-current-rise-time'],
   examples: [
     // tau 1 s, half supply: t = ln2
     { values: { r: 10, rUnit: 'kohm', c: 100, cUnit: 'uF', vs: 12, vt: 6 }, expect: { tSec: 0.693147, tau: 1, taus: 0.693147, pct: 0.5 }, tolerance: 1e-5 },

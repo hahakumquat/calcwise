@@ -61,6 +61,7 @@ export default defineCalculator({
       { q: 'What is the formula for a 555 monostable pulse?', a: 't = ln(3) × R × C, usually written as 1.1 × R × C. The capacitor charges to two-thirds of the supply, which takes 1.0986 time constants.' },
       { q: 'Does the supply voltage change the pulse width?', a: 'Barely. The threshold is a fixed fraction of the supply, so the voltage cancels out of the equation.' },
       { q: 'What is the result with the default values?', a: '100 kΩ and 10 µF give R × C = 1 s and a pulse width of about 1.0986 s.' },
+      { q: 'What happens to the pulse if I double the resistor?', a: 'The pulse doubles too. 200 kΩ with 10 µF gives R × C = 2 s and a pulse of ln(3) × 2 ≈ 2.197 s.' },
       { q: 'Why is my real pulse longer or shorter than calculated?', a: 'Capacitor tolerance is often ±10% to ±20%, and electrolytic capacitors leak. Use a film or ceramic part for accurate timing, or a trimmer in series with the resistor.' },
       { q: 'What if the trigger stays low too long?', a: 'The trigger pulse must end before the output pulse does. If pin 2 is still low when the timing ends, the output stays high. Add a small RC differentiator on the trigger input.' },
     ],
@@ -69,7 +70,7 @@ export default defineCalculator({
       { label: 'Monostable multivibrator (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Monostable_multivibrator' },
     ],
   },
-  related: ['555-timer-astable', 'rc-time-constant', 'rc-filter-cutoff', 'pwm-average-voltage'],
+  related: ['555-timer-astable', 'rc-time-constant', 'capacitor-charge-time', 'capacitor-discharge-time', 'rc-filter-cutoff'],
   examples: [
     // tau 1 s, t = ln3 = 1.098612
     { values: { r: 100, rUnit: 'kohm', c: 10, cUnit: 'uF' }, expect: { tSec: 1.098612, tMs: 1098.612, tau: 1 }, tolerance: 1e-5 },

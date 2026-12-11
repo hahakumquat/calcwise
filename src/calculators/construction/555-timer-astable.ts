@@ -66,6 +66,7 @@ export default defineCalculator({
     faq: [
       { q: 'What frequency does a 555 give with R1 = 1 kΩ, R2 = 10 kΩ and C = 10 µF?', a: 'The period is ln2 × 21,000 × 10e-6 ≈ 0.14556 s, so f ≈ 6.870 Hz.' },
       { q: 'What is the duty cycle for that circuit?', a: '(1 + 10) / (1 + 2 × 10) = 11 / 21, or about 52.38%.' },
+      { q: 'How long is the output high and low with those values?', a: 'High time is ln2 × 11,000 × 10e-6 ≈ 0.0762 s and low time is ln2 × 10,000 × 10e-6 ≈ 0.0693 s. Together they make the 0.1456 s period.' },
       { q: 'Why can a standard 555 not reach a 50% duty cycle exactly?', a: 'The capacitor charges through R1 + R2 but discharges only through R2, so the high time is always longer. A diode across R2 or a CMOS 555 with a different layout can get closer.' },
       { q: 'Does the supply voltage change the frequency?', a: 'Not noticeably. The 2/3 and 1/3 thresholds scale with the supply, so the timing stays about the same.' },
       { q: 'Why 1.44 and 0.693?', a: '0.693 is ln 2, the natural log of 2, which comes from the 1/3 to 2/3 swing. Its reciprocal is about 1.44.' },
@@ -75,7 +76,7 @@ export default defineCalculator({
       { label: 'NE555 datasheet (Texas Instruments)', url: 'https://www.ti.com/lit/ds/symlink/ne555.pdf' },
     ],
   },
-  related: ['rc-time-constant', 'rc-filter-cutoff', 'led-resistor-value', 'ohms-law'],
+  related: ['555-timer-monostable', 'rc-time-constant', 'capacitor-charge-time', 'pwm-average-voltage', 'led-resistor-value'],
   examples: [
     // T=ln2*21e3*1e-5=0.1455609; f=6.869976; high .0762462; low .0693147; duty 52.380952
     { values: { r1: 1, r1Unit: 'kohm', r2: 10, r2Unit: 'kohm', c: 10, cUnit: 'uF' }, expect: { freq: 6.869976, tHigh: 0.0762462, tLow: 0.0693147, duty: 52.380952 }, tolerance: 1e-4 },

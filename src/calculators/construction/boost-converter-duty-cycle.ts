@@ -64,13 +64,14 @@ export default defineCalculator({
       { q: 'What current does the inductor carry at a 1 A load?', a: '1 × 12 / 5 = 2.4 A on average, the same as the input current.' },
       { q: 'What is the ripple current with a 22 µH inductor at 400 kHz?', a: '5 × 0.5833 / (22 µH × 400 kHz) = 0.331 A peak to peak.' },
       { q: 'What is the peak inductor current in that case?', a: '2.4 + 0.331 / 2 = 2.566 A.' },
+      { q: 'What is the minimum inductor current with the defaults?', a: '2.4 − 0.331 / 2 ≈ 2.234 A. It stays above zero, so the boost converter runs in continuous mode.' },
       { q: 'Can a boost converter step down?', a: 'No. With the output at or below the input, the simple boost formula does not apply. Use a buck converter instead.' },
     ],
     sources: [
       { label: 'Boost converter (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Boost_converter' },
     ],
   },
-  related: ['buck-converter-duty-cycle', 'transformer-turns-ratio', 'ohms-law', 'voltage-divider'],
+  related: ['buck-converter-duty-cycle', 'inductor-energy', 'mosfet-heat', 'transformer-turns-ratio', 'voltage-divider'],
   examples: [
     // D=1-5/12=0.583333; Iavg=2.4; ripple=5*0.583333/(22e-6*400e3=8.8)=0.331439; peak=2.565720; min=2.234280
     { values: { vin: 5, vout: 12, fsw: 400, l: 22, iout: 1 }, expect: { duty: 0.583333, ripple: 0.331439, ipeak: 2.565720, imin: 2.234280 }, tolerance: 1e-4 },
