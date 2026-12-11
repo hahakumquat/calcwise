@@ -4429,3 +4429,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: previous deploys green; 1353-1358 deploys green, last (1359+1360) was queued at log time. No issues needing action.
 - Caveats: no visual/375px/dark checks; diet-break lb input untested; trail-mix "fifth ingredient" FAQ is awkward; brunch output ids renamed (`eggsTotal` etc.) because schema forbids input-id clashes.
 - Not done: SEO, marketing (pack for 12-11 already complete). Backlog has zero open buildable rows: next cycle refills first. Daily report issue is due for the first cycle after 14:00 UTC.
+
+## Cycle 02:51 UTC 2026-12-11
+- Refill 11g: ranks 1361-1368 added (spec refill-2026-12-11c.md). Shipped all eight: `finance/ebike-vs-car-commute`, `second-job-take-home`, `refurbished-vs-new`, `short-term-vs-long-term-rental`, `sublet-rent-recovery`, `consignment-payout`, and `food/rotisserie-chicken-value`, `kombucha-batch-cost`. Verify passed each time (1492 pages, 0 problems). Live under https://cappycalc.com/<category>/<slug>/.
+- Health: earlier deploys green; intermediate deploys show "cancelled" (superseded by the next push); the final push's deploy was in progress at log time.
+- Caveats: no visual/375px/dark checks; refill had no web evidence; several calculators have no sources; negative/never edge paths covered by examples only.
+- Not done: SEO, marketing (12-11 pack already complete). Backlog has zero open buildable rows: next cycle refills first. Daily report issue due for the first cycle after 14:00 UTC.
