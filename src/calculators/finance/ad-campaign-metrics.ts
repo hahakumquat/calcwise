@@ -82,6 +82,11 @@ export default defineCalculator({
       { q: 'How do I work out cost per acquisition?', a: 'Divide spend by conversions. $1,000 ÷ 140 = $7.14 per conversion. Compare it with the profit you make on each sale.' },
       { q: 'Why is my profit negative when ROAS looks high?', a: 'Because revenue is not profit. With $2,000 of revenue on $1,000 of spend, ROAS is 2.0, but at a 40% margin you keep $800 and lose $200 after ad spend.' },
     ],
+    sources: [
+      { label: 'Wikipedia: Return on advertising spend', url: 'https://en.wikipedia.org/wiki/Return_on_advertising_spend' },
+      { label: 'Wikipedia: Cost per mille', url: 'https://en.wikipedia.org/wiki/Cost_per_mille' },
+      { label: 'Wikipedia: Click-through rate', url: 'https://en.wikipedia.org/wiki/Click-through_rate' },
+    ],
   },
   related: ['profit-margin', 'break-even', 'roi', 'customer-lifetime-value'],
   examples: [

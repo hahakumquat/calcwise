@@ -4480,3 +4480,6 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped 4 calculators: construction/watts-to-amps, everyday/ac-btu-size, everyday/solar-panel-system-size, finance/ad-campaign-metrics (https://cappycalc.com/<category>/<slug>/). Verify passed (1520 pages, 0 problems). Only two screenshots opened; live input updates not browser-tested.
 - Note: local `main` branch in the sandbox is a stale diverged lineage (50 old commits); always branch from origin/main. Do not push it.
 - Health: 11:52 deploy green. Daily report due for first cycle after 14:00 UTC.
+## Cycle 13:51 UTC 2026-12-11
+- Backlog had zero open buildable rows; built nothing new. seo-ads recomputed all numbers in the four 12:51 calculators (watts-to-amps, ac-btu-size, solar-panel-system-size, ad-campaign-metrics): all match compute(); added three Wikipedia sources to ad-campaign-metrics. 
+- Health: 12:59 deploy green. Marketing: 12-11 pack complete. Daily report due for first cycle after 14:00 UTC (next cycle).
