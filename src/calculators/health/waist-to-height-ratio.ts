@@ -61,11 +61,14 @@ export default defineCalculator({
     faq: [
       { q: 'Is waist-to-height ratio better than BMI?', a: 'Several studies find it predicts cardiometabolic risk at least as well as BMI, and it flags people with a "normal" BMI but excess belly fat. Using both together gives the best picture.' },
       { q: 'Does it work for children?', a: 'The 0.5 cut-off is often used for children over 5 as well, though pediatric assessment normally relies on growth charts.' },
+      { q: 'What waist size keeps my ratio under 0.5?', a: 'Half your height. At the default 69 in (5 ft 9 in), that is 34.5 in, so a 34 in waist gives a ratio of 0.49 and lands in the Healthy band. A 40 in waist at 66 in tall gives 0.61, which is the High risk band.' },
     ],
   },
-  related: ['bmi', 'body-fat', 'ideal-weight', 'tdee'],
+  related: ['bmi', 'body-fat', 'ideal-weight', 'waist-hip-ratio', 'body-roundness-index', 'relative-fat-mass', 'tdee'],
   examples: [
     { values: { waist: 0.8, height: 1.75 }, expect: { ratio: 0.457143, category: 'Healthy', target: 0.875 }, tolerance: 1e-5 },
     { values: { waist: 40 * 0.0254, height: 66 * 0.0254 }, expect: { ratio: 0.606061, category: 'High risk' }, tolerance: 1e-5 },
+    // 34 in / 69 in = 0.492754 (Healthy); half of 69 in = 34.5 in = 0.8763 m
+    { values: { waist: 34 * 0.0254, height: 69 * 0.0254 }, expect: { ratio: 0.492754, category: 'Healthy', target: 0.8763 }, tolerance: 1e-5 },
   ],
 });

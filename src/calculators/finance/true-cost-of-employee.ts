@@ -79,12 +79,13 @@ export default defineCalculator({
       { q: 'What is the true cost of an employee?', a: 'Salary plus employer payroll tax, benefits and equipment. With the defaults, $60,000 becomes $75,990 a year, a multiplier of 1.2665.' },
       { q: 'How is the loaded hourly cost found?', a: 'Divide the total by productive hours, which are paid hours minus paid time off. $75,990 ÷ 1,960 hours is $38.77 an hour.' },
       { q: 'Does this include everything?', a: 'No. Recruiting, training, management time, office space and unemployment taxes are not included, and the payroll rate ignores the Social Security wage base.' },
+      { q: 'Why does the multiplier fall as salary rises?', a: 'Benefits and equipment are fixed dollar amounts, so they add a smaller share to a bigger salary. At $100,000 with the same $9,000 of benefits and $2,400 of equipment, payroll tax is $7,650 and the total is $119,050, a multiplier of 1.1905 instead of 1.2665.' },
     ],
     sources: [
       { label: 'Social Security Administration: contribution and benefit base', url: 'https://www.ssa.gov/oact/cola/cbb.html' },
     ],
   },
-  related: ['freelance-rate', 'w2-to-contractor-rate', 'salary-to-hourly', 'raise-calculator'],
+  related: ['freelance-rate', 'w2-to-contractor-rate', 'salary-to-hourly', 'raise-calculator', 'salary-needed', 'self-employment-tax', 'take-home-pay'],
   examples: [
     // tax 60000 x 0.0765 = 4590; total 60000 + 4590 + 9000 + 2400 = 75990; x = 1.26650; productive 2080 - 120 = 1960; 75990/1960 = 38.7704
     { values: { salary: 60000, taxPct: 7.65, benefits: 9000, equipment: 2400, hours: 2080, pto: 120 }, expect: { payrollTax: 4590, total: 75990, multiplier: 1.2665, productive: 1960, hourly: 38.7704 }, tolerance: 1e-4 },

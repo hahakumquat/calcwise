@@ -99,9 +99,10 @@ export default defineCalculator({
       { q: 'Can I speed up sobering up?', a: 'No. Coffee, cold showers and exercise do not change how fast your liver removes alcohol. Only time lowers BAC, at roughly 0.015% per hour on average.' },
       { q: 'Why is the result different for men and women?', a: 'At the same weight, women on average have less body water, so the same amount of alcohol produces a higher concentration. The formula reflects this with a smaller r factor.' },
       { q: 'Is a breathalyzer more accurate?', a: 'A calibrated breath test measures your actual alcohol level rather than predicting it, so it is far more reliable than any formula. Consumer devices still vary in accuracy.' },
+      { q: 'What does the calculator show with its default inputs?', a: 'For a 180 lb man, 3 US standard drinks (42 g of alcohol) and 2 hours since the first drink, it estimates a peak of 0.076% and a current BAC of about 0.046% (0.076 minus 0.015 × 2). Reaching about 0.00% would take roughly 3 more hours. Real values can be higher, so never use it to decide whether to drive.' },
     ],
   },
-  related: ['water-intake', 'calories-burned', 'bmi'],
+  related: ['alcohol-units', 'water-intake', 'total-body-water', 'calories-burned', 'bmi'],
   examples: [
     {
       values: { sex: 'male', weight: 80, drinks: 4, standard: '14', hours: 7200 },

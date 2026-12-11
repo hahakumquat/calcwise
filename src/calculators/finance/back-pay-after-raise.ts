@@ -85,10 +85,11 @@ export default defineCalculator({
       { q: 'How is back pay after a raise calculated?', a: 'Divide the yearly raise by your pay periods per year and multiply by the number of checks paid at the old rate. For $6,000 a year over 26 periods and 6 missed checks, that is $230.77 × 6 = $1,384.62 before tax.' },
       { q: 'Is retro pay taxed more?', a: 'It is taxed as normal income, but it is often withheld at a higher flat rate, so the check can look smaller. With 22% withholding, $1,384.62 becomes about $1,080.00. Some of it can come back when you file.' },
       { q: 'Does my employer have to pay it?', a: 'That is a legal question that depends on your state, your contract and your employer. Ask your HR team, and keep your raise letter.' },
+      { q: 'Does how often I am paid change the total?', a: 'No, only the time that passed matters. On a $6,000 raise, 6 biweekly checks (12 weeks) at $230.77 and 12 weekly checks at $115.38 both come to $1,384.62 before tax.' },
     ],
     sources: [],
   },
-  related: ['raise-calculator', 'prorated-salary', 'bonus-tax', 'paychecks-per-year'],
+  related: ['raise-calculator', 'prorated-salary', 'bonus-tax', 'paychecks-per-year', 'take-home-pay', 'bonus-vs-raise'],
   examples: [
     // raise 6000 / 26 = 230.7692; gross x6 = 1384.6154; net x0.78 = 1080.00; new per period 78000/26 = 3000
     { values: { oldSalary: 72000, newSalary: 78000, periods: 26, missed: 6, tax: 22 }, expect: { perPeriodRaise: 230.7692, gross: 1384.62, net: 1080, newPerPeriod: 3000 }, tolerance: 0.01 },

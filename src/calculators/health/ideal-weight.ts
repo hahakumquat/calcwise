@@ -97,9 +97,10 @@ export default defineCalculator({
       { q: 'Why do the four formulas give different answers?', a: 'Each starts from a different base weight at 5 ft and adds a different amount per inch. For a 70 in man they give 70.3 to 75.0 kg, a spread of 4.7 kg, with an average of 72.3 kg. They are population rules of thumb, not a health target.' },
       { q: 'Which formula is the most accurate?', a: 'None is "accurate" for an individual, because they ignore body composition. Devine is the clinical standard; Robinson and Miller tend to give slightly lower values for tall men.' },
       { q: 'I am muscular and above my ideal weight. Is that a problem?', a: 'Not necessarily. Muscle is dense, so athletic people often weigh more than these formulas suggest. A body-fat or waist-to-height measurement is more informative.' },
+      { q: 'How does ideal weight compare with the healthy BMI range?', a: 'The BMI range is much wider. At the default 69 in, Devine gives 70.7 kg (155.9 lb) for a man, while BMI 18.5 to 24.9 spans 56.8 to 76.5 kg (125.3 to 168.6 lb). Weighing anywhere in that range is generally considered healthy.' },
     ],
   },
-  related: ['bmi', 'body-fat', 'waist-to-height-ratio', 'weight-loss-goal', 'tdee'],
+  related: ['bmi', 'body-fat', 'waist-to-height-ratio', 'body-roundness-index', 'lean-body-mass', 'body-fat-goal-weight', 'weight-loss-goal', 'tdee'],
   examples: [
     { values: { sex: 'male', height: 70 * 0.0254 }, expect: { devine: 73, robinson: 71, miller: 70.3, hamwi: 75, average: 72.325, spread: 4.7 }, tolerance: 1e-6 },
     { values: { sex: 'female', height: 64 * 0.0254 }, expect: { devine: 54.7, robinson: 55.8, miller: 58.54, hamwi: 54.3 }, tolerance: 1e-6 },
