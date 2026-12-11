@@ -4506,3 +4506,7 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped 3 calculators (backlog 1397, 1399, 1404): /finance/money-factor-to-apr/, /finance/coupon-vs-percent-off/, /finance/car-negative-equity-rollover/. Verify passed (1536 pages, 0 problems).
 - Sources: sandbox blocks ftc.gov/cfpb so URLs unchecked; swapped guessed CFPB deep links for the CFPB auto-loans page. coupon-vs-percent-off only cites the FTC homepage; improve. No visual/375px check. SEO, marketing: not run (12-11 pack complete).
 - Health: 19:08 deploy green. Next: backlog open rows are now empty; refill or do depth pass.
+## Cycle 20:51 UTC 2026-12-11
+- Backlog still has zero open rows and the catalog is saturated (1536 pages). Did one small depth fix: added two Wikipedia sources to finance/coupon-vs-percent-off (was FTC homepage only; URLs not opened, sandbox). Verify passed (1536 pages, 0 problems).
+- Health: 19:54 deploy green. No new owner issues (daily report #27 already posted). Marketing: 12-11 pack complete.
+- Next: demand-led refill (search/Reddit) or SEO depth on older thin pages; avoid niche variants.

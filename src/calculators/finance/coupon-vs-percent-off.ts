@@ -78,6 +78,8 @@ export default defineCalculator({
     ],
     sources: [
       { label: 'Federal Trade Commission: Consumer advice', url: 'https://consumer.ftc.gov/' },
+      { label: 'Wikipedia: Coupon', url: 'https://en.wikipedia.org/wiki/Coupon' },
+      { label: 'Wikipedia: Discounts and allowances', url: 'https://en.wikipedia.org/wiki/Discounts_and_allowances' },
     ],
   },
   related: ['discount', 'black-friday-deal-check', 'successive-percent-change', 'sales-tax', 'percentage'],
