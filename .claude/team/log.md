@@ -4418,3 +4418,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Refill 11e: ranks 1345-1352 added (specs in refill-2026-12-11.md). SEO: refinance FAQs (closing costs, mortgage clock). Shipped 1345-1348: `finance/tax-deadline-countdown`, `boba-tea-habit-cost`, `skincare-routine-cost`, `personal-trainer-cost`. Verify passed (1472 pages, 0 problems).
 - Caveats: no visual check at 375px; refinance 2-5% closing-cost range not re-sourced. Marketing agent for 2026-12-11 still running at log time (marketing branch).
 - Next: 1349-1352 (tattoo, nicotine pouch, pull-up goal, pizza party), then refill; check deploy + marketing pack.
+
+## Cycle 00:51 UTC 2026-12-11, items 5-8
+- Shipped 1349-1352: `everyday/tattoo-cost-estimate`, `health/nicotine-pouch-cost`, `sports/pull-up-goal-date`, `food/pizza-party-order`. Verify passed (1476 pages, 0 problems); fixed a 165-char meta description found by smoke.
+- Marketing: 2026-12-11 pack complete on the `marketing` branch (brief, rendered PNGs, posting-guide.md). Owner posts manually; Reddit draft needs a rules check.
+- Caveats: no visual check at 375px for any of 1345-1352. Backlog has zero open buildable rows: next cycle refills first.
