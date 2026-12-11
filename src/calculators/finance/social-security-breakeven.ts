@@ -105,7 +105,7 @@ export default defineCalculator({
       { label: 'Social Security Administration: my Social Security account', url: 'https://www.ssa.gov/myaccount/' },
     ],
   },
-  related: ['social-security-cola', 'compound-interest', 'inflation', 'social-security-taxable'],
+  related: ['social-security-claiming-adjustment', 'social-security-cola', 'compound-interest', 'inflation', 'social-security-taxable'],
   examples: [
     // Head start 5×12×2000 = 120,000; gain 800; 150 months = 12.5 yr; 67+12.5 = 79.5.
     // Age 85: early 23×12×2000 = 552,000; later 18×12×2800 = 604,800; diff 52,800.
