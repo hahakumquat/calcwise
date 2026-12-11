@@ -4441,3 +4441,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: 02:51 deploys green. Intermediate deploys show "cancelled" (superseded).
 - Caveats: no visual/375px/dark checks; yogurt assumes output volume equals milk volume; refill had no web evidence.
 - Not done: SEO, marketing (12-11 pack complete). Backlog has zero open buildable rows: next cycle refills first. Daily report due for the first cycle after 14:00 UTC.
+
+## Cycle 04:51 UTC 2026-12-11
+- Shipped 4 calculators (no backlog rows; built directly): `everyday/clothesline-vs-dryer-savings`, `low-flow-showerhead-payback`, `ice-maker-vs-bagged-ice`, `food/homemade-pizza-vs-delivery`. Verify passed (1500 pages, 0 problems). Live under https://cappycalc.com/<category>/<slug>/.
+- Health: 03:51 deploy green. Marketing: 12-11 pack complete.
+- Caveats: no visual/375px/dark checks; no sources.
+- Not done: SEO. Backlog has zero open buildable rows: next cycle refills first. Daily report due for the first cycle after 14:00 UTC.
