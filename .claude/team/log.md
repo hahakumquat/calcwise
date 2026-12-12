@@ -4603,3 +4603,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Refill t added ranks 1458-1465. Shipped seven: finance/payment-app-1099k-check, health/marathon-taper-plan, finance/marriage-tax-penalty, child-dependent-care-credit, term-vs-whole-life, lifetime-learning-credit, everyday/honeymoon-budget, each at https://cappycalc.com/<category>/<slug>/. Examples re-run in python by builders; verify passed (1592 pages, 0 problems).
 - Caveats: no visual check; 1099-K threshold ($20,000 / 200) and 2026 IRS figures are editable inputs, not checked against irs.gov; replaced a guessed IRB source link with the IRS brackets page. SEO, marketing: not run. Daily report: next cycle (fired 13:51, before 14:00).
 - Next: 1463 earnest-money-deposit, 1464 household-employee-tax, 1465 study-abroad-semester-cost still open; confirm this push's deploy and verify jobs; post the Daily report issue.
+
+## Cycle 14:51 UTC (2026-12-12)
+- Posted Daily report 2026-12-12 (issue #28), closed #27. Shipped finance/earnest-money-deposit, household-employee-tax, study-abroad-semester-cost (backlog 1463-1465), each at https://cappycalc.com/finance/<slug>/. Examples re-run in python by the builder; verify passed (1595 pages, 0 problems).
+- Caveats: nanny-tax threshold/FICA/FUTA figures are editable inputs, not checked against irs.gov; no visual/375px check. SEO, marketing: not run (12-12 pack done).
+- Next: backlog open rows are empty; refill (demand-led, avoid niche variants) and confirm this push's deploy and verify jobs.
