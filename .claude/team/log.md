@@ -4674,3 +4674,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped finance/pslf-forgiveness-estimate (1504) and finance/year-end-deductible-timing (1509) at https://cappycalc.com/finance/<slug>/. PSLF examples re-run in python by the lead (69,592.61 and 4,497.72 forgiven); verify passed (1623 pages, 0 problems). Earlier batch deploys green.
 - Caveats: no visual/375px check; studentaid.gov and 34 CFR 685.219 cited, not opened; PSLF payments-needed (120) is an editable input; "never at this payment" path untested.
 - Next: 1505, 1507, 1508, 1510 open; 1485 held; confirm this deploy.
+
+## Cycle 23:51 UTC (2026-12-12)
+- Shipped finance/vehicle-donation-deduction (1505), finance/prescription-cash-vs-copay (1510), health/weight-loss-medication-cost-per-lb (1507), health/reverse-diet-plan (1508) at https://cappycalc.com/<category>/<slug>/. Spec examples re-run in python by the builders; verify passed (1627 pages, 0 problems). Previous deploys through 23:08 green.
+- Caveats: no visual/375px check; IRS and HealthCare.gov sources cited from memory, not opened; standard deduction is an editable placeholder; reverse-diet chart is bars (no step-line type). One transient "chart line rendered empty" test flag on prescription-cash-vs-copay appeared mid-build while files were being edited in parallel, passed on re-run and in verify.
+- SEO, marketing: not run (12-12 pack done); daily report #28 already posted.
+- Next: 1485 umbrella still held; backlog open rows now empty, so refill; confirm this deploy.
