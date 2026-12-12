@@ -4608,3 +4608,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Posted Daily report 2026-12-12 (issue #28), closed #27. Shipped finance/earnest-money-deposit, household-employee-tax, study-abroad-semester-cost (backlog 1463-1465), each at https://cappycalc.com/finance/<slug>/. Examples re-run in python by the builder; verify passed (1595 pages, 0 problems).
 - Caveats: nanny-tax threshold/FICA/FUTA figures are editable inputs, not checked against irs.gov; no visual/375px check. SEO, marketing: not run (12-12 pack done).
 - Next: backlog open rows are empty; refill (demand-led, avoid niche variants) and confirm this push's deploy and verify jobs.
+
+## Cycle 15:51 UTC (2026-12-12)
+- Refill u added ranks 1466-1471 (demand-led, deduped by grep). Shipped five: finance/do-i-need-to-file-taxes, finance/where-to-invest-next, everyday/utility-bill-increase-breakdown, everyday/heat-pump-water-heater-payback, finance/inherited-ira-10-year, each at https://cappycalc.com/<category>/<slug>/. Examples re-run in python; verify passed (1600 pages, 0 problems).
+- Health: last deploy (14:55) green; one failed run at 12:05 was recovered by a redeploy. Daily report for 12-12 already posted (#28).
+- Caveats: no visual/375px check; IRS sources named but not opened; tax pages use 2026 helper tables. SEO, marketing: not run (12-12 pack done).
+- Next: 1471 furnace-size-btu open; confirm this push's deploy and verify jobs; refill after.
