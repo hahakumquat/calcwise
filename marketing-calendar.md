@@ -28,3 +28,4 @@ Lives on the `marketing` branch because `main` is off limits to the marketing cy
 | Mon 12-07 | HSA/FSA or QCD (slipped from 12-02); FIRE round 2 (spending-cut, one-more-year) if skipped | /finance/hsa-fsa-savings/ | year-end use-it-or-lose-it |
 | Wed 12-09 | Self-employment quarterly set-aside | /finance/self-employment-tax/ | |
 | Fri 12-11 | New year resolutions, make it math: 52 week challenge, savings rate escalator, emergency fund | /finance/savings-challenge/, /finance/savings-rate-escalator/, /finance/emergency-fund/ | three weeks before Jan 1 (brief written); HSA/FSA, self-employment tax, holiday-savings-plan, year-end-savings-sprint stay spare |
+| Sat 12-12 | Adulting homework: Social Security claiming age, Medicare Part B 2027 cost, Trump Account growth (all just shipped) | /finance/social-security-claiming-adjustment/, /finance/medicare-part-b-annual-cost/, /finance/trump-account-growth/ | Medicare 2027 numbers announced in November (brief written) |
