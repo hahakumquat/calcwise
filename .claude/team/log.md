@@ -4581,3 +4581,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: finance/canceled-debt-tax, finance/qualified-dividend-tax, finance/charity-medical-mileage-deduction, each at https://cappycalc.com/finance/<slug>/. Hand-checked in python (540 / 2,700 / 3,240; 570 / 840 / 270; 182 / 40.04 / 12.32 / 29.04). Verify passed per push; final deploy, build and verify jobs green.
 - Caveats: no visual check; 2025 medical mileage rate (21c), 1099-C and NIIT thresholds from memory (IRS links listed, not opened). Skipped state tax refund taxability (needs sourcing). SEO, marketing: not run.
 - Next: backlog open rows still nearly empty (1425 blocked); refill next cycle.
+
+## Cycle 10:51 UTC (2026-12-12)
+- Backlog was empty; refill p added ranks 1432-1437. Shipped six: finance/appraisal-gap-cash-needed, escalation-clause-cost, snowbird-winter-cost, trusted-traveler-worth-it, rate-lock-extension-cost, and everyday/flight-carbon-footprint, each at https://cappycalc.com/<category>/<slug>/. Examples re-run in python; verify passed per push (1570 pages, 0 problems).
+- Health: deploys up to 10:56 green; final three pushes' deploys still running at log time. Caveats: no visual check; fees and emission factors are user inputs, no sources opened. SEO, marketing: not run.
+- Next: confirm last deploys green; backlog open rows empty (1425 blocked), refill next cycle.
