@@ -80,7 +80,7 @@ export default defineCalculator({
       { label: 'Hardy & Wright, An Introduction to the Theory of Numbers, chapter 5' },
     ],
   },
-  related: ['prime-factorization', 'gcf-lcm', 'prime-number-checker'],
+  related: ['prime-factorization', 'gcf-lcm', 'prime-number-checker', 'farey-sequence'],
   examples: [
     // 36 = 2^2*3^2; 36*1/2*2/3 = 12; brute force in python also 12
     { values: { n: 36 }, expect: { phi: 12, factors: '2² × 3²', coprimes: '1, 5, 7, 11, 13, 17, 19, 23, 25, 29, 31, 35' } },

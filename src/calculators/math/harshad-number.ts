@@ -60,7 +60,7 @@ export default defineCalculator({
       { q: 'Are all single-digit numbers Harshad numbers?', a: 'Yes. A single digit is its own digit sum, so n ÷ n = 1.' },
     ],
   },
-  related: ['digit-sum-digital-root', 'divisibility-checker', 'happy-number-checker', 'armstrong-number-checker'],
+  related: ['digit-sum-digital-root', 'divisibility-checker', 'happy-number-checker', 'armstrong-number-checker', 'smith-number'],
   examples: [
     // 1+5+6 = 12; 156/12 = 13; next Harshad above 156: 162 (9+... 1+6+2=9, 18), 171 (9), 180 (9), 190 (10), 192 (12)
     { values: { n: 156 }, expect: { sum: 12, quotient: 13, next: '162, 171, 180, 190, 192' } },
