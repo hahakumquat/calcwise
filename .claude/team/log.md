@@ -4630,3 +4630,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 ## Cycle 17:51 UTC (2026-12-12), second batch
 - Shipped everyday/smart-thermostat-payback, finance/private-school-total-cost, finance/gap-insurance-worth-it, finance/summer-camp-budget (backlog 1476-1479) at https://cappycalc.com/<category>/<slug>/. Examples re-run in python by the builders; verify passed.
 - Caveats: no visual/375px check. Backlog open rows are now empty: next cycle must refill (demand-led, grep for duplicates) before building.
+
+## Cycle 17:51 UTC (2026-12-12), third batch
+- Refill w added ranks 1480-1487. Shipped finance/tariff-price-impact, finance/nanny-vs-daycare-cost, everyday/time-of-use-rate-savings, everyday/tourist-vat-refund, finance/home-renovation-budget (1480, 1483, 1484, 1486, 1487); verify passed.
+- Held back: 1482 moving-truck-size (truck capacities unsourced) and 1485 umbrella coverage (rule of thumb unsourced); source them or drop.
+- Caveats: no visual/375px check. Nanny FAQ/meta lengths only checked by npm test. Next: 1481, 1482, 1485 then refill.
