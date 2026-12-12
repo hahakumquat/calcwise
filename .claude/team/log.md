@@ -4646,3 +4646,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: deploys through 19:54 green; this push's deploys not confirmed at log time.
 - Caveats: no visual/375px check; irs/ssa/dol/acog sources unreachable from sandbox, none newly cited. SEO, marketing: not run (12-12 pack done).
 - Next: 1492 date-difference holidays, 1493 date-add business days (depends on 1492), 1485 umbrella (held); confirm deploys; refill.
+
+## Cycle 20:51 UTC (2026-12-12)
+- Shipped 1492 (date-difference) and 1493 (date-add): optional US federal holiday exclusion and business-day unit, with new helper src/lib/helpers/us-holidays.ts, on their existing cappycalc.com/everyday/ pages. Examples match the spec's python values; verify passed (1616 pages, 0 problems).
+- Health: deploys through 20:04 green; this push's deploy not confirmed at log time. SEO, marketing: not run (12-12 pack done).
+- Caveats: no visual/375px check of the new toggle and unit select. OPM and 5 U.S.C. 6103 cited, not opened.
+- Next: 1485 umbrella still held (rule of thumb unsourced); refill backlog (open rows empty); confirm this deploy.
