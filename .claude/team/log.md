@@ -4530,3 +4530,4 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Marketing: 2026-12-12 brief, 6 reels, 6 carousel slides, X image and posting guide on the `marketing` branch (https://github.com/hahakumquat/calcwise/tree/marketing/2026-12-12).
 - Caveats: IRS sources not opened; "other spouse's compensation" input only affects a note. No browser visual check. SEO not done.
 - Health: last 4 deploys green. Next: 1410 (everyday/power-station-runtime), 1411, then the math rows.
+- 01:0x addendum (same cycle): shipped everyday/power-station-runtime (rank 1410): https://cappycalc.com/everyday/power-station-runtime/. Hand-checked 1,740.8 Wh / 5.80 h / 38.68 h at 45 W. Verify passed (1541 pages, 0 problems). No visual check. Next: 1411.
