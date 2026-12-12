@@ -4531,3 +4531,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Caveats: IRS sources not opened; "other spouse's compensation" input only affects a note. No browser visual check. SEO not done.
 - Health: last 4 deploys green. Next: 1410 (everyday/power-station-runtime), 1411, then the math rows.
 - 01:0x addendum (same cycle): shipped everyday/power-station-runtime (rank 1410): https://cappycalc.com/everyday/power-station-runtime/. Hand-checked 1,740.8 Wh / 5.80 h / 38.68 h at 45 W. Verify passed (1541 pages, 0 problems). No visual check. Next: 1411.
+
+## Cycle 01:51 UTC (2026-12-12)
+- Shipped: everyday/tankless-vs-tank-water-heater (rank 1411): https://cappycalc.com/everyday/tankless-vs-tank-water-heater/. Hand-checked 6,960 / 10,000 / 120 a year / 1,600 extra / 13.33 years payback. `npm run verify` passed (1542 pages, 0 problems).
+- SEO: none this cycle. Marketing: not run (short cycle). No visual check; null-payback UI state not eyeballed.
+- Health: previous deploys green. Blockers: none (local `main` was stale; reset to origin/main).
+- Next: 1412 (math/lucas-numbers), 1413 (math/harshad-number).
