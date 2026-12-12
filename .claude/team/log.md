@@ -4537,3 +4537,4 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - SEO: none this cycle. Marketing: not run (short cycle). No visual check; null-payback UI state not eyeballed.
 - Health: previous deploys green. Blockers: none (local `main` was stale; reset to origin/main).
 - Next: 1412 (math/lucas-numbers), 1413 (math/harshad-number).
+- 02:0x addendum (same cycle): shipped math/lucas-numbers (1412) and math/harshad-number (1413): https://cappycalc.com/math/lucas-numbers/ and https://cappycalc.com/math/harshad-number/. Hand-checked L10 = 123, sum 321; 156 yes (digit sum 12, quotient 13), next five 162, 171, 180, 190, 192. Verify passed (1544 pages, 0 problems). OEIS sources not opened. No visual check. Next: 1414 onward.
