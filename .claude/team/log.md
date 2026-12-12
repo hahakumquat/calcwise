@@ -4548,3 +4548,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: math/farey-sequence (1416) and math/smith-number (1417): https://cappycalc.com/math/farey-sequence/ and https://cappycalc.com/math/smith-number/. Hand-checked F7 = 19 terms; 4937775 = 3x5x5x65837, digit sums 42 = 42. Verify passed (1548 pages, 0 problems).
 - Caveats: OEIS/Wikipedia sources not opened; no visual check. SEO, marketing: not run (12-12 pack done).
 - Next: backlog open rows are empty; the next cycle must refill (demand-led, avoid niche variants).
+
+## Cycle 04:51 UTC (2026-12-12)
+- Backlog was empty; refill n added ranks 1418-1425 (8 open). Shipped: finance/parental-leave-pay-gap (1419): https://cappycalc.com/finance/parental-leave-pay-gap/. Hand-checked 8,400 / 18,000 / 9,600 / 4 unpaid / 1,600 a month. Verify passed (1549 pages, 0 problems).
+- Health: last 5 deploys green. Caveats: no visual check; related link to baby-first-year-cost to add once 1424 is built. SEO, marketing: not run.
+- Next: 1421 (irs-late-filing-penalty; confirm penalty rates on irs.gov first), 1423, 1420. Row 1425 partly blocked on 2027 tax tables.
