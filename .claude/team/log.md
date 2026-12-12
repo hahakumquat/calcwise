@@ -4543,3 +4543,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: math/zeckendorf-representation (1414) and math/look-and-say-sequence (1415): https://cappycalc.com/math/zeckendorf-representation/ and https://cappycalc.com/math/look-and-say-sequence/. Hand-checked 100 = 89 + 8 + 3; term 6 = 312211, term 8 = 1113213211. Verify passed (1546 pages, 0 problems).
 - Caveats: Wikipedia/OEIS sources not opened; no visual check. SEO, marketing: not run (12-12 pack done earlier).
 - Next: 1416 (farey-sequence), 1417 (smith-number), then refill.
+
+## Cycle 03:51 UTC (2026-12-12)
+- Shipped: math/farey-sequence (1416) and math/smith-number (1417): https://cappycalc.com/math/farey-sequence/ and https://cappycalc.com/math/smith-number/. Hand-checked F7 = 19 terms; 4937775 = 3x5x5x65837, digit sums 42 = 42. Verify passed (1548 pages, 0 problems).
+- Caveats: OEIS/Wikipedia sources not opened; no visual check. SEO, marketing: not run (12-12 pack done).
+- Next: backlog open rows are empty; the next cycle must refill (demand-led, avoid niche variants).
