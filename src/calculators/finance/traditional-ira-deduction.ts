@@ -173,7 +173,7 @@ export default defineCalculator({
       { label: 'IRS: IRA deduction limits', url: 'https://www.irs.gov/retirement-plans/ira-deduction-limits' },
     ],
   },
-  related: ['roth-ira', 'ira-contribution-pace', 'backdoor-roth-pro-rata'],
+  related: ['roth-ira', 'spousal-ira-contribution', 'ira-contribution-pace', 'backdoor-roth-pro-rata'],
   examples: [
     // A: 7500 x (1 - (86000-81000)/10000) = 3750
     {
