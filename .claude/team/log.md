@@ -4635,3 +4635,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Refill w added ranks 1480-1487. Shipped finance/tariff-price-impact, finance/nanny-vs-daycare-cost, everyday/time-of-use-rate-savings, everyday/tourist-vat-refund, finance/home-renovation-budget (1480, 1483, 1484, 1486, 1487); verify passed.
 - Held back: 1482 moving-truck-size (truck capacities unsourced) and 1485 umbrella coverage (rule of thumb unsourced); source them or drop.
 - Caveats: no visual/375px check. Nanny FAQ/meta lengths only checked by npm test. Next: 1481, 1482, 1485 then refill.
+
+## Cycle 18:51 UTC (2026-12-12)
+- Shipped everyday/moving-truck-size (1482) and finance/long-term-care-cost-plan (1481) at https://cappycalc.com/<category>/<slug>/. Spec examples re-run in python by the builders; verify passed (1616 pages, 0 problems). Previous push's deploy (18:10) was green.
+- Caveats: no visual/375px check; truck capacities are editable assumptions; moving-truck-size has one source (FMCSA, not opened). SEO, marketing: not run (12-12 pack done).
+- Next: 1485 umbrella coverage still held (rule of thumb unsourced); refill backlog (open rows nearly empty) and confirm this push's deploy and verify jobs.
