@@ -44,7 +44,7 @@ export default defineCalculator({
       net,
       premiumAmt,
       payout,
-      breakEven,
+      breakEven: breakEven / 100,
       refundable,
       tone: worth ? 'good' : 'warn',
       badge: worth ? 'Worth it on average' : `Break-even is ${fmt(breakEven, 1)}%`,
@@ -89,6 +89,6 @@ export default defineCalculator({
   related: ['trip-budget', 'cruise-true-cost', 'pet-insurance-break-even'],
   examples: [
     // premium 3500*6% = 210; refundable 3500*80% = 2800; payout 2800*4% = 112; net = -98; break-even 210/2800 = 7.5%
-    { values: { cost: 3500, premium: 6, chance: 4, cover: 80 }, expect: { net: -98, premiumAmt: 210, payout: 112, breakEven: 7.5, refundable: 2800 }, tolerance: 0.001 },
+    { values: { cost: 3500, premium: 6, chance: 4, cover: 80 }, expect: { net: -98, premiumAmt: 210, payout: 112, breakEven: 0.075, refundable: 2800 }, tolerance: 0.001 },
   ],
 });

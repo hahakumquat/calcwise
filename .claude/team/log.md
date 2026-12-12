@@ -4570,3 +4570,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: finance/irs-late-filing-penalty (1421): https://cappycalc.com/finance/irs-late-filing-penalty/. Hand-checked 600 / 540 / 60 / 15%, 1,040 and 457.50 with minimum (arithmetic). Verify passed (1555 pages, 0 problems).
 - Caveats: www.irs.gov is not reachable from the sandbox (host not allowed), so rates (4.5% x 5 months, 0.5% x 50 months, minimum as input default 0) come from the spec and standard IRS rules; source links listed, not opened. No visual check. SEO, marketing: not run (12-12 pack done).
 - Next: 1425 (needs Rev. Proc. 2026-35 tables, likely blocked on network); backlog open rows are empty, so refill next cycle.
+
+## Cycle 08:51 UTC (2026-12-12)
+- Backlog was empty; refill o added ranks 1426-1431. Shipped six finance calculators: basic-economy-vs-main-cabin (1431), travel-insurance-break-even (1428), renters-insurance-coverage-needed (1430), tax-refund-advance-cost (1427), closing-costs-estimator (1426), lease-buyout-equity (1429), each at https://cappycalc.com/finance/<slug>/. Hand-checked in python; verify passed (1561 pages, 0 problems).
+- Fixed a bug in 1428: break-even was returned as 7.5 with percent format, so the page would have shown 750%. It now returns the fraction 0.075 and the example expects 0.075.
+- Health: deploys green through 07:52; the 08:55 to 09:0x deploys were not confirmed this cycle. Caveats: no visual check; no sources opened. SEO, marketing: not run (12-12 pack done).
+- Next: refill again (only 1425 open, blocked on 2027 tax tables); check deploy and verify jobs for this cycle's commits.
