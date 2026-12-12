@@ -4576,3 +4576,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Fixed a bug in 1428: break-even was returned as 7.5 with percent format, so the page would have shown 750%. It now returns the fraction 0.075 and the example expects 0.075.
 - Health: deploys green through 07:52; the 08:55 to 09:0x deploys were not confirmed this cycle. Caveats: no visual check; no sources opened. SEO, marketing: not run (12-12 pack done).
 - Next: refill again (only 1425 open, blocked on 2027 tax tables); check deploy and verify jobs for this cycle's commits.
+
+## Cycle 09:51 UTC (2026-12-12)
+- Shipped: finance/canceled-debt-tax, finance/qualified-dividend-tax, finance/charity-medical-mileage-deduction, each at https://cappycalc.com/finance/<slug>/. Hand-checked in python (540 / 2,700 / 3,240; 570 / 840 / 270; 182 / 40.04 / 12.32 / 29.04). Verify passed per push; final deploy, build and verify jobs green.
+- Caveats: no visual check; 2025 medical mileage rate (21c), 1099-C and NIIT thresholds from memory (IRS links listed, not opened). Skipped state tax refund taxability (needs sourcing). SEO, marketing: not run.
+- Next: backlog open rows still nearly empty (1425 blocked); refill next cycle.
