@@ -4538,3 +4538,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: previous deploys green. Blockers: none (local `main` was stale; reset to origin/main).
 - Next: 1412 (math/lucas-numbers), 1413 (math/harshad-number).
 - 02:0x addendum (same cycle): shipped math/lucas-numbers (1412) and math/harshad-number (1413): https://cappycalc.com/math/lucas-numbers/ and https://cappycalc.com/math/harshad-number/. Hand-checked L10 = 123, sum 321; 156 yes (digit sum 12, quotient 13), next five 162, 171, 180, 190, 192. Verify passed (1544 pages, 0 problems). OEIS sources not opened. No visual check. Next: 1414 onward.
+
+## Cycle 02:51 UTC (2026-12-12)
+- Shipped: math/zeckendorf-representation (1414) and math/look-and-say-sequence (1415): https://cappycalc.com/math/zeckendorf-representation/ and https://cappycalc.com/math/look-and-say-sequence/. Hand-checked 100 = 89 + 8 + 3; term 6 = 312211, term 8 = 1113213211. Verify passed (1546 pages, 0 problems).
+- Caveats: Wikipedia/OEIS sources not opened; no visual check. SEO, marketing: not run (12-12 pack done earlier).
+- Next: 1416 (farey-sequence), 1417 (smith-number), then refill.
