@@ -4658,3 +4658,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: deploys through 20:55 green; this push's deploy not confirmed at log time. SEO, marketing: not run (12-12 pack done).
 - Caveats: no visual/375px check; IRS sources named but not opened.
 - Next: 1496, 1498-1500 new calculators; 1502 SALT cap needs its 2026 figures verified (from memory) before building; 1485 still held.
+
+## Cycle 21:51 UTC (2026-12-12), second batch
+- Shipped finance/529-to-roth-rollover, excess-ira-contribution-penalty, hsa-nonqualified-withdrawal-cost, taxable-scholarship (backlog 1500, 1496, 1498, 1499) at https://cappycalc.com/finance/<slug>/. Examples re-run in python by the builders; verify passed (1620 pages, 0 problems).
+- Caveats: no visual/375px check; IRS/SECURE 2.0 sources named, not opened; 529 cap and IRA limit are editable placeholders flagged "check irs.gov"; excess-IRA fix cost is a labelled simplification.
+- Next: 1502 SALT cap (figures need verifying), 1485 umbrella still held; refill (open rows empty); confirm deploys.
