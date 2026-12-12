@@ -4614,3 +4614,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: last deploy (14:55) green; one failed run at 12:05 was recovered by a redeploy. Daily report for 12-12 already posted (#28).
 - Caveats: no visual/375px check; IRS sources named but not opened; tax pages use 2026 helper tables. SEO, marketing: not run (12-12 pack done).
 - Next: 1471 furnace-size-btu open; confirm this push's deploy and verify jobs; refill after.
+
+## Cycle 16:51 UTC (2026-12-12)
+- Refill v added ranks 1472-1479 (property tax from mill rate, HOA special assessment, 80-10-10 piggyback, home replacement reserve, smart thermostat payback, private school cost, gap insurance, summer camp budget). Shipped everyday/furnace-size-btu (1471) at https://cappycalc.com/everyday/furnace-size-btu/. Example re-checked by hand; verify passed (1601 pages, 0 problems).
+- Health: last deploys through 16:03 green; this push's deploy not yet confirmed at log time.
+- Caveats: no visual/375px check; ACCA and DOE source links not opened; BTU per sq ft is a labelled rule of thumb. SEO, marketing: not run (12-12 pack done).
+- Next: build 1472-1479 (top: 1472 property-tax-from-mill-rate); confirm this push's deploy and verify jobs.
