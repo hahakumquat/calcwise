@@ -4560,3 +4560,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Next: 1420 (cruise-true-cost), 1424 (baby-first-year-cost, then link parental-leave-pay-gap), 1422, 1418; 1421 needs irs.gov rates confirmed.
 - 05:5x addendum (same cycle): shipped finance/baby-first-year-cost (1424): https://cappycalc.com/finance/baby-first-year-cost/, linked from parental-leave-pay-gap. Hand-checked 18,000 / 4,900 / 22,900 / 1,908.33 / 62.9% (python). Verify passed (1551 pages, 0 problems). No visual check. Next: 1420, 1422, 1418; 1421 needs irs.gov rates.
 - 05:5x addendum 2: shipped everyday/cruise-true-cost (1420): https://cappycalc.com/everyday/cruise-true-cost/. Hand-checked 3,727 / 1,863.50 / 532.43 / 51.8% (python). Verify passed (1552 pages, 0 problems). No visual check. Next: 1422, 1418; 1421 needs irs.gov rates; 1425 needs Rev. Proc. 2026-35 tables.
+
+## Cycle 06:51 UTC (2026-12-12)
+- Shipped: finance/tax-payment-plan-cost (1422): https://cappycalc.com/finance/tax-payment-plan-cost/ and finance/social-security-spousal-benefit (1418): https://cappycalc.com/finance/social-security-spousal-benefit/. Hand-checked 369.16 / 8,859.83 / 859.83 / 881.83 and 770 / 450 / 320 / 25% (python). Verify passed (1554 pages, 0 problems).
+- Caveats: IRS and SSA sources not opened (SSA links listed); IRS rates are user inputs. No visual check. SEO, marketing: not run (12-12 pack done).
+- Next: 1421 (irs-late-filing-penalty; confirm rates on irs.gov), 1425 (needs Rev. Proc. 2026-35 tables); open rows nearly empty, so refill next cycle.
