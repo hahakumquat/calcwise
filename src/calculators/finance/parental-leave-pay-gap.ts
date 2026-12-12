@@ -90,7 +90,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['savings-goal', 'emergency-fund', 'childcare-vs-work'],
+  related: ['baby-first-year-cost', 'savings-goal', 'emergency-fund', 'childcare-vs-work'],
   examples: [
     // weekly 78000/52 = 1500; received 2*1500 + 6*0.6*1500 = 3000 + 5400 = 8400; normal 12*1500 = 18000; gap 9600; unpaid 12-2-6 = 4; 9600/6 = 1600
     { values: { salary: 78000, weeks: 12, full: 2, partial: 6, pct: 60, months: 6 }, expect: { received: 8400, normal: 18000, gap: 9600, unpaid: 4, perMonth: 1600 }, tolerance: 0.001 },

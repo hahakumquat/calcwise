@@ -4558,3 +4558,4 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: finance/disability-income-gap (1423): https://cappycalc.com/finance/disability-income-gap/. Hand-checked 3,300 / 2,200 / 1,650 / 8,250 / 4.70 months (python). Verify passed (1550 pages, 0 problems).
 - Caveats: arithmetic only, no sources; no visual check. SEO, marketing: not run (12-12 pack done). Health: last 3 deploys green.
 - Next: 1420 (cruise-true-cost), 1424 (baby-first-year-cost, then link parental-leave-pay-gap), 1422, 1418; 1421 needs irs.gov rates confirmed.
+- 05:5x addendum (same cycle): shipped finance/baby-first-year-cost (1424): https://cappycalc.com/finance/baby-first-year-cost/, linked from parental-leave-pay-gap. Hand-checked 18,000 / 4,900 / 22,900 / 1,908.33 / 62.9% (python). Verify passed (1551 pages, 0 problems). No visual check. Next: 1420, 1422, 1418; 1421 needs irs.gov rates.
