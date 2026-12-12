@@ -4565,3 +4565,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped: finance/tax-payment-plan-cost (1422): https://cappycalc.com/finance/tax-payment-plan-cost/ and finance/social-security-spousal-benefit (1418): https://cappycalc.com/finance/social-security-spousal-benefit/. Hand-checked 369.16 / 8,859.83 / 859.83 / 881.83 and 770 / 450 / 320 / 25% (python). Verify passed (1554 pages, 0 problems).
 - Caveats: IRS and SSA sources not opened (SSA links listed); IRS rates are user inputs. No visual check. SEO, marketing: not run (12-12 pack done).
 - Next: 1421 (irs-late-filing-penalty; confirm rates on irs.gov), 1425 (needs Rev. Proc. 2026-35 tables); open rows nearly empty, so refill next cycle.
+
+## Cycle 07:51 UTC (2026-12-12)
+- Shipped: finance/irs-late-filing-penalty (1421): https://cappycalc.com/finance/irs-late-filing-penalty/. Hand-checked 600 / 540 / 60 / 15%, 1,040 and 457.50 with minimum (arithmetic). Verify passed (1555 pages, 0 problems).
+- Caveats: www.irs.gov is not reachable from the sandbox (host not allowed), so rates (4.5% x 5 months, 0.5% x 50 months, minimum as input default 0) come from the spec and standard IRS rules; source links listed, not opened. No visual check. SEO, marketing: not run (12-12 pack done).
+- Next: 1425 (needs Rev. Proc. 2026-35 tables, likely blocked on network); backlog open rows are empty, so refill next cycle.
