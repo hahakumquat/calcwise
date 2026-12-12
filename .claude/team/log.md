@@ -4640,3 +4640,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped everyday/moving-truck-size (1482) and finance/long-term-care-cost-plan (1481) at https://cappycalc.com/<category>/<slug>/. Spec examples re-run in python by the builders; verify passed (1616 pages, 0 problems). Previous push's deploy (18:10) was green.
 - Caveats: no visual/375px check; truck capacities are editable assumptions; moving-truck-size has one source (FMCSA, not opened). SEO, marketing: not run (12-12 pack done).
 - Next: 1485 umbrella coverage still held (rule of thumb unsourced); refill backlog (open rows nearly empty) and confirm this push's deploy and verify jobs.
+
+## Cycle 19:51 UTC (2026-12-12)
+- Refill x added ranks 1488-1495 (all improvements to existing pages). Shipped 1488 compound-interest deposit timing, 1489 retirement Social Security and replacement ratio, 1490 overtime-pay bonus in regular rate, 1491 ovulation luteal length, 1494 due-date ultrasound method, 1495 ev-vs-gas MPGe input, on their existing cappycalc.com pages. Examples checked in python; verify passed (1616 pages, 0 problems).
+- Health: deploys through 19:54 green; this push's deploys not confirmed at log time.
+- Caveats: no visual/375px check; irs/ssa/dol/acog sources unreachable from sandbox, none newly cited. SEO, marketing: not run (12-12 pack done).
+- Next: 1492 date-difference holidays, 1493 date-add business days (depends on 1492), 1485 umbrella (held); confirm deploys; refill.
