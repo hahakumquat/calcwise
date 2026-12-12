@@ -100,7 +100,7 @@ export default defineCalculator({
     ],
     sources: [],
   },
-  related: ['mortgage', 'down-payment-savings', 'mortgage-points', 'rent-vs-buy'],
+  related: ['mortgage', 'appraisal-gap-cash-needed', 'escalation-clause-cost', 'mortgage-points'],
   examples: [
     // loan 360000; lender 3600; taxes 4800/12*3 = 1200; interest 360000*0.065/365*15 = 961.6438; closing 3600+1800+600+1200+1200+1500+961.6438 = 10861.6438; pct 10861.6438/400000 = 0.0271541; cash 40000+10861.6438 = 50861.6438
     { values: { price: 400000, down: 10, lenderPct: 1, title: 1800, appraisal: 600, other: 1200, tax: 4800, taxMonths: 3, insurance: 1500, rate: 6.5, days: 15 }, expect: { cash: 50861.6438, closing: 10861.6438, closingPct: 0.0271541, downAmt: 40000, loan: 360000 }, tolerance: 0.001 },
