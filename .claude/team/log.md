@@ -4663,3 +4663,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Shipped finance/529-to-roth-rollover, excess-ira-contribution-penalty, hsa-nonqualified-withdrawal-cost, taxable-scholarship (backlog 1500, 1496, 1498, 1499) at https://cappycalc.com/finance/<slug>/. Examples re-run in python by the builders; verify passed (1620 pages, 0 problems).
 - Caveats: no visual/375px check; IRS/SECURE 2.0 sources named, not opened; 529 cap and IRA limit are editable placeholders flagged "check irs.gov"; excess-IRA fix cost is a labelled simplification.
 - Next: 1502 SALT cap (figures need verifying), 1485 umbrella still held; refill (open rows empty); confirm deploys.
+
+## Cycle 22:51 UTC (2026-12-12)
+- Shipped finance/salt-deduction-cap (1502) at https://cappycalc.com/finance/salt-deduction-cap/, plus improvements 1506 (401k-max-out Roth catch-up over the wage threshold) and 1511 (gym-cost-per-visit annual fee) on their existing pages. Refill y added ranks 1504-1511 (refill-2026-12-12f.md). Examples re-run in python; verify passed (1621 pages, 0 problems).
+- Health: deploys through 22:02 green; this cycle's deploys not confirmed at log time. SEO, marketing: not run (12-12 pack done); daily report #28 already posted.
+- Caveats: no visual/375px check; SALT figures (P.L. 119-21) and the 150,000 Roth threshold are from memory, editable and flagged "check irs.gov"; MFS-halves note unverified.
+- Next: 1504, 1505, 1507-1510 open; 1485 still held; confirm deploys.

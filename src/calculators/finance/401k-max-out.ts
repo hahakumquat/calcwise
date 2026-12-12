@@ -17,7 +17,7 @@ export default defineCalculator({
   category: 'finance',
   description: `How much to contribute per paycheck to max out your ${TAX_YEAR} 401(k) by Dec 31. See the dollar and percent amount, with a chart of your path.`,
   keywords: ['max out 401k', '401k per paycheck', 'how much to contribute to 401k', `401k contribution limit ${TAX_YEAR}`, '401k catch-up', '401k year end'],
-  updated: '2026-12-03',
+  updated: '2026-12-12',
   popular: false,
   inputs: [
     {
@@ -62,6 +62,9 @@ export default defineCalculator({
       info: 'If you turn 50 any time this year you qualify for the catch-up contribution. If you are 60, 61, 62 or 63 at any time this year (age at Dec 31), a higher catch-up applies. At 64 and older the regular catch-up applies again.',
     },
     { id: 'current', label: 'Current contribution rate', type: 'number', suffix: '% of pay', min: 0, max: 100, step: 0.5, optional: true, info: 'Optional. The percent of each paycheck you contribute now. Leave blank to skip the "current pace" comparison.' },
+    { id: 'ficaWages', label: 'Last year\'s Social Security wages from this employer', type: 'number', prefix: '$', min: 0, step: 1000, optional: true, info: 'Optional. Box 3 (or Box 1) of last year\'s W-2 from the employer that sponsors this plan. If it is above the threshold below and you are catching up, the catch-up must be Roth. Leave blank to skip.' },
+    { id: 'rothThreshold', label: 'Roth catch-up wage threshold', type: 'number', prefix: '$', default: 150000, min: 0, step: 1000, help: 'Indexed yearly; check the IRS notice for your year.', info: 'Under SECURE 2.0 section 603, catch-ups must be Roth if your prior-year wages from the employer were above this amount. It is indexed yearly, so check the IRS notice for your year. Only used when you enter wages above.' },
+    { id: 'rate', label: 'Your marginal tax rate', type: 'number', suffix: '%', default: 24, min: 0, max: 60, step: 1, info: 'Your federal income tax bracket. Used to estimate the deduction you give up when the catch-up has to be Roth.' },
   ],
   outputs: [
     { id: 'perPaycheck', label: 'Needed per paycheck', format: 'currency', primary: true, info: 'The dollar amount to contribute from each remaining paycheck to land exactly on the limit by Dec 31.' },
@@ -70,6 +73,8 @@ export default defineCalculator({
     { id: 'limit', label: 'Your limit this year', format: 'currency', info: 'The IRS employee limit, plus the age 50+ catch-up if you chose it.' },
     { id: 'reachable', label: 'Can you get there by Dec 31?', format: 'text', info: '"Yes" or "No". "No" means even 100% of your remaining paychecks is not enough.' },
     { id: 'projected', label: 'Year-end total at your current pace', format: 'currency', info: 'What you would have contributed by Dec 31 if you keep your current rate. Capped at your limit.' },
+    { id: 'rothCatchup', label: 'Catch-up that must be Roth', format: 'currency', info: 'Your catch-up amount, shown only when you enter last year\'s wages and they are above the threshold. Otherwise 0.' },
+    { id: 'taxNow', label: 'Deduction given up this year', format: 'currency', info: 'Roth catch-up times your marginal rate: the tax you would have saved up front with a pre-tax contribution. Estimate only.' },
     { id: 'gap', label: 'Left on the table at current pace', format: 'currency', info: 'Limit minus projected year-end total, never below zero. Blank when you leave the current rate empty.' },
   ],
   compute: (v) => {
@@ -81,6 +86,13 @@ export default defineCalculator({
     if (current !== null && current < 0) return { perPaycheck: null };
     if (current !== null && current > 100) return { perPaycheck: null, error: 'Contribution rate cannot be over 100%.' };
 
+    const ficaWages = num(v.ficaWages);
+    const thresholdIn = num(v.rothThreshold);
+    const rateIn = num(v.rate);
+    if ((ficaWages !== null && ficaWages < 0) || (thresholdIn !== null && thresholdIn < 0) || (rateIn !== null && (rateIn < 0 || rateIn > 100))) return { perPaycheck: null };
+    const threshold = thresholdIn ?? 150000;
+    const rate = rateIn ?? 24;
+
     const left = Math.floor(leftRaw);
     const periods = PERIODS[String(v.frequency)] ?? 26;
     const yr = String(v.year) === '2027' ? '2027' : '2026';
@@ -88,6 +100,9 @@ export default defineCalculator({
     const plus50 = v.age === '50plus' || v.age === '60to63';
     const catchup = v.age === '60to63' ? lim.catchup6063 : plus50 ? lim.catchup : 0;
     const limit = lim.base + catchup;
+    const mustRoth = ficaWages !== null && ficaWages > threshold && catchup > 0;
+    const rothCatchup = mustRoth ? catchup : 0;
+    const taxNow = (rothCatchup * rate) / 100;
     const room = Math.max(0, limit - ytd);
     const perPaycheck: number | null = left > 0 ? room / left : room > 0 ? null : 0;
     const grossPer = salary / periods;
@@ -123,6 +138,11 @@ export default defineCalculator({
       note = `Contribute ${money(perPaycheck!)} per paycheck (${pct(pctNeeded!, 1)} of gross) for the remaining ${left} paychecks. Estimate; check your plan's rules, and spread it out evenly in case your employer match is calculated per paycheck.`;
     }
 
+    const rothNote = mustRoth
+      ? ` Your prior-year wages of ${money(ficaWages!, 0)} are over the ${money(threshold, 0)} threshold, so your ${money(catchup, 0)} catch-up must go in as Roth if your plan offers it (if it has no Roth option, the catch-up may not be allowed). That gives up about ${money(taxNow, 0)} of deduction at ${rate}%.`
+      : '';
+    note += rothNote;
+
     const steps = [
       plus50
         ? `Your ${yr} limit = ${money(lim.base, 0)} + ${money(catchup, 0)} catch-up = ${money(limit, 0)}`
@@ -137,8 +157,12 @@ export default defineCalculator({
       steps.push(`At ${current}% you will reach about ${money(Math.min(limit, currentEnd), 0)} by Dec 31, leaving ${money(shortfall, 0)} of room unused.`);
     }
 
+    if (mustRoth) steps.push(`Roth catch-up = ${money(catchup, 0)} (wages ${money(ficaWages!, 0)} > ${money(threshold, 0)}); deduction given up = ${money(catchup, 0)} x ${rate}% = ${money(taxNow, 0)}`);
+
     const out = {
       perPaycheck,
+      rothCatchup,
+      taxNow,
       pctNeeded,
       room,
       limit,
@@ -229,6 +253,8 @@ export default defineCalculator({
       { q: 'How much per paycheck do I need with the default inputs?', a: `With an $85,000 salary paid every two weeks, $15,000 contributed and 6 paychecks left, you have ${money(LIMIT_401K - 15000, 0)} of room. That is $1,583.33 per paycheck, or 48.4% of each $3,269.23 gross paycheck.` },
       { q: 'Should I stop contributing once I hit the limit?', a: 'Plans often stop automatically, and some employers stop matching when you hit the limit early. Spread the contributions evenly through the year to keep the full match.' },
       { q: 'What is the 60 to 63 super catch-up?', a: `If you are 60, 61, 62 or 63 at any time in the year, your catch-up is higher than the regular one: ${money(LIMITS['2026'].catchup6063, 0)} in 2026 and ${money(LIMITS['2027'].catchup6063, 0)} in 2027. With the 2027 base limit that is ${money(LIMITS['2027'].base + LIMITS['2027'].catchup6063, 0)}. At 64 it goes back to the regular ${money(LIMITS['2027'].catchup, 0)} catch-up in 2027.` },
+      { q: 'Who has to make catch-up contributions as Roth?', a: 'Under SECURE 2.0 section 603, if your Social Security wages from the employer sponsoring the plan were above the threshold in the prior calendar year ($150,000 in this calculator by default; it is indexed yearly, so check the IRS notice for your year), your catch-up contributions must be Roth. Wages from other employers do not count. Enter last year\'s wages above to see how much that is and the deduction you give up at your tax rate.' },
+      { q: 'What if my plan has no Roth option?', a: 'If you are over the wage threshold and your plan does not offer Roth contributions, you generally cannot make catch-up contributions at all. Your regular limit still applies. Ask your plan administrator.' },
       { q: 'Does the catch-up count if I turn 50 late in the year?', a: 'Yes, if you turn 50 at any point in the calendar year.' },
     ],
     sources: [
@@ -283,6 +309,26 @@ export default defineCalculator({
     {
       values: { salary: 85000, frequency: 'biweekly', ytd: 15000, left: 6, age: 'under50', current: 10 },
       expect: { projected: 16961.538, gap: 7538.462 },
+    },
+    // 2026 age 60-63, catch-up 11250, wages 200000 > 150000: rothCatchup 11250; taxNow 11250 x 24 / 100 = 2700
+    {
+      values: { salary: 85000, frequency: 'biweekly', ytd: 15000, left: 6, age: '60to63', current: null, ficaWages: 200000, rothThreshold: 150000, rate: 24 },
+      expect: { rothCatchup: 11250, taxNow: 2700 },
+    },
+    // age 50+, catch-up 8000: 8000 x 24 / 100 = 1920
+    {
+      values: { salary: 85000, frequency: 'biweekly', ytd: 15000, left: 6, age: '50plus', current: null, ficaWages: 200000, rothThreshold: 150000, rate: 24 },
+      expect: { rothCatchup: 8000, taxNow: 1920 },
+    },
+    // wages 120000 <= 150000: no Roth requirement
+    {
+      values: { salary: 85000, frequency: 'biweekly', ytd: 15000, left: 6, age: '50plus', current: null, ficaWages: 120000, rothThreshold: 150000, rate: 24 },
+      expect: { rothCatchup: 0, taxNow: 0 },
+    },
+    // under 50: no catch-up, so nothing to make Roth
+    {
+      values: { salary: 85000, frequency: 'biweekly', ytd: 15000, left: 6, age: 'under50', current: null, ficaWages: 200000, rothThreshold: 150000, rate: 24 },
+      expect: { rothCatchup: 0, taxNow: 0 },
     },
     // no paychecks left but room remains: no divide by zero
     {
