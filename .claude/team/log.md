@@ -4620,3 +4620,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: last deploys through 16:03 green; this push's deploy not yet confirmed at log time.
 - Caveats: no visual/375px check; ACCA and DOE source links not opened; BTU per sq ft is a labelled rule of thumb. SEO, marketing: not run (12-12 pack done).
 - Next: build 1473-1479 (top: 1473 hoa-special-assessment-cost); confirm this push's deploy and verify jobs.
+
+## Cycle 17:51 UTC (2026-12-12)
+- Shipped finance/hoa-special-assessment-cost, finance/piggyback-loan-80-10-10, finance/home-replacement-reserve (backlog 1473-1475) at https://cappycalc.com/finance/<slug>/. Examples re-run in python by the builders; verify passed (1605 pages, 0 problems).
+- Health: deploys through 16:58 green; this push's deploy not confirmed at log time. SEO, marketing: not run (12-12 pack done).
+- Caveats: no visual/375px check. Note: a stale local `main` diverged from origin; worked from origin/main on a branch.
+- Next: build 1476-1479 (top: 1476 smart-thermostat-payback); refill when under 8 open.
