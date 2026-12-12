@@ -4652,3 +4652,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Health: deploys through 20:04 green; this push's deploy not confirmed at log time. SEO, marketing: not run (12-12 pack done).
 - Caveats: no visual/375px check of the new toggle and unit select. OPM and 5 U.S.C. 6103 cited, not opened.
 - Next: 1485 umbrella still held (rule of thumb unsourced); refill backlog (open rows empty); confirm this deploy.
+
+## Cycle 21:51 UTC (2026-12-12)
+- Refill x added ranks 1496-1503 (notes in refill-2026-12-12e.md). Shipped 1497 RMD missed-withdrawal shortfall and penalty, 1501 savings-challenge start date (last deposit and halfway dates), 1503 early-withdrawal Roth basis, on their existing cappycalc.com/finance/ pages. Examples re-run in python; verify passed (1616 pages, 0 problems).
+- Health: deploys through 20:55 green; this push's deploy not confirmed at log time. SEO, marketing: not run (12-12 pack done).
+- Caveats: no visual/375px check; IRS sources named but not opened.
+- Next: 1496, 1498-1500 new calculators; 1502 SALT cap needs its 2026 figures verified (from memory) before building; 1485 still held.
