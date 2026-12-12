@@ -4592,3 +4592,4 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Dropped 1442 and 1443 as duplicates of existing pages (see decisions.md). Health: deploys through 11:03 green; this push's deploy not yet confirmed at log time.
 - Caveats: no visual check; no sources opened. SEO, marketing: not run.
 - Next: refill (rows empty); check this cycle's deploy and verify jobs.
+- 12:1x addendum: shipped finance/contract-early-termination-breakeven (1444), pet-rent-total-cost (1445), traffic-ticket-true-cost (1447), dorm-vs-off-campus (1448), summer-internship-savings (1449), each at https://cappycalc.com/finance/<slug>/. Builders re-ran examples in python. Verify passed (1579 pages, 0 problems). 1446 dropped as duplicate of job-offer-comparison. No visual check; no sources opened. Next: backlog rows empty, refill; confirm this push's deploy.
