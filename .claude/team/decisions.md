@@ -17,3 +17,5 @@
 - 2026-12-02: Dropped new hot-cocoa-batch and new-year-gym-membership-breakeven before shipping: food/hot-chocolate-batch and health/gym-cost-per-visit already cover them (would cannibalise). Kept holiday-lights-electricity-cost (LED switch saving) and driveway-salt-needed (per-season bags).
 
 - 2026-12-06: Dropped refill item `other/pipe-flow-velocity`: `other/pipe-flow-rate` already relates flow speed, diameter and flow rate (same continuity equation); a second page would cannibalise it.
+
+- 2026-12-12: Dropped refill rows 1442 (steps-to-distance) and 1443 (winter-tire-cost-per-season): health/steps-to-distance and everyday/winter-tire-cost already exist; would cannibalise. Product-research's grep missed them.

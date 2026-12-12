@@ -4586,3 +4586,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Backlog was empty; refill p added ranks 1432-1437. Shipped six: finance/appraisal-gap-cash-needed, escalation-clause-cost, snowbird-winter-cost, trusted-traveler-worth-it, rate-lock-extension-cost, and everyday/flight-carbon-footprint, each at https://cappycalc.com/<category>/<slug>/. Examples re-run in python; verify passed per push (1570 pages, 0 problems).
 - Health: deploys up to 10:56 green; final three pushes' deploys still running at log time. Caveats: no visual check; fees and emission factors are user inputs, no sources opened. SEO, marketing: not run.
 - Next: confirm last deploys green; backlog open rows empty (1425 blocked), refill next cycle.
+
+## Cycle 11:51 UTC (2026-12-12)
+- Backlog was empty; refill q added ranks 1438-1443. Shipped four: finance/valentines-day-spend, commute-true-cost, car-loan-refinance and health/weekly-weigh-in-average, each at https://cappycalc.com/<category>/<slug>/. Examples re-run in python by the builders; verify passed (1574 pages, 0 problems).
+- Dropped 1442 and 1443 as duplicates of existing pages (see decisions.md). Health: deploys through 11:03 green; this push's deploy not yet confirmed at log time.
+- Caveats: no visual check; no sources opened. SEO, marketing: not run.
+- Next: refill (rows empty); check this cycle's deploy and verify jobs.
