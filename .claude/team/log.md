@@ -4593,3 +4593,8 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Caveats: no visual check; no sources opened. SEO, marketing: not run.
 - Next: refill (rows empty); check this cycle's deploy and verify jobs.
 - 12:1x addendum: shipped finance/contract-early-termination-breakeven (1444), pet-rent-total-cost (1445), traffic-ticket-true-cost (1447), dorm-vs-off-campus (1448), summer-internship-savings (1449), each at https://cappycalc.com/finance/<slug>/. Builders re-ran examples in python. Verify passed (1579 pages, 0 problems). 1446 dropped as duplicate of job-offer-comparison. No visual check; no sources opened. Next: backlog rows empty, refill; confirm this push's deploy.
+
+## Cycle 12:51 UTC (2026-12-12)
+- Refill s added ranks 1450-1457. Shipped six: everyday/smoke-alarm-count, construction/drain-pipe-fall, math/multiplicative-order, math/legendre-symbol, food/egg-boil-time, everyday/mover-tip, each at https://cappycalc.com/<category>/<slug>/. Examples re-run in python; verify passed (1585 pages, 0 problems).
+- Health: the 12:05 push's verify job failed once (CDN lag); a re-dispatch on the same content passed. Caveats: egg formula attribution (Williams) and NFPA/IPC rules not opened; no source links. Left open: 1450 (1099-K threshold needs checking), 1455 (taper rule of thumb). SEO, marketing: not run.
+- Next: confirm this push's deploy and verify jobs; refill if rows run out.
