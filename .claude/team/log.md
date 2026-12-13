@@ -4692,3 +4692,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Caveats: no visual/375px check; picture-mat-size drops spec's nonexistent gallery-wall related link; pool-heating COP/efficiency fall back to defaults when hidden. Lead did not read the full diffs line by line.
 - SEO, marketing: not run (12-13 pack done).
 - Next: 1485 held; refill when open rows run out; confirm this deploy. First cycle after 14:00 UTC posts the daily report.
+
+## Cycle 02:51 UTC (2026-12-13)
+- Refill aa added ranks 1520-1527 (refill-2026-12-13b.md). Shipped finance/net-effective-rent (1520), section-83b-election-tax (1521), month-to-month-lease-premium (1522), wait-to-sell-until-spring (1523), statistics/sign-test (1524), mann-whitney-u (1525) at https://cappycalc.com/<category>/<slug>/. Spec examples pass in tests; verify passed (1641 pages, 0 problems). Previous deploys through 01:56 green.
+- Caveats: no visual/375px check; sources cited, not opened; lead did not read full diffs line by line; mann-whitney has extra one-sided options without examples; 83(b) rates are user inputs.
+- SEO, marketing: not run (12-13 pack done).
+- Next: 1526, 1527 open; 1485 held; confirm this deploy. First cycle after 14:00 UTC posts the daily report.
