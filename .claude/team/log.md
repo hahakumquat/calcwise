@@ -4680,3 +4680,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Caveats: no visual/375px check; IRS and HealthCare.gov sources cited from memory, not opened; standard deduction is an editable placeholder; reverse-diet chart is bars (no step-line type). One transient "chart line rendered empty" test flag on prescription-cash-vs-copay appeared mid-build while files were being edited in parallel, passed on re-run and in verify.
 - SEO, marketing: not run (12-12 pack done); daily report #28 already posted.
 - Next: 1485 umbrella still held; backlog open rows now empty, so refill; confirm this deploy.
+
+## Cycle 00:51 UTC (2026-12-13)
+- Refill z added ranks 1512-1519 (refill-2026-12-13.md). Shipped everyday/projector-screen-size (1512), construction/board-and-batten-wall (1514), construction/shiplap-boards-needed (1515), food/coffee-roast-yield (1517) at https://cappycalc.com/<category>/<slug>/. Spec examples re-run in python; verify passed (1631 pages, 0 problems). Previous deploys through 23:54 green.
+- Marketing: 12-13 pack (gift-return-deadline, holiday-hosting-cost-per-guest, hsa-fsa-savings) rendered and posting guide pushed to the marketing branch. SEO: not run.
+- Caveats: no visual/375px check; r/personalfinance rules unread, owner to check before posting; "days left" figures assume Dec 13.
+- Next: 1513, 1516, 1518, 1519 open; 1485 held; confirm this deploy. First cycle after 14:00 UTC posts the daily report.
