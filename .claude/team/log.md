@@ -4686,3 +4686,9 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 - Marketing: 12-13 pack (gift-return-deadline, holiday-hosting-cost-per-guest, hsa-fsa-savings) rendered and posting guide pushed to the marketing branch. SEO: not run.
 - Caveats: no visual/375px check; r/personalfinance rules unread, owner to check before posting; "days left" figures assume Dec 13.
 - Next: 1513, 1516, 1518, 1519 open; 1485 held; confirm this deploy. First cycle after 14:00 UTC posts the daily report.
+
+## Cycle 01:51 UTC (2026-12-13)
+- Shipped everyday/pool-heating-cost (1513), everyday/picture-mat-size (1516), food/ferment-salt-by-weight (1518), construction/recessed-light-layout (1519) at https://cappycalc.com/<category>/<slug>/. Spec examples pass in tests; verify passed (1635 pages, 0 problems). Previous deploys through 00:58 green.
+- Caveats: no visual/375px check; picture-mat-size drops spec's nonexistent gallery-wall related link; pool-heating COP/efficiency fall back to defaults when hidden. Lead did not read the full diffs line by line.
+- SEO, marketing: not run (12-13 pack done).
+- Next: 1485 held; refill when open rows run out; confirm this deploy. First cycle after 14:00 UTC posts the daily report.
