@@ -4702,5 +4702,5 @@ Newest entry at the bottom. One entry per daily run, ≤ 25 lines.
 ## Cycle 03:51 UTC (2026-12-13)
 - Shipped developer/iban-checker (1526) and statistics/ab-test-sample-size (1527) at https://cappycalc.com/<category>/<slug>/. Spec examples re-run in python (IBAN check digits and sample sizes); verify passed (1643 pages, 0 problems). Previous deploys through 02:59 green.
 - Caveats: no visual/375px check; SWIFT registry lengths cited from the spec, not opened; lead wrote both files directly (no sub-agents) to save time; invalid-IBAN example check digits (55) differ from the written 82 by design.
-- SEO, marketing: not run (12-13 pack done). Backlog open rows now empty, so next cycle must refill.
+- SEO, marketing: not run (12-13 pack done). Refill ab (ranks 1528-1533, refill-2026-12-13c.md) added after the ship; those six are open.
 - Next: refill backlog; 1485 held; confirm this deploy. First cycle after 14:00 UTC posts the daily report.
